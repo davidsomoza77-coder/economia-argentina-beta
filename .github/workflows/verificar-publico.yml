@@ -78,10 +78,10 @@ jobs:
           (async()=>{const b=await chromium.launch();try{
             const p=await b.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
             await p.goto('https://davidsomoza77-coder.github.io/economia-argentina-beta/?verificar='+Date.now()+'#observatorio',{waitUntil:'load'});
-            await p.waitForFunction(()=>document.querySelector('#obsTiles')?.innerText.includes('Inflación mensual'));
-            const result=await p.evaluate(()=>({id:ECO_MANIF.id,ipc:ECO_META.series.ipc.ultimo_periodo,emae:ECO_META.series.emae.ultimo_periodo,ipi:ECO_META.series.ipi.ultimo_periodo,tiles:document.querySelector('#obsTiles').innerText,riesgo:document.querySelector('[data-riesgo-diario]')?.innerText||null}));
+            await p.waitForFunction(()=>document.querySelector('#coyTiles')?.innerText.includes('Inflación mensual'));
+            const result=await p.evaluate(()=>({id:ECO_MANIF.id,ipc:ECO_META.series.ipc.ultimo_periodo,emae:ECO_META.series.emae.ultimo_periodo,ipi:ECO_META.series.ipi.ultimo_periodo,tiles:document.querySelector('#coyTiles').innerText,riesgo:document.querySelector('[data-riesgo-diario]')?.innerText||null}));
             console.log('INTERFAZ PUBLICA',JSON.stringify(result));console.log('ERRORES JS',JSON.stringify(errors));
             const root=fs.existsSync('esperado/datos_meta.js')?'esperado':'.';const m=JSON.parse(fs.readFileSync(root+'/manifiesto_datos.js','utf8').split('window.ECO_MANIF = ')[1].trim().replace(/;$/,''));
-            assert.equal(result.id,m.id);assert.deepEqual(errors,[]);
+            assert.equal(result.id,m.id);assert.deepEqual(errors,[]);if(fs.existsSync(root+'/riesgo_diario.js')){assert.ok(result.riesgo,'No aparece tarjeta diaria de EMBI en panorama');assert.match(result.riesgo,/\d{4}-\d{2}-\d{2}/);}
           }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
           JS
