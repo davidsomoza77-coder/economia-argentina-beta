@@ -370,5 +370,14 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  const did=await page.evaluate(()=>APP.panelUniversal.did);const expectedDid=3+Array.from({length:12},(_,i)=>Math.sin(i+12)-Math.sin(i)).reduce((a,b)=>a+b,0)/12;assert.ok(Math.abs(did.att-expectedDid)<1e-10);
  console.log("Panel RE y DiD longitudinal navegador: selección, estimación, identidad y consentimiento de inferencia OK");
 
+
+ await page.evaluate(()=>APP.irEconometria("did"));
+ await page.locator("#dcPre").waitFor({state:"visible"});
+ await page.locator("#dcPre").selectOption("2018T2");await page.locator("#dcPost").selectOption("2019T2");
+ await page.locator("#dcGrupo1").selectOption("tratado");await page.locator("#dcGrupo43").selectOption("control");await page.locator("#dcConfirm").check();
+ await page.getByRole("button",{name:"Estimar DiD de cortes repetidos",exact:true}).click();
+ await page.waitForFunction(()=>APP.didCortes.resultado?.metodo==="DID_CORTES",{},{timeout:60000});
+ const dc=await page.evaluate(()=>APP.didCortes.resultado);assert.equal(dc.estructura.tipo,"cortes_repetidos");assert.equal(dc.se,null);assert.ok(dc.celdas.every(c=>c.n>=30));assert.ok(Number.isFinite(dc.att));assert.ok(dc.fuentes["2018T2"].sha256&&dc.fuentes["2019T2"].sha256);
+ console.log("DiD cortes EPH navegador: 2 cortes históricos reales, ponderación, geografía y sin inferencia individual OK");
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
