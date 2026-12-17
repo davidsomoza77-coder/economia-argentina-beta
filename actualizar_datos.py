@@ -121,7 +121,7 @@ def descargar(url, simular=None, timeout=60, intentos=4):
 def guardar_crudo(clave, src, url, estado, body, ahora, pagina, intentos, ms=None):
     d = os.path.join(CRUDOS, src["fuente"], clave)
     os.makedirs(d, exist_ok=True)
-    ext = "xlsx" if src["fuente"] == "bcraxlsx" else "csv" if src["fuente"] == "fred" and not (body or b"").lstrip().startswith(b"{") else "json"
+    ext = ("csv" if src["id"] == "ipc" else "xls") if src["fuente"] == "indec" else "xlsx" if src["fuente"] == "bcraxlsx" else "csv" if src["fuente"] == "fred" and not (body or b"").lstrip().startswith(b"{") else "json"
     url = ocultar(url)
     base = os.path.join(d, f"{ahora.strftime('%Y%m%dT%H%M%S')}_{src['fuente']}_{str(src['id']).replace('/', '-').replace(':', '-')}_p{pagina}")
     if estado == 200 and body:
@@ -134,6 +134,10 @@ def guardar_crudo(clave, src, url, estado, body, ahora, pagina, intentos, ms=Non
 
 def url_de(src, desde, off=0):
     k = src["fuente"]
+    if k == "indec":
+        archivos = {"ipc": "serie_ipc_divisiones.csv", "emae": "sh_emae_mensual_base2004.xls",
+                    "ipi": "sh_ipi_manufacturero_" + os.environ.get("ECOARG_HOY", dt.date.today().isoformat())[:4] + ".xls"}
+        return "https://www.indec.gob.ar/ftp/cuadros/economia/" + archivos[src["id"]]
     if k == "datosgob":
         return DATOSGOB.format(id=src["id"], desde=desde + "-01", lim=LIMITE["datosgob"], off=off)
     if k == "bcra":
@@ -166,6 +170,37 @@ def leer_pagina(src, body):
     """Interpreta una respuesta y verifica su esquema. Devuelve (pares [(fecha, valor)], total declarado o None, metadatos)."""
     k = src["fuente"]
     try:
+        if k == "indec":
+            import io
+            import pandas as pd
+            id_ = src["id"]
+            if id_ == "ipc":
+                for enc in ("utf-8-sig", "cp1252"):
+                    try:
+                        df = pd.read_csv(io.BytesIO(body), sep=None, engine="python", encoding=enc, dtype=str)
+                        break
+                    except UnicodeDecodeError:
+                        continue
+                filas = df[(df["Codigo"].str.strip()=="0") & (df["Region"].str.strip().str.casefold()=="nacional")]
+                if filas.empty: raise FalloFuente("INDEC IPC: no se encuentra el nivel general nacional")
+                pares = [(f"{p[:4]}-{p[4:6]}-01", float(v.replace(",", "."))) for p,v in zip(filas["Periodo"], filas["Indice_IPC"])]
+            else:
+                meses = {m:i+1 for i,m in enumerate("enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split())}
+                hoja, yc, mc, vc = ("Tabla",0,1,4) if id_=="emae" else ("Cuadro 1",1,2,7)
+                df = pd.read_excel(io.BytesIO(body), sheet_name=hoja, header=None, engine="xlrd")
+                if not df.iloc[:8,vc].astype(str).str.contains("desestacionalizada",case=False).any():
+                    raise FalloFuente("INDEC: columna desestacionalizada no reconocida")
+                y = None; pares = []
+                for _, row in df.iterrows():
+                    if pd.notna(row.iloc[yc]) and str(row.iloc[yc]).strip().rstrip(".0").isdigit():
+                        y = int(float(row.iloc[yc]))
+                    m = meses.get(str(row.iloc[mc]).strip().lower())
+                    if y and 2000<=y<=2100 and m:
+                        v = row.iloc[vc]
+                        if pd.notna(v): pares.append((f"{y:04d}-{m:02d}-01",float(v)))
+            if len(pares)<36 or any(not math.isfinite(v) or v<=0 for _,v in pares):
+                raise FalloFuente("INDEC: historia insuficiente o valores inválidos")
+            return pares, None, {"frecuencia":"month"}
         if k == "datosgob":
             j = json.loads(body)
             if "data" not in j or not isinstance(j["data"], list):
