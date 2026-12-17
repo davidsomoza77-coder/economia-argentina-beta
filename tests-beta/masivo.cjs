@@ -3,8 +3,15 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  const page=await b.newPage(),err=[],req=[];page.on("pageerror",e=>err.push(e.message));page.on("request",r=>{if(r.url().includes("/series-masivas/"))req.push(r.url())});
  await page.route("https://**",r=>r.abort());await page.goto("http://127.0.0.1:"+server.address().port+"/#observatorio/cat",{waitUntil:"load"});await page.waitForFunction(()=>window.APP?.masivo);
  assert.equal(req.length,0,"no cargar base al abrir");
- await page.locator("#masivoPanel summary").click();await page.waitForFunction(()=>document.querySelector("#masivoResultados button"));
+ await page.locator("#masivoPanel > summary").click();await page.waitForFunction(()=>document.querySelector("#masivoResultados button"));
  assert.equal(req.filter(x=>x.includes("/bloques/")).length,0);
+ if(await page.locator("#masivoFiltros").count()){
+   await page.locator("#masivoFiltros summary").click();await page.waitForFunction(()=>document.querySelector("#masivoResumen").textContent.includes("auditadas"));
+   const expected=await page.evaluate(async()=>{const q=await APP.masivo.api.calidad();const r=await APP.masivo.api.buscar("",{frecuencia:"R/P1M",vigencia:"reciente",minObs:120,maxFaltantes:5,sinConstantes:true,calendarioValido:true,limit:200});if(r.items.some(s=>s.n<120||s.calidad.faltantes_pct>5||s.calidad.vigencia!=="reciente"||s.frecuencia!=="R/P1M"||s.calidad.constante))throw Error("filtro incoherente");return {total:r.total,auditadas:q.auditadas}});
+   assert.ok(expected.auditadas>=19000);assert.ok(expected.total>0);
+   await page.locator("#masivoPreset").click();await page.waitForFunction(n=>document.querySelector("#masivoEstado").textContent.startsWith(n.toLocaleString("es-AR")+" resultados"),expected.total);
+   await page.locator("#masivoReset").click();console.log("Filtros de calidad en navegador, universo "+expected.auditadas+", mensuales recientes 120+ y <=5% "+expected.total);
+ }
  const m=await page.evaluate(async()=>{const a=APP.masivo.api;const r=await a.buscar("",{limit:200});for(const m of r.items){if(!/^(R\/P1M|month|monthly|mensual|M)$/i.test(m.frecuencia))continue;try{const s=await a.serie(m.id);APP.masivo.preparar(s);return m}catch{}}return null});assert.ok(m,"serie mensual compatible");
  await page.locator("#masivoQ").fill(m.id);await page.waitForFunction(id=>document.querySelector("#masivoResultados")?.textContent.includes(id)||document.querySelector("#masivoEstado")?.textContent.startsWith("1 resultados"),m.id);
  await page.locator("#masivoResultados button").first().click();await page.getByRole("button",{name:"Agregar al análisis",exact:true}).click();
@@ -21,6 +28,15 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
   await page.locator("#masivoNativoTr").selectOption("vi");
   const native=await page.evaluate(()=>({labels:APP.CH.masivoNativoCanvas.data.labels,info:document.querySelector("#masivoNativoInfo").textContent}));
   assert.ok(native.labels.length>=3&&native.info.includes("R/P1Y"));console.log("Búsqueda global y gráfico anual con transformación nativa: OK");
+  if(await page.getByRole("button",{name:"Usar como Y en MCO nativo",exact:true}).count()){
+   const pair=await page.evaluate(async()=>{const list=await APP.masivo.api.buscar("",{frecuencia:"R/P1Y",limit:120});const pool=[];for(const m of list.items){try{const s=await APP.masivo.api.serie(m.id);if(s.observaciones.length>=12)pool.push(s);if(pool.length>=12)break;}catch{}}for(const y of pool)for(const x of pool){if(y===x)continue;try{const f=ECO_NATIVO.estimar(ECO,[y,x],["niv","niv"],{se:"hc1"});if(f.fechas.length>=10&&Number.isFinite(f.resultado.r2))return [y.meta.id,x.meta.id];}catch{}}return null});
+   assert.ok(pair,"par anual estimable");
+   await page.evaluate(id=>APP.masivo.abrir(id),pair[0]);await page.getByRole("button",{name:"Usar como Y en MCO nativo",exact:true}).click();
+   await page.evaluate(id=>APP.masivo.abrir(id),pair[1]);await page.getByRole("button",{name:"Añadir como X en MCO nativo",exact:true}).click();
+   await page.getByRole("button",{name:"Abrir MCO nativo",exact:true}).click();await page.locator("#masivoMcoSe").selectOption("hc1");await page.getByRole("button",{name:"Estimar MCO nativo",exact:true}).click();
+   await page.waitForFunction(()=>APP.masivo.modelo.fit?.frecuencia==="A");
+   assert.equal(await page.locator("#masivoMcoSalida tbody tr").count(),2);console.log("MCO anual real desde catálogo a interfaz Econometría: OK");
+  }
  }
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});

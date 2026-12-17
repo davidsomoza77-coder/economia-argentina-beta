@@ -147,6 +147,7 @@ jobs:
           python tests/test_exportacion_masiva.py
           node tests/test_puente_masivo.cjs
           node tests/test_motor_nativo.cjs
+          python tests/test_calidad_masiva.py
           python -m motor.construir_masivo --work "$RUNNER_TEMP/bulk" --dest series-masivas | tee "$RUNNER_TEMP/evidencia-beta/masivo.log"
           cp "$RUNNER_TEMP/bulk/reporte.json" "$RUNNER_TEMP/evidencia-beta/masivo-reporte.json"
       - name: Regresiones y verificación

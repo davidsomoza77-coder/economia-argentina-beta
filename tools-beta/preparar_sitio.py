@@ -60,7 +60,13 @@ def construir(web,motor,dest,alcance):
         "actualizacion_beta":json.loads(marca.read_text()) if marca.exists() else {"estado":"sin corrida integral validada","release":release},
         "publicacion":{"candidato":identidad,"paquete_desplegado":None,"verificacion_posterior":None},
         "pruebas":{"alcance":"parcial; controles del flujo de actualización","certificacion":False}})
-    if masa: estado["catalogo_ampliado"]={"id":masa["id"],"series":masa["series"],"estado":masa["estado"]}
+    if masa:
+        estado["catalogo_ampliado"]={"id":masa["id"],"series":masa["series"],"estado":masa["estado"]}
+        q=dest/"series-masivas/calidad.json"
+        if q.is_file():
+            perfil=json.loads(q.read_text())
+            if perfil["auditadas"]!=masa["series"]:raise ValueError("Perfil de calidad incompleto")
+            estado["catalogo_ampliado"]["calidad"]={"fecha":perfil["fecha"],"auditadas":perfil["auditadas"],"vigencia":perfil["vigencia"]}
     (dest/"estado_publico.js").write_text("window.ECO_ESTADO = "+json.dumps(estado,ensure_ascii=False)+";\n",encoding="utf-8")
     # Cada archivo JS lleva una versión derivada de sus bytes. Evita mezclar código y datos de diferentes releases en la caché.
     html=(dest/"index.html").read_text(encoding="utf-8")

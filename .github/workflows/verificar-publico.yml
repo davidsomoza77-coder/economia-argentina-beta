@@ -69,9 +69,11 @@ jobs:
               bulk=json.loads(servido)
               print('CATALOGO MASIVO PUBLICO',bulk['id'],bulk['series'])
               # Validar catálogo y un bloque real sin descargar todo el universo.
-              for p in ['catalogo.json',next(k for k in bulk['archivos'] if k.startswith('bloques/'))]:
+              for p in ['catalogo.json',next(k for k in bulk['archivos'] if k.startswith('bloques/'))]+(['calidad.json'] if 'calidad.json' in bulk['archivos'] else []):
                   with urllib.request.urlopen(url+'series-masivas/'+p+'?v='+bulk['archivos'][p]['sha256'][:20],timeout=45) as res: raw=res.read()
                   assert hashlib.sha256(raw).hexdigest()==bulk['archivos'][p]['sha256'],p
+                  if p=='calidad.json':
+                      q=json.loads(raw);assert q['auditadas']==bulk['series'];print('CALIDAD PUBLICA',q['auditadas'],q['vigencia'])
           print('URL publica: identidad y archivos de datos verificados.')
           PY
       - uses: actions/setup-node@v4
