@@ -56,7 +56,7 @@ def profile(obs,f,hoy):
                 faltantes_pct=round(100*missing,4) if missing is not None else None,
                 huecos_calendario_pct=round(100*calendar_gap,4) if calendar_gap is not None else None,
                 nulos_explicitos=len(parsed)-n,constante=constant,saltos_atipicos=anomalies,
-                cambios_evaluados=len(changes),alertas=flags)
+                cambios_evaluados=len(changes),alertas=flags,patron_fechas=sorted({f"{d.month:02d}-{d.day:02d}" for d,_ in parsed})[:32] if not calendar_ok else None)
 def auditar(db,catalog,hoy=None):
     hoy=hoy or dt.date.today()
     exact=defaultdict(list);semantic=defaultdict(list);Q={};counts=Counter();byfreq=defaultdict(Counter);bycat=defaultdict(Counter);sources=Counter();doc=Counter()

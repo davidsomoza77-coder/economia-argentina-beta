@@ -3,7 +3,7 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  const page=await b.newPage(),err=[],req=[];page.on("pageerror",e=>err.push(e.message));page.on("request",r=>{if(r.url().includes("/series-masivas/"))req.push(r.url())});
  await page.route("https://**",r=>r.abort());await page.goto("http://127.0.0.1:"+server.address().port+"/#observatorio/cat",{waitUntil:"load"});await page.waitForFunction(()=>window.APP?.masivo);
  assert.equal(req.length,0,"no cargar base al abrir");
- await page.locator("#masivoPanel summary").click();await page.waitForFunction(()=>document.querySelector("#masivoResultados button"));
+ await page.locator("#masivoPanel > summary").click();await page.waitForFunction(()=>document.querySelector("#masivoResultados button"));
  assert.equal(req.filter(x=>x.includes("/bloques/")).length,0);
  if(await page.locator("#masivoFiltros").count()){
    await page.locator("#masivoFiltros summary").click();await page.waitForFunction(()=>document.querySelector("#masivoResumen").textContent.includes("auditadas"));
