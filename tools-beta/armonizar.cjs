@@ -2064,6 +2064,7 @@ function contrast(old,bulk){
  return {n_original:oa.length,n_masivo:ob.length,inicio_original:oa[0]?.[0]??null,fin_original:oa.at(-1)?.[0]??null,inicio_masivo:ob[0]?.[0]??null,fin_masivo:ob.at(-1)?.[0]??null,comunes,exactos,coinciden,max_abs:comunes?max_abs:null,max_rel:comunes?max_rel:null,ejemplos};
 }
 
+function periodoParcialNativo(p,f){if(!p)return null;const m=/^(\d{4})-(0[1-9]|1[0-2])(?:-\d{2})?$/.exec(p);if(!m)throw Error("Periodo parcial inválido: "+p);const month=f==="T"?1+3*Math.floor((Number(m[2])-1)/3):Number(m[2]);return m[1]+"-"+String(month).padStart(2,"0");}
 function mergePilot(old,bulk,partial,allowTail){
  const valid=old.filter(x=>x[1]!==null);if(!valid.length)throw Error("original vacío");
  const first=valid[0][0],last=valid.at(-1)[0],p=partial?partial.slice(0,7)+"-01":null, out=new Map();
@@ -2074,6 +2075,99 @@ function mergePilot(old,bulk,partial,allowTail){
  return {observations,provenance:dates.map(d=>[d,out.get(d)[1]])};
 }
 
+Object.assign(policies,{
+  "remm1": {
+    "id": "430.1_MEDIANA_IPT_1_M_0_0_31_29",
+    "titulo": "rem_ipc_nac_var_mensual_t_1",
+    "descripcion": "REM: Mediana IPC Nacional var mensual t 1",
+    "distribucion": "Relevamiento de Expectativas de Mercado (REM). Datos mensuales",
+    "unidad": "Variación Porcentual",
+    "original": "% mensual",
+    "fuente": "Banco Central de la República Argentina (BCRA)",
+    "frecuencia": "M",
+    "escala": 100,
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": true,
+    "nota": "REM: escala explícita de proporción a porcentaje; mismo horizonte, mediana e identidad oficial."
+  },
+  "pf30": {
+    "id": "89.1_TIPF35D_0_0_35",
+    "titulo": "tasas_interes_plazo_fijo_30_59_dias",
+    "descripcion": "Tasas de interés publicadas por el BCRA. Plazo fijo entre 30 a 59 días.  En porcentaje",
+    "distribucion": "Principales tasas de interés. Valores mensuales",
+    "unidad": "Porcentaje (0-100)",
+    "original": "% TNA",
+    "fuente": "Banco Central de la República Argentina (BCRA)",
+    "frecuencia": "M",
+    "escala": 1,
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": true,
+    "nota": "Misma identidad oficial BCRA, unidad y concepto; extensión histórica sujeta a contraste de solapamiento."
+  },
+  "rem12": {
+    "id": "430.1_MEDIANA_IP_12_M_0_0_27_96",
+    "titulo": "rem_ipc_nac_var_ia_t_12",
+    "descripcion": "REM: Mediana IPC Nacional var ia t 12",
+    "distribucion": "Relevamiento de Expectativas de Mercado (REM). Datos mensuales",
+    "unidad": "Variación Porcentual",
+    "original": "% interanual",
+    "fuente": "Banco Central de la República Argentina (BCRA)",
+    "frecuencia": "M",
+    "escala": 100,
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": true,
+    "nota": "REM: escala explícita de proporción a porcentaje; mismo horizonte, mediana e identidad oficial."
+  },
+  "prestp": {
+    "id": "91.1_DETALLE_PRPOT_0_0_25",
+    "titulo": "prestamos_sect_priv_pesos",
+    "descripcion": "Préstamos al sector privado en pesos",
+    "distribucion": "Préstamos a las entidades financieras sector privado",
+    "unidad": "Millones de pesos",
+    "original": "$ millones",
+    "fuente": "Banco Central de la República Argentina (BCRA)",
+    "frecuencia": "M",
+    "escala": 1,
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": true,
+    "nota": "Misma identidad oficial BCRA, unidad y concepto; extensión histórica sujeta a contraste de solapamiento."
+  },
+  "remn12": {
+    "id": "430.1_MEDIANA_IP_12_M_0_0_34_52",
+    "titulo": "rem_ipc_nac_nucleo_var_ia_t_12",
+    "descripcion": "REM: Mediana IPC Nacionalional núcleo var ia t 12",
+    "distribucion": "Relevamiento de Expectativas de Mercado (REM). Datos mensuales",
+    "unidad": "Variación Porcentual",
+    "original": "% interanual",
+    "fuente": "Banco Central de la República Argentina (BCRA)",
+    "frecuencia": "M",
+    "escala": 100,
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": true,
+    "nota": "REM: escala explícita de proporción a porcentaje; mismo horizonte, mediana e identidad oficial."
+  },
+  "rem24": {
+    "id": "430.1_MEDIANA_IP_24_M_0_0_28_4",
+    "titulo": "rem_ipc__nac_var_ia_t_24",
+    "descripcion": "REM: Mediana IPC Nacional var ia t 24",
+    "distribucion": "Relevamiento de Expectativas de Mercado (REM). Datos mensuales",
+    "unidad": "Variación Porcentual",
+    "original": "% interanual",
+    "fuente": "Banco Central de la República Argentina (BCRA)",
+    "frecuencia": "M",
+    "escala": 100,
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": true,
+    "nota": "REM: escala explícita de proporción a porcentaje; mismo horizonte, mediana e identidad oficial."
+  }
+});
+
 function eligible(p,c,m,alias,stats){
  return !!p&&c.f===(p.frecuencia||"M")&&m.frecuencia===({M:"R/P1M",T:"R/P3M"})[c.f]&&m.calidad?.calendario_valido===true&&p.id===m.id&&p.titulo===m.titulo&&p.unidad===m.unidad&&p.original===c.unidad&&p.fuente===m.fuente&&(!p.descripcion||p.descripcion===m.descripcion)&&(!p.distribucion||p.distribucion===m.distribucion_titulo)&&alias.escala===(p.escala??1)&&Number.isFinite(alias.escala)&&alias.escala>0&&c.fuentes?.some(x=>x.fuente==="datosgob"&&x.id===m.id&&(x.escala??1)===alias.escala)&&stats.comunes>=p.min&&stats.max_rel!==null&&stats.max_rel<=p.rel;
 }
@@ -2081,6 +2175,7 @@ function eligible(p,c,m,alias,stats){
 function selfTest(){
  const eq=(a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error("fixture: "+JSON.stringify(a)+" != "+JSON.stringify(b))};
  eq(legacyRows({f:"T",start:"2024-06",v:[1,null,3]}),[["2024-04-01",1],["2024-07-01",null],["2024-10-01",3]]);
+ eq(periodoParcialNativo("2024-06","T"),"2024-04");eq(periodoParcialNativo("2024-06","M"),"2024-06");eq(mergePilot([["2024-01-01",1]],[["2024-04-01",2],["2024-07-01",3]],periodoParcialNativo("2024-06","T"),true).observations,[["2024-01-01",1],["2024-07-01",3]]);
  const old=[["2024-02-01",2],["2024-03-01",null],["2024-04-01",4]];
  const bulk=nativeRows([["2024-01-01",.01],["2024-02-01",.02],["2024-03-01",.03],["2024-04-01",.04],["2024-05-01",.05],["2024-06-01",.06]],"M",100);
  eq(contrast(old,bulk).comunes,2);eq(contrast(old,bulk).max_rel,0);
@@ -2121,7 +2216,7 @@ function run(motor,site){
   if(!blocks.has(m.bloque))blocks.set(m.bloque,verified("bloques/"+m.bloque+".json"));
   const rows=blocks.get(m.bloque)[a.id];if(!Array.isArray(rows)||rows.filter(x=>x[1]!==null).length!==m.n)throw Error("Serie incompleta "+a.id);
   let old,bulk;try{old=legacyRows(legacy[k]);bulk=nativeRows(rows,c.f,a.escala)}catch(e){r.estado="estructura_incompatible";r.motivo=e.message;continue}
-  const partial=meta[k]?.parcial?.periodo||legacy[k].pp||null;
+  const partial=periodoParcialNativo(meta[k]?.parcial?.periodo||legacy[k].pp||null,c.f);
   if(partial)old=old.filter(([d])=>d.slice(0,7)!==partial.slice(0,7));
   const oldValid=old.filter(x=>x[1]!==null),first=oldValid[0]?.[0],last=oldValid.at(-1)?.[0],p=partial?partial.slice(0,7)+"-01":null;
   const extraBefore=bulk.filter(([d,v])=>v!==null&&first&&d<first&&d!==p).length,extraAfter=bulk.filter(([d,v])=>v!==null&&last&&d>last&&d!==p).length;
