@@ -1,0 +1,80 @@
+name: Auditoria integral beta - solo lectura
+on:
+  push:
+    branches: [auditoria-integral-20261217]
+    paths: ['.github/workflows/auditoria-integral.yml']
+permissions:
+  contents: read
+jobs:
+  vistas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        ancho: [1440, 390]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: web
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: rev26-desarrollo
+          path: motor
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Construir candidato de auditoria sin publicar
+        run: |
+          git -C web rev-parse HEAD
+          git -C motor rev-parse HEAD
+          python web/tools-beta/preparar_sitio.py construir --web web --motor motor --dest sitio --alcance auditoria
+      - name: Navegador
+        working-directory: web
+        run: |
+          npm install --no-save --package-lock=false playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Inventario y recorrido de todas las vistas principales
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 --directory sitio > /tmp/audit-http.log 2>&1 &
+          cd web
+          node auditoria/recorrer.cjs ${{ matrix.ancho }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vistas-${{ matrix.ancho }}
+          path: web/evidencia-auditoria
+          retention-days: 30
+  fuentes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: rev26-desarrollo
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 statsmodels==0.14.6 openpyxl==3.1.5 xlrd==2.0.2
+      - name: Reconsultar los 510 conectores en copia descartable
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          set -o pipefail
+          mkdir -p evidencia
+          python actualizar_datos.py 2>&1 | tee evidencia/actualizacion.log
+          python actualizar_datos.py --verificar 2>&1 | tee evidencia/verificacion.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fuentes-510
+          path: |
+            evidencia
+            datos_meta.js
+            alertas.json
+            registro_actualizaciones.jsonl
+            releases/ACTUAL
+          retention-days: 30
