@@ -1,11 +1,33 @@
 /* Capa de acceso a series masivas. No altera ni duplica las series legacy. */
 (function(root){
 "use strict";
-// Corrección de calendario observado; no modifica el archivo fuente ni certifica la definición económica.
-const revisionesFrecuencia=new Set(["452.2_DERECHOS_EION_0_T_20_60","452.2_JUBILACIONVAS_0_T_36_28"]);
+// Correcciones explícitas: el calendario y el flujo se reconcilian con la serie mensual
+// del mismo informe. Si una revisión futura rompe el contraste, la carga falla de forma segura.
+const correccionesFrecuencia={
+ "452.2_DERECHOS_EION_0_T_20_60":{desde:"R/P1Y",hasta:"R/P3M",meses:3,min:42,ref:"452.2_DERECHOS_EION_0_T_20_42"},
+ "452.2_JUBILACIONVAS_0_T_36_28":{desde:"R/P1Y",hasta:"R/P3M",meses:3,min:42,ref:"452.2_JUBILACIONVAS_0_T_36_18"},
+ "452.1_DERECHOS_EION_0_A_20_86":{desde:"R/P3M",hasta:"R/P1Y",meses:12,min:10,ref:"452.2_DERECHOS_EION_0_T_20_42"},
+ "452.1_JUBILACIONVAS_0_A_36_30":{desde:"R/P3M",hasta:"R/P1Y",meses:12,min:10,ref:"452.2_JUBILACIONVAS_0_T_36_18"}
+};
 function frecuenciaObservada(m){
- if(!revisionesFrecuencia.has(m.id)||m.frecuencia!=="R/P1Y"||m.catalogo!=="sspm"||String(m.dataset)!=="452"||m.fuente!=="Secretaría de Hacienda, Ministerio de Economía"||m.unidad!=="Millones de pesos")return m;
- return {...m,frecuencia:"R/P3M",frecuencia_declarada:"R/P1Y",revision_frecuencia:{version:1,estado:"calendario_trimestral_observado_definicion_en_revision",evidencia:"ID con T y 42 fechas consecutivas 2016T1–2026T2; distribución rotulada anual",nota:"No se certifica que los valores sean flujos trimestrales en vez de acumulados. No agregar ni desagregar hasta contrastar definición."}};
+ const p=correccionesFrecuencia[m.id];if(!p||m.frecuencia!==p.desde||m.catalogo!=="sspm"||String(m.dataset)!=="452"||m.fuente!=="Secretaría de Hacienda, Ministerio de Economía"||m.unidad!=="Millones de pesos")return m;
+ return {...m,frecuencia:p.hasta,frecuencia_declarada:p.desde,correccion_frecuencia:{version:2,estado:"contrastar_con_mensual_al_cargar",referencia:p.ref,regla:"suma de meses completos",nota:"Frecuencia declarada inconsistente con el calendario. Corrección condicionada a reconciliación íntegra de los valores con el mismo informe mensual."}};
+}
+function verificarFrecuencia(m,rows,ref){
+ const p=correccionesFrecuencia[m.id],rm=ref.meta;
+ if(!p||rm.id!==p.ref||rm.frecuencia!=="R/P1M"||rm.fuente!==m.fuente||rm.unidad!==m.unidad||rm.catalogo!==m.catalogo||String(rm.dataset)!==String(m.dataset)||rm.titulo!==m.titulo)throw Error("Contraste de frecuencia: referencia incompatible");
+ const map=new Map();for(const [d,v] of ref.observaciones){if(!/^\d{4}-(0[1-9]|1[0-2])-01$/.test(d)||map.has(d))throw Error("Contraste de frecuencia: calendario mensual inválido");map.set(d,v);}
+ let n=0,prev=-Infinity,maxRel=0;
+ for(const [d,v] of rows){
+  if(!/^\d{4}-(0[1-9]|1[0-2])-01$/.test(d))throw Error("Contraste de frecuencia: fecha inválida");
+  const y=Number(d.slice(0,4)),mo=Number(d.slice(5,7))-1,t=y*12+mo;
+  if(t<=prev||mo%p.meses!==0)throw Error("Contraste de frecuencia: fechas no alineadas");prev=t;
+  if(v===null)continue;if(!Number.isFinite(v))throw Error("Contraste de frecuencia: valor inválido");
+  let sum=0;for(let k=0;k<p.meses;k++){const j=t+k,key=String(Math.floor(j/12)).padStart(4,"0")+"-"+String(j%12+1).padStart(2,"0")+"-01",x=map.get(key);if(!Number.isFinite(x))throw Error("Contraste de frecuencia: faltan meses de referencia para "+d);sum+=x;}
+  const rel=Math.abs(v-sum)/Math.max(1,Math.abs(v),Math.abs(sum));if(rel>1e-7)throw Error("Contraste de frecuencia: valor no reconciliado "+d);maxRel=Math.max(maxRel,rel);n++;
+ }
+ if(n<p.min||n!==m.n)throw Error("Contraste de frecuencia: evidencia insuficiente");
+ return {...m.correccion_frecuencia,estado:"verificada",observaciones:n,max_rel:maxRel,vintage_referencia:rm.vintage,nota:"Todos los flujos observados coinciden con la suma de meses completos del mismo informe. Se preservan fechas, valores y frecuencia declarada de origen."};
 }
 function crear(base="series-masivas",fetcher=globalThis.fetch){
   const path=base.replace(/\/$/,""),norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -14,7 +36,7 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
   async function json(file){const m=await manifest(),expected=m.archivos[file];if(!expected)throw Error("Archivo no declarado: "+file);const res=await fetcher(path+"/"+file+"?v="+expected.sha256.slice(0,20));if(!res.ok)throw Error("No se pudo cargar "+file+": "+res.status);const raw=await res.arrayBuffer();if(raw.byteLength!==expected.bytes)throw Error("Tamaño inválido: "+file);const hash=Array.from(new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256",raw))).map(b=>b.toString(16).padStart(2,"0")).join("");if(hash!==expected.sha256)throw Error("Huella inválida: "+file);return JSON.parse(new TextDecoder().decode(raw));}
   async function catalog(){if(!catalogo){const data=await json("catalogo.json");if(!Array.isArray(data))throw Error("Catálogo incompatible");catalogo=data.map(frecuenciaObservada).map(x=>({...x,_texto:norm([x.id,x.titulo,x.descripcion,x.fuente,x.catalogo,x.dataset,x.unidad,x.dataset_titulo,x.distribucion_titulo,x.responsable].join(" "))}));}return catalogo;}
   async function buscar(q="",opt={}){const all=await catalog(),terms=norm(q).trim().split(/\s+/).filter(Boolean);const items=all.filter(s=>terms.every(t=>s._texto.includes(t))&&(!opt.frecuencia||s.frecuencia===opt.frecuencia)&&(!opt.catalogo||s.catalogo===opt.catalogo)&&(!opt.minObs||s.n>=opt.minObs)&&(opt.maxFaltantes==null||(s.calidad?.faltantes_pct!=null&&s.calidad.faltantes_pct<=opt.maxFaltantes))&&(!opt.vigencia||s.calidad?.vigencia===opt.vigencia)&&(!opt.sinConstantes||s.calidad?.constante===false)&&(!opt.calendarioValido||s.calidad?.calendario_valido===true)&&(!opt.alerta||s.calidad?.alertas.includes(opt.alerta)));const off=Math.max(0,opt.offset||0),lim=Math.min(200,Math.max(1,opt.limit||40));return {total:items.length,items:items.slice(off,off+lim).map(({_texto,...s})=>s)};}
-  async function serie(id){const all=await catalog(),m=all.find(x=>x.id===id);if(!m)throw Error("Serie no disponible: "+id);if(!/^[a-f0-9]{2}$/.test(m.bloque))throw Error("Bloque inválido");if(!cache.has(m.bloque)){const v=await json("bloques/"+m.bloque+".json");cache.set(m.bloque,v);if(cache.size>8)cache.delete(cache.keys().next().value);}const data=cache.get(m.bloque)[id];if(!Array.isArray(data)||data.filter(x=>x[1]!=null).length!==m.n)throw Error("Serie incompleta");if(m.revision_frecuencia){let prev=-Infinity;for(const [d,v] of data){if(!/^\d{4}-(01|04|07|10)-01$/.test(d))throw Error("Revisión de frecuencia: calendario trimestral no confirmado");const t=Number(d.slice(0,4))*12+Number(d.slice(5,7));if(t<=prev)throw Error("Revisión de frecuencia: fecha duplicada o desordenada");prev=t;}if(data.length<42)throw Error("Revisión de frecuencia: evidencia insuficiente");}const {_texto,...meta}=m;return {meta:{...meta,vintage:(await manifest()).id},observaciones:data.map(x=>x.slice())};}
+  async function serie(id){const all=await catalog(),m=all.find(x=>x.id===id);if(!m)throw Error("Serie no disponible: "+id);if(!/^[a-f0-9]{2}$/.test(m.bloque))throw Error("Bloque inválido");if(!cache.has(m.bloque)){const v=await json("bloques/"+m.bloque+".json");cache.set(m.bloque,v);if(cache.size>8)cache.delete(cache.keys().next().value);}const data=cache.get(m.bloque)[id];if(!Array.isArray(data)||data.filter(x=>x[1]!=null).length!==m.n)throw Error("Serie incompleta");const correccion=m.correccion_frecuencia?verificarFrecuencia(m,data,await serie(m.correccion_frecuencia.referencia)):null;const {_texto,...meta}=m;return {meta:{...meta,...(correccion?{correccion_frecuencia:correccion,calidad_fuente:meta.calidad}:{}),vintage:(await manifest()).id},observaciones:data.map(x=>x.slice())};}
   async function legacy(clave){aliases??=await json("alias.json");const a=aliases[clave];if(!a)return null;return {...await serie(a.id),escalaLegacy:a.escala};}
   async function calidad(){return json('calidad.json');}
   async function coincidencias(id,tipo,offset=0,limit=25){
