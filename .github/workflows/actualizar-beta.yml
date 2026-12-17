@@ -233,6 +233,7 @@ jobs:
           node web/tools-beta/armonizar.cjs --test
           if [ -f sitio/series-masivas/manifiesto.json ]; then
             node web/tools-beta/armonizar.cjs motor sitio | tee "$RUNNER_TEMP/evidencia-beta/armonizacion.log"
+            node web/tests-beta/armonizacion_segura.cjs sitio
             cp sitio/armonizacion.json "$RUNNER_TEMP/evidencia-beta/armonizacion.json"
           fi
           for f in sitio/*.js; do node --check "$f"; done
@@ -240,11 +241,11 @@ jobs:
         run: |
           cd web
           npm install --no-save --package-lock=false playwright@1.55.0
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium firefox webkit
           cd ../sitio
-          node ../web/tests-beta/navegacion.cjs chromium
-          node ../web/tests-beta/iv_hac_ui.cjs
-          if [ -f series-masivas/manifiesto.json ]; then node ../web/tests-beta/masivo.cjs; fi
+          set -euo pipefail
+          # Cada grupo abre perfiles de navegador independientes. Ningún fallo queda enmascarado.
+          python ../web/tools-beta/probar_navegacion.py --logs "$RUNNER_TEMP/evidencia-beta"
       - name: Guardar estado válido en rama exclusiva de datos
         if: (github.ref == 'refs/heads/main' && contains(fromJSON('["macro","mercado","riesgo","completo","ipc-pib","masivo"]'),steps.alcance.outputs.valor)) || (github.ref == 'refs/heads/rev26-consolidacion' && steps.alcance.outputs.valor == 'diagnostico')
         working-directory: motor

@@ -797,7 +797,7 @@ Object.assign(policies,{
     "min": 96,
     "rel": 0.000001,
     "allowTail": true,
-    "nota": "Consolidación de identidad: misma serie oficial, concepto y unidad compatibles; sin extensión histórica en el vintage auditado. Conservar original en solapamiento y habilitar cola oficial tras revalidación."
+    "nota": "Consolidación de identidad: misma serie oficial, concepto y unidad compatibles; sin extensión histórica en el vintage auditado. Conservar el original en el solapamiento. La extensión requiere un canal activo y revalidación."
   },
   "uci_utilizacion_de_la_capacidad_instalada_en": {
     "id": "31.3_UIMB_2004_M_33",
@@ -2053,26 +2053,81 @@ function legacyRows(s){
 }
 
 function nativeRows(rows,frequency,scale){
- if(!Array.isArray(rows)||!Number.isFinite(scale)||scale<=0)throw Error("escala o datos inválidos");
- let last="";return rows.map(([d,v])=>{if(!/^\d{4}-(0[1-9]|1[0-2])-01$/.test(d)||d<=last||(frequency==="T"&&(Number(d.slice(5,7))-1)%3!==0))throw Error("calendario masivo incompatible");last=d;if(v!==null&&!Number.isFinite(v*scale))throw Error("valor masivo no finito");return [d,v===null?null:v*scale]});
+ if(!Array.isArray(rows)||!["M","T"].includes(frequency)||!Number.isFinite(scale)||scale<=0)throw Error("escala, frecuencia o datos inválidos");
+ let last="";
+ return rows.map(row=>{
+  if(!Array.isArray(row)||row.length!==2)throw Error("fila masiva incompatible");
+  const [d,v]=row;
+  if(typeof d!=="string"||!/^\d{4}-(0[1-9]|1[0-2])-01$/.test(d)||d<=last||(frequency==="T"&&(Number(d.slice(5,7))-1)%3!==0))throw Error("calendario masivo incompatible");
+  last=d;
+  // Evitar que una cadena vacía, un booleano o una lista se conviertan en un cero.
+  if(v!==null&&(!Number.isFinite(v)||!Number.isFinite(v*scale)))throw Error("valor masivo no finito");
+  return [d,v===null?null:v*scale];
+ });
 }
 
 function contrast(old,bulk){
  const a=new Map(old),b=new Map(bulk),oa=old.filter(x=>x[1]!==null),ob=bulk.filter(x=>x[1]!==null);
  let comunes=0,exactos=0,coinciden=0,max_abs=0,max_rel=0;const ejemplos=[];
- for(const [d,v] of a){const w=b.get(d);if(v==null||w==null)continue;const abs=Math.abs(v-w),rel=abs/Math.max(1,Math.abs(v),Math.abs(w));comunes++;if(abs===0)exactos++;if(rel<=1e-6)coinciden++;else if(ejemplos.length<5)ejemplos.push({fecha:d,original:v,masivo:w,abs,rel});max_abs=Math.max(max_abs,abs);max_rel=Math.max(max_rel,rel)}
- return {n_original:oa.length,n_masivo:ob.length,inicio_original:oa[0]?.[0]??null,fin_original:oa.at(-1)?.[0]??null,inicio_masivo:ob[0]?.[0]??null,fin_masivo:ob.at(-1)?.[0]??null,comunes,exactos,coinciden,max_abs:comunes?max_abs:null,max_rel:comunes?max_rel:null,ejemplos};
+ let inicio_comun=null,fin_comun=null,primera_diferencia=null,ultima_diferencia=null,fecha_max_rel=null;
+ for(const [d,v] of a){
+  const w=b.get(d);if(v==null||w==null)continue;
+  const abs=Math.abs(v-w),rel=abs/Math.max(1,Math.abs(v),Math.abs(w));
+  if(!Number.isFinite(rel))throw Error("Contraste no finito en "+d);
+  comunes++;inicio_comun??=d;fin_comun=d;
+  if(abs===0)exactos++;
+  if(rel<=1e-6)coinciden++;
+  else{
+   primera_diferencia??=d;ultima_diferencia=d;
+   if(ejemplos.length<5)ejemplos.push({fecha:d,original:v,masivo:w,abs,rel});
+  }
+  if(rel>max_rel)fecha_max_rel=d;
+  max_abs=Math.max(max_abs,abs);max_rel=Math.max(max_rel,rel);
+ }
+ return {n_original:oa.length,n_masivo:ob.length,inicio_original:oa[0]?.[0]??null,fin_original:oa.at(-1)?.[0]??null,inicio_masivo:ob[0]?.[0]??null,fin_masivo:ob.at(-1)?.[0]??null,comunes,exactos,coinciden,max_abs:comunes?max_abs:null,max_rel:comunes?max_rel:null,ejemplos,
+  inicio_comun,fin_comun,diferencias:comunes-coinciden,primera_diferencia,ultima_diferencia,fecha_max_rel};
 }
 
-function periodoParcialNativo(p,f){if(!p)return null;const m=/^(\d{4})-(0[1-9]|1[0-2])(?:-\d{2})?$/.exec(p);if(!m)throw Error("Periodo parcial inválido: "+p);const month=f==="T"?1+3*Math.floor((Number(m[2])-1)/3):Number(m[2]);return m[1]+"-"+String(month).padStart(2,"0");}
-function mergePilot(old,bulk,partial,allowTail){
- const valid=old.filter(x=>x[1]!==null);if(!valid.length)throw Error("original vacío");
- const first=valid[0][0],last=valid.at(-1)[0],p=partial?partial.slice(0,7)+"-01":null, out=new Map();
- for(const [d,v] of bulk){if((d<first||(allowTail&&d>last))&&(!p||d!==p))out.set(d,[v,"masivo"])}
- // No rellenar huecos internos ni sustituir observaciones originales, incluidos nulos.
- for(const [d,v] of old){if(d>=first&&d<=last)out.set(d,[v,"original"])}
+function periodoParcialNativo(p,f){
+ if(p==null)return null;
+ const m=typeof p==="string"&&/^(\d{4})-(0[1-9]|1[0-2])(?:-\d{2})?$/.exec(p);
+ if(!m||!["M","T"].includes(f)||(p.length===10&&(!Number.isFinite(Date.parse(p))||new Date(p).toISOString().slice(0,10)!==p)))throw Error("Periodo parcial inválido: "+p);
+ const month=f==="T"?1+3*Math.floor((Number(m[2])-1)/3):Number(m[2]);
+ return m[1]+"-"+String(month).padStart(2,"0");
+}
+
+// Sólo se aplican estos controles después de revalidar identidad, escala y
+// todos los solapamientos. La fecha es la del perfil verificado, no la del reloj
+// del proceso. Un canal discontinuado puede conservar historia, nunca extenderla.
+function tailPolicy(p,c,stats,cutoff){
+ if(typeof cutoff!=="string"||cutoff.length!==10)throw Error("Falta fecha de corte masiva");
+ const abierto=periodoParcialNativo(cutoff,c.f)+"-01";
+ const canales=c.vigencia?.canales?.filter(x=>x.fuente==="datosgob:"+p.id)??[];
+ const motivos=[];
+ if(p.allowTail!==true)motivos.push("sin_permiso_explicito");
+ if(c.vigencia&&c.vigencia.indicador!=="vigente")motivos.push("indicador_no_vigente");
+ if(c.vigencia?.canales&&(!canales.length||canales.some(x=>x.estado!=="activo")))motivos.push("canal_no_activo");
+ if(!stats.fin_original||stats.fin_comun!==stats.fin_original)motivos.push("extremo_sin_contraste");
+ return {permitida:motivos.length===0,motivos,abierto,fecha_perfil:cutoff};
+}
+
+function mergePilot(old,bulk,partial,allowTail,openPeriod=null){
+ if(!old.some(x=>x[1]!==null))throw Error("original vacío");
+ // La ventana declarada incluye los nulos iniciales y finales, incluso si
+ // la primera o la última observación válida están más adentro.
+ const first=old[0][0],last=old.at(-1)[0],p=partial?partial.slice(0,7)+"-01":null,out=new Map();
+ const audit={anteriores:0,posteriores:0,retenidas_politica:0,retenidas_calendario:0,parciales_excluidas:0};
+ for(const [d,v] of bulk){
+  if(d===p){if(v!==null)audit.parciales_excluidas++;continue}
+  if(d>=first&&d<=last)continue;
+  if(d>last&&allowTail!==true){if(v!==null)audit.retenidas_politica++;continue}
+  if(openPeriod&&d>=openPeriod){if(v!==null)audit.retenidas_calendario++;continue}
+  out.set(d,[v,"masivo"]);
+  if(v!==null)audit[d<first?"anteriores":"posteriores"]++;
+ }
+ for(const [d,v] of old){if(d!==p)out.set(d,[v,"original"])}
  const dates=[...out.keys()].sort(), observations=dates.map(d=>[d,out.get(d)[0]]);
- return {observations,provenance:dates.map(d=>[d,out.get(d)[1]])};
+ return {observations,provenance:dates.map(d=>[d,out.get(d)[1]]),audit};
 }
 
 Object.assign(policies,{
@@ -2234,6 +2289,18 @@ function eligible(p,c,m,alias,stats){
  return !!p&&c.f===(p.frecuencia||"M")&&m.frecuencia===({M:"R/P1M",T:"R/P3M"})[c.f]&&m.calidad?.calendario_valido===true&&p.id===m.id&&p.titulo===m.titulo&&p.unidad===m.unidad&&p.original===c.unidad&&p.fuente===m.fuente&&(!p.descripcion||p.descripcion===m.descripcion)&&(!p.distribucion||p.distribucion===m.distribucion_titulo)&&alias.escala===(p.escala??1)&&Number.isFinite(alias.escala)&&alias.escala>0&&c.fuentes?.some(x=>x.fuente==="datosgob"&&x.id===m.id&&(x.escala??1)===alias.escala)&&stats.comunes>=p.min&&stats.max_rel!==null&&stats.max_rel<=p.rel;
 }
 
+// La igualdad numérica por sí sola no autoriza ninguno de estos empalmes.
+// Vincular cada revisión a la identidad observada evita heredar anotaciones
+// ante cambios futuros de alias.
+const revisionesPendientes={
+ "58.1_MP_0_M_13":"Verificar conversión de las denominaciones monetarias históricas a pesos antes de recuperar la historia desde 1971.",
+ "142.3_IMPUESTO_PAIS_0_M_13_92":"Separar los ceros registrados fuera de la vigencia del tributo de las observaciones de recaudación.",
+ "142.3_DEREC_2001_M_26":"Confirmar qué conceptos incluye «otros» además de los derechos de importación.",
+ "302.3_ELEC_GAS_A_M3_0_S_30":"Reconciliar índice y volumen en miles de m³, y la distribución semanal con el calendario mensual.",
+ "89.1_IR_BCRARIA_0_M_34":"Verificar instrumento y agregación mensual para el tramo previo. El catálogo original marca el indicador como discontinuado.",
+ "450.1_NIVEL_GENERAL_0_0_13_92":"Resolver la mención de IPIM en la descripción frente a IPP en la distribución y el catálogo original."
+};
+
 function selfTest(){
  const eq=(a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error("fixture: "+JSON.stringify(a)+" != "+JSON.stringify(b))};
  eq(legacyRows({f:"T",start:"2024-06",v:[1,null,3]}),[["2024-04-01",1],["2024-07-01",null],["2024-10-01",3]]);
@@ -2258,19 +2325,37 @@ function selfTest(){
 }
 const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
 const read=p=>JSON.parse(fs.readFileSync(p,"utf8"));
-function readJS(p,name){const context={window:{}};vm.runInNewContext(fs.readFileSync(p,"utf8"),context,{timeout:3000});const x=context.window[name];if(!x||typeof x!=="object")throw Error("Variable faltante "+name);return JSON.parse(JSON.stringify(x));}
-function run(motor,site){
+function readJS(p,name){const context={window:{}};vm.runInNewContext(fs.readFileSync(p,"utf8"),context,{timeout:3000});const x=context.window[name];if(!x||typeof x!=="object")throw Error("Variable faltante "+name);return JSON.parse(JSON.stringify(x,(k,v)=>{
+ if(typeof v==="number"&&!Number.isFinite(v))throw Error("Número no finito en "+name);
+ return v;
+}));}
+function run(motor,site,log=console.log){
  const root=path.join(motor,"series-masivas"),manifest=read(path.join(root,"manifiesto.json"));
  const verified=f=>{const b=fs.readFileSync(path.join(root,f)),m=manifest.archivos[f];if(!m||m.bytes!==b.length||m.sha256!==sha(b))throw Error("Huella masiva inválida "+f);return JSON.parse(b)};
  const legacyManifest=readJS(path.join(motor,"manifiesto_datos.js"),"ECO_MANIF");
  const legacyHashes={};for(const name of ["data.js","datos_meta.js","catalogo_series.json"]){const hash=sha(fs.readFileSync(path.join(motor,name)));legacyHashes[name]=hash;if(name==="data.js"||legacyManifest.archivos[name]){if(legacyManifest.archivos[name]!==hash)throw Error("Huella legacy inválida "+name)}if(name!=="catalogo_series.json"&&sha(fs.readFileSync(path.join(site,name)))!==hash)throw Error("Candidato legacy distinto "+name)}
  const conf=read(path.join(motor,"catalogo_series.json")).series,legacy=readJS(path.join(motor,"data.js"),"ECO_DATA"),meta=readJS(path.join(motor,"datos_meta.js"),"ECO_META").series;
- const aliases=verified("alias.json"),cat=new Map(verified("catalogo.json").map(x=>[x.id,x])),blocks=new Map(),detail=[],canonical={};
+ const aliases=verified("alias.json"),catalog=verified("catalogo.json"),quality=verified("calidad.json");
+ const cat=new Map(catalog.map(x=>[x.id,x])),blocks=new Map(),detail=[],canonical={};
+ if(cat.size!==catalog.length||cat.size!==manifest.series||quality.auditadas!==cat.size)throw Error("Catálogo duplicado o incompleto");
+ for(const k of Object.keys(aliases))if(!Object.hasOwn(conf,k))throw Error("Alias sin clave original "+k);
+ const vigencia={};
+ for(const m of catalog){
+  const status=m.calidad?.vigencia;
+  if(!["reciente","historica","no_evaluable"].includes(status))throw Error("Vigencia no reconocida "+m.id);
+  vigencia[status]=(vigencia[status]||0)+1;
+ }
+ for(const k of new Set([...Object.keys(vigencia),...Object.keys(quality.vigencia)])){
+  if((vigencia[k]||0)!==(quality.vigencia[k]??0))throw Error("Vigencia masiva incoherente "+k);
+ }
+ const extensiones={fecha_perfil:quality.fecha,autorizadas:0,bloqueadas:0,motivos:{},anteriores:0,posteriores:0,retenidas_politica:0,retenidas_calendario:0,parciales_excluidas:0};
  for(const [k,c] of Object.entries(conf)){
   const a=aliases[k],r={clave:k,nombre:c.nombre,unidad_original:c.unidad,frecuencia_original:c.f,estado:"sin_alias"};
+  r.ultimo_periodo_original=meta[k]?.ultimo_periodo??null;
+  r.vigencia_original=c.vigencia??null;
   detail.push(r);if(!a)continue;r.id=a.id;r.escala=a.escala;const m=cat.get(a.id);
   if(!m)throw Error("Alias huérfano "+k);
-  r.unidad_masiva=m.unidad;r.frecuencia_masiva=m.frecuencia;r.fuente=m.fuente;
+  r.unidad_masiva=m.unidad;r.frecuencia_masiva=m.frecuencia;r.fuente=m.fuente;r.vigencia_masiva=m.calidad.vigencia;
   if(!legacy[k]){r.estado="sin_datos_originales";continue}
   if(!c.fuentes?.some(x=>x.fuente==="datosgob"&&x.id===a.id&&(x.escala??1)===a.escala)){r.estado="alias_no_confirmado";continue}
   if(({M:"R/P1M",T:"R/P3M"})[c.f]!==m.frecuencia||legacy[k].f!==c.f){r.estado="frecuencia_incompatible";continue}
@@ -2278,31 +2363,51 @@ function run(motor,site){
   if(!blocks.has(m.bloque))blocks.set(m.bloque,verified("bloques/"+m.bloque+".json"));
   const rows=blocks.get(m.bloque)[a.id];if(!Array.isArray(rows)||rows.filter(x=>x[1]!==null).length!==m.n)throw Error("Serie incompleta "+a.id);
   let old,bulk;try{old=legacyRows(legacy[k]);bulk=nativeRows(rows,c.f,a.escala)}catch(e){r.estado="estructura_incompatible";r.motivo=e.message;continue}
-  const partial=periodoParcialNativo(meta[k]?.parcial?.periodo||legacy[k].pp||null,c.f);
+  const declared=periodoParcialNativo(meta[k]?.parcial?.periodo,c.f),rawPartial=periodoParcialNativo(legacy[k].pp,c.f);
+  if(declared&&rawPartial&&declared!==rawPartial)throw Error("Períodos parciales contradictorios "+k);
+  const partial=declared??rawPartial;
   if(partial)old=old.filter(([d])=>d.slice(0,7)!==partial.slice(0,7));
   const oldValid=old.filter(x=>x[1]!==null),first=oldValid[0]?.[0],last=oldValid.at(-1)?.[0],p=partial?partial.slice(0,7)+"-01":null;
   const extraBefore=bulk.filter(([d,v])=>v!==null&&first&&d<first&&d!==p).length,extraAfter=bulk.filter(([d,v])=>v!==null&&last&&d>last&&d!==p).length;
   r.evidencia={titulo_masivo:m.titulo,descripcion_masiva:m.descripcion,distribucion_masiva:m.distribucion_titulo,calendario_valido:m.calidad?.calendario_valido===true,fuentes_originales:c.fuentes,extra_anteriores:extraBefore,extra_posteriores:extraAfter,periodo_parcial:partial};
   r.estadisticas=contrast(old,bulk);r.estado=!r.estadisticas.comunes?"sin_solapamiento":r.estadisticas.max_rel<=1e-6?"coincidencia_numerica":"diferencias";
   if(r.estado==="diferencias"){const e=r.estadisticas;r.diagnostico=e.max_rel<=0.001?"diferencia_max_hasta_0_1_pct":e.max_rel<=0.01?"diferencia_max_hasta_1_pct":e.max_rel<=0.1?"diferencia_max_hasta_10_pct":"diferencia_max_mayor_10_pct";r.nota_diagnostico="Magnitud normalizada, no causa ni evidencia de revisión estadística.";}
-  if(!eligible(policies[k],c,m,a,r.estadisticas))continue;
+  if(!eligible(policies[k],c,m,a,r.estadisticas)){
+   if(r.estado==="coincidencia_numerica")r.revision=revisionesPendientes[a.id]??(policies[k]?"Revisar política, metadatos y cobertura mínima.":"Sin política aprobada para esta identidad.");
+   continue;
+  }
   if(canonical[a.id])throw Error("Dos políticas para mismo ID");
-  const z=mergePilot(old,bulk,partial,policies[k].allowTail);
+  const tail=tailPolicy(policies[k],c,r.estadisticas,quality.fecha);
+  const z=mergePilot(old,bulk,partial,tail.permitida,tail.abierto);
+  r.extension={...tail,...z.audit};
+  extensiones[tail.permitida?"autorizadas":"bloqueadas"]++;
+  for(const reason of tail.motivos)extensiones.motivos[reason]=(extensiones.motivos[reason]||0)+1;
+  for(const [key,value] of Object.entries(z.audit))extensiones[key]+=value;
   const provenance=z.provenance.map(([d,origin])=>{if(origin==="masivo")return [d,"datosgob:"+a.id];const month=c.f==="T"?d.slice(0,5)+String(Number(d.slice(5,7))+2).padStart(2,"0"):d.slice(0,7),src=(meta[k]?.origen||[]).find(x=>month>=x.desde&&month<=x.hasta);return [d,src?.fuente||"original:"+k]});
-  const valid=z.observations.filter(x=>x[1]!==null),vintage=sha(JSON.stringify([legacyManifest.id,legacyHashes,manifest.id,k,policies[k],z.observations,provenance]));
-  canonical[a.id]={meta:{id:a.id,clave_original:k,titulo:c.nombre,unidad:c.unidad,frecuencia:m.frecuencia,inicio:valid[0][0],fin:valid.at(-1)[0],n:valid.length,vintage,canonico:true,armonizacion:{original:legacyManifest.id,masivo:manifest.id,politica:"piloto-v1",clave:k,escala_masivo_a_canonico:a.escala,unidad_masiva:m.unidad,nota:policies[k].nota||null}},observaciones:z.observations,procedencia:provenance};
+  const valid=z.observations.filter(x=>x[1]!==null),vintage=sha(JSON.stringify([legacyManifest.id,legacyHashes,manifest.id,k,policies[k],r.extension,z.observations,provenance]));
+  canonical[a.id]={meta:{id:a.id,clave_original:k,titulo:c.nombre,unidad:c.unidad,frecuencia:m.frecuencia,inicio:valid[0][0],fin:valid.at(-1)[0],n:valid.length,vintage,canonico:true,armonizacion:{original:legacyManifest.id,masivo:manifest.id,politica:"piloto-v1",clave:k,escala_masivo_a_canonico:a.escala,unidad_masiva:m.unidad,extension:r.extension,nota:policies[k].nota||null}},observaciones:z.observations,procedencia:provenance};
   r.estado="piloto_habilitado";r.escala_aplicada=a.escala;r.n_canonica=valid.length;r.nota_politica=policies[k].nota||null;
  }
  const counts={},diagnosticos={};for(const r of detail){counts[r.estado]=(counts[r.estado]||0)+1;if(r.diagnostico)diagnosticos[r.diagnostico]=(diagnosticos[r.diagnostico]||0)+1;}
- const report={version:1,original:legacyManifest.id,huellas_originales:legacyHashes,masivo:manifest.id,universo_original:Object.keys(conf).length,universo_masivo:manifest.series,alias_registrados:Object.keys(aliases).length,conteos:counts,diagnosticos,detalle:detail,canonicas:canonical,nota:"Coincidencia numérica no certifica equivalencia metodológica. Sólo políticas piloto explícitas; originales preservados, no se rellenan huecos internos ni períodos parciales."};
- const candidates=detail.filter(r=>r.estado==="coincidencia_numerica"||r.estado==="diferencias").map(r=>({clave:r.clave,nombre:r.nombre,id:r.id,estado:r.estado,unidad_original:r.unidad_original,unidad_masiva:r.unidad_masiva,frecuencia_original:r.frecuencia_original,frecuencia_masiva:r.frecuencia_masiva,escala:r.escala,fuente:r.fuente,comunes:r.estadisticas.comunes,max_rel:r.estadisticas.max_rel,...r.evidencia})).sort((a,b)=>(a.estado==="diferencias")-(b.estado==="diferencias")||a.max_rel-b.max_rel||b.extra_anteriores-a.extra_anteriores||b.comunes-a.comunes);
+ if(extensiones.autorizadas+extensiones.bloqueadas!==Object.keys(canonical).length)throw Error("Inventario de extensiones incompleto");
+ const report={version:1,extensiones,vigencia_orientativa:vigencia,original:legacyManifest.id,huellas_originales:legacyHashes,masivo:manifest.id,universo_original:Object.keys(conf).length,universo_masivo:manifest.series,alias_registrados:Object.keys(aliases).length,conteos:counts,diagnosticos,detalle:detail,canonicas:canonical,nota:"La coincidencia numérica por sí sola no certifica equivalencia metodológica. Se aplican políticas explícitas, se conservan los valores y nulos originales y se excluyen los períodos parciales. La extensión posterior exige permiso, canal compatible, extremo contrastado y período cerrado al corte del perfil. La antigüedad es orientativa."};
+ const candidates=detail.filter(r=>r.estado==="coincidencia_numerica"||r.estado==="diferencias").map(r=>({clave:r.clave,nombre:r.nombre,id:r.id,estado:r.estado,unidad_original:r.unidad_original,unidad_masiva:r.unidad_masiva,frecuencia_original:r.frecuencia_original,frecuencia_masiva:r.frecuencia_masiva,escala:r.escala,fuente:r.fuente,comunes:r.estadisticas.comunes,max_rel:r.estadisticas.max_rel,revision:r.revision,diferencias:r.estadisticas.diferencias,primera_diferencia:r.estadisticas.primera_diferencia,ultima_diferencia:r.estadisticas.ultima_diferencia,...r.evidencia})).sort((a,b)=>(a.estado==="diferencias")-(b.estado==="diferencias")||a.max_rel-b.max_rel||b.extra_anteriores-a.extra_anteriores||b.comunes-a.comunes);
  report.candidatos_revision=candidates;
- console.log("REVISION_COMPLETA_ARMONIZACION",JSON.stringify(candidates.map(r=>({clave:r.clave,id:r.id,nombre:r.nombre,titulo_masivo:r.titulo_masivo,descripcion_masiva:r.descripcion_masiva,distribucion_masiva:r.distribucion_masiva,unidad_original:r.unidad_original,unidad_masiva:r.unidad_masiva,frecuencia_original:r.frecuencia_original,frecuencia_masiva:r.frecuencia_masiva,escala:r.escala,fuente:r.fuente,comunes:r.comunes,max_rel:r.max_rel,extra_anteriores:r.extra_anteriores,extra_posteriores:r.extra_posteriores,calendario_valido:r.calendario_valido,estado:r.estado}))));
- console.log("CANDIDATOS_ARMONIZACION",JSON.stringify(candidates.filter(r=>r.estado==="coincidencia_numerica"&&r.extra_anteriores>0).sort((a,b)=>b.extra_anteriores-a.extra_anteriores).slice(0,30)));
- const bytes=Buffer.from(JSON.stringify(report));fs.writeFileSync(path.join(site,"armonizacion.json"),bytes);
+ log("REVISION_COMPLETA_ARMONIZACION",JSON.stringify(candidates.map(r=>({clave:r.clave,id:r.id,nombre:r.nombre,titulo_masivo:r.titulo_masivo,descripcion_masiva:r.descripcion_masiva,distribucion_masiva:r.distribucion_masiva,unidad_original:r.unidad_original,unidad_masiva:r.unidad_masiva,frecuencia_original:r.frecuencia_original,frecuencia_masiva:r.frecuencia_masiva,escala:r.escala,fuente:r.fuente,comunes:r.comunes,max_rel:r.max_rel,extra_anteriores:r.extra_anteriores,extra_posteriores:r.extra_posteriores,calendario_valido:r.calendario_valido,estado:r.estado}))));
+ log("CANDIDATOS_ARMONIZACION",JSON.stringify(candidates.filter(r=>r.estado==="coincidencia_numerica"&&r.extra_anteriores>0).sort((a,b)=>b.extra_anteriores-a.extra_anteriores).slice(0,30)));
+ const bytes=Buffer.from(JSON.stringify(report));
  const sp=path.join(site,"estado_publico.js"),state=readJS(sp,"ECO_ESTADO");state.armonizacion={version:1,sha256:sha(bytes),bytes:bytes.length,original:report.original,masivo:report.masivo,alias:report.alias_registrados,conteos:counts,pilotos:Object.keys(canonical).length};
- fs.writeFileSync(sp,"window.ECO_ESTADO = "+JSON.stringify(state)+";\n");
- console.log("ARMONIZACION",JSON.stringify({alias:report.alias_registrados,conteos:counts,diagnosticos,pilotos:Object.values(canonical).map(s=>({id:s.meta.id,n:s.meta.n,inicio:s.meta.inicio,fin:s.meta.fin}))}));
+ // preparar_sitio.py versionó la página antes de incorporar el nuevo informe.
+ // Volver a fijar la versión evita que el navegador reutilice un estado anterior.
+ const serialized="window.ECO_ESTADO = "+JSON.stringify(state)+";\n";
+ const index=path.join(site,"index.html"),html=fs.readFileSync(index,"utf8");
+ const tag=/(<script\b[^>]*\bsrc="estado_publico\.js)(?:\?v=[a-f0-9]+)?(")/g;
+ if([...html.matchAll(tag)].length!==1)throw Error("Referencia de estado público ausente o ambigua");
+ fs.writeFileSync(path.join(site,"armonizacion.json"),bytes);
+ fs.writeFileSync(sp,serialized);
+ fs.writeFileSync(index,html.replace(tag,"$1?v="+sha(serialized).slice(0,16)+"$2"));
+ log("EXTENSIONES_ARMONIZACION",JSON.stringify(extensiones));
+ log("ARMONIZACION",JSON.stringify({alias:report.alias_registrados,conteos:counts,diagnosticos,pilotos:Object.values(canonical).map(s=>({id:s.meta.id,n:s.meta.n,inicio:s.meta.inicio,fin:s.meta.fin}))}));
 }
 if(require.main===module){selfTest();console.log("Fixtures armonización OK");if(process.argv[2]!=="--test"){if(process.argv.length!==4)throw Error("Uso: node armonizar.cjs motor sitio");run(process.argv[2],process.argv[3])}}
-module.exports={legacyRows,nativeRows,contrast,mergePilot,eligible,run};
+module.exports={legacyRows,nativeRows,contrast,mergePilot,eligible,periodoParcialNativo,tailPolicy,run};
