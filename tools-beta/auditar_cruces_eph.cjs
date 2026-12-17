@@ -42,8 +42,8 @@ async function main(){
  for(const m of items){
   const r={id:m.id,origen:m.origen,frecuencia:m.frecuencia,cruces:{}};
   try{
-   const s=await api.serieUniversal(m.id);const calendar=N.preparar(s);
-   if(calendar.fase!==0)r.estado="fase_no_civil_sin_conversion";
+   const s=await api.serieUniversal(m.id);r.frecuencia=s.meta.frecuencia;const calendar=N.preparar(s);
+   if(s.meta.revision_frecuencia)r.estado="frecuencia_en_revision";else if(calendar.fase!==0)r.estado="fase_no_civil_sin_conversion";
    else{for(const b of refs){try{r.cruces[b.meta.id]=pair(s,b);}catch(e){r.cruces[b.meta.id]={estado:"error",error:err(e)};}}
     const a=Object.values(r.cruces);r.estado=a.some(v=>v.estado==="mco_ambos_roles")?"mco_ambos_roles":a.some(v=>v.estado==="mco_exploratorio_cobertura_diaria")?"mco_exploratorio_cobertura_diaria":a.some(v=>v.estado==="fallo_numerico_o_especificacion")?"fallo_numerico_o_especificacion":a.some(v=>v.estado==="error")?"error_cruce":a.some(v=>v.estado==="constante_en_solapamiento")?"constante_en_solapamiento":"solapamiento_insuficiente";}
   }catch(e){r.estado="error_carga_o_calendario";r.error=err(e);}
