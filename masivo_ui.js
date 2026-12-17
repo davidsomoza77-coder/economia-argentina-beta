@@ -33,7 +33,7 @@ q.addEventListener("input",()=>{clearTimeout(timer);seq++;page=0;timer=setTimeou
 function dibujarNativo(){
  if(!selected||!window.ECO_NATIVO)return;
  const note=$("masivoNativoInfo"),tr=$("masivoNativoTr").value;
- try{const data=window.ECO_NATIVO.transformar(selected,tr),windowN=+$("masivoNativoRango").value,visible=windowN?data.slice(-windowN):data;
+ try{const data=window.ECO_NATIVO.malla(selected,tr),windowN=+$("masivoNativoRango").value,visible=windowN?data.slice(-windowN):data;
  const unit=["vp","vi"].includes(tr)?"%":tr==="b100"?"índice base 100":tr==="log"?"logaritmo":selected.meta.unidad;
  A.chart("masivoNativoCanvas",{type:"line",data:{labels:visible.map(z=>z[0]),datasets:[A.ds(unit,visible.map(z=>z[1]),0,{spanGaps:false,pointRadius:0})]},options:{scales:{x:{ticks:{maxTicksLimit:10}},y:{title:{display:true,text:unit}}}}});
  note.textContent=visible.length+" de "+data.length+" períodos de la fuente · "+selected.meta.frecuencia+" · "+unit+" · Las variaciones requieren el período calendario exacto; sin interpolación.";

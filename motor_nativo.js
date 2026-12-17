@@ -18,5 +18,24 @@ function transformar(s,tr="niv"){const {f,obs}=preparar(s),by=new Map(obs),base=
  return obs.map(([d,v])=>{let z=null;if(v!==null){if(tr==="niv")z=v;else if(tr==="log")z=v>0?Math.log(v):null;else if(tr==="b100")z=base>0?v/base*100:null;else {const a=by.get(prev(d,f,tr==="vi"));if(a!=null)z=tr==="dif"?v-a:a!==0?(v/a-1)*100:null;}}return [d,Number.isFinite(z)?z:null];});
 }
 function alinear(series,transformaciones=[]){if(!series.length)return {fechas:[],columnas:[]};const f=preparar(series[0]).f;if(series.some(s=>preparar(s).f!==f))throw Error("Frecuencias distintas: declarar una agregación antes de combinar");const maps=series.map((s,i)=>new Map(transformar(s,transformaciones[i]||"niv")));const fechas=[...maps[0].keys()].filter(d=>maps.every(m=>m.get(d)!=null));return {f,fechas,columnas:maps.map(m=>fechas.map(d=>m.get(d)))};}
-const api={frec,preparar,transformar,alinear};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
+function malla(s,tr="niv"){
+ const {f,obs}=preparar(s);if(!obs.length)return [];
+ const values=new Map(transformar(s,tr)),end=obs.at(-1)[0],d=fecha(obs[0][0]),out=[];
+ for(let k=0;k<200000;k++){
+  const key=d.toISOString().slice(0,10);if(key>end)return out;out.push([key,values.get(key)??null]);
+  if(f==="D")d.setUTCDate(d.getUTCDate()+1);else d.setUTCMonth(d.getUTCMonth()+({M:1,T:3,S:6,A:12}[f]));
+ }
+ throw Error("Historia excede límite de períodos para graficar");
+}
+function periodo(d,f){const x=fecha(d),m=x.getUTCFullYear()*12+x.getUTCMonth();return f==="D"?Math.floor(+x/86400000):Math.floor(m/({M:1,T:3,S:6,A:12}[f]));}
+function estimar(E,series,transformaciones=[],op={}){
+ if(series.length<2||series.length>7)throw Error("Elegir una dependiente y entre 1 y 6 regresores");
+ const {f,fechas,columnas}=alinear(series,transformaciones),keep=fechas.map((d,i)=>i).filter(i=>(!op.desde||fechas[i]>=op.desde)&&(!op.hasta||fechas[i]<=op.hasta));
+ const y=keep.map(i=>columnas[0][i]),X=keep.map(i=>[1,...columnas.slice(1).map(c=>c[i])]),dates=keep.map(i=>fechas[i]);
+ if(y.length<series.length+5)throw Error("Muy pocas observaciones completas");
+ const se=op.se||"hac";if(!["clasico","hc1","hac"].includes(se))throw Error("Tipo de error estándar no admitido");
+ const fit=E.ols(y,X,{se,time:dates.map(d=>periodo(d,f))});if(!fit)throw Error(E.olsErr||"No se pudo estimar");
+ return {frecuencia:f,fechas:dates,variables:series.map((s,i)=>({id:s.meta.id,vintage:s.meta.vintage||null,transformacion:transformaciones[i]||"niv"})),resultado:fit,interpretacion:"Asociación estadística; no identifica causalidad."};
+}
+const api={frec,preparar,transformar,alinear,malla,estimar};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
 })(typeof window!=="undefined"?window:globalThis);

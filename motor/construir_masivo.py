@@ -4,7 +4,7 @@ El primer despliegue se limita a fuentes seleccionadas. No se incluyen catálogo
 import argparse,concurrent.futures,json,pathlib,sqlite3,datetime as dt,hashlib,shutil
 from motor.importacion_masiva import BASE,descargar,importar,SCHEMA
 from motor.exportar_masivo import exportar
-CATS=("sspm","agroindustria","energia","bcra","turismo","transporte")
+CATS=("sspm","agroindustria","energia","bcra","turismo","transporte","siep")
 def construir(work,dest,cats=CATS):
     work.mkdir(parents=True,exist_ok=True)
     legacy=pathlib.Path("catalogo_series.json")
