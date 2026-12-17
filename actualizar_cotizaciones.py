@@ -36,7 +36,7 @@ PANEL = ["ALUA", "BBAR", "BMA", "BYMA", "CEPU", "COME", "CRES", "CVH", "EDN", "G
 ADRS = {"GGAL": "Grupo Financiero Galicia", "YPF": "YPF", "PAM": "Pampa Energía", "BMA": "Banco Macro", "BBAR": "BBVA Argentina",
         "SUPV": "Grupo Supervielle", "CEPU": "Central Puerto", "EDN": "Edenor", "TEO": "Telecom Argentina", "TGS": "Transportadora de Gas del Sur",
         "LOMA": "Loma Negra", "CRESY": "Cresud", "IRS": "IRSA"}
-HORA_ADR = dt.time(18, 30)  # Nueva York cierra a las 18 de Buenos Aires
+from motor.calendario_ny import poscierre  # hora local de NY
 DIAS_ACCIONES = 760  # unos tres años de ruedas para el gráfico histórico
 
 
@@ -150,7 +150,7 @@ def historial_cierres(registros):
 def soberanos(cierres, tabla, cal, hoy, dias_hist=260):
     """cierres: {ticker: {fecha: precio}}. Devuelve (rueda, filas, historia, avisos). Solo entran los bonos con precio en la
     rueda más reciente común (no se mezclan fechas); la historia guarda la TIR diaria de cada bono para el gráfico."""
-    avisos = []; ult = {t: max(h) for t, h in cierres.items() if h}
+    avisos = []; cierres={t:{f:p for f,p in h.items() if isinstance(f,dt.date) and f<=hoy and isinstance(p,(int,float)) and not isinstance(p,bool) and math.isfinite(p) and p>0} for t,h in cierres.items()}; ult = {t: max(h) for t, h in cierres.items() if h}
     if not ult:
         return None, [], {}, ["ningún bono con precio y fecha"]
     rueda = max(f for f in ult.values() if f <= hoy)
@@ -190,33 +190,38 @@ def soberanos(cierres, tabla, cal, hoy, dias_hist=260):
 FACTORES = [2, 3, 4, 5, 10, 20, 25, 50, 100]
 
 
-def ajustar_divisiones(h, tol=0.05):
-    """Ajusta los cierres anteriores a un cambio en la cantidad de acciones (división o agrupamiento). Solo se ajusta si el salto
-    de un día coincide con un factor entero dentro del 5%; un salto grande que no coincide queda sin ajustar y se informa.
-    Devuelve (cierres ajustados, eventos [fecha, factor o None, variación del día en %])."""
-    fechas = sorted(h); adj = dict(h); eventos = []
+# Factores documentados en la Rev25. MIRG: cambio de unidad de negociación.
+EVENTOS_ACCIONES = {"YPFD": {"2026-08-03": 10}, "MIRG": {"2026-08-03": 10}, "BYMA": {"2025-05-26": 2}}
+
+def ajustar_divisiones(h, tol=0.05, confirmados=None):
+    fechas = sorted(h); adj = dict(h); eventos = []; confirmados = confirmados or {}
     for a, b in zip(fechas, fechas[1:]):
         r = h[b] / h[a]
-        if 0.6 <= r <= 1.6:
+        if 0.6 <= r <= 1.6 and b.isoformat() not in confirmados:
             continue
-        f = next((k for k in FACTORES if abs(r * k - 1) <= tol), None) or next((1 / k for k in FACTORES if abs(r / k - 1) <= tol), None)
+        confirmado=confirmados.get(b.isoformat())
+        f=float(confirmado) if isinstance(confirmado,(int,float)) and not isinstance(confirmado,bool) and math.isfinite(confirmado) and confirmado>0 and confirmado!=1 else None
+        if f is not None and 0.6 <= r <= 1.6:
+            continue
+        if f is not None and abs(r*f-1)>0.35:
+            f=None
         eventos.append([b.isoformat(), None if f is None else (round(f) if f >= 1 else round(1 / f) * -1), round((r - 1) * 100, 1)])
         if f is not None:
             for d in fechas:
                 if d <= a:
-                    adj[d] = adj[d] / f  # división k:1 → f = k; agrupamiento 1:k → f = 1/k
+                    adj[d] = adj[d] / f
     return adj, eventos
 
 
 def acciones(cierres, ccl, hoy):
     """cierres: {ticker: {fecha: precio}}; ccl: {fecha: venta}. Filas del panel líder en la rueda más reciente común y su historia."""
-    avisos = []; ult = {t: max(h) for t, h in cierres.items() if h}
+    avisos = []; cierres={t:{f:p for f,p in h.items() if isinstance(f,dt.date) and f<=hoy and isinstance(p,(int,float)) and not isinstance(p,bool) and math.isfinite(p) and p>0} for t,h in cierres.items()}; ult = {t: max(h) for t, h in cierres.items() if h}
     if len(ult) < 10:
         return None, [], {}, [f"solo {len(ult)} acciones con precio"]
     rueda = max(f for f in ult.values() if f <= hoy)
     filas, hist, eventos = [], {}, []
     for t in PANEL:
-        h, ev = ajustar_divisiones(cierres.get(t) or {})
+        h, ev = ajustar_divisiones(cierres.get(t) or {}, confirmados=EVENTOS_ACCIONES.get(t, {}))
         for e in ev:
             eventos.append([t] + e)
         fechas = sorted(f for f in h if f <= hoy)
@@ -230,8 +235,11 @@ def acciones(cierres, ccl, hoy):
         hace = [f for f in fechas if f <= rueda - dt.timedelta(days=365)]
         p_anio = h[hace[-1]] if hace else None
         c = ccl.get(rueda)
-        filas.append([t, round(p, 4), None if not prev else round((p / prev - 1) * 100, 2), None if not p_anio else round((p / p_anio - 1) * 100, 1),
-                      None if not c else round(p / c, 4)])
+        sin_confirmar = [e[0] for e in ev if e[1] is None]
+        dia_dudoso=rueda.isoformat() in sin_confirmar
+        anio_dudoso=bool(hace) and any(hace[-1].isoformat()<f<=rueda.isoformat() for f in sin_confirmar)
+        filas.append([t, round(p, 4), None if not prev or dia_dudoso else round((p / prev - 1) * 100, 2), None if not p_anio or anio_dudoso else round((p / p_anio - 1) * 100, 1),
+                      None if not isinstance(c,(int,float)) or isinstance(c,bool) or not math.isfinite(c) or c<=0 else round(p / c, 4)])
     if len(filas) < 10:
         return None, [], hist, avisos + [f"solo {len(filas)} acciones con precio en la última rueda"]
     acciones.eventos = [e for e in eventos if e[1] >= (rueda - dt.timedelta(days=3 * 366)).isoformat()]
@@ -239,14 +247,15 @@ def acciones(cierres, ccl, hoy):
 
 
 def adrs_en_vivo(registros, ahora, cal):
-    if not cal.habil(ahora.date()) or ahora.time() < HORA_ADR:
+    rueda=poscierre(ahora)
+    if rueda is None:
         return None, []
     filas = []
     for r in registros if isinstance(registros, list) else []:
-        if isinstance(r, dict) and r.get("symbol") in ADRS and isinstance(r.get("c"), (int, float)) and r["c"] > 0 and (r.get("v") or 0) > 0:
+        if isinstance(r, dict) and r.get("symbol") in ADRS and isinstance(r.get("c"), (int, float)) and not isinstance(r["c"],bool) and math.isfinite(r["c"]) and r["c"] > 0 and isinstance(r.get("v"),(int,float)) and not isinstance(r["v"],bool) and math.isfinite(r["v"]) and r["v"] > 0:
             filas.append([r["symbol"], ADRS[r["symbol"]], round(float(r["c"]), 4), r.get("pct_change")])
     filas.sort(key=lambda r: r[0])
-    return (ahora.date(), filas) if len(filas) >= 5 else (None, [])
+    return (rueda, filas) if len(filas) >= 5 else (None, [])
 
 
 # ---------------------------------------------------------------- escritura
