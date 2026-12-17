@@ -35,7 +35,7 @@ C.validarComun=r=>{
  // Rev26: comprobaciones semánticas conservadoras, sin equiparar paneles a series individuales.
  if(r.especificacion&&typeof r.especificacion==='object'&&Object.keys(r.especificacion).length===0)e.push('Especificación vacía');
  const m=r.muestra;
- if(m&&m.desde&&m.hasta&&['M','T','A'].includes(m.frecuencia)&&/^(mco|ar|arima|sarima|var|vecm)$/i.test(r.metodo)&&!m.multiuniverso){const mes=s=>Number(s.slice(0,4))*12+Number(s.slice(5,7))-1;const paso={M:1,T:3,A:12}[m.frecuencia];if(m.n>Math.floor((mes(m.hasta)-mes(m.desde))/paso)+1)e.push('Muestra excede períodos disponibles');}
+ if(m&&m.desde&&m.hasta&&['M','T','A'].includes(m.frecuencia)&&/^(mco|mco\/mcp series|ar|arima|sarima|var|vecm)$/i.test(r.metodo)&&!m.multiuniverso){const mes=s=>Number(s.slice(0,4))*12+Number(s.slice(5,7))-1;const paso={M:1,T:3,A:12}[m.frecuencia];if(m.n>Math.floor((mes(m.hasta)-mes(m.desde))/paso)+1)e.push('Muestra excede períodos disponibles');}
  const unique=xs=>new Set(xs).size===xs.length;
  if(Array.isArray(r.bloques)){
    if(!unique(r.bloques.map(b=>b?.nombre)))e.push('Bloques duplicados');
