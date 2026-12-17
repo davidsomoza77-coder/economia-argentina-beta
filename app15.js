@@ -43,7 +43,7 @@ const abrirSerie = k => {
   setTimeout(() => { const c = document.querySelector(`#xpTab [data-fi="${CSS.escape(k)}"]`); if (c) c.click(); }, 50);
 };
 A.abrirSerie = abrirSerie;
-let res = [], sel = -1;
+let res = [], sel = -1, consultaMasiva=0;
 const pintarRes = () => {
   const q = norm($("gq").value).split(/\s+/).filter(Boolean);
   if (!q.length) { $("gqRes").hidden = true; return; }
@@ -54,6 +54,17 @@ const pintarRes = () => {
     + (s.length ? '<div class="gt">Series</div>' + s.map((r, i) => `<button role="option" data-i="${v.length + i}">${esc(r.nombre)}<small>${esc(r.unidad || "")} · ${esc(r.categoria)}</small></button>`).join("") : "")
     + (!v.length && !s.length ? '<p class="small mute" style="margin:8px 10px">Sin resultados.</p>' : "");
   $("gqRes").hidden = false; marcar();
+  // El índice remoto se consulta sólo cuando el usuario busca; las respuestas viejas no pisan la búsqueda nueva.
+  const consulta=$("gq").value;
+  if(consulta.trim().length>=3 && A.masivo){
+    const gen=++consultaMasiva;
+    A.masivo.api.buscar(consulta,{limit:8}).then(r=>{
+      if(gen!==consultaMasiva||$("gq").value!==consulta||$("gqRes").hidden||!r.items.length)return;
+      const title=document.createElement("div");title.className="gt";title.textContent="Catálogo ampliado";$("gqRes").append(title);
+      for(const m of r.items){const i=res.length;res.push(()=>A.masivo.abrir(m.id));const b=document.createElement("button");b.setAttribute("role","option");b.dataset.i=i;b.textContent=m.titulo||m.id;const d=document.createElement("small");d.textContent=[m.unidad,m.frecuencia,m.catalogo].filter(Boolean).join(" · ");b.append(d);$("gqRes").append(b);}
+      if(sel<0)sel=0;marcar();
+    }).catch(()=>{});
+  }
 };
 const marcar = () => $("gqRes").querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.i === sel));
 const ir = i => { if (res[i]) { $("gqRes").hidden = true; $("gq").value = ""; res[i](); } };
