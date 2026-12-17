@@ -184,7 +184,17 @@ function estimarIV(E,spec,op={}){
  const fit=E.tsls(y,X,Z);if(!fit||!Array.isArray(fit.b)||fit.b.length!==k||!fit.b.every(Number.isFinite))throw Error(E.olsErr||"2SLS no identificado o numéricamente inválido");
  const risk=m.riesgo_metodologico,conditional=risk?.inferencia==="convencional_condicional_no_validada";
  const result={b:fit.b};if(!risk||conditional){result.se=fit.se;result.p=fit.p;}
- return {metodo:"2SLS",frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,estructura:m.estructura,diagnostico_muestra:m.diagnostico,resultado:result,exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"La identificación causal requiere relevancia y exogeneidad de los instrumentos; la covarianza HC1 no corrige autocorrelación temporal. Diagnósticos de instrumentos débiles pendientes."};
+ if(!risk){
+  const R=Z.map(r=>r.slice(0,1+ex.length)),ss=v=>v.reduce((a,x)=>a+x*x,0);
+  result.primera_etapa=en.map((_,j)=>{
+   const v=m.columnas[1+ex.length+j],restricted=E.ols(v,R),full=E.ols(v,Z);
+   if(!restricted||!full)return {estado:"no_estimable"};
+   const sr=ss(restricted.resid),su=ss(full.resid),gain=Math.max(0,sr-su);
+   return {estado:sr>0&&su>0?"calculado":"degenerado",r2_parcial:sr>0?gain/sr:null,F_clasico:su>0?gain/ins.length/(su/(n-l)):null,gl1:ins.length,gl2:n-l};
+  });
+  result.nota_primera_etapa="F clásico de exclusión conjunta por ecuación; no robusto a heterocedasticidad/autocorrelación; no certifica identificación ni sustituye diagnósticos de rango o instrumentos débiles multivariados.";
+ }
+ return {metodo:"2SLS",frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,estructura:m.estructura,diagnostico_muestra:m.diagnostico,resultado:result,exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"La identificación causal requiere relevancia y exogeneidad de los instrumentos; la covarianza HC1 no corrige autocorrelación temporal. Se informa relevancia de primera etapa cuando corresponde; no equivale a una prueba robusta de instrumentos débiles."};
 }
 function estimarVAR(E,series,tr=[],op={}){
  const p=Number(op.p??1),K=series.length;

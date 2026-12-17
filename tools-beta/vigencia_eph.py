@@ -39,7 +39,7 @@ def validate_new(rows,metrics):
     n=metrics["n_compacto"]
     if n<10000 or n>metrics["n_total"] or any(len(v)!=n for v in rows.values()):raise ValueError("Tamaño/columnas fuera de controles")
     if set(rows["rg"])!={1,40,41,42,43,44} or set(rows["ag"])!={2,3,4,5,6,7,8,9,10,12,13,14,15,17,18,19,20,22,23,25,26,27,29,30,31,32,33,34,36,38,91,93}:raise ValueError("Cobertura distinta de los 32 códigos territoriales certificados (GBA desdoblado); revisar metodología")
-    if any(x not in (1,2) for x in rows["sx"]) or any(x not in (1,2,3,4) for x in rows["es"]):raise ValueError("Clasificación demográfica o actividad modificada")
+    if any(x not in (1,2) for x in rows["sx"]) or any(x not in (0,1,2,3,4) for x in rows["es"]):raise ValueError("Clasificación demográfica o actividad modificada")
     if any(w<0 for w in rows["w"]) or any(w<0 for w in rows["wi"]) or sum(rows["w"])<=0:raise ValueError("Ponderación inválida")
     if not all(math.isfinite(metrics[k]) and metrics[k]>0 for k in ("y_oc","y_med")):raise ValueError("Ingresos de referencia inválidos")
 
