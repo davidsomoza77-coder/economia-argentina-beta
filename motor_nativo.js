@@ -224,8 +224,11 @@ function solicitudPython(metodo,series,tr=[],op={}){
  const m=muestra(series.map((serie,i)=>({serie,rol:"V"+(i+1),transformacion:tr[i]})),{...op,continua:true});
  estructura.validar(m.estructura,metodo);
  if(m.filas.length<30)throw Error("Se requieren al menos 30 períodos completos y continuos");
+ if(m.filas.length>10000)throw Error("El ejecutor Python admite hasta 10000 períodos; acotá la ventana.");
+ if(m.columnas.some(v=>new Set(v).size<2))throw Error("Python: alguna variable es constante en la muestra efectiva.");
  const integer=(v,min,max)=>{if(!Number.isInteger(v)||v<min||v>max)throw Error("Orden fuera de límites");return v};
  const parametros=metodo==="ARIMA"?{p:integer(op.p??1,0,12),d:integer(op.d??0,0,2),q:integer(op.q??0,0,12)}:{k_ar_diff:integer(op.k_ar_diff??1,0,12),rank:integer(op.rank??1,1,series.length-1),deterministic:"ci"};
+ const minimo=metodo==="ARIMA"?5*(parametros.p+parametros.q+1):5*(series.length*(parametros.k_ar_diff+1)+1);if(m.filas.length<minimo)throw Error("Muestra insuficiente para el orden solicitado: mínimo "+Math.max(30,minimo)+" períodos.");
  const frecuencia=({M:"R/P1M",T:"R/P3M",S:"R/P6M",A:"R/P1Y"})[m.frecuencia];if(!frecuencia)throw Error("Frecuencia no admitida por el ejecutor Python");
  return {version:1,metodo,parametros,frecuencia,fechas:m.fechas,variables:m.variables,filas:m.filas,contrato_muestra:m.contrato,estructura:m.estructura,diagnostico_muestra:m.diagnostico,riesgo_metodologico:m.riesgo_metodologico};
 }
