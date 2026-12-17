@@ -217,5 +217,28 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  await page.locator("#masivoOrdenP").fill("0");
  await roundtrip("VECM");
  console.log("FGLS y Python en navegador: cálculo, intercambio real, pronósticos y rechazo de resultados incompatibles OK");
+
+ // Universal micro-macro join through the actual picker; synthetic data only.
+ await page.evaluate(()=>{
+  const q=APP.MQ.slice(0,3),api=APP.masivo.api,search=api.buscarUniversal,load=api.serieUniversal;
+  const series={meta:{id:"fixture-micro-macro",titulo:"Fixture macro EPH",frecuencia:"R/P3M",vintage:"fixture-v1",unidad:"u"},observaciones:q.map((k,i)=>[k.slice(0,4)+"-"+String(1+3*(Number(k.at(-1))-1)).padStart(2,"0")+"-01",i+1])};
+  api.buscarUniversal=async(q,o)=>q==="fixture-micro-macro"?{items:[series.meta],total:1,universo:1,armonizadas:0}:search(q,o);
+  api.serieUniversal=async id=>id===series.meta.id?series:load(id);
+  window.EPH_Q=window.EPH_Q||{};
+  for(let t=0;t<3;t++){const b={ed:[],sx:[],rg:[],es:[],y:[],w:[],wi:[],ag:[]};for(let i=0;i<60;i++){const age=20+i%35;b.ed.push(age);b.sx.push(1+i%2);b.rg.push(1);b.es.push(1);b.y.push(100+3*age+20*t+Math.sin(i));b.w.push(1+i%3);b.wi.push(1+i%3);b.ag.push(1+i%5);}window.EPH_Q[q[t]]=b;}
+ });
+ await page.evaluate(()=>APP.microRestaurar({metodo:"mco",y:"ingreso",x:["edad"],q:APP.MQ.slice(0,3),sexo:0,region:0,edadMin:18,edadMax:65,peso:"auto",se:"hc1",deflactor:"nominal"}));
+ await page.getByText("Buscar macro en todos los catálogos",{exact:true}).click();
+ await page.locator("#miMacroUF").selectOption("R/P3M");
+ await page.locator("#miMacroUQ").fill("fixture-micro-macro");
+ await page.locator("#miMacroUSearch").click();
+ await page.locator("#miMacroUResults button").first().click();
+ page.once("dialog",d=>d.accept());
+ await page.locator("#miRun").click();
+ await page.waitForFunction(()=>APP.microResultado?.spec.macroUniversal?.id==="fixture-micro-macro");
+ assert.equal(await page.evaluate(()=>APP.microResultado.inferencia),false);
+ assert.deepEqual(await page.evaluate(()=>APP.microResultado.trimestres.map(t=>t.macro)),[1,2,3]);
+ assert.equal(await page.evaluate(()=>APP.microResultado.spec.macroUniversal.vintage),"fixture-v1");
+ console.log("EPH universal en navegador: búsqueda, vinculación trimestral, ponderación e inferencia omitida OK");
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
