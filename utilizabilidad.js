@@ -7,7 +7,7 @@ function profile(s){
  for(let i=0;i<v.length;i++){min=Math.min(min,v[i]);max=Math.max(max,v[i]);const adj=i>0&&m.time[i]===m.time[i-1]+1;run=adj?run+1:1;pairs+=+adj;if(run>best){best=run;from=i-run+1;to=i;}}
  const scale=Math.max(Math.abs(min),Math.abs(max));out.transformaciones[tr]={n:v.length,distintos:new Set(v).size,constante:v.length>0&&min===max,casi_constante:v.length>0&&min!==max&&scale>0&&max/scale-min/scale<=1e-12,pares:pairs,racha:best,desde:best?m.fechas[from]:null,hasta:best?m.fechas[to]:null};}
  if(calendar.fase)out.advertencias.push("Fase no civil: no convertir ni combinar con otras fases sin definición económica.");
- if(!s.meta.unidad)out.advertencias.push("Unidad no declarada.");
+ if(s.meta.revision_frecuencia)out.advertencias.push(s.meta.revision_frecuencia.nota);if(!s.meta.unidad)out.advertencias.push("Unidad no declarada.");
  if(s.meta.conversion?.naturaleza==="estimado"||s.meta.conversion?.cobertura_no_verificada)out.advertencias.push("Representación de cobertura no verificada o estimada; exige consentimiento e inferencia omitida por defecto.");
  function fixture(kind){let seed=kind===1?487211:kind===2?195829:738391;const rand=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296-.5;};return {meta:{id:"fixture-"+kind,frecuencia:s.meta.frecuencia,unidad:"control",estructura:"serie_temporal"},observaciones:s.observaciones.map(([d])=>[d,rand()+.13*Math.sin(rand()*20)])};}
  function valid(f){const r=f?.resultado;if(!r?.b?.every(finite)||r.r2!==undefined&&!finite(r.r2)||r.se!==undefined&&!r.se.every(finite))throw Error("Resultado no finito");}
@@ -23,7 +23,7 @@ function profile(s){
  if(key==="VAR_1"){fit=N.estimarVAR(E,[s,x],[tr,"niv"],{...op,p:1,desde:p.desde,hasta:p.hasta});if(!fit.resultado.B.every(r=>r.every(finite))||!finite(fit.resultado.rho))throw Error("VAR no finito");}
  else if(python){fit=N.solicitudPython(key,key==="ARIMA"?[s]:[s,x],key==="ARIMA"?[tr]:[tr,"niv"],{...op,p:1,q:0,d:0,k_ar_diff:1,rank:1,desde:p.desde,hasta:p.hasta});if(fit.filas.length>10000)throw Error("Más de 10000 períodos");}
  else valid(fit);
- status={estado:python?"solicitud válida":"prueba aprobada",tr,n:fit.fechas.length,desde:fit.fechas[0],hasta:fit.fechas.at(-1)};break;
+ status={estado:python?"solicitud válida":"prueba aprobada",tr,exploratorio:!!fit.riesgo_metodologico,n:fit.fechas.length,desde:fit.fechas[0],hasta:fit.fechas.at(-1)};break;
  }catch(e){status={estado:"rechazado",motivo:String(e.message||e),tr};}}
  out.metodos[key]=status;
  }
