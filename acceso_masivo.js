@@ -29,6 +29,8 @@ function verificarFrecuencia(m,rows,ref){
  if(n<p.min||n!==m.n)throw Error("Contraste de frecuencia: evidencia insuficiente");
  return {...m.correccion_frecuencia,estado:"verificada",observaciones:n,max_rel:maxRel,vintage_referencia:rm.vintage,nota:"Todos los flujos observados coinciden con la suma de meses completos del mismo informe. Se preservan fechas, valores y frecuencia declarada de origen."};
 }
+// Una sola copia verificada por página. Nunca exponer objetos mutables de la caché.
+let registroVerificado=null;
 function crear(base="series-masivas",fetcher=globalThis.fetch){
   const path=base.replace(/\/$/,""),norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   let catalogo,aliases,manifestPromise;const cache=new Map();
@@ -59,30 +61,120 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
     })().catch(e=>{armoniaPromise=null;throw e});return armoniaPromise;
   }
   async function canonica(id){const r=await armonizacion();return r?.canonicas[id]??null;}
-  const registroKey="ecoarg.series.derivadas.v1";
+  const formato="ecoarg.series.derivadas.v1",registroKey="ecoarg-beta.series.derivadas.v1",respaldoKey=registroKey+".respaldo";
   function validarDerivada(z){
     if(!z?.meta||!Array.isArray(z.observaciones)||z.observaciones.length>10000||z.meta.derivacion?.tipo!=="estadistico_muestral_trimestral"||z.meta.estructura!=="serie_temporal"||z.meta.frecuencia!=="R/P3M"||typeof z.meta.titulo!=="string"||typeof z.meta.unidad!=="string")throw Error("Serie derivada incompatible");
+    if(z.observaciones.some(r=>!Array.isArray(r)||r.length!==2||typeof r[0]!=="string")||
+       !Array.isArray(z.procedencia)||z.procedencia.length!==z.observaciones.length||
+       z.procedencia.some((r,i)=>!Array.isArray(r)||r.length!==2||r[0]!==z.observaciones[i][0]||typeof r[1]!=="string"||!r[1].startsWith("EPH:")))throw Error("Procedencia trimestral incompatible");
     root.ECO_NATIVO.preparar(z);
     const valid=z.observaciones.filter(r=>r[1]!==null);
     if(!valid.length||z.meta.n!==valid.length||z.meta.inicio!==valid[0][0]||z.meta.fin!==valid.at(-1)[0])throw Error("Cobertura derivada inconsistente");
     return z;
   }
+  async function huella(z){
+    const bytes=new TextEncoder().encode(JSON.stringify(z));
+    const hash=await globalThis.crypto.subtle.digest("SHA-256",bytes);
+    return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("");
+  }
+  async function verificarCopia(z){
+    try{validarDerivada(z);}catch{return false;}
+    const {registro,...meta}=z.meta;
+    if(registro?.version!==1||typeof registro.id_origen!=="string"||!registro.id_origen.startsWith("eph:")||
+       !/^derivada:[a-f0-9]{64}$/.test(meta.id)||meta.id!=="derivada:"+registro.huella_snapshot)return false;
+    // V1 calculó la huella ANTES de sustituir el id y añadir meta.registro.
+    meta.id=registro.id_origen;
+    return await huella({...z,meta})===registro.huella_snapshot;
+  }
+  async function revisarLista(lista){
+    if(!Array.isArray(lista)||lista.length>100)throw Error("Registro local incompatible");
+    const checks=await Promise.all(lista.map(verificarCopia));
+    const ids=new Set(),series=lista.filter((z,i)=>{
+      if(!checks[i]||ids.has(z.meta.id))return false;
+      ids.add(z.meta.id);
+      return true;
+    });
+    return {series,excluidas:lista.length-series.length};
+  }
+  function leerRegistro(){
+    if(!root.localStorage)throw Error("Almacenamiento local no disponible");
+    // Lectura compatible con el primer registro. Al modificarlo se crea una
+    // copia exclusiva de la BETA, sin escribir ni borrar la clave anterior.
+    return root.localStorage.getItem(registroKey)??root.localStorage.getItem(formato);
+  }
+  function recordar(raw,estado){
+    registroVerificado={raw,estado:JSON.stringify(estado)};
+  }
+  // Compatibilidad síncrona para consumidores que acaban de guardar o verificar.
+  // Tras recargar, esperar estadoDerivadas() antes de consultar la vista síncrona.
   function derivadas(){
-    const raw=root.localStorage?.getItem(registroKey);if(!raw)return [];
-    const list=JSON.parse(raw);if(!Array.isArray(list)||list.length>100)throw Error("Registro local incompatible");
-    return list.map(z=>{validarDerivada(z);if(!/^derivada:[a-f0-9]{64}$/.test(z.meta.id))throw Error("Identificador derivado inválido");return z;});
+    try{return registroVerificado?.raw===leerRegistro()?JSON.parse(registroVerificado.estado).series:[];}
+    catch{return [];}
+  }
+  async function estadoDerivadas(){
+    try{
+      const raw=leerRegistro();
+      if(registroVerificado?.raw===raw)return JSON.parse(registroVerificado.estado);
+      if(!globalThis.crypto?.subtle||!root.ECO_NATIVO?.preparar)throw Error("No se puede verificar la integridad del registro en este navegador");
+      let lista;
+      try{lista=raw===null?[]:JSON.parse(raw);}catch{lista=null;}
+      const estado=Array.isArray(lista)&&lista.length<=100?await revisarLista(lista):
+        {series:[],excluidas:1,problema:"No se pudo leer la estructura del registro local."};
+      if(raw!==leerRegistro())throw Error("El registro cambió durante la lectura. Volvé a intentarlo.");
+      if(estado.excluidas&&!estado.problema)estado.problema="Se omitieron "+estado.excluidas+" entradas dañadas o repetidas.";
+      recordar(raw,estado);
+      return estado;
+    }catch(e){return {series:[],excluidas:0,problema:e.message};}
+  }
+  function escribir(raw,series){
+    if(series.length>100)throw Error("Registro lleno. Se admiten hasta 100 series guardadas.");
+    const next=JSON.stringify(series);
+    if(raw!==leerRegistro())throw Error("El registro cambió en otra pestaña. Volvé a intentarlo.");
+    try{root.localStorage.setItem(registroKey,next);}
+    catch{throw Error("No se pudo guardar. Verificá el espacio y los permisos del navegador.");}
+    recordar(next,{series,excluidas:0});
+  }
+  async function agregar(copias){
+    const raw=leerRegistro();
+    const {series,problema}=await estadoDerivadas();
+    if(problema)throw Error(problema+" Revisá las series guardadas antes de continuar.");
+    const ids=new Set(series.map(z=>z.meta.id)),nuevas=copias.filter(z=>!ids.has(z.meta.id));
+    if(nuevas.length)escribir(raw,[...series,...nuevas]);
+    return nuevas.length;
   }
   async function registrarDerivada(z){
     validarDerivada(z);
-    const snapshot=JSON.parse(JSON.stringify(z)),bytes=new TextEncoder().encode(JSON.stringify(snapshot));
-    const hash=Array.from(new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256",bytes))).map(b=>b.toString(16).padStart(2,"0")).join("");
-    snapshot.meta={...snapshot.meta,id:"derivada:"+hash,registro:{version:1,id_origen:z.meta.id,huella_snapshot:hash}};
-    const list=derivadas();if(list.some(s=>s.meta.id===snapshot.meta.id))return snapshot;
-    if(list.length>=100)throw Error("Registro lleno: eliminá una serie guardada antes de añadir otra");
-    if(!root.localStorage)throw Error("Almacenamiento local no disponible");
-    root.localStorage.setItem(registroKey,JSON.stringify([...list,snapshot]));return snapshot;
+    if(z.meta.registro||typeof z.meta.id!=="string"||!z.meta.id.startsWith("eph:"))throw Error("Se requiere una serie EPH de origen");
+    const snapshot=JSON.parse(JSON.stringify(z)),hash=await huella(snapshot);
+    snapshot.meta={...snapshot.meta,id:"derivada:"+hash,registro:{version:1,id_origen:snapshot.meta.id,huella_snapshot:hash}};
+    await agregar([snapshot]);
+    return snapshot;
   }
-  function eliminarDerivada(id){const list=derivadas(),next=list.filter(z=>z.meta.id!==id);if(next.length===list.length)throw Error("Serie guardada inexistente");root.localStorage.setItem(registroKey,JSON.stringify(next));}
+  function eliminarDerivada(id){
+    const list=derivadas(),next=list.filter(z=>z.meta.id!==id);
+    if(next.length===list.length)throw Error("Serie ausente o registro modificado. Volvé a consultarlo.");
+    if(JSON.parse(registroVerificado.estado).problema)throw Error("Revisá las entradas dañadas antes de eliminar una serie.");
+    escribir(registroVerificado.raw,next);
+  }
+  function repararDerivadas(){
+    const raw=leerRegistro();
+    if(!registroVerificado||registroVerificado.raw!==raw)throw Error("Verificá el registro actual antes de repararlo.");
+    const {series,excluidas}=JSON.parse(registroVerificado.estado);
+    if(!excluidas)throw Error("No hay entradas para aislar");
+    let key=respaldoKey;
+    for(let i=1;root.localStorage.getItem(key)!==null&&root.localStorage.getItem(key)!==raw;i++)key=respaldoKey+"."+i;
+    try{root.localStorage.setItem(key,raw);}catch{throw Error("No hay espacio para respaldar. El registro original permanece intacto.");}
+    escribir(raw,series);
+  }
+  async function restaurarDerivadas(texto){
+    if(typeof texto!=="string"||texto.length>8*1024*1024)throw Error("La copia supera 8 MiB");
+    let copia;
+    try{copia=JSON.parse(texto);}catch{throw Error("El archivo no contiene JSON válido");}
+    if(copia?.formato!==formato||!Array.isArray(copia.series)||!copia.series.length)throw Error("Copia de series EPH incompatible");
+    const {series,excluidas}=await revisarLista(copia.series);
+    if(excluidas)throw Error("La copia tiene series dañadas o repetidas. No se importó ninguna.");
+    return agregar(series);
+  }
   function ephCatalogo(){
     if(!root.ECO_NATIVO?.serieEPH||!root.EPH_SERIES)return [];
     const N=root.ECO_NATIVO,out=[];
@@ -95,7 +187,7 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
     const keys=root.ECO_CAT?.series||{},raw=root.ECO_DATA||{},items=[];
     for(const m of all){const z=canonical[m.id],meta=z?.meta||m,legacyKey=meta.clave_original;items.push({id:m.id,titulo:meta.titulo,unidad:meta.unidad,frecuencia:meta.frecuencia,n:meta.n,inicio:meta.inicio,fin:meta.fin,origen:z?"armonizada":"masiva",clave_original:legacyKey||null,_texto:norm([m._texto,meta.titulo,legacyKey,keys[legacyKey]?.nombre,(keys[legacyKey]?.etiquetas||[]).join(" ")].join(" "))});}
     for(const [k,c] of Object.entries(keys)){const s=raw[k];if(byKey.has(k)||!s?.v?.some(Number.isFinite)||!["M","T"].includes(c.f)||s.f!==c.f||!c.unidad)continue;items.push({id:"original:"+k,titulo:c.nombre||s.nombre||k,unidad:c.unidad,frecuencia:c.f==="T"?"R/P3M":"R/P1M",origen:"original",clave_original:k,n:s.v.filter(Number.isFinite).length,_texto:norm([k,c.nombre,s.id,c.unidad,c.categoria,(c.etiquetas||[]).join(" ")].join(" "))});}
-    for(const z of [...ephCatalogo(),...derivadas()]){const m=z.meta;items.push({id:m.id,titulo:m.titulo,unidad:m.unidad,frecuencia:m.frecuencia,n:m.n,inicio:m.inicio,fin:m.fin,origen:m.registro?"derivada":"eph",clave_original:null,_texto:norm([m.id,m.titulo,m.unidad,m.fuente,JSON.stringify(m.derivacion?.especificacion||{})].join(" "))});}
+    for(const z of [...ephCatalogo(),...(await estadoDerivadas()).series]){const m=z.meta;items.push({id:m.id,titulo:m.titulo,unidad:m.unidad,frecuencia:m.frecuencia,n:m.n,inicio:m.inicio,fin:m.fin,origen:m.registro?"derivada":"eph",clave_original:null,_texto:norm([m.id,m.titulo,m.unidad,m.fuente,JSON.stringify(m.derivacion?.especificacion||{})].join(" "))});}
     const terms=norm(q).trim().split(/\s+/).filter(Boolean),query=norm(q).trim(),rank=x=>[norm(x.id),norm(x.clave_original)].includes(query)&&query?0:norm(x.titulo)===query?1:norm(x.titulo).startsWith(query)?2:3;
     const filtered=items.filter(x=>(!opt.frecuencia||x.frecuencia===opt.frecuencia)&&(!opt.origen||x.origen===opt.origen)&&terms.every(t=>x._texto.includes(t)));
     filtered.sort((a,b)=>rank(a)-rank(b)||a.titulo.localeCompare(b.titulo,"es")||a.id.localeCompare(b.id));
@@ -103,12 +195,12 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
     return {total:filtered.length,universo:items.length,armonizadas:Object.keys(canonical).length,items:filtered.slice(offset,offset+limit).map(({_texto,...x})=>x)};
   }
   async function serieUniversal(id){
-    if(id.startsWith("derivada:")){const z=derivadas().find(z=>z.meta.id===id);if(!z)throw Error("Serie derivada no guardada en este navegador");return z;}
+    if(id.startsWith("derivada:")){const {series,problema}=await estadoDerivadas(),z=series.find(z=>z.meta.id===id);if(!z)throw Error(problema||"Serie derivada no guardada en este navegador");return z;}
     if(id.startsWith("eph:")){const [prefix,k,rg,...rest]=id.split(":");if(rest.length||!root.ECO_NATIVO?.serieEPH||!root.EPH_SERIES)throw Error("Serie EPH no disponible");return root.ECO_NATIVO.serieEPH(root.EPH_SERIES,k,rg,root.ECO_MANIF?.id||null);}
     if(id.startsWith("original:")){const k=id.slice(9);if(!root.ECO_NATIVO?.desdeOriginal)throw Error("Adaptador original no disponible");return root.ECO_NATIVO.desdeOriginal(k,root.ECO_DATA?.[k],root.ECO_CAT?.series?.[k],root.ECO_META?.series?.[k],root.ECO_MANIF?.id);}
     return await canonica(id)||await serie(id);
   }
-  return {buscar,serie,legacy,manifest,calidad,coincidencias,revisiones,armonizacion,canonica,buscarUniversal,serieUniversal,registrarDerivada,derivadas,eliminarDerivada};
+  return {buscar,serie,legacy,manifest,calidad,coincidencias,revisiones,armonizacion,canonica,buscarUniversal,serieUniversal,registrarDerivada,derivadas,estadoDerivadas,eliminarDerivada,repararDerivadas,restaurarDerivadas};
 }
 if(typeof module==="object"&&module.exports)module.exports={crear};else root.ECO_MASIVO={crear};
 })(typeof window!=="undefined"?window:globalThis);

@@ -243,19 +243,67 @@
   C.power = function (o, eff) { const deff = 1 + ((o.m || 1) - 1) * (o.icc || 0), se = o.sd * Math.sqrt(deff / (o.P * (1 - o.P) * o.N)); return C.Phi(Math.abs(eff) / se - zq(1 - o.alpha / 2)); };
 
   /* ---------- Variables instrumentales y Monte Carlo de instrumentos débiles ---------- */
-  C.tsls = function (y, X, Zx, w) { // X: [const, exógenas..., endógena]; Zx: [const, exógenas..., instrumentos]
+  C.tsls = function (y, X, Zx, w, o = {}) { // X: [const, exógenas..., endógenas...]; Zx: [const, exógenas..., instrumentos]
     { const bad = C.checkData(y, X, w) || C.checkData(y, Zx, null); if (bad) { C.olsErr = bad; return null; } if (Zx[0].length < X[0].length) { C.olsErr = "Hay menos instrumentos que variables endógenas: el modelo no está identificado."; return null; } }
     const n = y.length, W = w || y.map(() => 1);
-    const fs = []; const kX = X[0].length;
+    const fail = msg => { C.olsErr = msg; return null; };
+    const k = X[0].length, df = n - k, tipo = o.se ?? "hc1", tt = o.time;
+    if (!["hc1", "hac"].includes(tipo)) return fail("2SLS admite errores HC1 o HAC.");
+    if (tipo === "hc1" && o.lags != null) return fail("Los rezagos de covarianza requieren HAC.");
+    const L = tipo === "hac" ? o.lags ?? Math.floor(4 * (n / 100) ** (2 / 9)) : 0;
+    if (!Number.isInteger(L) || L < 0 || L >= n || L > 120)
+      return fail("En 2SLS, elegí entre 0 y " + Math.min(120, n - 1) + " rezagos HAC enteros.");
+    if (tipo === "hac" && (!Array.isArray(tt) || tt.length !== n ||
+        Array.from(tt).some((v, i) => !Number.isSafeInteger(v) || (i > 0 && v <= tt[i - 1]))))
+      return fail("HAC en 2SLS requiere períodos de calendario enteros, únicos y crecientes.");
+
     const Xhat = X.map(r => r.slice());
-    for (let j = 0; j < kX; j++) { const col = X.map(r => r[j]); const isIn = Zx.every((z, i) => z.includes(col[i])) && false; const o = C.ols(col, Zx, { w: W }); if (!o) return null; fs.push(o); Zx.forEach((z, i) => Xhat[i][j] = dot(z, o.b)); }
-    const s2 = C.ols(y, Xhat, { w: W }); if (!s2) return null;
-    const e = y.map((v, i) => v - dot(X[i], s2.b));
-    // Varianza robusta correcta usando residuos estructurales
-    const k = kX, A = Array.from({ length: k }, (_, a) => Array.from({ length: k }, (_, b) => Xhat.reduce((s, r, i) => s + W[i] * r[a] * r[b], 0))), Ai = inv(A);
-    const S = Array.from({ length: k }, (_, a) => Array.from({ length: k }, (_, b) => Xhat.reduce((s, r, i) => s + W[i] * W[i] * e[i] * e[i] * r[a] * r[b], 0)));
-    const V = mm(mm(Ai, S), Ai), se = V.map((r, i) => Math.sqrt(Math.max(r[i] * n / (n - k), 0)));
-    return { b: s2.b, se, p: s2.b.map((v, i) => C.pT(Math.abs(v / se[i]), n - k)), fs: fs[kX - 1] };
+    let fs;
+    for (let j = 0; j < k; j++) {
+      fs = C.ols(X.map(r => r[j]), Zx, { w: W });
+      if (!fs) return null;
+      const norm2 = v => v.reduce((s, x, i) => s + W[i] * x * x, 0);
+      if (norm2(fs.fitted) <= (n * Number.EPSILON) ** 2 * norm2(X.map(r => r[j])))
+        return fail("2SLS sin rango. Una proyección sobre los instrumentos es numéricamente nula.");
+      fs.fitted.forEach((x, i) => { Xhat[i][j] = x; });
+    }
+    // QR sobre la matriz proyectada ponderada. Evita invertir las ecuaciones normales.
+    const sw = W.map(Math.sqrt);
+    const qr = C.lsq(Xhat.map((r, i) => r.map(x => x * sw[i])), y.map((v, i) => v * sw[i]));
+    if (qr.err) return fail(qr.err);
+    const { b, B } = qr;
+    if (!b.every(Number.isFinite)) return fail("2SLS produjo coeficientes no finitos.");
+    // g_i = (X̂'WX̂)^(-1) X̂_i w_i (y_i − X_i β). El residuo usa X observada.
+    const g = Xhat.map((r, i) => {
+      const we = W[i] * (y[i] - dot(X[i], b));
+      return B.map(row => dot(row, r) * we);
+    });
+    const V = Array.from({ length: k }, () => Array(k).fill(0));
+    const pares = Array(L + 1).fill(0);
+    for (let i = 0; i < n; i++) {
+      for (let j = i; j >= 0 && j >= i - L; j--) {
+        const h = i === j ? 0 : tt[i] - tt[j];
+        if (h > L) break;
+        pares[h]++;
+        const peso = 1 - h / (L + 1);
+        for (let a = 0; a < k; a++) for (let c = 0; c <= a; c++)
+          V[a][c] += peso * (g[i][a] * g[j][c] + (h ? g[j][a] * g[i][c] : 0));
+      }
+    }
+    for (let a = 0; a < k; a++) for (let c = 0; c <= a; c++) {
+      const val = V[a][c] * n / df;
+      if (!Number.isFinite(val) || (a === c && val < 0)) return fail("Covarianza 2SLS inválida. Revisá la escala y el rango.");
+      V[a][c] = V[c][a] = val;
+    }
+    const se = V.map((r, i) => Math.sqrt(r[i]));
+    const t = b.map((v, i) => se[i] > 0 && Number.isFinite(v / se[i]) ? v / se[i] : null);
+    const warn = [];
+    if (qr.cond > 1e10) warn.push("Regresores proyectados mal condicionados. Los coeficientes pueden ser inestables.");
+    if (t.includes(null)) warn.push("Hay errores estándar nulos o estadísticos no finitos. Se omiten los contrastes afectados.");
+    if (L && !pares.slice(1).some(Boolean)) warn.push("Sin pares dentro de la ventana HAC. La covarianza coincide con HC1.");
+    return { b, se, t, p: t.map(v => v === null ? null : C.pT(Math.abs(v), df)), fs, V, df, warn,
+      covarianza: { tipo, correccion: "n/(n-k)", referencia: "t bilateral aproximada",
+        ...(tipo === "hac" ? { kernel: "Bartlett", rezagos: L, automatico: o.lags == null, pares_por_rezago: pares } : {}) } };
   };
   C.ivMC = function (o) { // o: {N, pi, rho, beta, reps}
     const R = C.rng(o.seed || 21), ols = [], iv = [], F = []; let cov = 0;

@@ -171,6 +171,20 @@ function estimar(E,series,transformaciones=[],op={}){
  const resultado=!risk?fit:conditional?{...fit,warn}:{b:fit.b,r2:fit.r2,warn};
  return {frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,estructura:m.estructura,diagnostico_muestra:m.diagnostico,resultado,exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:risk?(conditional?"Ajuste de datos construidos con inferencia convencional condicional no validada.":"Ajuste exploratorio de datos construidos; sin inferencia convencional."):"Asociación estadística; no identifica causalidad."};
 }
+// H0 por ecuación de primera etapa. Normalizar la covarianza impide que la unidad
+// elegida para un instrumento determine si se puede invertir la matriz.
+function waldExclusionIV(E,full,desde,tipo){
+ const fail={estado:"no_estimable"};
+ if(!full.V||!E.wald)return fail;
+ const sd=full.se.slice(desde);
+ if(!sd.every(v=>Number.isFinite(v)&&v>0))return fail;
+ const b=full.b.slice(desde).map((v,i)=>v/sd[i]);
+ const V=full.V.slice(desde).map((row,i)=>row.slice(desde).map((v,j)=>v/sd[i]/sd[j]));
+ if(!V.every(r=>r.every(Number.isFinite)))return fail;
+ const w=E.wald({b,V},b.map((_,i)=>i));
+ return w&&Number.isFinite(w.W)&&w.W>=0&&Number.isFinite(w.p)&&w.p>=0&&w.p<=1
+  ?{estado:"calculado",covarianza:tipo,chi2:w.W,gl:w.df,p:w.p}:fail;
+}
 function estimarIV(E,spec,op={}){
  const ex=spec.exogenas||[],en=spec.endogenas||[],ins=spec.instrumentos||[];
  if(!spec.y||en.length<1||ins.length<en.length||ex.length+en.length>6||ins.length>12)throw Error("Especificación IV no identificada o fuera de límites");
@@ -181,20 +195,28 @@ function estimarIV(E,spec,op={}){
  estructura.validar(m.estructura,"2SLS");
  if(n<Math.max(k,l)+5)throw Error("Muy pocas observaciones completas para 2SLS");
  const y=m.columnas[0],X=m.filas.map(r=>[1,...r.slice(1,k)]),Z=m.filas.map(r=>[1,...r.slice(1,1+ex.length),...r.slice(k)]);
- const fit=E.tsls(y,X,Z);if(!fit||!Array.isArray(fit.b)||fit.b.length!==k||!fit.b.every(Number.isFinite))throw Error(E.olsErr||"2SLS no identificado o numéricamente inválido");
+ const cov={se:op.se??"hc1",time:m.time,lags:op.lags};
+ const fit=E.tsls(y,X,Z,null,cov);if(!fit||!Array.isArray(fit.b)||fit.b.length!==k||!fit.b.every(Number.isFinite))throw Error(E.olsErr||"2SLS no identificado o numéricamente inválido");
  const risk=m.riesgo_metodologico,conditional=risk?.inferencia==="convencional_condicional_no_validada";
- const result={b:fit.b};if(!risk||conditional){result.se=fit.se;result.p=fit.p;}
+ const result={b:fit.b};
+ if(!risk||conditional){
+  for(const key of ["se","t","p","V","df","covarianza","warn"])result[key]=fit[key];
+  if(cov.se==="hac"&&m.diagnostico.huecos)result.warn.push("Faltan "+m.diagnostico.huecos+" períodos. HAC usa la distancia de calendario entre observaciones completas.");
+ }
  if(!risk){
   const R=Z.map(r=>r.slice(0,1+ex.length)),ss=v=>v.reduce((a,x)=>a+x*x,0);
   result.primera_etapa=en.map((_,j)=>{
-   const v=m.columnas[1+ex.length+j],restricted=E.ols(v,R),full=E.ols(v,Z);
+   const v=m.columnas[1+ex.length+j],restricted=E.ols(v,R),full=E.ols(v,Z,cov);
    if(!restricted||!full)return {estado:"no_estimable"};
    const sr=ss(restricted.resid),su=ss(full.resid),gain=Math.max(0,sr-su);
-   return {estado:sr>0&&su>0?"calculado":"degenerado",r2_parcial:sr>0?gain/sr:null,F_clasico:su>0?gain/ins.length/(su/(n-l)):null,gl1:ins.length,gl2:n-l};
+   const regular=sr>0&&su>sr*(Number.EPSILON*n)**2;
+   return {estado:regular?"calculado":"degenerado",r2_parcial:sr>0?gain/sr:null,F_clasico:regular?gain/ins.length/(su/(n-l)):null,gl1:ins.length,gl2:n-l,
+    wald_exclusion:regular?waldExclusionIV(E,full,1+ex.length,cov.se):{estado:"no_estimable"}};
   });
-  result.nota_primera_etapa="F clásico de exclusión conjunta por ecuación; no robusto a heterocedasticidad/autocorrelación; no certifica identificación ni sustituye diagnósticos de rango o instrumentos débiles multivariados.";
+  result.nota_primera_etapa="Cada ecuación contrasta si todos los coeficientes de los instrumentos excluidos son cero. El F clásico supone errores homocedásticos e independientes. El Wald usa la covarianza elegida y una referencia χ² asintótica. Estos contrastes no certifican identificación ni descartan instrumentos débiles.";
  }
- return {metodo:"2SLS",frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,estructura:m.estructura,diagnostico_muestra:m.diagnostico,resultado:result,exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"La identificación causal requiere relevancia y exogeneidad de los instrumentos; la covarianza HC1 no corrige autocorrelación temporal. Se informa relevancia de primera etapa cuando corresponde; no equivale a una prueba robusta de instrumentos débiles."};
+ const alcance=risk&&!conditional?"Se omite la inferencia.":cov.se==="hac"?"HAC ajusta por heterocedasticidad y dependencia temporal bajo supuestos de dependencia débil.":"HC1 no corrige autocorrelación temporal.";
+ return {metodo:"2SLS",frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,estructura:m.estructura,diagnostico_muestra:m.diagnostico,resultado:result,exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:alcance+" La interpretación causal requiere instrumentos relevantes y exógenos que cumplan la restricción de exclusión."};
 }
 function estimarVAR(E,series,tr=[],op={}){
  const p=Number(op.p??1),K=series.length;
