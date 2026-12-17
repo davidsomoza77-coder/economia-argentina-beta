@@ -17,7 +17,7 @@ jobs:
           sys.path.insert(0,'tools-beta')
           from recuperar_eph import download
           from vigencia_eph import INDEX,Links
-          h=download(INDEX).decode('utf8','replace')
+          h=download('https://www.indec.gob.ar/Institucional/Indec/BasesDeDatos/3').decode('utf8','replace')
           p=Links();p.feed(h)
           print('INDICE_BYTES',len(h),'LINKS',len(p.hrefs))
           for x in p.hrefs:
