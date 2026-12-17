@@ -72,6 +72,23 @@ function convertir(s,dest,regla){
  const conversion={version:1,desde:s.meta.frecuencia,hasta:dest,regla,naturaleza:aggregate?"agregado":"estimado",observaciones_origen:obs.filter(x=>x[1]!==null).length,politica_faltantes:"estricta; sin rellenar ni extrapolar",supuesto:aggregate?"regla elegida por usuario":"distribución intraperíodo supuesta; no observaciones independientes",vintage_origen:s.meta.vintage||null};
  return {meta:{...s.meta,frecuencia:dest,inicio:valid[0]?.[0]??null,fin:valid.at(-1)?.[0]??null,n:valid.length,calidad:null,conversion},observaciones:rows,periodos_origen:origin};
 }
+function desagregar(s,dest,aux,op={}){
+ const {f,obs}=preparar(s),a=preparar(aux),target=frec(dest),steps={M:1,T:3,A:12};
+ if(s.meta.conversion||aux.meta.conversion||!steps[f]||!steps[target]||steps[f]<=steps[target]||a.f!==target)throw Error("Usar series de origen y un indicador auxiliar en la frecuencia destino");
+ if(!obs.length||obs.some(x=>!Number.isFinite(x[1])))throw Error("La serie oficial debe ser completa");
+ if(s.meta.id===aux.meta.id)throw Error("El indicador debe ser una serie distinta");
+ const ratio=steps[f]/steps[target], dates=[], origins=[], by=new Map(a.obs);
+ const d=fecha(obs[0][0]);
+ for(const [key] of obs){
+  if(d.toISOString().slice(0,10)!==key)throw Error("Calendario oficial discontinuo");
+  for(let j=0;j<ratio;j++){const k=d.toISOString().slice(0,10);dates.push(k);origins.push([k,[key]]);d.setUTCMonth(d.getUTCMonth()+steps[target]);}
+ }
+ const kernel=typeof module==="object"&&module.exports?require("./denton.js"):root.ECO_DENTON;
+ if(!kernel)throw Error("Motor Denton no disponible");
+ const z=kernel.denton({benchmarks:obs.map(x=>x[1]),indicator:dates.map(k=>by.get(k)),ratio,aggregation:op.aggregation,method:op.method,mode:op.mode,allowNegative:op.allowNegative===true});
+ const conversion={version:2,desde:s.meta.frecuencia,hasta:dest,regla:z.method+"_"+z.mode+"_"+z.aggregation,naturaleza:"estimado",observaciones_origen:obs.length,vintage_origen:s.meta.vintage||null,indicador:{id:aux.meta.id,vintage:aux.meta.vintage||null,frecuencia:aux.meta.frecuencia},politica_faltantes:"estricta; sin extrapolación",error_restriccion:z.maxError,supuesto:z.warning};
+ return {meta:{...s.meta,frecuencia:dest,inicio:dates[0],fin:dates.at(-1),n:dates.length,calidad:null,conversion},observaciones:dates.map((k,i)=>[k,z.values[i]]),periodos_origen:origins};
+}
 function desdeOriginal(key,raw,catalogo,meta,vintage){
  if(!raw||!catalogo||!["M","T"].includes(raw.f)||raw.f!==catalogo.f||!Array.isArray(raw.v)||!/^\d{4}-(0[1-9]|1[0-2])$/.test(raw.start))throw Error("Serie original no disponible en calendario nativo");
  if(!catalogo.unidad)throw Error("Unidad original no declarada");
@@ -96,5 +113,5 @@ function estimar(E,series,transformaciones=[],op={}){
  const resultado=!estimadas?fit:inferenciaCondicional?{...fit,warn}:{b:fit.b,r2:fit.r2,warn};
  return {frecuencia:f,fechas:dates,variables:series.map((s,i)=>({id:s.meta.id,vintage:s.meta.vintage||null,armonizacion:s.meta.armonizacion||null,conversion:s.meta.conversion||null,transformacion:transformaciones[i]||"niv"})),resultado,exploratorio:estimadas,riesgo_metodologico:riesgo,interpretacion:estimadas?(inferenciaCondicional?"Ajuste de datos construidos con inferencia convencional condicional no validada.":"Ajuste exploratorio de datos construidos; sin inferencia convencional."):"Asociación estadística; no identifica causalidad."};
 }
-const api={frec,preparar,transformar,alinear,malla,convertir,desdeOriginal,estimar};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
+const api={frec,preparar,transformar,alinear,malla,convertir,desagregar,desdeOriginal,estimar};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
 })(typeof window!=="undefined"?window:globalThis);
