@@ -33,6 +33,13 @@ jobs:
           set -o pipefail
           node tests/test_ipc_derivados.cjs | tee evidencia-ipc/matematica.log
           node tests/run_tests.js | tee evidencia-ipc/regresiones.log
+      - name: Contrato y navegador Chromium
+        run: |
+          set -o pipefail
+          node tests-beta/contrato.cjs | tee evidencia-ipc/contrato.log
+          npm install --no-save --package-lock=false playwright@1.55.0
+          npx playwright install --with-deps chromium
+          node tests-beta/ipc-navegacion.cjs chromium | tee evidencia-ipc/navegacion.log
       - name: Evidencia del candidato (sin despliegue)
         if: always()
         uses: actions/upload-artifact@v4

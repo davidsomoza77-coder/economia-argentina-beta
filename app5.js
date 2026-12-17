@@ -47,9 +47,16 @@ const estado = (k, L, lag) => {
 function coyRun() {
   const tc = last("tc"), bp = last("bandpos"), im = last("infm"), inu = last("infnuc"), ia = last("infa"), r12 = last("rem12"), bd = last("badlar"), tr = last("trealx"), em = last("embi"), rs = last("res"), ea = last("emaea"), de = last("desoc"), sr = last("salra"), rp = last("rprimp"), rf = last("rfinp");
   const D = E.DEUDA;
+  // Las comparaciones de IPC usan el mismo mes que el nivel general.
+  const ipcComparacion = (k, nombre) => {
+    const v = S[k]?.v[im.i];
+    if (v != null && Number.isFinite(v)) return nombre + " " + nf(v) + "%";
+    const anterior = last(k);
+    return nombre + " sin dato para " + E.lab(im.t) + (anterior ? " (último: " + E.lab(anterior.t) + ")" : "");
+  };
   // v27 (UX-28 y UX-48): ocho indicadores esenciales, cifra con su formato, período y una línea de lectura
   $("coyTiles").innerHTML = [
-    tile("Inflación mensual, " + E.lab(im.t), nf(im.v) + "%", nf(ia.v) + "% interanual; núcleo " + nf(inu.v) + "%. Esperada a 12 meses: " + nf(r12.v) + "% (REM de " + E.lab(r12.t) + ")", true),
+    tile("Inflación mensual, " + E.lab(im.t), nf(im.v) + "%", ipcComparacion("infa", "Interanual") + "; " + ipcComparacion("infnuc", "núcleo") + ". Esperada a 12 meses: " + nf(r12.v) + "% (REM de " + E.lab(r12.t) + ")", true),
     tile("Dólar mayorista, " + E.lab(tc.t), "ARS " + nf(tc.v, 0), bp ? "Al " + nf(bp.v, 0) + "% del recorrido entre piso y techo de la banda" : "Promedio mensual"),
     tile("Tasa BADLAR, " + E.lab(bd.t), nf(bd.v) + "%", "Tasa real ex ante " + sg(tr.v) + "% (" + E.lab(tr.t) + ")"),
     tile("Riesgo país (EMBI), " + E.lab(em.t), nf(em.v, 0) + " pb", sg(em.v - S.embi.v[em.i - 12], 0) + " pb en un año"),
@@ -68,7 +75,7 @@ function coyRun() {
   const act = META.generado ? `La última actualización automática corrió el ${(window.ECO.horaAR && window.ECO.horaAR(META.generado)) || META.generado} (hora de Argentina).` : "Todavía no hubo una actualización automática: los datos vienen de la carga del 11 y 12/12/2026.";
   $("coyNota").innerHTML = `<span>Al día: <b>${nAl} de ${nTot} variables</b></span><span>Fecha de consulta local: <b>${hoy.toLocaleDateString("es-AR")}</b></span><span>${esc(act)}</span>`;
   $("coyNotaL").textContent = `Las variables con demora son las que el organismo publicó y todavía no se incorporaron, o que dejó de publicar en la API. Identificador de los datos: ${idD.id}.`;
-  $("obsLead").textContent = `El dólar mayorista promedió ARS ${nf(tc.v, 0)} en ${E.lab(tc.t)}, la inflación mensual fue ${nf(im.v)}% en ${E.lab(im.t)} (${nf(ia.v)}% interanual) y el riesgo país cerró ${E.lab(em.t)} en ${nf(em.v, 0)} puntos.`;
+  $("obsLead").textContent = `El dólar mayorista promedió ARS ${nf(tc.v, 0)} en ${E.lab(tc.t)}, la inflación mensual fue ${nf(im.v)}% en ${E.lab(im.t)} (${ipcComparacion("infa", "interanual")}) y el riesgo país cerró ${E.lab(em.t)} en ${nf(em.v, 0)} puntos.`;
   const kb = since("2025-01");
   chart("coyBanda", { type: "line", data: { labels: kb.map(k => E.lab(idx[k])), datasets: [ds("Mayorista", kb.map(k => S.tc.v[k]), 0, { borderWidth: 3 }), ds("Techo de la banda", kb.map(k => S.bandsup.v[k]), 1, { borderDash: [5, 4], spanGaps: false }), ds("Piso de la banda", kb.map(k => S.bandinf.v[k]), 2, { borderDash: [5, 4], spanGaps: false }), ds("Contado con liquidación", kb.map(k => S.ccl.v[k]), 3, { borderWidth: 1.5 })] }, options: { scales: { ...XL, y: { title: { display: true, text: "$ por US$" } } } } });
   const ki = []; for (let k = Math.max(0, im.i - 23); k <= im.i; k++) ki.push(k);
