@@ -24,7 +24,8 @@ def replay(motor,out):
         keep=[i for i,k in enumerate(des["q"]) if k<len(ref["q"])-1]
         write_js(base/"eph_desoc.js","EPH_DESOC",{k:([v[i] for i in keep] if k!="qs" else v[:-1]) for k,v in des.items()})
         report=audit(download(INDEX).decode("utf8",errors="replace"),ref,quarantine)
-        assert report["estado"]=="candidatos_pendientes_revision"
+        (out/"deteccion.json").write_text(json.dumps(report,indent=2),encoding="utf8")
+        assert report["estado"]=="candidatos_pendientes_revision", report
         assert [x["trimestre"] for x in report["nuevos"]]==[q], "Replay requires exactly one candidate"
         (quarantine/"vigencia.json").write_text(json.dumps(report),encoding="utf8")
         dest=base/"candidate"
@@ -35,7 +36,7 @@ def replay(motor,out):
             checks[f]=actual==expected
         old=(motor/"microdatos"/f"eph_{q}.js").read_text()
         new=(dest/"microdatos"/f"eph_{q}.js").read_text()
-        checks["microdatos_ampliados"]=json.loads(old.split("=",2)[-1].strip().rstrip(";"))==json.loads(new.split("=",2)[-1].strip().rstrip(";"))
+        checks["microdatos_ampliados"]=json.loads(old.split("]=",1)[-1].strip().rstrip(";"))==json.loads(new.split("]=",1)[-1].strip().rstrip(";"))
         result={"trimestre":q,"controles":checks,"aprobado":all(checks.values())}
         (out/"replay.json").write_text(json.dumps(result,indent=2),encoding="utf8")
         print("EPH_REPLAY",json.dumps(result),flush=True)
