@@ -9,7 +9,7 @@ const model={y:null,x:[],fit:null};
 const button=(label,fn)=>{const b=document.createElement("button");b.type="button";b.className="btn alt";b.textContent=label;b.addEventListener("click",fn);return b;};
 const line=(parent,label,value)=>{const p=document.createElement("p");p.className="small";const b=document.createElement("b");b.textContent=label+": ";p.append(b,document.createTextNode(value??"No disponible"));parent.append(p);};
 async function buscar(){const n=++seq;status.textContent="Consultando catálogo…";try{
- const filtros={frecuencia:$("masivoF")?.value,vigencia:$("masivoV")?.value,minObs:Math.max(0,+($("masivoMin")?.value||0)),maxFaltantes:$("masivoMax")?.value===""||!$("masivoMax")?null:+$("masivoMax").value,sinConstantes:!!$("masivoNC")?.checked,calendarioValido:!!$("masivoCV")?.checked};
+ const filtros={catalogo:$("masivoCat")?.value,frecuencia:$("masivoF")?.value,vigencia:$("masivoV")?.value,minObs:Math.max(0,+($("masivoMin")?.value||0)),maxFaltantes:$("masivoMax")?.value===""||!$("masivoMax")?null:+$("masivoMax").value,sinConstantes:!!$("masivoNC")?.checked,calendarioValido:!!$("masivoCV")?.checked};
  const r=await api.buscar(q.value,{offset:page*limit,limit,...filtros});if(n!==seq)return;
  status.textContent=r.total.toLocaleString("es-AR")+" resultados · datos de fuente, validación estructural";results.replaceChildren();pag.replaceChildren();
  for(const m of r.items){const box=document.createElement("div");box.style.cssText="border-bottom:1px solid var(--line);padding:6px 0";
@@ -20,8 +20,8 @@ async function buscar(){const n=++seq;status.textContent="Consultando catálogo�
 }catch(e){if(n===seq){status.textContent="Catálogo ampliado no disponible: "+e.message;results.replaceChildren();pag.replaceChildren();}}}
 async function detalle(id){const n=++selSeq;ficha.replaceChildren();line(ficha,"Serie","Cargando…");try{const s=await api.serie(id);if(n!==selSeq)return;selected=s;ficha.replaceChildren();
  const h=document.createElement("h4");h.textContent=s.meta.titulo||id;ficha.append(h);
- line(ficha,"ID oficial",id);line(ficha,"Fuente",["datos.gob.ar",s.meta.fuente,s.meta.catalogo,s.meta.dataset].filter(Boolean).join(" · "));
- line(ficha,"Versión del catálogo",s.meta.vintage);line(ficha,"Unidad",s.meta.unidad);line(ficha,"Frecuencia",s.meta.frecuencia);line(ficha,"Cobertura",s.meta.inicio+" a "+s.meta.fin+" · "+s.meta.n+" observaciones");
+ line(ficha,"ID oficial",id);if(s.meta.dataset_titulo)line(ficha,"Conjunto de datos",s.meta.dataset_titulo);if(s.meta.distribucion_titulo)line(ficha,"Distribución",s.meta.distribucion_titulo);if(s.meta.responsable)line(ficha,"Responsable",s.meta.responsable);line(ficha,"Fuente",["datos.gob.ar",s.meta.fuente,s.meta.catalogo,s.meta.dataset].filter(Boolean).join(" · "));
+ const sourceLink=document.createElement("a");sourceLink.href="https://apis.datos.gob.ar/series/api/series/?ids="+encodeURIComponent(id)+"&metadata=full";sourceLink.target="_blank";sourceLink.rel="noopener noreferrer";sourceLink.textContent="Consultar serie en la API oficial";ficha.append(sourceLink);line(ficha,"Versión del catálogo",s.meta.vintage);line(ficha,"Unidad",s.meta.unidad);line(ficha,"Frecuencia",s.meta.frecuencia);line(ficha,"Cobertura",s.meta.inicio+" a "+s.meta.fin+" · "+s.meta.n+" observaciones");
  if(s.meta.descripcion)line(ficha,"Descripción",s.meta.descripcion);
  const c=s.meta.calidad;if(c){const d=document.createElement("details");d.className="meto";const sum=document.createElement("summary");sum.textContent="Perfil estadístico y alertas";d.append(sum);
  line(d,"Vigencia orientativa",c.vigencia+" · "+c.dias_desde_ultimo+" días desde último dato");
@@ -39,8 +39,8 @@ async function detalle(id){const n=++selSeq;ficha.replaceChildren();line(ficha,"
 }catch(e){if(n===selSeq){ficha.replaceChildren();line(ficha,"Error",e.message);}}}
 panel.addEventListener("toggle",()=>{if(panel.open&&!results.childNodes.length)buscar();});
 let resumenCargado=false;
-$("masivoFiltros")?.addEventListener("toggle",async()=>{if(resumenCargado||!$("masivoFiltros").open)return;try{const v=await api.calidad();$("masivoResumen").textContent=v.auditadas.toLocaleString("es-AR")+" series auditadas al "+v.fecha+" · "+(v.vigencia.reciente||0).toLocaleString("es-AR")+" recientes · "+(v.vigencia.historica||0).toLocaleString("es-AR")+" históricas";resumenCargado=true;}catch(e){$("masivoResumen").textContent="Perfil agregado no disponible: "+e.message;}});
-const filterIds=["masivoF","masivoV","masivoMin","masivoMax","masivoNC","masivoCV"];
+$("masivoFiltros")?.addEventListener("toggle",async()=>{if(resumenCargado||!$("masivoFiltros").open)return;try{const v=await api.calidad();$("masivoResumen").textContent=v.auditadas.toLocaleString("es-AR")+" series auditadas al "+v.fecha+" · "+(v.vigencia.reciente||0).toLocaleString("es-AR")+" recientes · "+(v.vigencia.historica||0).toLocaleString("es-AR")+" históricas";const cat=$("masivoCat");if(cat&&v.catalogos){for(const [k,z] of Object.entries(v.catalogos).sort())cat.add(new Option(k+" ("+z.total.toLocaleString("es-AR")+")",k));}resumenCargado=true;}catch(e){$("masivoResumen").textContent="Perfil agregado no disponible: "+e.message;}});
+const filterIds=["masivoCat","masivoF","masivoV","masivoMin","masivoMax","masivoNC","masivoCV"];
 for(const id of filterIds)$(id)?.addEventListener("change",()=>{page=0;buscar();});
 function resetFiltros(){for(const id of filterIds){const el=$(id);if(!el)continue;if(el.type==="checkbox")el.checked=false;else el.value=id==="masivoMin"?"0":"";}page=0;}
 $("masivoReset")?.addEventListener("click",()=>{resetFiltros();buscar();});

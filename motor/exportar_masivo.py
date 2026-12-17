@@ -14,12 +14,13 @@ def escribir(p,obj):
 def exportar(dbpath,dest,fuentes=None):
     dest.mkdir(parents=True,exist_ok=True);(dest/"bloques").mkdir(exist_ok=True)
     with sqlite3.connect(dbpath) as db:
-        rows=db.execute("""SELECT s.id,s.titulo,s.descripcion,s.fuente,s.catalogo,s.dataset,s.unidad,s.frecuencia,d.inicio,d.fin,d.n
+        rows=db.execute("""SELECT s.id,s.titulo,s.descripcion,s.fuente,s.catalogo,s.dataset,s.unidad,s.frecuencia,d.inicio,d.fin,d.n,s.metadata
         FROM serie s JOIN disponibilidad d ON s.id=d.id WHERE d.estado='importada' ORDER BY s.id""")
         catalog=[]; groups=defaultdict(list)
-        for id,titulo,desc,fuente,cat,dataset,unidad,frec,ini,fin,n in rows:
+        for id,titulo,desc,fuente,cat,dataset,unidad,frec,ini,fin,n,rawmeta in rows:
+            metadata=json.loads(rawmeta)
             b=hashlib.sha256(id.encode()).hexdigest()[:2];groups[b].append(id)
-            catalog.append(dict(id=id,titulo=titulo,descripcion=desc,fuente=fuente,catalogo=cat,dataset=dataset,unidad=unidad,frecuencia=frec,inicio=ini,fin=fin,n=n,bloque=b))
+            catalog.append(dict(id=id,titulo=titulo,descripcion=desc,fuente=fuente,catalogo=cat,dataset=dataset,unidad=unidad,frecuencia=frec,inicio=ini,fin=fin,n=n,bloque=b,responsable=metadata.get("dataset_responsable"),dataset_titulo=metadata.get("dataset_titulo"),distribucion_titulo=metadata.get("distribucion_titulo"),inicio_declarado=metadata.get("serie_indice_inicio"),fin_declarado=metadata.get("serie_indice_final")))
         calidad,resumen=auditar(db,catalog)
         for m in catalog:m["calidad"]=calidad[m["id"]]
         manifest={"version":2,"series":len(catalog),"archivos":{},"fuentes":fuentes or {},"estado":"validacion estructural; no certificacion economica"}

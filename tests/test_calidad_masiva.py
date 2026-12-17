@@ -1,6 +1,7 @@
 import datetime as dt, pathlib, sys, sqlite3, json, tempfile
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
-from motor.calidad_masiva import profile,auditar
+from motor.calidad_masiva import profile,auditar,unidad_norm
+assert unidad_norm("%")!=unidad_norm("$")
 from motor.importacion_masiva import importar
 from motor.exportar_masivo import exportar
 today=dt.date(2026,12,17)
@@ -19,4 +20,5 @@ with tempfile.TemporaryDirectory() as t:
  assert len(cat)==3 and res["auditadas"]==3 and res["grupos_coincidencia_valores"]==1 and res["grupos_coincidencia_titulo"]==1,res
  assert cat[0]["calidad"]["coincidencia_valores"]["cantidad"]==2 and "coincidencia_valores" not in cat[2]["calidad"]
  assert "calidad.json" in manifest["archivos"]
+ assert res["catalogos"]["sspm"]["total"]==3 and res["fuentes_primarias"]["sin_fuente_declarada"]==3
 print("Perfil estadístico: calendario, faltantes, vigencia, saltos, coincidencias, conservación e integridad OK")
