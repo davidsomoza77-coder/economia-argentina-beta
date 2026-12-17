@@ -192,5 +192,16 @@ function solicitudPython(metodo,series,tr=[],op={}){
  const frecuencia=({M:"R/P1M",T:"R/P3M",S:"R/P6M",A:"R/P1Y"})[m.frecuencia];if(!frecuencia)throw Error("Frecuencia no admitida por el ejecutor Python");
  return {version:1,metodo,parametros,frecuencia,fechas:m.fechas,variables:m.variables,filas:m.filas,contrato_muestra:m.contrato,diagnostico_muestra:m.diagnostico,riesgo_metodologico:m.riesgo_metodologico};
 }
-const api={frec,preparar,transformar,alinear,malla,convertir,desagregar,desdeOriginal,muestra,estimar,estimarIV,estimarVAR,estimarARDL,estimarFGLS,solicitudPython};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
+function macroEPH(serie,trimestres,regla="nativa"){
+ if(!Array.isArray(trimestres)||trimestres.length<3||new Set(trimestres).size!==trimestres.length||trimestres.some(k=>!/^\d{4}T[1-4]$/.test(k)))throw Error("EPH: elegir al menos tres cortes trimestrales");
+ const f=preparar(serie).f;
+ if(serie.meta.conversion?.naturaleza==="estimado")throw Error("EPH: no se admiten indicadores macro desagregados estimados");
+ if(!["M","T"].includes(f))throw Error("EPH: solo series mensuales o trimestrales; no se imputan valores de otras frecuencias");
+ if(f==="T"&&regla!=="nativa"||f==="M"&&!["suma","media","cierre","compuesta_pct"].includes(regla))throw Error("EPH: declarar una regla trimestral compatible");
+ const q=f==="T"?serie:convertir(serie,"R/P3M",regla),by=new Map(q.observaciones),valores={};
+ for(const k of trimestres){const d=k.slice(0,4)+"-"+String(1+3*(Number(k.at(-1))-1)).padStart(2,"0")+"-01",v=by.get(d);if(!Number.isFinite(v))throw Error("EPH: sin valor macro trimestral completo para "+k);valores[k]=v;}
+ if(new Set(Object.values(valores)).size<2)throw Error("EPH: indicador constante en la ventana");
+ return {contrato:"ecoarg-macro-eph-v1",id:serie.meta.id,titulo:serie.meta.titulo||serie.meta.id,unidad:serie.meta.unidad||null,vintage:serie.meta.vintage||null,armonizacion:serie.meta.armonizacion||null,frecuencia_origen:serie.meta.frecuencia,regla,valores};
+}
+const api={frec,preparar,transformar,alinear,malla,convertir,desagregar,desdeOriginal,muestra,estimar,estimarIV,estimarVAR,estimarARDL,estimarFGLS,solicitudPython,macroEPH};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
 })(typeof window!=="undefined"?window:globalThis);
