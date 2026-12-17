@@ -102,7 +102,8 @@ pintarRegs();
   const mon = () => {
     $("obsFm").dataset.modo = "mon"; $("obsFm").hidden = false; fmRun();
     const rs = last("res"), em = last("embi"), kr = since("2023-01");
-    $("fmTiles").insertAdjacentHTML("beforeend", [em && A.tile("Riesgo país (EMBI), " + E.lab(em.t), nf(em.v, 0) + " pb", A.sg(em.v - S.embi.v[em.i - 12], 0) + " pb en un año"), rs && A.tile("Reservas brutas del BCRA, " + E.lab(rs.t), "USD " + nf(rs.v, 0) + " millones", A.sg(rs.v - S.res.v[rs.i - 12], 0) + " millones en un año")].filter(Boolean).join("").replace(/class="tile/g, 'class="tile extra'));
+    $("fmTiles").insertAdjacentHTML("beforeend", [E.tarjetaRiesgoDiario(), rs && A.tile("Reservas brutas del BCRA, " + E.lab(rs.t), "USD " + nf(rs.v, 0) + " millones", A.sg(rs.v - S.res.v[rs.i - 12], 0) + " millones en un año")].filter(Boolean).join("").replace(/class="tile/g, 'class="tile extra'));
+    E.actualizarRiesgoDiario();
     A.chart("monC1", { type: "line", data: { labels: kr.map(k => E.lab(idx[k])), datasets: [A.ds("Riesgo país (pb)", kr.map(k => S.embi.v[k]), 1, { yAxisID: "y" }), A.ds("Reservas brutas (miles de millones de USD)", kr.map(k => S.res.v[k] == null ? null : S.res.v[k] / 1000), 0, { yAxisID: "y1" })] }, options: { scales: { y: { title: { display: true, text: "puntos básicos" } }, y1: { position: "right", grid: { drawOnChartArea: false }, title: { display: true, text: "miles de millones de USD" } } } } });
   };
   Object.assign(A.OBR, { act: actRun, fm: fis, mon }); Object.assign(A.OBB, { act: "obsAct", mon: "obsFm" });
