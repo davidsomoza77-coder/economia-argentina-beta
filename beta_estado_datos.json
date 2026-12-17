@@ -32,5 +32,11 @@
     },
     "fecha_perfil": "2026-12-17",
     "estado": "fuentes descargadas y catálogo reconstruido; no implica nuevos períodos ni vigencia oficial de cada serie"
+  },
+  "mercado": {
+    "fecha": "2026-12-17T22:11:46.134713+00:00",
+    "release": "20261217T220921",
+    "estado": "corrida validada; no implica nuevos períodos",
+    "run": "50169524208"
   }
 }
