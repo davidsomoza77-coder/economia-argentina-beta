@@ -1,0 +1,73 @@
+name: Etapa 00 - linea base reproducible
+on:
+  push:
+    branches: [etapa00-fundamentos]
+    paths: ['.github/workflows/etapa00.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: control
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 889fc92f85d3514842b9c1306ddc506eb5b2feca
+          path: web
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e6c03c88a484ecbaa0744dc843070c877c15d0ca
+          path: motor
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: fuentes-510
+          run-id: 49980494721
+          github-token: ${{ github.token }}
+          path: auditoria
+      - name: Reconstruccion y ensayo local de recuperacion
+        run: |
+          set -euo pipefail
+          mkdir -p evidencia
+          git -C web rev-parse HEAD
+          git -C motor rev-parse HEAD
+          python web/tools-beta/preparar_sitio.py construir --web web --motor motor --dest sitio --alcance etapa00
+          python web/tools-beta/preparar_sitio.py construir --web web --motor motor --dest recuperado --alcance etapa00
+          python - <<'PY'
+          import pathlib,hashlib,re,json
+          def hashes(p):
+              out={}
+              for f in p.rglob('*'):
+                  if not f.is_file(): continue
+                  v=f.read_bytes()
+                  if f.name=='estado_publico.js':
+                      x=json.loads(v.decode().split('window.ECO_ESTADO = ',1)[1].strip().rstrip(';'))
+                      x.pop('generado',None)
+                      v=json.dumps(x,sort_keys=True).encode()
+                  elif f.name=='index.html':
+                      v=re.sub(rb'(estado_publico\.js\?v=)[a-f0-9]+',rb'\g<1>MARCA_TEMPORAL',v)
+                  out[str(f.relative_to(p))]=hashlib.sha256(v).hexdigest()
+              return out
+          a,b=hashes(pathlib.Path('sitio')),hashes(pathlib.Path('recuperado'))
+          assert a==b,sorted(k for k in set(a)|set(b) if a.get(k)!=b.get(k))
+          print('RECUPERACION: artefactos reproducibles, normalizando exclusivamente fecha de generación y su huella en HTML')
+          PY
+          printf '\n// corrupción simulada\n' >> recuperado/data.js
+          if python web/tools-beta/preparar_sitio.py verificar --web web --motor recuperado; then echo "Error: no detectó corrupción"; exit 1; fi
+          python web/tools-beta/preparar_sitio.py construir --web web --motor motor --dest recuperado --alcance recuperacion
+          python web/tools-beta/preparar_sitio.py verificar --web web --motor recuperado
+          echo "RECUPERACION: corrupción rechazada y copia reconstruida"
+      - name: Comparar inventario de auditoria y URL publica
+        run: python control/desarrollo/contrastar_base.py sitio auditoria evidencia
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencia-etapa00
+          path: evidencia
+          retention-days: 30
