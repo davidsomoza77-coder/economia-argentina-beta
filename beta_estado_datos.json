@@ -6,9 +6,9 @@
     "run": "50058468079"
   },
   "riesgo": {
-    "fecha": "2026-12-17T05:00:20.107764+00:00",
-    "release": "20261217T045809",
+    "fecha": "2026-12-17T14:52:00.082708+00:00",
+    "release": "20261217T145030",
     "estado": "corrida validada; no implica nuevos períodos",
-    "run": "49979620377"
+    "run": "50080308741"
   }
 }
