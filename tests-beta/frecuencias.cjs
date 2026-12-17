@@ -110,3 +110,16 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
  assert.throws(()=>solicitudPython("VECM",[y,est]),/aceptá expresamente/);
  console.log("FGLS y solicitudes Python: contrato, trazabilidad y consentimiento OK");
 }
+
+{
+ const assert=require("node:assert/strict"),{macroEPH}=require("../motor_nativo.js");
+ const s={meta:{id:"macro",titulo:"Macro prueba",frecuencia:"R/P1M",unidad:"pesos",vintage:"v1"},observaciones:Array.from({length:12},(_,i)=>["2025-"+String(i+1).padStart(2,"0")+"-01",i+1])};
+ const q=["2025T1","2025T2","2025T3"];
+ const a=macroEPH(s,q,"media");assert.deepEqual(a.valores,{"2025T1":2,"2025T2":5,"2025T3":8});assert.equal(a.vintage,"v1");
+ assert.deepEqual(macroEPH(s,q,"suma").valores,{"2025T1":6,"2025T2":15,"2025T3":24});
+ assert.throws(()=>macroEPH(s,q,"nativa"),/regla/);
+ assert.throws(()=>macroEPH({...s,observaciones:s.observaciones.filter((_,i)=>i!==4)},q,"media"),/completo/);
+ assert.throws(()=>macroEPH({...s,meta:{...s.meta,conversion:{naturaleza:"estimado"}}},q,"media"),/estimados/);
+ assert.throws(()=>macroEPH(s,q.slice(0,2),"media"),/tres cortes/);
+ console.log("Macro EPH universal: agregación, cobertura, vintage y rechazo de imputación OK");
+}
