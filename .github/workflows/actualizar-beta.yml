@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: web
-          persist-credentials: false
+          persist-credentials: true
       - uses: actions/checkout@v4
         with:
           ref: rev26-desarrollo
@@ -96,7 +96,7 @@ jobs:
           python actualizar_mercado.py 2>&1 | tee "$RUNNER_TEMP/evidencia-beta/mercados.log"
           python actualizar_cotizaciones.py 2>&1 | tee "$RUNNER_TEMP/evidencia-beta/cotizaciones.log"
       - name: Regenerar modelos si hubo actualización
-        if: contains(fromJSON('["macro","mercado","completo"]'),steps.alcance.outputs.valor)
+        if: contains(fromJSON('["macro","mercado","completo","diagnostico"]'),steps.alcance.outputs.valor)
         working-directory: motor
         run: |
           set -o pipefail
@@ -111,7 +111,7 @@ jobs:
           ECOARG_WORKFLOW_BETA="$GITHUB_WORKSPACE/web/.github/workflows/actualizar-beta.yml" python tests/test_mercado.py | tee "$RUNNER_TEMP/evidencia-beta/mercado-pruebas.log"
           python actualizar_datos.py --verificar
       - name: Registrar únicamente una actualización exitosa
-        if: contains(fromJSON('["macro","mercado","completo"]'),steps.alcance.outputs.valor)
+        if: contains(fromJSON('["macro","mercado","completo","diagnostico"]'),steps.alcance.outputs.valor)
         working-directory: motor
         env:
           ALCANCE: ${{ steps.alcance.outputs.valor }}
@@ -120,9 +120,9 @@ jobs:
           import json,datetime,os,pathlib
           p=pathlib.Path('beta_estado_datos.json')
           x=json.loads(p.read_text()) if p.exists() else {}
-          marca={'fecha':datetime.datetime.now(datetime.timezone.utc).isoformat(),'release':pathlib.Path('releases/ACTUAL').read_text().strip(),'estado':'corrida validada; no implica nuevos períodos','run':os.environ['GITHUB_RUN_ID']}
+          marca={'fecha':datetime.datetime.now(datetime.timezone.utc).isoformat(),'release':pathlib.Path('releases/ACTUAL').read_text().strip(),'estado':('IPC, EMAE e IPI verificados contra INDEC; alcance parcial' if os.environ['ALCANCE']=='diagnostico' else 'corrida validada; no implica nuevos períodos'),'run':os.environ['GITHUB_RUN_ID']}
           for k in ('macro','mercado'):
-              if os.environ['ALCANCE'] in (k,'completo'): x[k]=marca
+              if os.environ['ALCANCE'] in (k,'completo') or (k=='macro' and os.environ['ALCANCE']=='diagnostico'): x[k]=marca
           p.write_text(json.dumps(x,ensure_ascii=False,indent=2))
           PY
       - name: Construir candidato, sin fuentes ni pruebas públicas
@@ -139,16 +139,34 @@ jobs:
           cd ../sitio
           node ../web/tests-beta/navegacion.cjs chromium
       - name: Guardar estado válido en rama exclusiva de datos
-        if: github.ref == 'refs/heads/main' && contains(fromJSON('["macro","mercado","completo"]'),steps.alcance.outputs.valor)
+        if: (github.ref == 'refs/heads/main' && contains(fromJSON('["macro","mercado","completo"]'),steps.alcance.outputs.valor)) || (github.ref == 'refs/heads/rev26-consolidacion' && steps.alcance.outputs.valor == 'diagnostico')
         working-directory: motor
         run: |
           test "$(git remote get-url origin)" = 'https://github.com/davidsomoza77-coder/economia-argentina-beta'
-          git add -A -- data.js datos_meta.js catalogo.js nativas mercado.js cotizaciones.js manifiesto_datos.js laboratorio_series.js cointegracion_resultados.js releases crudos cuarentena registro_actualizaciones.jsonl revisiones.jsonl alertas.json beta_estado_datos.json motor/validos motor/estado_laboratorio.json motor/estado_cointegracion.json vintages
+          for item in data.js datos_meta.js catalogo.js nativas mercado.js cotizaciones.js manifiesto_datos.js laboratorio_series.js cointegracion_resultados.js releases crudos cuarentena registro_actualizaciones.jsonl revisiones.jsonl alertas.json beta_estado_datos.json beta_vigencia_indec.json motor/validos motor/estado_laboratorio.json motor/estado_cointegracion.json vintages; do
+            if [ -e "$item" ]; then git add -A -- "$item"; fi
+          done
           git config user.name 'economia-argentina-beta'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if ! git diff --cached --quiet; then
             git commit -m "Beta: datos validados en corrida $GITHUB_RUN_ID"
             git push origin HEAD:refs/heads/rev26-desarrollo
+          fi
+      - name: Incorporar sitio candidato validado a la rama de revision
+        if: github.ref == 'refs/heads/rev26-consolidacion' && steps.alcance.outputs.valor == 'diagnostico'
+        working-directory: web
+        run: |
+          set -euo pipefail
+          test "$(git remote get-url origin)" = 'https://github.com/davidsomoza77-coder/economia-argentina-beta'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cp ../sitio/{data.js,datos_meta.js,catalogo.js,manifiesto_datos.js,laboratorio_series.js,cointegracion_resultados.js,estado_publico.js} .
+          cp -a ../sitio/nativas/. nativas/
+          git add -A -- data.js datos_meta.js catalogo.js manifiesto_datos.js laboratorio_series.js cointegracion_resultados.js estado_publico.js nativas
+          git config user.name 'economia-argentina-beta'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --cached --quiet; then
+            git commit -m "Rev26: candidato con IPC EMAE IPI verificados, corrida $GITHUB_RUN_ID"
+            git push origin HEAD:refs/heads/rev26-consolidacion
           fi
       - uses: actions/upload-artifact@v4
         if: always()
