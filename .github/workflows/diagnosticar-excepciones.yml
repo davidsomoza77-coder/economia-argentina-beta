@@ -1,0 +1,27 @@
+name: Diagnóstico de excepciones de utilizabilidad
+on:
+  push:
+    branches: [beta-utilidad-micro-83]
+    paths: ['.github/workflows/diagnosticar-excepciones.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostico:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar evidencia de auditoría finalizada
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 50138982634 -R "$GITHUB_REPOSITORY" -n auditoria-utilizabilidad-50138982634 -D evidencia
+      - name: Identificar excepciones por serie
+        run: |
+          python - <<'PY'
+          import json
+          from collections import Counter
+          a=[json.loads(l) for l in open('evidencia/excepciones.jsonl')]
+          print("EXCEPCIONES_ANUALES",json.dumps([r for r in a if r.get('frecuencia')=='R/P1Y' and r.get('calendario')=='rechazado'],ensure_ascii=False))
+          print("EXCEPCIONES_NUMERICAS",json.dumps([{'id':r['id'],'titulo':r['titulo'],'frecuencia':r['frecuencia'],'metodos':{k:v for k,v in r.get('metodos',{}).items() if v['estado']=='fallo_numerico_o_especificacion'},'transformaciones':r.get('transformaciones')} for r in a if any(v['estado']=='fallo_numerico_o_especificacion' for v in r.get('metodos',{}).values())],ensure_ascii=False))
+          PY
