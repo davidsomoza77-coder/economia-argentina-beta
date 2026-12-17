@@ -21,6 +21,15 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
   await page.locator("#masivoNativoTr").selectOption("vi");
   const native=await page.evaluate(()=>({labels:APP.CH.masivoNativoCanvas.data.labels,info:document.querySelector("#masivoNativoInfo").textContent}));
   assert.ok(native.labels.length>=3&&native.info.includes("R/P1Y"));console.log("Búsqueda global y gráfico anual con transformación nativa: OK");
+  if(await page.getByRole("button",{name:"Usar como Y en MCO nativo",exact:true}).count()){
+   const pair=await page.evaluate(async()=>{const list=await APP.masivo.api.buscar("",{frecuencia:"R/P1Y",limit:120});const pool=[];for(const m of list.items){try{const s=await APP.masivo.api.serie(m.id);if(s.observaciones.length>=12)pool.push(s);if(pool.length>=12)break;}catch{}}for(const y of pool)for(const x of pool){if(y===x)continue;try{const f=ECO_NATIVO.estimar(ECO,[y,x],["niv","niv"],{se:"hc1"});if(f.fechas.length>=10&&Number.isFinite(f.resultado.r2))return [y.meta.id,x.meta.id];}catch{}}return null});
+   assert.ok(pair,"par anual estimable");
+   await page.evaluate(id=>APP.masivo.abrir(id),pair[0]);await page.getByRole("button",{name:"Usar como Y en MCO nativo",exact:true}).click();
+   await page.evaluate(id=>APP.masivo.abrir(id),pair[1]);await page.getByRole("button",{name:"Añadir como X en MCO nativo",exact:true}).click();
+   await page.getByRole("button",{name:"Abrir MCO nativo",exact:true}).click();await page.locator("#masivoMcoSe").selectOption("hc1");await page.getByRole("button",{name:"Estimar MCO nativo",exact:true}).click();
+   await page.waitForFunction(()=>APP.masivo.modelo.fit?.frecuencia==="A");
+   assert.equal(await page.locator("#masivoMcoSalida tbody tr").count(),2);console.log("MCO anual real desde catálogo a interfaz Econometría: OK");
+  }
  }
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
