@@ -16,7 +16,7 @@ Cada parte se valida por separado; si falla, conserva la última foto válida co
 Uso: python actualizar_cotizaciones.py [--simular DIR] [--ahora AAAA-MM-DDTHH:MM] [--archivo mercado.js] [--cotizaciones cotizaciones.js]
 Código de salida: 0 todo actualizado o sin rueda nueva, 1 alguna parte conserva la foto anterior, 2 ninguna parte con dato válido.
 """
-import datetime as dt, json, os, sys
+import datetime as dt, json, os, sys, math
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
