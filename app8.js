@@ -225,6 +225,18 @@ function comparar() {
 }
 A.xpEstado = () => sel.length ? espec() : null;
 A.xpRestaurar = sp => { const n = E.normalizarEspec(sp); if (!n || !n.series.every(z => S[z.k])) return false; sel = n.claves.slice(0, 8); n.series.forEach(z => { trSel[z.k] = z.tr; ejeSel[z.k] = z.eje || "auto"; }); if (sp.frecuencia) $("xpFq").value = sp.frecuencia; rango = sp.meses || 0; $("xpR").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.r === rango))); lista(); comparar(); return true; };
+// Alta bajo demanda: sólo se registra la serie solicitada, no las miles del catálogo remoto.
+A.registrarMasiva = z => {
+  const {key:k,serie:s,meta:m}=z;
+  if(S[k] && S[k].src?.id!==s.src.id)throw Error("Identificador ocupado");
+  S[k]=s;
+  const c=window.ECO_CAT.series;
+  c[k]={nombre:s.n,unidad:s.u,id:"datosgob:"+m.id,fuente:"datos.gob.ar / "+(m.fuente||m.catalogo),f:s.f,fn:s.f,tipo:"sin clasificar",categoria:"Catálogo masivo",licencia:"Ver fuente original",descripcion:s.nota};
+  registrar(k,"Catálogo masivo");
+  REG=regs();const filtro=$("xpCat").value;initFiltros();$("xpCat").value=filtro;
+  A.catalogo.notificar("alta",k);lista();
+  return k;
+};
 A.xpAgregar = k => { if (!S[k] || sel.includes(k) || sel.length >= 8) return false; sel = sel.concat(k); lista(); comparar(); return true; };
 function exportarCSV() {
   const z = comparar(); if (!z) return;
