@@ -1424,6 +1424,14 @@
           "fuente": "datosgob",
           "id": "173.1_INUCLEOLEO_DIC-_0_10",
           "escala": 100
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Núcleo",
+          "region": "Nacional",
+          "columna": "v_m_IPC"
         }
       ],
       "rango": [
@@ -1453,6 +1461,14 @@
           "fuente": "datosgob",
           "id": "173.1_RLADOSDOS_DIC-_0_9",
           "escala": 100
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Regulados",
+          "region": "Nacional",
+          "columna": "v_m_IPC"
         }
       ],
       "rango": [
@@ -1482,6 +1498,14 @@
           "fuente": "datosgob",
           "id": "173.1_ECIONALLES_DIC-_0_12",
           "escala": 100
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Estacional",
+          "region": "Nacional",
+          "columna": "v_m_IPC"
         }
       ],
       "rango": [
@@ -6428,6 +6452,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_INIVELGBA_DICI_M_21"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "0",
+          "region": "GBA",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -6467,6 +6499,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_INIVELANA_DICI_M_26"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "0",
+          "region": "Pampeana",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -6506,6 +6546,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_INIVELNEA_DICI_M_21"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "0",
+          "region": "Noreste",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -6545,6 +6593,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_INIVELNOA_DICI_M_21"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "0",
+          "region": "Noroeste",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -6584,6 +6640,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_INIVELUYO_DICI_M_22"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "0",
+          "region": "Cuyo",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -6623,6 +6687,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_INIVELNIA_DICI_M_27"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "0",
+          "region": "Patagonia",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -6662,6 +6734,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_IESTACIGBA_DICI_M_20"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Estacional",
+          "region": "GBA",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -6701,6 +6781,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_IESTACIANA_DICI_M_25"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Estacional",
+          "region": "Pampeana",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -6740,6 +6828,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_IESTACINEA_DICI_M_20"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Estacional",
+          "region": "Noreste",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -6779,6 +6875,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_IESTACINOA_DICI_M_20"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Estacional",
+          "region": "Noroeste",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -6818,6 +6922,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_IESTACIUYO_DICI_M_21"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Estacional",
+          "region": "Cuyo",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -6857,6 +6969,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_IESTACINIA_DICI_M_26"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Estacional",
+          "region": "Patagonia",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -6896,6 +7016,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_INUCLEOGBA_DICI_M_14"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Núcleo",
+          "region": "GBA",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -6935,6 +7063,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_INUCLEOANA_DICI_M_19"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Núcleo",
+          "region": "Pampeana",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -6974,6 +7110,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_INUCLEONEA_DICI_M_14"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Núcleo",
+          "region": "Noreste",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7013,6 +7157,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_INUCLEONOA_DICI_M_14"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Núcleo",
+          "region": "Noroeste",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7052,6 +7204,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_INUCLEOUYO_DICI_M_15"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Núcleo",
+          "region": "Cuyo",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7091,6 +7251,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_INUCLEONIA_DICI_M_20"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Núcleo",
+          "region": "Patagonia",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7130,6 +7298,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_IREGULAGBA_DICI_M_17"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Regulados",
+          "region": "GBA",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7169,6 +7345,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_IREGULAANA_DICI_M_22"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Regulados",
+          "region": "Pampeana",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7208,6 +7392,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_IREGULANEA_DICI_M_17"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Regulados",
+          "region": "Noreste",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7247,6 +7439,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_IREGULANOA_DICI_M_17"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Regulados",
+          "region": "Noroeste",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7286,6 +7486,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_IREGULAUYO_DICI_M_18"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Regulados",
+          "region": "Cuyo",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7325,6 +7533,14 @@
         {
           "fuente": "datosgob",
           "id": "148.3_IREGULANIA_DICI_M_23"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "Regulados",
+          "region": "Patagonia",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7364,6 +7580,14 @@
         {
           "fuente": "datosgob",
           "id": "146.3_IALIMENNAL_DICI_M_45"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "01",
+          "region": "Nacional",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7403,6 +7627,14 @@
         {
           "fuente": "datosgob",
           "id": "146.3_IBEBIDANAL_DICI_M_39"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "02",
+          "region": "Nacional",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7442,6 +7674,14 @@
         {
           "fuente": "datosgob",
           "id": "146.3_IPRENDANAL_DICI_M_35"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "03",
+          "region": "Nacional",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7481,6 +7721,14 @@
         {
           "fuente": "datosgob",
           "id": "146.3_IVIVIENNAL_DICI_M_52"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "04",
+          "region": "Nacional",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7520,6 +7768,14 @@
         {
           "fuente": "datosgob",
           "id": "146.3_IEQUIPANAL_DICI_M_46"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "05",
+          "region": "Nacional",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7559,6 +7815,14 @@
         {
           "fuente": "datosgob",
           "id": "146.3_ISALUDNAL_DICI_M_18"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "06",
+          "region": "Nacional",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7598,6 +7862,14 @@
         {
           "fuente": "datosgob",
           "id": "146.3_ITRANSPNAL_DICI_M_23"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "07",
+          "region": "Nacional",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7637,6 +7909,14 @@
         {
           "fuente": "datosgob",
           "id": "146.3_ICOMUNINAL_DICI_M_27"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "08",
+          "region": "Nacional",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7676,6 +7956,14 @@
         {
           "fuente": "datosgob",
           "id": "146.3_IRECREANAL_DICI_M_31"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "09",
+          "region": "Nacional",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7715,6 +8003,14 @@
         {
           "fuente": "datosgob",
           "id": "146.3_IEDUCACNAL_DICI_M_22"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "10",
+          "region": "Nacional",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7754,6 +8050,14 @@
         {
           "fuente": "datosgob",
           "id": "146.3_IRESTAUNAL_DICI_M_33"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "11",
+          "region": "Nacional",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7793,6 +8097,14 @@
         {
           "fuente": "datosgob",
           "id": "146.3_IBIENESNAL_DICI_M_36"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "12",
+          "region": "Nacional",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7832,6 +8144,14 @@
         {
           "fuente": "datosgob",
           "id": "146.3_IALIMENGBA_DICI_M_40"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "01",
+          "region": "GBA",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7871,6 +8191,14 @@
         {
           "fuente": "datosgob",
           "id": "146.3_IALIMENANA_DICI_M_45"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "01",
+          "region": "Pampeana",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7910,6 +8238,14 @@
         {
           "fuente": "datosgob",
           "id": "146.3_IALIMENNEA_DICI_M_40"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "01",
+          "region": "Noreste",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7949,6 +8285,14 @@
         {
           "fuente": "datosgob",
           "id": "146.3_IALIMENNOA_DICI_M_40"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "01",
+          "region": "Noroeste",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -7988,6 +8332,14 @@
         {
           "fuente": "datosgob",
           "id": "146.3_IALIMENUYO_DICI_M_41"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "01",
+          "region": "Cuyo",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -8027,6 +8379,14 @@
         {
           "fuente": "datosgob",
           "id": "146.3_IALIMENNIA_DICI_M_46"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "01",
+          "region": "Patagonia",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -8066,6 +8426,14 @@
         {
           "fuente": "datosgob",
           "id": "147.3_IBIENESGBA_DICI_T_14"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "B",
+          "region": "GBA",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -8104,6 +8472,14 @@
         {
           "fuente": "datosgob",
           "id": "147.3_IBIENESANA_DICI_T_19"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "B",
+          "region": "Pampeana",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -8142,6 +8518,14 @@
         {
           "fuente": "datosgob",
           "id": "147.3_IBIENESNEA_DICI_T_14"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "B",
+          "region": "Noreste",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -8180,6 +8564,14 @@
         {
           "fuente": "datosgob",
           "id": "147.3_IBIENESNOA_DICI_T_14"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "B",
+          "region": "Noroeste",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -8218,6 +8610,14 @@
         {
           "fuente": "datosgob",
           "id": "147.3_IBIENESUYO_DICI_T_15"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "B",
+          "region": "Cuyo",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -8256,6 +8656,14 @@
         {
           "fuente": "datosgob",
           "id": "147.3_IBIENESNIA_DICI_T_20"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "B",
+          "region": "Patagonia",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -8294,6 +8702,14 @@
         {
           "fuente": "datosgob",
           "id": "147.3_IBIENESNAL_DICI_T_19"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "B",
+          "region": "Nacional",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -8332,6 +8748,14 @@
         {
           "fuente": "datosgob",
           "id": "147.3_ISERVICGBA_DICI_T_17"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "S",
+          "region": "GBA",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -8370,6 +8794,14 @@
         {
           "fuente": "datosgob",
           "id": "147.3_ISERVICANA_DICI_T_22"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "S",
+          "region": "Pampeana",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -8408,6 +8840,14 @@
         {
           "fuente": "datosgob",
           "id": "147.3_ISERVICNEA_DICI_T_17"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "S",
+          "region": "Noreste",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -8446,6 +8886,14 @@
         {
           "fuente": "datosgob",
           "id": "147.3_ISERVICNOA_DICI_T_17"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "S",
+          "region": "Noroeste",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -8484,6 +8932,14 @@
         {
           "fuente": "datosgob",
           "id": "147.3_ISERVICUYO_DICI_T_18"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "S",
+          "region": "Cuyo",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -8522,6 +8978,14 @@
         {
           "fuente": "datosgob",
           "id": "147.3_ISERVICNIA_DICI_T_23"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "S",
+          "region": "Patagonia",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",
@@ -8560,6 +9024,14 @@
         {
           "fuente": "datosgob",
           "id": "147.3_ISERVICNAL_DICI_T_22"
+        },
+        {
+          "fuente": "indec",
+          "id": "ipc",
+          "frecuencia_nativa": "M",
+          "codigo": "S",
+          "region": "Nacional",
+          "columna": "Indice_IPC"
         }
       ],
       "tipo": "indice",

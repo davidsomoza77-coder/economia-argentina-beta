@@ -184,9 +184,21 @@ def leer_pagina(src, body):
                         break
                     except UnicodeDecodeError:
                         continue
-                filas = df[(df["Codigo"].str.strip()=="0") & (df["Region"].str.strip().str.casefold()=="nacional")]
-                if filas.empty: raise FalloFuente("INDEC IPC: no se encuentra el nivel general nacional")
-                pares = [(f"{p[:4]}-{p[4:6]}-01", float(v.replace(",", "."))) for p,v in zip(filas["Periodo"], filas["Indice_IPC"])]
+                codigo = src.get("codigo", "0")
+                region = src.get("region", "Nacional")
+                columna = src.get("columna", "Indice_IPC")
+                if columna not in ("Indice_IPC", "v_m_IPC"):
+                    raise FalloFuente("INDEC IPC: unidad no admitida")
+                filas = df[(df["Codigo"].str.strip()==codigo) & (df["Region"].str.strip().str.casefold()==region.casefold())]
+                if filas.empty or filas["Periodo"].duplicated().any():
+                    raise FalloFuente("INDEC IPC: selección vacía o períodos duplicados")
+                pares = []
+                for periodo, valor in zip(filas["Periodo"], filas[columna]):
+                    if not re.fullmatch(r"\d{4}(0[1-9]|1[0-2])", str(periodo)):
+                        raise FalloFuente("INDEC IPC: período inválido")
+                    if pd.isna(valor) and columna == "v_m_IPC" and periodo == "201612":
+                        continue
+                    pares.append((f"{periodo[:4]}-{periodo[4:6]}-01", float(str(valor).replace(",", "."))))
             else:
                 meses = {m:i+1 for i,m in enumerate("enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split())}
                 hoja, yc, mc, vc = ("Tabla",0,1,4) if id_=="emae" else ("Cuadro 1",1,2,7)
@@ -204,7 +216,7 @@ def leer_pagina(src, body):
                     if y and 2000<=y<=2100 and m:
                         v = row.iloc[vc]
                         if pd.notna(v): pares.append((f"{y:04d}-{m:02d}-01",float(v)))
-            if len(pares)<36 or any(not math.isfinite(v) or v<=0 for _,v in pares):
+            if len(pares)<36 or any(not math.isfinite(v) or (v<=0 if not (id_=="ipc" and src.get("columna")=="v_m_IPC") else v<=-100) for _,v in pares):
                 raise FalloFuente("INDEC: historia insuficiente o valores inválidos")
             return pares, None, {"frecuencia":"month"}
         if k == "datosgob":
