@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pandas==2.2.3 numpy==2.3.5 xlrd==2.0.2
+      - run: pip install pandas==2.2.3 numpy==2.3.5 xlrd==2.0.2 scipy==1.17.0 statsmodels==0.14.6
       - run: python tests/test_ipc_integral.py
       - run: python tests/test_ipc_cache.py
       - uses: actions/setup-node@v4
@@ -29,6 +29,10 @@ jobs:
           python actualizar_datos.py --solo "$solo" 2>&1 | tee evidencia-ipc/actualizacion.log
           python actualizar_datos.py --verificar 2>&1 | tee evidencia-ipc/verificacion.log
           python tests/verificar_candidato_ipc.py | tee evidencia-ipc/contraste.log
+      - name: Reestimar modelo núcleo con insumos vigentes
+        run: |
+          set -euo pipefail
+          python motor/series_temporales.py --solo infnuc | tee evidencia-ipc/reestimacion.log
       - name: Contraste matemático y regresiones
         run: |
           set -o pipefail
@@ -55,4 +59,7 @@ jobs:
             registro_actualizaciones.jsonl
             releases/ACTUAL
             cuarentena/
+            laboratorio_series.js
+            motor/estado_laboratorio.json
+            motor/validos/
           retention-days: 14
