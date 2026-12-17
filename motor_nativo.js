@@ -224,14 +224,14 @@ function serieEPH(data,indicador,region="total",vintage=null){
 }
 /* Custom weighted income statistics, one independent temporal slot per available cut.
    Positive declared main-occupation income only; PONDIIO, no unweighted fallback. */
-function serieEPHPersonalizada(bases,op={},vintage=null){
+function especificacionEPH(op={}){
  const spec={estadistico:op.estadistico??"media",percentil:op.percentil??50,poblacion:op.poblacion??"ocupados",region:String(op.region??"total"),sexo:op.sexo??0,edadMin:op.edadMin??18,edadMax:op.edadMax??65};
  if(!["media","mediana","percentil"].includes(spec.estadistico)||!Number.isFinite(spec.percentil)||spec.percentil<=0||spec.percentil>=100||!["ocupados","formales","informales","asalariados","cuentapropistas"].includes(spec.poblacion)||!Object.hasOwn(EPH_REGIONES,spec.region)||![0,1,2].includes(spec.sexo)||!Number.isInteger(spec.edadMin)||!Number.isInteger(spec.edadMax)||spec.edadMin<14||spec.edadMax>120||spec.edadMin>spec.edadMax)throw Error("Filtros EPH inválidos");
  if(spec.estadistico!=="percentil")spec.percentil=spec.estadistico==="mediana"?50:null;
- const keys=Object.keys(bases||{}).sort();if(!keys.length)throw Error("No hay cortes EPH disponibles");
- const obs=[],diagnosticos=[];
- for(const k of keys){
-  const d=fechaEPH(k),q=bases[k];if(!q){obs.push([d,null]);diagnosticos.push({trimestre:k,estado:"base_ausente",n:0,peso:0});continue;}
+ return spec;
+}
+function corteEPHPersonalizado(k,q,spec){
+  const d=fechaEPH(k);if(!q)return {obs:[d,null],diagnostico:{trimestre:k,estado:"base_ausente",n:0,peso:0}};
   const required=["ed","sx","rg","es","co","fo","y","wi"],n=q.ed?.length;
   if(!Number.isInteger(n)||required.some(v=>!q[v]||q[v].length!==n))throw Error("Columnas EPH incompatibles en "+k);
   const rows=[];let universo=0,sw=0,sw2=0,sy=0;
@@ -246,13 +246,25 @@ function serieEPHPersonalizada(bases,op={},vintage=null){
   if(rows.length>=30&&neff>=20&&Number.isFinite(sw)&&Number.isFinite(sy)){
    if(spec.estadistico==="media")v=sy/sw;else{rows.sort((a,b)=>a[0]-b[0]);let cum=0;for(const [x,w] of rows){cum+=w;if(cum>=sw*spec.percentil/100){v=x;break;}}}
   }
-  obs.push([d,Number.isFinite(v)?v:null]);diagnosticos.push({trimestre:k,estado:v===null?"muestra_insuficiente":"calculado",n:rows.length,universo,peso:sw,n_kish:neff,excluidos:universo-rows.length});
- }
+ return {obs:[d,Number.isFinite(v)?v:null],diagnostico:{trimestre:k,estado:v===null?"muestra_insuficiente":"calculado",n:rows.length,universo,peso:sw,n_kish:neff,excluidos:universo-rows.length}};
+}
+function finalizarEPHPersonalizada(obs,diagnosticos,spec,vintage){
  const valid=obs.filter(r=>r[1]!==null);if(!valid.length)throw Error("No hay trimestres con muestra suficiente");
  const id="eph:personalizada:"+[spec.estadistico,spec.percentil??"-",spec.poblacion,spec.region,spec.sexo,spec.edadMin,spec.edadMax].join(":");
  const label=(spec.estadistico==="percentil"?"P"+spec.percentil:spec.estadistico)+" de ingreso · "+spec.poblacion+" · "+EPH_REGIONES[spec.region]+" · "+(["ambos sexos","varones","mujeres"][spec.sexo])+" · "+spec.edadMin+"–"+spec.edadMax+" años";
  const result={meta:{id,titulo:"EPH · "+label,unidad:"ARS corrientes",frecuencia:"R/P3M",estructura:"serie_temporal",inicio:valid[0][0],fin:valid.at(-1)[0],n:valid.length,vintage,fuente:"Microdatos individuales EPH disponibles",derivacion:{tipo:"estadistico_muestral_trimestral",origen:"microdatos",especificacion:spec,ponderador:"PONDIIO",universo:"Ocupados con ingreso positivo de ocupación principal declarado y ponderador válido",cuantil:"primer ingreso con peso acumulado mayor o igual a p",min_n:30,min_kish:20,diagnosticos,advertencia:"Estimaciones muestrales descriptivas; umbrales preventivos, no certifican precisión ni reconstruyen diseño complejo. Una observación por trimestre."}},observaciones:obs,procedencia:obs.map(([d])=>[d,"EPH:microdatos"])};
  preparar(result);return result;
+}
+function serieEPHPersonalizada(bases,op={},vintage=null){
+ const spec=especificacionEPH(op),keys=Object.keys(bases||{}).sort();if(!keys.length)throw Error("No hay cortes EPH disponibles");
+ const cortes=keys.map(k=>corteEPHPersonalizado(k,bases[k],spec));
+ return finalizarEPHPersonalizada(cortes.map(c=>c.obs),cortes.map(c=>c.diagnostico),spec,vintage);
+}
+async function serieEPHPersonalizadaSecuencial(keys,cargar,op={},vintage=null){
+ const spec=especificacionEPH(op);if(!Array.isArray(keys)||!keys.length||new Set(keys).size!==keys.length||typeof cargar!=="function")throw Error("Cortes EPH inválidos");
+ const obs=[],diagnosticos=[];
+ for(const k of [...keys].sort()){fechaEPH(k);const c=corteEPHPersonalizado(k,await cargar(k),spec);obs.push(c.obs);diagnosticos.push(c.diagnostico);}
+ return finalizarEPHPersonalizada(obs,diagnosticos,spec,vintage);
 }
 function deflactarEPH(s,ipc,base){
  if(s.meta.derivacion?.tipo!=="estadistico_muestral_trimestral"||s.meta.unidad!=="ARS corrientes"||frec(s.meta.frecuencia)!=="T")throw Error("Se requiere un ingreso nominal trimestral EPH");
@@ -263,5 +275,5 @@ function deflactarEPH(s,ipc,base){
  const obs=s.observaciones.map(([d,v])=>[d,v!==null&&p.get(d)>0?v*b/p.get(d):null]),valid=obs.filter(r=>r[1]!==null);if(!valid.length)throw Error("No hay solapamiento con IPC completo");
  return {...s,meta:{...s.meta,id:s.meta.id+":real:"+ipc.meta.id+":"+base,titulo:s.meta.titulo+" · real ("+base+")",unidad:"ARS de "+base,inicio:valid[0][0],fin:valid.at(-1)[0],n:valid.length,deflactacion:{ipc:ipc.meta.id,vintage:ipc.meta.vintage||null,base,regla:"promedio de tres niveles mensuales completos",indice_base:b,periodos_sin_ipc:s.observaciones.filter(([d,v])=>v!==null&&!(p.get(d)>0)).map(([d])=>d)}},observaciones:obs};
 }
-const api={frec,preparar,transformar,alinear,malla,convertir,desagregar,desdeOriginal,muestra,estimar,estimarIV,estimarVAR,estimarARDL,estimarFGLS,solicitudPython,macroEPH,EPH_INDICADORES,EPH_REGIONES,serieEPH,serieEPHPersonalizada,deflactarEPH};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
+const api={frec,preparar,transformar,alinear,malla,convertir,desagregar,desdeOriginal,muestra,estimar,estimarIV,estimarVAR,estimarARDL,estimarFGLS,solicitudPython,macroEPH,EPH_INDICADORES,EPH_REGIONES,serieEPH,serieEPHPersonalizada,serieEPHPersonalizadaSecuencial,deflactarEPH};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
 })(typeof window!=="undefined"?window:globalThis);
