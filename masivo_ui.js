@@ -13,7 +13,7 @@ async function buscar(){const n=++seq;status.textContent="Consultando catálogo�
  const r=await api.buscar(q.value,{offset:page*limit,limit,...filtros});if(n!==seq)return;
  status.textContent=r.total.toLocaleString("es-AR")+" resultados · datos de fuente, validación estructural";results.replaceChildren();pag.replaceChildren();
  for(const m of r.items){const box=document.createElement("div");box.style.cssText="border-bottom:1px solid var(--line);padding:6px 0";
- const b=button(m.titulo||m.id,()=>detalle(m.id));b.style.cssText="text-align:left;white-space:normal;width:100%";box.append(b);line(box,"Datos",[m.unidad,m.frecuencia,m.fin].filter(Boolean).join(" · "));if(m.calidad)line(box,"Perfil",m.n+" obs. · "+m.calidad.vigencia+" · "+(m.calidad.faltantes_pct==null?"faltantes no evaluables":m.calidad.faltantes_pct+"% faltantes"));results.append(box);}
+ const b=button(m.titulo||m.id,()=>detalle(m.id));b.style.cssText="text-align:left;white-space:normal;width:100%";box.append(b);line(box,"Datos",[m.unidad,m.frecuencia,m.fin].filter(Boolean).join(" · "));if(m.calidad)line(box,"Perfil de fuente",m.n+" obs. · "+m.calidad.vigencia+" · "+(m.calidad.faltantes_pct==null?"faltantes no evaluables":m.calidad.faltantes_pct+"% faltantes"));results.append(box);}
  const prev=button("Anterior",()=>{page--;buscar()});prev.disabled=page===0;
  const next=button("Siguiente",()=>{page++;buscar()});next.disabled=(page+1)*limit>=r.total;
  const p=document.createElement("span");p.textContent=" "+(page+1)+" / "+Math.max(1,Math.ceil(r.total/limit))+" ";pag.append(prev,p,next);
@@ -23,7 +23,7 @@ function fichaUtilidad(s,host){
  d.addEventListener("toggle",()=>{if(!d.open||body.dataset.loaded)return;body.dataset.loaded="1";try{
  const p=window.ECO_UTILIZABILIDAD.profile(s);line(body,"Calendario",p.frecuencia+(p.fase?" · fase propia "+p.fase:" · alineado"));line(body,"Versión",p.vintage||"Sin versión declarada");
  const table=(headers,rows)=>{const wrap=document.createElement("div"),t=document.createElement("table");wrap.style.overflowX="auto";t.className="stack";const h=t.createTHead().insertRow();for(const v of headers){const th=document.createElement("th");th.textContent=v;h.append(th);}const b=t.createTBody();for(const row of rows){const tr=b.insertRow();for(const v of row)tr.insertCell().textContent=String(v??"—");}wrap.append(t);body.append(wrap);};
- table(["Transformación","N","Valores distintos","Tramo continuo","Constante"],Object.entries(p.transformaciones).map(([k,v])=>[k,v.n,v.distintos,v.racha,v.constante?"Sí":v.casi_constante?"Casi":"No"]));
+ table(["Transformación","N","Valores distintos","Tramo continuo","Constante","Incidencia"],Object.entries(p.transformaciones).map(([k,v])=>[k,v.n,v.distintos,v.racha,v.error?"—":v.n===0?"Sin datos":v.constante?"Sí":v.casi_constante?"Casi":"No",v.error]));
  table(["Método","Resultado","Transformación","N","Motivo"],Object.entries(p.metodos).map(([k,v])=>[k,v.estado,v.tr,v.n,v.motivo]));
  line(body,"Alcance","Pruebas con regresores sintéticos sobre observaciones reales; no certifican estacionariedad, identificación causal, cointegración ni pertinencia de la especificación. ARIMA/VECM: preparación de solicitud, no ejecución de Python.");
  for(const a of p.advertencias)line(body,"Advertencia",a);body.append(button("Exportar diagnóstico JSON",()=>descargarJSON(p,"utilizabilidad_"+s.meta.id.replace(/[^a-z0-9_-]/gi,"_")+".json")));
