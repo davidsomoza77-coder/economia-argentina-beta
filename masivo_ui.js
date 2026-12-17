@@ -196,7 +196,9 @@ if(host){
  acciones.append(button("Exportar serie EPH JSON",()=>{if(actualEPH)descargarJSON(actualEPH,"serie_eph.json");}));
  acciones.append(button("Guardar serie en catálogo universal",async()=>{if(!actualEPH)return;try{const z=await api.registrarDerivada(actualEPH);line(vista,"Guardada",z.meta.titulo+" · copia reproducible local");pintarGuardadas();}catch(e){line(vista,"Registro",e.message);}}));pintarGuardadas();
 
- for(const id of ["masivoEphIndicador","masivoEphRegion","masivoEphReal","masivoEphBase"])$(id).onchange=refreshEPH;
+ function invalidarCustom(){ticketEPH++;actualEPH=null;vista.replaceChildren();for(const b of acciones.querySelectorAll("button"))b.disabled=true;$("masivoEphReal").disabled=false;$("masivoEphBase").disabled=$("masivoEphReal").value!=="real";status.textContent="Configuración personalizada: calculá nuevamente.";}
+ for(const id of ["masivoEphIndicador","masivoEphRegion","masivoEphReal","masivoEphBase"])$(id).onchange=()=>{$("masivoEphCustom").open?invalidarCustom():refreshEPH();};
+ $("masivoEphCustom").addEventListener("toggle",()=>{$("masivoEphCustom").open?invalidarCustom():refreshEPH();});
  $("masivoEphPicker").addEventListener("toggle",()=>{if($("masivoEphPicker").open)refreshEPH();});
 }
 function elegirModelo(role,s,feedback=ficha){try{window.ECO_NATIVO.preparar(s);const z={s,origen:s,tr:"niv"};
