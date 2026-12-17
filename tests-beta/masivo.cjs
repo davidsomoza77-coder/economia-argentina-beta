@@ -319,14 +319,21 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  await page.locator("#masivoEphHistoria").selectOption("historica");
  await page.getByRole("button",{name:"Calcular indicador personalizado",exact:true}).click();
  const expected=await page.evaluate(async()=>{const m=await fetch("eph-historica/manifiesto.json").then(r=>r.json());return {n:new Set([...Object.keys(m.archivos),...APP.MQ]).size,total:EPH_SERIES.q.length,id:m.id};});
- assert.ok(expected.n>=37);
+ assert.equal(expected.n,41);assert.equal(expected.total,41);
  await page.waitForFunction(n=>document.querySelector("#masivoEphEstado").textContent.includes(n+" trimestres válidos"),expected.n,{timeout:90000});
  await page.getByRole("button",{name:"Usar EPH como Y",exact:true}).click();
  const full=await page.evaluate(()=>APP.masivo.modelo.y.s);
  assert.equal(full.observaciones.length,expected.total);assert.equal(full.meta.n,expected.n);
  assert.equal(full.meta.derivacion.historia.manifest,expected.id);
  assert.equal(full.observaciones.filter(x=>x[1]===null).length,expected.total-expected.n);
- assert.ok(full.observaciones.find(x=>x[0]==="2017-04-01")[1]>0);
+ assert.ok(full.observaciones.find(x=>x[0]==="2016-04-01")[1]>0);
+ assert.equal(full.meta.inicio,"2016-04-01");assert.equal(full.meta.fin,"2026-04-01");
+ const equivalent=await page.evaluate(async()=>{const N=ECO_NATIVO,ks=APP.MQ.slice(0,2),B=Object.fromEntries(ks.map(k=>[k,window.EPH_Q[k]])),op={estadistico:"mediana",poblacion:"formales",sexo:2};const a=N.serieEPHPersonalizada(B,op,"fixture"),b=await N.serieEPHPersonalizadaSecuencial(ks,async k=>B[k],op,"fixture");return JSON.stringify(a)===JSON.stringify(b);});
+ assert.equal(equivalent,true);
+ // Quarterly macro regression uses exactly one observation per period and preserves provenance.
+ const mixedHistorical=await page.evaluate(async()=>{const N=ECO_NATIVO,y=APP.masivo.modelo.y.s,ipc=await APP.masivo.originalNativo("ipc",false),x=N.convertir(ipc,"R/P3M","media"),f=N.estimar(ECO,[y,x],["vp","vp"],{se:"hac"});return {n:f.fechas.length,estructura:f.estructura.tipo,manifest:f.variables[0].derivacion.historia.manifest,b:f.resultado.b};});
+ assert.ok(mixedHistorical.n>=30);assert.equal(mixedHistorical.estructura,"serie_temporal");assert.equal(mixedHistorical.manifest,expected.id);assert.ok(mixedHistorical.b.every(Number.isFinite));
+ console.log("EPH completa: equivalencia secuencial y regresión macro trimestral con trazabilidad OK");
  console.log("EPH histórica individual en navegador: "+expected.n+" cortes reales, faltantes explícitos, huellas y cálculo ponderado OK");
 
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
