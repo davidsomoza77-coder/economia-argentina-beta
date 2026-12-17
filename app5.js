@@ -52,7 +52,7 @@ function coyRun() {
     tile("Inflación mensual, " + E.lab(im.t), nf(im.v) + "%", nf(ia.v) + "% interanual; núcleo " + nf(inu.v) + "%. Esperada a 12 meses: " + nf(r12.v) + "% (REM de " + E.lab(r12.t) + ")", true),
     tile("Dólar mayorista, " + E.lab(tc.t), "ARS " + nf(tc.v, 0), bp ? "Al " + nf(bp.v, 0) + "% del recorrido entre piso y techo de la banda" : "Promedio mensual"),
     tile("Tasa BADLAR, " + E.lab(bd.t), nf(bd.v) + "%", "Tasa real ex ante " + sg(tr.v) + "% (" + E.lab(tr.t) + ")"),
-    tile("Riesgo país (EMBI), " + E.lab(em.t), nf(em.v, 0) + " pb", sg(em.v - S.embi.v[em.i - 12], 0) + " pb en un año"),
+    E.tarjetaRiesgoDiario(),
     tile("Reservas brutas del BCRA, " + E.lab(rs.t), "USD " + nf(rs.v, 0) + " millones", sg(rs.v - S.res.v[rs.i - 12], 0) + " millones en un año; incluyen swap, encajes y repos"),
     tile("Actividad (EMAE), " + E.lab(ea.t), sg(ea.v) + "%", "Variación interanual del EMAE desestacionalizado"),
     tile("Desocupación, " + E.labQ(de.t - 1), nf(de.v) + "%", "Un año antes " + nf(S.desoc.v[de.i - 12]) + "%"),
@@ -68,7 +68,9 @@ function coyRun() {
   const act = META.generado ? `La última actualización automática corrió el ${(window.ECO.horaAR && window.ECO.horaAR(META.generado)) || META.generado} (hora de Argentina).` : "Todavía no hubo una actualización automática: los datos vienen de la carga del 11 y 12/12/2026.";
   $("coyNota").innerHTML = `<span>Al día: <b>${nAl} de ${nTot} variables</b></span><span>Fecha de consulta local: <b>${hoy.toLocaleDateString("es-AR")}</b></span><span>${esc(act)}</span>`;
   $("coyNotaL").textContent = `Las variables con demora son las que el organismo publicó y todavía no se incorporaron, o que dejó de publicar en la API. Identificador de los datos: ${idD.id}.`;
-  $("obsLead").textContent = `El dólar mayorista promedió ARS ${nf(tc.v, 0)} en ${E.lab(tc.t)}, la inflación mensual fue ${nf(im.v)}% en ${E.lab(im.t)} (${nf(ia.v)}% interanual) y el riesgo país cerró ${E.lab(em.t)} en ${nf(em.v, 0)} puntos.`;
+  const lead = `El dólar mayorista promedió ARS ${nf(tc.v, 0)} en ${E.lab(tc.t)} y la inflación mensual fue ${nf(im.v)}% en ${E.lab(im.t)} (${nf(ia.v)}% interanual).`;
+  $("obsLead").textContent = lead;
+  E.actualizarRiesgoDiario().then(()=>{const x=E.riesgoDiarioEstado();if(x&&$("obsLead").textContent===lead)$("obsLead").textContent=lead+` Último riesgo país disponible: ${nf(x.valor,0)} pb (${x.fecha}).`;});
   const kb = since("2025-01");
   chart("coyBanda", { type: "line", data: { labels: kb.map(k => E.lab(idx[k])), datasets: [ds("Mayorista", kb.map(k => S.tc.v[k]), 0, { borderWidth: 3 }), ds("Techo de la banda", kb.map(k => S.bandsup.v[k]), 1, { borderDash: [5, 4], spanGaps: false }), ds("Piso de la banda", kb.map(k => S.bandinf.v[k]), 2, { borderDash: [5, 4], spanGaps: false }), ds("Contado con liquidación", kb.map(k => S.ccl.v[k]), 3, { borderWidth: 1.5 })] }, options: { scales: { ...XL, y: { title: { display: true, text: "$ por US$" } } } } });
   const ki = []; for (let k = Math.max(0, im.i - 23); k <= im.i; k++) ki.push(k);
