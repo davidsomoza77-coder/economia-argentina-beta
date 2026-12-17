@@ -102,21 +102,55 @@ function desdeOriginal(key,raw,catalogo,meta,vintage){
  const valid=observations.filter(x=>x[1]!==null);if(!valid.length)throw Error("Serie original sin observaciones completas");
  return {meta:{id:"original:"+key,clave_original:key,titulo:catalogo.nombre||raw.nombre||key,unidad:catalogo.unidad,frecuencia:raw.f==="T"?"R/P3M":"R/P1M",inicio:valid[0][0],fin:valid.at(-1)[0],n:valid.length,vintage:vintage||null,fuente:raw.fuente||catalogo.fuente,identidad_fuente:raw.id||null,original:true},observaciones:observations,procedencia:observations.map(([d])=>{const period=d.slice(0,7),cmp=raw.f==="T"?period.slice(0,5)+String(Number(period.slice(5))+2).padStart(2,"0"):period;const src=(meta?.origen||[]).find(x=>cmp>=x.desde&&cmp<=x.hasta);return [d,src?.fuente||"original:"+key]})};
 }
-function estimar(E,series,transformaciones=[],op={}){
- if(series.length<2||series.length>7)throw Error("Elegir una dependiente y entre 1 y 6 regresores");
- const estimadas=series.some(s=>s.meta.conversion?.naturaleza==="estimado");
+/* Contrato común: cada columna declara fuente, transformación, rol y rezago calendario. */
+function muestra(columnas,op={}){
+ if(!Array.isArray(columnas)||!columnas.length||columnas.length>40)throw Error("Especificación de columnas inválida");
+ const f=preparar(columnas[0].serie).f;
+ if(op.desde)fecha(op.desde);if(op.hasta)fecha(op.hasta);if(op.desde&&op.hasta&&op.desde>op.hasta)throw Error("Intervalo invertido");
+ const roles=new Set(),spec=columnas.map((c,i)=>{
+  const s=c.serie,lag=c.rezago??0,rol=c.rol||"V"+i,tr=c.transformacion||"niv";
+  if(preparar(s).f!==f)throw Error("Frecuencias distintas: declarar conversión antes de combinar");
+  if(!Number.isInteger(lag)||lag<0||lag>120)throw Error("Rezago calendario inválido");
+  if(roles.has(rol))throw Error("Rol duplicado");roles.add(rol);
+  return {s,lag,rol,tr,by:new Map(transformar(s,tr).map(([d,v])=>[periodo(d,f),v]))};
+ });
+ const estimadas=spec.some(c=>c.s.meta.conversion?.naturaleza==="estimado");
  if(estimadas&&op.exploratorio!==true)throw Error("Datos desagregados estimados: aceptá expresamente la advertencia metodológica antes de estimar.");
  const inferenciaCondicional=estimadas&&op.inferenciaConvencional===true;
  const advertencia="La desagregación no crea información independiente. Puede inducir autocorrelación, relaciones mecánicas, sesgo e inferencia inválida. HC1 y HAC no garantizan corregir estos problemas.";
- const {f,fechas,columnas}=alinear(series,transformaciones),keep=fechas.map((d,i)=>i).filter(i=>(!op.desde||fechas[i]>=op.desde)&&(!op.hasta||fechas[i]<=op.hasta));
- const y=keep.map(i=>columnas[0][i]),X=keep.map(i=>[1,...columnas.slice(1).map(c=>c[i])]),dates=keep.map(i=>fechas[i]);
+ const candidates=spec[0].s.observaciones.map(([d])=>d).filter(d=>(!op.desde||d>=op.desde)&&(!op.hasta||d<=op.hasta));
+ const dates=[],time=[],rows=[];
+ for(const d of candidates){const t=periodo(d,f),row=spec.map(c=>c.by.get(t-c.lag));if(row.every(Number.isFinite)){dates.push(d);time.push(t);rows.push(row);}}
+ if(op.continua===true&&time.some((t,i)=>i>0&&t!==time[i-1]+1))throw Error("La muestra contiene huecos calendario; elegir un tramo continuo.");
+ const variables=spec.map(c=>({rol:c.rol,id:c.s.meta.id,vintage:c.s.meta.vintage||null,armonizacion:c.s.meta.armonizacion||null,conversion:c.s.meta.conversion||null,transformacion:c.tr,rezago:c.lag}));
+ const riesgo=estimadas?{version:1,aceptacion_explicita:true,inferencia:inferenciaCondicional?"convencional_condicional_no_validada":"omitida",advertencia,filas_ajuste:dates.length,variables:spec.flatMap(c=>c.s.meta.conversion?.naturaleza==="estimado"?[{rol:c.rol,id:c.s.meta.id,titulo:c.s.meta.titulo||c.s.meta.id,frecuencia_origen:c.s.meta.conversion.desde,frecuencia_ajuste:c.s.meta.frecuencia,regla:c.s.meta.conversion.regla,observaciones_origen_disponibles:c.s.meta.conversion.observaciones_origen}]:[])}:null;
+ return {contrato:"ecoarg-muestra-temporal-v1",frecuencia:f,fechas:dates,time,filas:rows,columnas:spec.map((_,i)=>rows.map(r=>r[i])),variables,diagnostico:{candidatas:candidates.length,completas:dates.length,descartadas:candidates.length-dates.length,huecos:time.slice(1).reduce((n,t,i)=>n+t-time[i]-1,0),politica:"casos completos; rezagos por calendario; sin imputación"},exploratorio:estimadas,riesgo_metodologico:riesgo};
+}
+function estimar(E,series,transformaciones=[],op={}){
+ if(series.length<2||series.length>7)throw Error("Elegir una dependiente y entre 1 y 6 regresores");
+ const m=muestra(series.map((serie,i)=>({serie,rol:i===0?"Y":"X"+i,transformacion:transformaciones[i]})),op);
+ const y=m.columnas[0],X=m.filas.map(r=>[1,...r.slice(1)]);
  if(y.length<series.length+5)throw Error("Muy pocas observaciones completas");
  const se=op.se||"hac";if(!["clasico","hc1","hac"].includes(se))throw Error("Tipo de error estándar no admitido");
- const fit=E.ols(y,X,{se,time:dates.map(d=>periodo(d,f))});if(!fit)throw Error(E.olsErr||"No se pudo estimar");
- const riesgo=estimadas?{version:1,aceptacion_explicita:true,inferencia:inferenciaCondicional?"convencional_condicional_no_validada":"omitida",advertencia,filas_ajuste:dates.length,variables:series.flatMap((s,i)=>s.meta.conversion?.naturaleza==="estimado"?[{rol:i===0?"Y":"X"+i,id:s.meta.id,titulo:s.meta.titulo||s.meta.id,frecuencia_origen:s.meta.conversion.desde,frecuencia_ajuste:s.meta.frecuencia,regla:s.meta.conversion.regla,observaciones_origen_disponibles:s.meta.conversion.observaciones_origen}]:[])}:null;
- const warn=estimadas?[...(fit.warn||[]),advertencia,inferenciaCondicional?"Inferencia convencional condicional: errores estándar, t y p calculados tratando las filas construidas como datos; su validez no está establecida.":"Errores estándar, t y p omitidos por defecto."]:null;
- const resultado=!estimadas?fit:inferenciaCondicional?{...fit,warn}:{b:fit.b,r2:fit.r2,warn};
- return {frecuencia:f,fechas:dates,variables:series.map((s,i)=>({id:s.meta.id,vintage:s.meta.vintage||null,armonizacion:s.meta.armonizacion||null,conversion:s.meta.conversion||null,transformacion:transformaciones[i]||"niv"})),resultado,exploratorio:estimadas,riesgo_metodologico:riesgo,interpretacion:estimadas?(inferenciaCondicional?"Ajuste de datos construidos con inferencia convencional condicional no validada.":"Ajuste exploratorio de datos construidos; sin inferencia convencional."):"Asociación estadística; no identifica causalidad."};
+ const fit=E.ols(y,X,{se,time:m.time});if(!fit)throw Error(E.olsErr||"No se pudo estimar");
+ const risk=m.riesgo_metodologico,conditional=risk?.inferencia==="convencional_condicional_no_validada";
+ const warn=risk?[...(fit.warn||[]),risk.advertencia,conditional?"Inferencia convencional condicional: validez no establecida.":"Errores estándar, t y p omitidos por defecto."]:null;
+ const resultado=!risk?fit:conditional?{...fit,warn}:{b:fit.b,r2:fit.r2,warn};
+ return {frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,diagnostico_muestra:m.diagnostico,resultado,exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:risk?(conditional?"Ajuste de datos construidos con inferencia convencional condicional no validada.":"Ajuste exploratorio de datos construidos; sin inferencia convencional."):"Asociación estadística; no identifica causalidad."};
 }
-const api={frec,preparar,transformar,alinear,malla,convertir,desagregar,desdeOriginal,estimar};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
+function estimarIV(E,spec,op={}){
+ const ex=spec.exogenas||[],en=spec.endogenas||[],ins=spec.instrumentos||[];
+ if(!spec.y||en.length<1||ins.length<en.length||ex.length+en.length>6||ins.length>12)throw Error("Especificación IV no identificada o fuera de límites");
+ const arr=[spec.y,...ex,...en,...ins],key=c=>JSON.stringify([c.serie.meta.id,c.transformacion||"niv",c.rezago??0]);
+ if(new Set(arr.map(key)).size!==arr.length)throw Error("Variables repetidas en la especificación IV");
+ const roles=["Y",...ex.map((_,i)=>"EX"+(i+1)),...en.map((_,i)=>"EN"+(i+1)),...ins.map((_,i)=>"Z"+(i+1))];
+ const m=muestra(arr.map((c,i)=>({...c,rol:roles[i]})),op),n=m.filas.length,k=1+ex.length+en.length,l=1+ex.length+ins.length;
+ if(n<Math.max(k,l)+5)throw Error("Muy pocas observaciones completas para 2SLS");
+ const y=m.columnas[0],X=m.filas.map(r=>[1,...r.slice(1,k)]),Z=m.filas.map(r=>[1,...r.slice(1,1+ex.length),...r.slice(k)]);
+ const fit=E.tsls(y,X,Z);if(!fit||!Array.isArray(fit.b)||fit.b.length!==k||!fit.b.every(Number.isFinite))throw Error(E.olsErr||"2SLS no identificado o numéricamente inválido");
+ const risk=m.riesgo_metodologico,conditional=risk?.inferencia==="convencional_condicional_no_validada";
+ const result={b:fit.b};if(!risk||conditional){result.se=fit.se;result.p=fit.p;}
+ return {metodo:"2SLS",frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,diagnostico_muestra:m.diagnostico,resultado:result,exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"La identificación causal requiere relevancia y exogeneidad de los instrumentos; la covarianza HC1 no corrige autocorrelación temporal. Diagnósticos de instrumentos débiles pendientes."};
+}
+const api={frec,preparar,transformar,alinear,malla,convertir,desagregar,desdeOriginal,muestra,estimar,estimarIV};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
 })(typeof window!=="undefined"?window:globalThis);
