@@ -189,7 +189,8 @@ function solicitudPython(metodo,series,tr=[],op={}){
  if(m.filas.length<30)throw Error("Se requieren al menos 30 períodos completos y continuos");
  const integer=(v,min,max)=>{if(!Number.isInteger(v)||v<min||v>max)throw Error("Orden fuera de límites");return v};
  const parametros=metodo==="ARIMA"?{p:integer(op.p??1,0,12),d:integer(op.d??0,0,2),q:integer(op.q??0,0,12)}:{k_ar_diff:integer(op.k_ar_diff??1,0,12),rank:integer(op.rank??1,1,series.length-1),deterministic:"ci"};
- return {version:1,metodo,parametros,frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,filas:m.filas,contrato_muestra:m.contrato,diagnostico_muestra:m.diagnostico,riesgo_metodologico:m.riesgo_metodologico};
+ const frecuencia=({M:"R/P1M",T:"R/P3M",S:"R/P6M",A:"R/P1Y"})[m.frecuencia];if(!frecuencia)throw Error("Frecuencia no admitida por el ejecutor Python");
+ return {version:1,metodo,parametros,frecuencia,fechas:m.fechas,variables:m.variables,filas:m.filas,contrato_muestra:m.contrato,diagnostico_muestra:m.diagnostico,riesgo_metodologico:m.riesgo_metodologico};
 }
 const api={frec,preparar,transformar,alinear,malla,convertir,desagregar,desdeOriginal,muestra,estimar,estimarIV,estimarVAR,estimarARDL,estimarFGLS,solicitudPython};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
 })(typeof window!=="undefined"?window:globalThis);
