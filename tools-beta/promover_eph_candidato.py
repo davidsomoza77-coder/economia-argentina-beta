@@ -1,0 +1,60 @@
+"""Build an append-only EPH aggregate candidate; never change certified inputs."""
+import argparse, hashlib, io, json, os, re, subprocess, sys, tempfile, zipfile
+from pathlib import Path
+from vigencia_eph import compare_known, nextq, discover, INDEX
+from recuperar_eph import download, convert
+
+def read_js(path, name):
+    m=re.fullmatch(r"\s*window\."+name+r"\s*=\s*(.*?)\s*;\s*",path.read_text(encoding="utf8"),re.S)
+    if not m: raise ValueError("Formato inesperado: "+str(path))
+    return json.loads(m[1])
+
+def write_js(path,name,value):
+    path.write_text("window."+name+"="+json.dumps(value,separators=(",",":"),allow_nan=False)+";\n",encoding="utf8")
+
+def stage(motor, quarantine, dest):
+    report=json.loads((quarantine/"vigencia.json").read_text())
+    if report["estado"]=="vigente": return False
+    if report["estado"]!="candidatos_pendientes_revision" or not report["ultimo_contraste"]["coincide"]:
+        raise ValueError("Cuarentena no aprobada para construir candidato")
+    series=read_js(motor/"eph_series.js","EPH_SERIES")
+    aglo=read_js(motor/"eph_aglo.js","EPH_AGLO")
+    latest=series["q"][-1]
+    if latest!=report["ultimo_certificado"]: raise ValueError("Referencia histórica divergente")
+    official=discover(download(INDEX).decode("utf8",errors="replace"))
+    expected=nextq(latest)
+    with tempfile.TemporaryDirectory() as tmp:
+        root=Path(tmp); rawdir=root/"raw"; rawdir.mkdir(); out=root/"out";out.mkdir()
+        for item in report["nuevos"]:
+            q=item["trimestre"]
+            if q!=expected or item["estado"]!="candidato_en_cuarentena" or official.get(q)!=item["url"]:
+                raise ValueError("Candidato discontinuo o fuente divergente")
+            raw=download(item["url"])
+            if hashlib.sha256(raw).hexdigest()!=item["sha256_zip"]: raise ValueError("ZIP revisado: "+q)
+            rows,metrics=convert(raw,int(q[:4]),int(q[-1]))
+            compact=json.dumps(rows,separators=(",",":"),allow_nan=False).encode()
+            if hashlib.sha256(compact).hexdigest()!=item["sha256_compacto"] or compact!=(quarantine/f"eph_{q}.json").read_bytes():
+                raise ValueError("Compacto divergente: "+q)
+            with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                (rawdir/f"individual_{q}.txt").write_bytes(z.read(metrics["archivo"]))
+            expected=nextq(q)
+        env=dict(os.environ,ECOARG_EPH=str(rawdir),ECOARG_OUT=str(out))
+        subprocess.run([sys.executable,str((motor/"procesar_eph.py").resolve())],env=env,check=True)
+        new=read_js(out/"eph_series.js","EPH_SERIES")
+        new_aglo=read_js(out/"eph_aglo.js","EPH_AGLO")
+        if new["q"]!=[x["trimestre"] for x in report["nuevos"]]: raise ValueError("Trimestres regenerados divergentes")
+        for q,n,item in zip(new["q"],new["nat"],report["nuevos"],strict=True):
+            if not compare_known(item,n): raise ValueError("Indicadores nacionales divergentes: "+q)
+            if len([a for a in new_aglo if a["q"]==q])!=31: raise ValueError("Panel territorial incompleto")
+        dest.mkdir(parents=True,exist_ok=True)
+        write_js(dest/"eph_series.js","EPH_SERIES",{"q":series["q"]+new["q"],"nat":series["nat"]+new["nat"]})
+        write_js(dest/"eph_aglo.js","EPH_AGLO",aglo+new_aglo)
+        evidence={"estado":"candidato_agregado_no_publicado","base":latest,"nuevos":new["q"],"pendientes":["transiciones","pobreza","manifiestos","certificacion integral"]}
+        (dest/"promocion.json").write_text(json.dumps(evidence,ensure_ascii=False,indent=2),encoding="utf8")
+    return True
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    for k in ("motor","quarantine","dest"): p.add_argument("--"+k,type=Path,required=True)
+    a=p.parse_args()
+    print("EPH_CANDIDATO",stage(a.motor,a.quarantine,a.dest))
