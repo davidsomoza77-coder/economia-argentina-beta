@@ -1,0 +1,42 @@
+name: Recuperación histórica EPH (cuarentena)
+on:
+  push:
+    branches: [main]
+    paths: ['tools-beta/recuperar_eph.py','.github/workflows/auditar-eph-historica.yml','tests-beta/recuperar_eph.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  auditoria:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        year: [2016,2017,2018,2019,2020,2021,2022,2023,2024]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: web
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: rev26-desarrollo
+          path: motor
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Pruebas del importador
+        run: python web/tests-beta/recuperar_eph.py
+      - name: Descargar y contrastar cada trimestre oficial
+        run: python web/tools-beta/recuperar_eph.py --year ${{ matrix.year }} --reference motor/eph_series.js --out "${{ runner.temp }}/eph-${{ matrix.year }}"
+      - name: Conservar evidencia y candidatos (sin publicar)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eph-cuarentena-${{ matrix.year }}
+          path: ${{ runner.temp }}/eph-${{ matrix.year }}
+          retention-days: 14
+          if-no-files-found: warn
