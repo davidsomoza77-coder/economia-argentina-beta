@@ -152,5 +152,26 @@ function estimarIV(E,spec,op={}){
  const result={b:fit.b};if(!risk||conditional){result.se=fit.se;result.p=fit.p;}
  return {metodo:"2SLS",frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,diagnostico_muestra:m.diagnostico,resultado:result,exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"La identificación causal requiere relevancia y exogeneidad de los instrumentos; la covarianza HC1 no corrige autocorrelación temporal. Diagnósticos de instrumentos débiles pendientes."};
 }
-const api={frec,preparar,transformar,alinear,malla,convertir,desagregar,desdeOriginal,muestra,estimar,estimarIV};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
+function estimarVAR(E,series,tr=[],op={}){
+ const p=Number(op.p??1),K=series.length;
+ if(K<2||K>6||!Number.isInteger(p)||p<1||p>12)throw Error("VAR: elegir 2 a 6 series y 1 a 12 rezagos");
+ const m=muestra(series.map((serie,i)=>({serie,rol:"V"+(i+1),transformacion:tr[i]})),{...op,continua:true});
+ if(m.filas.length-p<=1+K*p+4)throw Error("Muy pocas observaciones para el orden VAR");
+ const fit=E.varFit(m.filas,p);if(!fit||!fit.B?.every(row=>row.every(Number.isFinite)))throw Error(E.olsErr||"VAR no estimable");
+ const risk=m.riesgo_metodologico;if(risk){risk.filas_ajuste=fit.n; risk.inferencia="omitida";}
+ return {metodo:"VAR",frecuencia:m.frecuencia,fechas:m.fechas.slice(p),variables:m.variables,contrato_muestra:m.contrato,diagnostico_muestra:m.diagnostico,resultado:{B:fit.B,p,K,n:fit.n,rho:fit.rho,stable:fit.stable,estado:fit.estado,cond:fit.cond},exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"VAR reducido; comprobar estacionariedad, estabilidad y orden de rezagos. No identifica shocks estructurales."};
+}
+function estimarARDL(E,series,tr=[],op={}){
+ const p=Number(op.p??1),q=Number(op.q??1);
+ if(series.length<2||series.length>7||!Number.isInteger(p)||p<1||p>12||!Number.isInteger(q)||q<0||q>12)throw Error("ARDL: orden inválido");
+ const specs=[{serie:series[0],rol:"Y",transformacion:tr[0]}];
+ for(let l=1;l<=p;l++)specs.push({serie:series[0],rol:"Y.L"+l,transformacion:tr[0],rezago:l});
+ for(let j=1;j<series.length;j++)for(let l=0;l<=q;l++)specs.push({serie:series[j],rol:"X"+j+".L"+l,transformacion:tr[j],rezago:l});
+ const m=muestra(specs,op);if(m.filas.length<specs.length+5)throw Error("Muy pocas observaciones para ARDL");
+ const se=op.se||"hac";if(!["clasico","hc1","hac"].includes(se))throw Error("Covarianza no admitida");
+ const fit=E.ols(m.columnas[0],m.filas.map(r=>[1,...r.slice(1)]),{se,time:m.time});if(!fit)throw Error(E.olsErr||"ARDL no estimable");
+ const risk=m.riesgo_metodologico,conditional=risk?.inferencia==="convencional_condicional_no_validada";
+ return {metodo:"ARDL",frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,diagnostico_muestra:m.diagnostico,resultado:risk&&!conditional?{b:fit.b,r2:fit.r2}:fit,orden:{p,q},exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"ARDL en niveles transformados; no implica cointegración. Prueba de límites y multiplicadores de largo plazo no incluidos."};
+}
+const api={frec,preparar,transformar,alinear,malla,convertir,desagregar,desdeOriginal,muestra,estimar,estimarIV,estimarVAR,estimarARDL};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
 })(typeof window!=="undefined"?window:globalThis);
