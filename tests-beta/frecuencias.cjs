@@ -250,3 +250,16 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
  const m=N.muestra([{serie:review}],{exploratorio:true});assert.equal(m.riesgo_metodologico.inferencia,"omitida");assert.equal(m.variables[0].revision_frecuencia.nota,"fixture");assert.throws(()=>N.convertir(review,"R/P3M","nivel_constante"),/revisión/);
  console.log("Restricciones de rango y variación: VAR y ARDL; frecuencia discrepante controlada OK");
 }
+
+{
+ const assert=require("node:assert/strict"),N=require("../motor_nativo.js");
+ global.ECO_NATIVO=N;require("../utilizabilidad.js");
+ const make=(id,n,fun)=>({meta:{id,frecuencia:"R/P1M",unidad:"fixture"},observaciones:Array.from({length:n},(_,i)=>[(2000+Math.floor(i/12))+"-"+String(i%12+1).padStart(2,"0")+"-01",fun(i)])});
+ const a=make("a",36,i=>Math.sin(i)+i/10),b=make("b",36,i=>Math.cos(i*1.5)),c=make("c",36,()=>0);
+ assert.throws(()=>N.solicitudPython("ARIMA",[a],[],{p:12,q:12}),/orden solicitado/);
+ assert.throws(()=>N.solicitudPython("VECM",[a,b],[],{k_ar_diff:12}),/orden solicitado/);
+ assert.throws(()=>N.solicitudPython("ARIMA",[c]),/constante/);
+ assert.throws(()=>N.solicitudPython("VECM",[a,c]),/constante/);
+ const profile=ECO_UTILIZABILIDAD.profile(c);assert.equal(profile.transformaciones.niv.constante,true);assert.equal(Object.keys(profile.metodos).length,8);assert.equal(profile.metodos.MCO_Y.estado,"sin requisitos mínimos");
+ console.log("Ficha de series constantes y límites de solicitud Python OK");
+}
