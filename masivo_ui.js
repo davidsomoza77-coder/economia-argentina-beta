@@ -9,10 +9,11 @@ const model={y:null,x:[],fit:null};
 const button=(label,fn)=>{const b=document.createElement("button");b.type="button";b.className="btn alt";b.textContent=label;b.addEventListener("click",fn);return b;};
 const line=(parent,label,value)=>{const p=document.createElement("p");p.className="small";const b=document.createElement("b");b.textContent=label+": ";p.append(b,document.createTextNode(value??"No disponible"));parent.append(p);};
 async function buscar(){const n=++seq;status.textContent="Consultando catálogo…";try{
- const r=await api.buscar(q.value,{offset:page*limit,limit});if(n!==seq)return;
+ const filtros={frecuencia:$("masivoF")?.value,vigencia:$("masivoV")?.value,minObs:Math.max(0,+($("masivoMin")?.value||0)),maxFaltantes:$("masivoMax")?.value===""||!$("masivoMax")?null:+$("masivoMax").value,sinConstantes:!!$("masivoNC")?.checked,calendarioValido:!!$("masivoCV")?.checked};
+ const r=await api.buscar(q.value,{offset:page*limit,limit,...filtros});if(n!==seq)return;
  status.textContent=r.total.toLocaleString("es-AR")+" resultados · datos de fuente, validación estructural";results.replaceChildren();pag.replaceChildren();
  for(const m of r.items){const box=document.createElement("div");box.style.cssText="border-bottom:1px solid var(--line);padding:6px 0";
- const b=button(m.titulo||m.id,()=>detalle(m.id));b.style.cssText="text-align:left;white-space:normal;width:100%";box.append(b);line(box,"Datos",[m.unidad,m.frecuencia,m.fin].filter(Boolean).join(" · "));results.append(box);}
+ const b=button(m.titulo||m.id,()=>detalle(m.id));b.style.cssText="text-align:left;white-space:normal;width:100%";box.append(b);line(box,"Datos",[m.unidad,m.frecuencia,m.fin].filter(Boolean).join(" · "));if(m.calidad)line(box,"Perfil",m.n+" obs. · "+m.calidad.vigencia+" · "+(m.calidad.faltantes_pct==null?"faltantes no evaluables":m.calidad.faltantes_pct+"% faltantes"));results.append(box);}
  const prev=button("Anterior",()=>{page--;buscar()});prev.disabled=page===0;
  const next=button("Siguiente",()=>{page++;buscar()});next.disabled=(page+1)*limit>=r.total;
  const p=document.createElement("span");p.textContent=" "+(page+1)+" / "+Math.max(1,Math.ceil(r.total/limit))+" ";pag.append(prev,p,next);
@@ -22,6 +23,13 @@ async function detalle(id){const n=++selSeq;ficha.replaceChildren();line(ficha,"
  line(ficha,"ID oficial",id);line(ficha,"Fuente",["datos.gob.ar",s.meta.fuente,s.meta.catalogo,s.meta.dataset].filter(Boolean).join(" · "));
  line(ficha,"Versión del catálogo",s.meta.vintage);line(ficha,"Unidad",s.meta.unidad);line(ficha,"Frecuencia",s.meta.frecuencia);line(ficha,"Cobertura",s.meta.inicio+" a "+s.meta.fin+" · "+s.meta.n+" observaciones");
  if(s.meta.descripcion)line(ficha,"Descripción",s.meta.descripcion);
+ const c=s.meta.calidad;if(c){const d=document.createElement("details");d.className="meto";const sum=document.createElement("summary");sum.textContent="Perfil estadístico y alertas";d.append(sum);
+ line(d,"Vigencia orientativa",c.vigencia+" · "+c.dias_desde_ultimo+" días desde último dato");
+ line(d,"Cobertura",c.n+" observaciones · "+c.dias_historia+" días de historia");line(d,"Faltantes",c.faltantes_pct==null?"No evaluables con calendario hábil desconocido o desalineado":c.faltantes_pct+"%");
+ line(d,"Nulos explícitos",String(c.nulos_explicitos));line(d,"Calendario",c.calendario_valido?"Alineación estructural válida":"No validado");
+ line(d,"Saltos atípicos",c.saltos_atipicos==null?"Muestra insuficiente":c.saltos_atipicos+" de "+c.cambios_evaluados+" cambios consecutivos");
+ line(d,"Coincidencias", [c.coincidencia_valores?c.coincidencia_valores.cantidad+" series con valores iguales":null,c.coincidencia_titulo?c.coincidencia_titulo.cantidad+" títulos iguales":null].filter(Boolean).join(" · ")||"Sin coincidencias según reglas actuales");
+ line(d,"Alertas",c.alertas.join(" · ")||"Sin alertas de este perfil");line(d,"Alcance","Indicadores exploratorios, no certificación económica ni prueba de duplicación semántica.");ficha.append(d);}
  const csv=button("CSV histórico completo",()=>{const cell=x=>'"'+String(x??"").replaceAll('"','""')+'"';const m=s.meta;
  const body=[["serie_id","fecha","valor","unidad","frecuencia","fuente"],...s.observaciones.map(([d,v])=>[m.id,d,v,m.unidad,m.frecuencia,m.fuente||m.catalogo])].map(r=>r.map(cell).join(",")).join("\n");
  const u=URL.createObjectURL(new Blob([body],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="serie_"+m.id.replace(/[^a-z0-9_-]/gi,"_")+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});ficha.append(csv);if(window.ECO_NATIVO){ficha.append(button("Usar como Y en MCO nativo",()=>elegirModelo("y",s)),button("Añadir como X en MCO nativo",()=>elegirModelo("x",s)),button("Abrir MCO nativo",abrirModelo));}
@@ -30,6 +38,13 @@ async function detalle(id){const n=++selSeq;ficha.replaceChildren();line(ficha,"
  const table=document.createElement("table");table.className="stack";const tbody=document.createElement("tbody");for(const [d,v] of s.observaciones.slice(-8).reverse()){const tr=document.createElement("tr");for(const val of [d,v==null?"Sin dato":String(v)]){const td=document.createElement("td");td.textContent=val;tr.append(td);}tbody.append(tr);}table.append(tbody);ficha.append(table);
 }catch(e){if(n===selSeq){ficha.replaceChildren();line(ficha,"Error",e.message);}}}
 panel.addEventListener("toggle",()=>{if(panel.open&&!results.childNodes.length)buscar();});
+let resumenCargado=false;
+$("masivoFiltros")?.addEventListener("toggle",async()=>{if(resumenCargado||!$("masivoFiltros").open)return;try{const v=await api.calidad();$("masivoResumen").textContent=v.auditadas.toLocaleString("es-AR")+" series auditadas al "+v.fecha+" · "+(v.vigencia.reciente||0).toLocaleString("es-AR")+" recientes · "+(v.vigencia.historica||0).toLocaleString("es-AR")+" históricas";resumenCargado=true;}catch(e){$("masivoResumen").textContent="Perfil agregado no disponible: "+e.message;}});
+const filterIds=["masivoF","masivoV","masivoMin","masivoMax","masivoNC","masivoCV"];
+for(const id of filterIds)$(id)?.addEventListener("change",()=>{page=0;buscar();});
+function resetFiltros(){for(const id of filterIds){const el=$(id);if(!el)continue;if(el.type==="checkbox")el.checked=false;else el.value=id==="masivoMin"?"0":"";}page=0;}
+$("masivoReset")?.addEventListener("click",()=>{resetFiltros();buscar();});
+$("masivoPreset")?.addEventListener("click",()=>{resetFiltros();$("masivoF").value="R/P1M";$("masivoV").value="reciente";$("masivoMin").value="120";$("masivoMax").value="5";$("masivoNC").checked=true;$("masivoCV").checked=true;buscar();});
 q.addEventListener("input",()=>{clearTimeout(timer);seq++;page=0;timer=setTimeout(buscar,180);});
 function dibujarNativo(){
  if(!selected||!window.ECO_NATIVO)return;
@@ -41,7 +56,7 @@ function dibujarNativo(){
  }catch(e){note.textContent=e.message;if(A.CH.masivoNativoCanvas){A.CH.masivoNativoCanvas.destroy();delete A.CH.masivoNativoCanvas;}}
 }
 $("masivoNativoTr")?.addEventListener("change",dibujarNativo);$("masivoNativoRango")?.addEventListener("change",dibujarNativo);
-async function abrir(id){location.hash="#observatorio";document.querySelector('#obsSub [data-v="cat"]').click();panel.open=true;q.value=id;page=0;await buscar();await detalle(id);$("masivoNativo")?.scrollIntoView({block:"nearest"});}
+async function abrir(id){location.hash="#observatorio";document.querySelector('#obsSub [data-v="cat"]').click();panel.open=true;resetFiltros();q.value=id;page=0;await buscar();await detalle(id);$("masivoNativo")?.scrollIntoView({block:"nearest"});}
 // Se utiliza el mismo E.ols de Econometría; no se mantiene otro estimador.
 const host=$("ecoTs"),card=document.createElement("div");card.className="card";card.style.gridColumn="1/-1";card.id="masivoMco";
 card.innerHTML='<h3>MCO con frecuencia e historia nativas</h3><p class="note">Elegí Y y hasta seis X desde el catálogo ampliado. Se alinean por fecha y frecuencia; se excluyen faltantes, sin convertir datos diarios, mensuales o anuales entre sí.</p><div id="masivoMcoVariables"></div><div class="exbar"><label>Errores estándar<select id="masivoMcoSe"><option value="hac">HAC (Newey-West)</option><option value="hc1">Robustos HC1</option><option value="clasico">Clásicos</option></select></label><label>Desde<input type="date" id="masivoMcoDesde"></label><label>Hasta<input type="date" id="masivoMcoHasta"></label></div><div id="masivoMcoAcciones"></div><p id="masivoMcoEstado" role="status" class="note"></p><div id="masivoMcoSalida"></div>';

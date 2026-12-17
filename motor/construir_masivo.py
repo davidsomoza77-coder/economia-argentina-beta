@@ -39,7 +39,7 @@ def construir(work,dest,cats=CATS):
     temp=dest.with_name(dest.name+".staging");shutil.rmtree(temp,ignore_errors=True)
     manifest=exportar(final,temp,fuentes)
     if manifest["series"]!=states.get("importada",0):raise ValueError("Cobertura exportada incompleta")
-    report={"estados":states,"frecuencias":freq,"datasets":dataset,"catalogos":{cat:r for cat,_,r,_ in bases},"id":manifest["id"],"series_exportadas":manifest["series"],"bytes":sum(a["bytes"] for a in manifest["archivos"].values())}
+    report={"calidad":json.loads((temp/"calidad.json").read_text()),"estados":states,"frecuencias":freq,"datasets":dataset,"catalogos":{cat:r for cat,_,r,_ in bases},"id":manifest["id"],"series_exportadas":manifest["series"],"bytes":sum(a["bytes"] for a in manifest["archivos"].values())}
     (work/"reporte.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     if dest.exists():shutil.rmtree(dest)
     temp.rename(dest)

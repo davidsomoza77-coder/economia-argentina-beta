@@ -17,6 +17,7 @@ jobs:
           node-version: '22'
       - run: node tests/test_puente_masivo.cjs
       - run: node tests/test_motor_nativo.cjs
+      - run: python tests/test_calidad_masiva.py
       - run: python -m motor.construir_masivo --work bulk --dest series-masivas
       - uses: actions/checkout@v4
         with:

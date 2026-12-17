@@ -5,6 +5,13 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  assert.equal(req.length,0,"no cargar base al abrir");
  await page.locator("#masivoPanel summary").click();await page.waitForFunction(()=>document.querySelector("#masivoResultados button"));
  assert.equal(req.filter(x=>x.includes("/bloques/")).length,0);
+ if(await page.locator("#masivoFiltros").count()){
+   await page.locator("#masivoFiltros summary").click();await page.waitForFunction(()=>document.querySelector("#masivoResumen").textContent.includes("auditadas"));
+   const expected=await page.evaluate(async()=>{const q=await APP.masivo.api.calidad();const r=await APP.masivo.api.buscar("",{frecuencia:"R/P1M",vigencia:"reciente",minObs:120,maxFaltantes:5,sinConstantes:true,calendarioValido:true,limit:200});if(r.items.some(s=>s.n<120||s.calidad.faltantes_pct>5||s.calidad.vigencia!=="reciente"||s.frecuencia!=="R/P1M"||s.calidad.constante))throw Error("filtro incoherente");return {total:r.total,auditadas:q.auditadas}});
+   assert.ok(expected.auditadas>=19000);assert.ok(expected.total>0);
+   await page.locator("#masivoPreset").click();await page.waitForFunction(n=>document.querySelector("#masivoEstado").textContent.startsWith(n.toLocaleString("es-AR")+" resultados"),expected.total);
+   await page.locator("#masivoReset").click();console.log("Filtros de calidad en navegador, universo "+expected.auditadas+", mensuales recientes 120+ y <=5% "+expected.total);
+ }
  const m=await page.evaluate(async()=>{const a=APP.masivo.api;const r=await a.buscar("",{limit:200});for(const m of r.items){if(!/^(R\/P1M|month|monthly|mensual|M)$/i.test(m.frecuencia))continue;try{const s=await a.serie(m.id);APP.masivo.preparar(s);return m}catch{}}return null});assert.ok(m,"serie mensual compatible");
  await page.locator("#masivoQ").fill(m.id);await page.waitForFunction(id=>document.querySelector("#masivoResultados")?.textContent.includes(id)||document.querySelector("#masivoEstado")?.textContent.startsWith("1 resultados"),m.id);
  await page.locator("#masivoResultados button").first().click();await page.getByRole("button",{name:"Agregar al análisis",exact:true}).click();
