@@ -1362,6 +1362,12 @@
       "f": "T",
       "fuentes": [
         {
+          "fuente": "indec",
+          "id": "pibn",
+          "frecuencia_nativa": "T",
+          "archivo": "sh_oferta_demanda_12_26.xls"
+        },
+        {
           "fuente": "datosgob",
           "id": "4.4_OGP_2004_T_17"
         }
@@ -1384,14 +1390,22 @@
       },
       "politica_na": "na",
       "notas_auditoria": [
-        "2026-12-14 (revisión 11, punto 111): la unidad del catálogo era «$ miles» y la fuente informa «Millones de pesos»; se corrigió la escala."
+        "2026-12-14 (revisión 11, punto 111): la unidad del catálogo era «$ miles» y la fuente informa «Millones de pesos»; se corrigió la escala.",
+        "D01-02: cuadros 1 (constantes) y 8 (corrientes), serie trimestral original anualizada, diciembre 2026; la fuente directa tiene prioridad."
       ],
-      "unidad_fuente": "Millones de pesos"
+      "unidad_fuente": "Millones de pesos",
+      "fuente_texto": "INDEC"
     },
     "pibr": {
       "nombre": "PIB a precios de 2004 (millones de pesos de 2004, trimestral anualizado)",
       "f": "T",
       "fuentes": [
+        {
+          "fuente": "indec",
+          "id": "pibr",
+          "frecuencia_nativa": "T",
+          "archivo": "sh_oferta_demanda_12_26.xls"
+        },
         {
           "fuente": "datosgob",
           "id": "4.2_OGP_2004_T_17"
@@ -1414,7 +1428,11 @@
         "tolerancia": 0.01
       },
       "politica_na": "na",
-      "unidad_fuente": "Millones de pesos a precios de 2004"
+      "unidad_fuente": "Millones de pesos a precios de 2004",
+      "fuente_texto": "INDEC",
+      "notas_auditoria": [
+        "D01-02: cuadros 1 (constantes) y 8 (corrientes), serie trimestral original anualizada, diciembre 2026; la fuente directa tiene prioridad."
+      ]
     },
     "ipcnuc": {
       "nombre": "IPC núcleo, variación mensual (%)",

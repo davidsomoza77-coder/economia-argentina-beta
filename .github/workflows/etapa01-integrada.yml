@@ -1,0 +1,65 @@
+name: Etapa 01 - candidato conjunto IPC y PIB
+on:
+  push:
+    branches: [etapa01-integracion-ipc-pib]
+permissions:
+  contents: read
+jobs:
+  certificar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install pandas==2.2.3 numpy==2.3.5 xlrd==2.0.2 scipy==1.17.0 statsmodels==0.14.6
+      - name: Actualizar IPC y PIB en el mismo release
+        run: |
+          set -euo pipefail
+          mkdir -p evidencia-integrada
+          python tests/test_ipc_integral.py
+          python tests/test_ipc_cache.py
+          solo=$(python -c 'import json; print(",".join(k for k in json.load(open("catalogo_series.json"))["series"] if k.startswith("ipc") or k in ("pibn","pibr")))')
+          python actualizar_datos.py --solo "$solo" | tee evidencia-integrada/actualizacion.log
+          python actualizar_datos.py --verificar
+          python tests/verificar_candidato_ipc.py
+          python tests/test_pib_oficial.py
+      - name: Reestimar modelos afectados
+        run: |
+          set -euo pipefail
+          python motor/series_temporales.py --solo infnuc,pibr | tee evidencia-integrada/modelos.log
+          node tests/test_ipc_derivados.cjs
+          node tests/test_pib_integracion.cjs
+          node tests/run_tests.js | tee evidencia-integrada/regresiones.log
+          node tests-beta/contrato.cjs
+      - name: Pruebas de interfaz
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false playwright@1.55.0
+          npx playwright install --with-deps chromium firefox webkit
+          for browser in chromium firefox webkit; do
+            node tests-beta/ipc-navegacion.cjs "$browser" | tee "evidencia-integrada/$browser.log"
+          done
+      - name: Empaquetar release y fuentes sin desplegar
+        run: |
+          set -euo pipefail
+          rid=$(cat releases/ACTUAL)
+          python actualizar_datos.py --verificar
+          tar -czf evidencia-integrada/candidato.tar.gz "releases/$rid" releases/ACTUAL laboratorio_series.js motor/estado_laboratorio.json motor/validos datos_meta.js catalogo.js data.js manifiesto_datos.js catalogo_series.json
+          git rev-parse HEAD > evidencia-integrada/commit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: candidato-integrado
+          path: |
+            evidencia-integrada/
+            cuarentena/
+            alertas.json
+            registro_actualizaciones.jsonl
+          retention-days: 30

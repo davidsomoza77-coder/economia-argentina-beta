@@ -138,6 +138,8 @@ def guardar_crudo(clave, src, url, estado, body, ahora, pagina, intentos, ms=Non
 def url_de(src, desde, off=0):
     k = src["fuente"]
     if k == "indec":
+        if src["id"] in ("pibn", "pibr"):
+            return "https://www.indec.gob.ar/ftp/cuadros/economia/" + src["archivo"]
         archivos = {"ipc": "serie_ipc_divisiones.csv", "emae": "sh_emae_mensual_base2004.xls",
                     "ipi": "sh_ipi_manufacturero_" + os.environ.get("ECOARG_HOY", dt.date.today().isoformat())[:4] + ".xls"}
         return "https://www.indec.gob.ar/ftp/cuadros/economia/" + archivos[src["id"]]
@@ -177,6 +179,34 @@ def leer_pagina(src, body):
             import io
             import pandas as pd
             id_ = src["id"]
+            if id_ in ("pibn", "pibr"):
+                hoja = "cuadro 8" if id_ == "pibn" else "cuadro 1"
+                df = pd.read_excel(io.BytesIO(body), sheet_name=hoja, header=None, engine="xlrd")
+                titulo = str(df.iloc[1,0]).casefold()
+                if "millones de pesos" not in titulo or ("corrientes" if id_=="pibn" else "2004") not in titulo:
+                    raise FalloFuente("INDEC PIB: unidad o base no reconocida")
+                filas = df.index[df.iloc[:,0].astype(str).str.strip()=="B1b"]
+                if len(filas)!=1 or "producto interno bruto" not in str(df.iloc[filas[0],1]).casefold():
+                    raise FalloFuente("INDEC PIB: fila B1b no reconocida")
+                y=None; pares=[]; anuales={}
+                for col in range(2,df.shape[1]):
+                    yy=re.match(r"^\s*(20\d{2})(?!\d)",str(df.iloc[3,col]))
+                    if yy: y=int(yy.group(1))
+                    q=re.match(r"^([1-4])\s*[^\d]*trimestre",str(df.iloc[4,col]).strip(),re.I)
+                    v=df.iloc[filas[0],col]
+                    if q and y and pd.notna(v):
+                        pares.append((f"{y:04d}-{3*int(q.group(1))-2:02d}-01",float(v)))
+                    if y and str(df.iloc[4,col]).strip().casefold()=="total" and pd.notna(v):
+                        anuales[y]=float(v)
+                if len(pares)<40 or len(dict(pares))!=len(pares) or any(not math.isfinite(v) or v<=0 for _,v in pares):
+                    raise FalloFuente("INDEC PIB: cobertura o valores inválidos")
+                for y,total in anuales.items():
+                    vals=[v for d,v in pares if d.startswith(str(y))]
+                    if len(vals)==4 and not math.isclose(sum(vals)/4,total,rel_tol=1e-6,abs_tol=1e-3):
+                        raise FalloFuente("INDEC PIB: total anual no coincide con promedio trimestral")
+                if any(mi(b[:7])-mi(a[:7])!=3 for (a,_),(b,_) in zip(pares,pares[1:])):
+                    raise FalloFuente("INDEC PIB: trimestres no consecutivos")
+                return pares, None, {"frecuencia":"quarter"}
             if id_ == "ipc":
                 for enc in ("utf-8-sig", "cp1252"):
                     try:

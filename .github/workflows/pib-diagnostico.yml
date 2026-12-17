@@ -1,0 +1,25 @@
+name: D01-02 - diagnóstico PIB oficial
+on:
+  push:
+    branches: [etapa01-pib-oficial]
+permissions:
+  contents: read
+jobs:
+  diagnostico:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install xlrd==2.0.2
+      - run: python desarrollo/diagnostico_pib.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fuente-pib-oficial
+          path: evidencia-pib/
+          retention-days: 30
