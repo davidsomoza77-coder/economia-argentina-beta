@@ -21,6 +21,22 @@ def entorno(cat_extra=None, cat_mod=None):
     d = tempfile.mkdtemp(prefix="ecoarg_act_")
     pub = os.path.join(d, "pub"); os.makedirs(pub)
     shutil.copy(os.path.join(HERE, "data.js"), os.path.join(pub, "data.js"))
+    # Las pruebas simulan una publicación de noviembre de 2026 a partir de octubre.
+    # Fijar la ventana de la fixture, no la historia de producción: el avance real
+    # de las series no puede alterar la semántica de las pruebas de fechas.
+    fixture = os.path.join(pub, "data.js")
+    with open(fixture, encoding="utf-8") as fh:
+        texto = fh.read()
+    def recortar(m):
+        body = m.group(1)
+        ini = re.search(r'start: "(\d{4})-(\d{2})"', body)
+        n = (2026-int(ini[1]))*12 + 10-int(ini[2])+1
+        return "ipcnuc: " + re.sub(r"\bv: (\[[^\]]*\])", lambda v: "v: "+json.dumps(json.loads(v[1])[:n],separators=(",",":")), body)
+    texto, nsub = re.subn(r"\bipcnuc: (\{[^{}]*\})", recortar, texto)
+    assert nsub == 1
+    with open(fixture, "w", encoding="utf-8") as fh:
+        fh.write(texto)
+
     cat = json.load(open(os.path.join(HERE, "catalogo_series.json"), encoding="utf-8"))
     if cat_extra:
         cat["series"].update(cat_extra)
