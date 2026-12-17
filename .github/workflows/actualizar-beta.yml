@@ -178,6 +178,26 @@ jobs:
               if os.environ['ALCANCE'] in (k,'completo') or (k=='macro' and os.environ['ALCANCE'] in ('diagnostico','ipc-pib')): x[k]=marca
           p.write_text(json.dumps(x,ensure_ascii=False,indent=2))
           PY
+      - name: Registrar actualización del catálogo masivo
+        if: steps.alcance.outputs.valor == 'masivo' || (steps.alcance.outputs.valor == 'completo' && github.event_name == 'workflow_dispatch')
+        working-directory: motor
+        run: |
+          python - <<'PY'
+          import json, datetime, os, pathlib
+          p=pathlib.Path('beta_estado_datos.json')
+          x=json.loads(p.read_text()) if p.exists() else {}
+          m=json.loads(pathlib.Path('series-masivas/manifiesto.json').read_text())
+          q=json.loads(pathlib.Path('series-masivas/calidad.json').read_text())
+          r=json.loads(pathlib.Path(os.environ['RUNNER_TEMP'],'bulk','reporte.json').read_text())
+          assert m['series']==q['auditadas']==r['series_exportadas'] and m['id']==r['id']
+          assert sum(q['vigencia'].values())==m['series']
+          x['masivo']={'fecha':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              'run':os.environ['GITHUB_RUN_ID'],'catalogo_id':m['id'],'series':m['series'],
+              'catalogos_consultados':sorted(r['catalogos']),
+              'vigencia_orientativa':q['vigencia'],'fecha_perfil':q['fecha'],
+              'estado':'fuentes descargadas y catálogo reconstruido; no implica nuevos períodos ni vigencia oficial de cada serie'}
+          p.write_text(json.dumps(x,ensure_ascii=False,indent=2))
+          PY
       - name: Restaurar compactos EPH certificados
         uses: actions/cache@v4
         with:
