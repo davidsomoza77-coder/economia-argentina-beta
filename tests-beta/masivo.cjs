@@ -156,5 +156,6 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  await page.waitForFunction(()=>APP.masivo.modelo.fit?.metodo==="2SLS"&&APP.masivo.modelo.fit?.riesgo_metodologico?.inferencia==="omitida");
  assert.equal(await page.evaluate(()=>APP.masivo.modelo.fit.variables[2].rol),"Z1");
  console.log("2SLS universal en navegador: roles, transformación, consentimiento y resultado OK");
+ // The previous fixture intentionally uses constructed Y; this checks routing, not causal validity.
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
