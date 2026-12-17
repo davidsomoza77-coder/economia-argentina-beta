@@ -4,7 +4,7 @@ const S=root.ECO_ESTRUCTURA||(typeof module==="object"&&module.exports?require("
 const finite=Number.isFinite,dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),mat=(n,m)=>Array.from({length:n},()=>Array(m).fill(0));
 function estimar(E,rows,op={}){
  if(!Array.isArray(rows)||rows.length>50000||rows.length<8)throw Error("Panel: se requieren entre 8 y 50000 filas");
- const e=S.panel(rows,op);S.validar(e,"PANEL_FE");
+ const e=S.panel(rows,op);S.validar(e,"PANEL_FE");if(op.agregado&&op.unidadGeografica==="aglomerado")e.unidad="aglomerado-periodo";
  const k=rows[0]?.x?.length;
  if(!Number.isInteger(k)||k<1||k>12||rows.some(r=>!finite(r.y)||!Array.isArray(r.x)||r.x.length!==k||r.x.some(v=>!finite(v))))throw Error("Panel: columnas numéricas completas requeridas; no se imputan datos");
  const groups=new Map(),times=new Map(),z=rows.map(r=>[r.y,...r.x]);
@@ -31,7 +31,7 @@ function desdeEPH(data,y,x,op={}){
  const valid=data.filter(r=>r.q>= (op.desde||"0000T1")&&r.q<=(op.hasta||"9999T4"));
  if(valid.some(r=>!/^\d{4}T[1-4]$/.test(r.q)||!Number.isInteger(r.ag)))throw Error("Clave EPH de aglomerado inválida");
  const rows=valid.filter(r=>[y,...x].every(k=>finite(r[k]))).map(r=>({id:String(r.ag),periodo:r.q,y:r[y],x:x.map(k=>r[k])}));
- return {rows,excluidas:valid.length-rows.length,op:{identidadVerificada:true,fuenteIdentidad:"EPH_AGLO: código de aglomerado INDEC; unidad geográfica, no persona",agregado:true,tiempo:op.tiempo===true}};
+ return {rows,excluidas:valid.length-rows.length,op:{identidadVerificada:true,fuenteIdentidad:"EPH_AGLO: código de aglomerado INDEC; unidad geográfica, no persona",agregado:true,unidadGeografica:"aglomerado",tiempo:op.tiempo===true}};
 }
 const api={estimar,desdeEPH};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_PANEL=api;
 })(typeof window!=="undefined"?window:globalThis);
