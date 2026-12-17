@@ -84,7 +84,7 @@ function run(motor,site){
  const root=path.join(motor,"series-masivas"),manifest=read(path.join(root,"manifiesto.json"));
  const verified=f=>{const b=fs.readFileSync(path.join(root,f)),m=manifest.archivos[f];if(!m||m.bytes!==b.length||m.sha256!==sha(b))throw Error("Huella masiva inválida "+f);return JSON.parse(b)};
  const legacyManifest=readJS(path.join(motor,"manifiesto_datos.js"),"ECO_MANIF");
- for(const name of ["data.js","datos_meta.js"]){if(legacyManifest.archivos[name]!==sha(fs.readFileSync(path.join(motor,name))))throw Error("Huella legacy inválida "+name)}
+ const legacyHashes={};for(const name of ["data.js","datos_meta.js","catalogo_series.json"]){const hash=sha(fs.readFileSync(path.join(motor,name)));legacyHashes[name]=hash;if(name==="data.js"||legacyManifest.archivos[name]){if(legacyManifest.archivos[name]!==hash)throw Error("Huella legacy inválida "+name)}if(name!=="catalogo_series.json"&&sha(fs.readFileSync(path.join(site,name)))!==hash)throw Error("Candidato legacy distinto "+name)}
  const conf=read(path.join(motor,"catalogo_series.json")).series,legacy=readJS(path.join(motor,"data.js"),"ECO_DATA"),meta=readJS(path.join(motor,"datos_meta.js"),"ECO_META").series;
  const aliases=verified("alias.json"),cat=new Map(verified("catalogo.json").map(x=>[x.id,x])),blocks=new Map(),detail=[],canonical={};
  for(const [k,c] of Object.entries(conf)){
@@ -106,12 +106,12 @@ function run(motor,site){
   if(canonical[a.id])throw Error("Dos políticas para mismo ID");
   const z=mergePilot(old,bulk,partial,policies[k].allowTail);
   const provenance=z.provenance.map(([d,origin])=>{if(origin==="masivo")return [d,"datosgob:"+a.id];const month=d.slice(0,7),src=(meta[k]?.origen||[]).find(x=>month>=x.desde&&month<=x.hasta);return [d,src?.fuente||"original:"+k]});
-  const valid=z.observations.filter(x=>x[1]!==null),vintage=sha(JSON.stringify([legacyManifest.id,manifest.id,k,policies[k],z.observations,provenance]));
+  const valid=z.observations.filter(x=>x[1]!==null),vintage=sha(JSON.stringify([legacyManifest.id,legacyHashes,manifest.id,k,policies[k],z.observations,provenance]));
   canonical[a.id]={meta:{id:a.id,clave_original:k,titulo:c.nombre,unidad:c.unidad,frecuencia:m.frecuencia,inicio:valid[0][0],fin:valid.at(-1)[0],n:valid.length,vintage,canonico:true,armonizacion:{original:legacyManifest.id,masivo:manifest.id,politica:"piloto-v1",clave:k}},observaciones:z.observations,procedencia:provenance};
   r.estado="piloto_habilitado";r.n_canonica=valid.length;
  }
  const counts={};for(const r of detail)counts[r.estado]=(counts[r.estado]||0)+1;
- const report={version:1,original:legacyManifest.id,masivo:manifest.id,universo_original:Object.keys(conf).length,universo_masivo:manifest.series,alias_registrados:Object.keys(aliases).length,conteos:counts,detalle:detail,canonicas:canonical,nota:"Coincidencia numérica no certifica equivalencia metodológica. Sólo políticas piloto explícitas; originales preservados, no se rellenan huecos internos ni períodos parciales."};
+ const report={version:1,original:legacyManifest.id,huellas_originales:legacyHashes,masivo:manifest.id,universo_original:Object.keys(conf).length,universo_masivo:manifest.series,alias_registrados:Object.keys(aliases).length,conteos:counts,detalle:detail,canonicas:canonical,nota:"Coincidencia numérica no certifica equivalencia metodológica. Sólo políticas piloto explícitas; originales preservados, no se rellenan huecos internos ni períodos parciales."};
  const bytes=Buffer.from(JSON.stringify(report));fs.writeFileSync(path.join(site,"armonizacion.json"),bytes);
  const sp=path.join(site,"estado_publico.js"),state=readJS(sp,"ECO_ESTADO");state.armonizacion={version:1,sha256:sha(bytes),bytes:bytes.length,original:report.original,masivo:report.masivo,alias:report.alias_registrados,conteos:counts,pilotos:Object.keys(canonical).length};
  fs.writeFileSync(sp,"window.ECO_ESTADO = "+JSON.stringify(state)+";\n");

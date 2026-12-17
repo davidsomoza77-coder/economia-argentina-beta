@@ -183,6 +183,7 @@ jobs:
           ALCANCE: ${{ steps.alcance.outputs.valor }}
         run: |
           python web/tools-beta/preparar_sitio.py construir --web web --motor motor --dest sitio --alcance "$ALCANCE"
+          node web/tests-beta/frecuencias.cjs
           node web/tools-beta/armonizar.cjs --test
           if [ -f sitio/series-masivas/manifiesto.json ]; then
             node web/tools-beta/armonizar.cjs motor sitio | tee "$RUNNER_TEMP/evidencia-beta/armonizacion.log"

@@ -1,4 +1,4 @@
-/* Calendario nativo universal: no imputa, no replica ni agrega períodos. */
+/* Calendario nativo universal: conversiones explícitas, sin imputación implícita. */
 (function(root){"use strict";
 const frec=x=>({"R/P1D":"D","R/P1M":"M","R/P3M":"T","R/P6M":"S","R/P1Y":"A"}[String(x).toUpperCase()]||null);
 function fecha(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))throw Error("Fecha inválida");const d=new Date(s+"T00:00:00Z");if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==s)throw Error("Fecha inválida: "+s);return d;}
@@ -28,14 +28,59 @@ function malla(s,tr="niv"){
  throw Error("Historia excede límite de períodos para graficar");
 }
 function periodo(d,f){const x=fecha(d),m=x.getUTCFullYear()*12+x.getUTCMonth();return f==="D"?Math.floor(+x/86400000):Math.floor(m/({M:1,T:3,S:6,A:12}[f]));}
+function convertir(s,dest,regla){
+ const {f,obs}=preparar(s),target=frec(dest),steps={M:1,T:3,S:6,A:12};
+ if(!target)throw Error("Frecuencia destino desconocida");
+ if(f===target)return s;
+ if(!steps[f]||!steps[target])throw Error("Conversión diaria pendiente de calendario hábil o calendario civil explícito.");
+ if(s.meta.conversion)throw Error("Convertir desde la serie de origen, no desde una conversión anterior.");
+ const from=steps[f],to=steps[target],aggregate=to>from;
+ if(Math.max(from,to)%Math.min(from,to)!==0)throw Error("Calendarios no anidados");
+ const allowed=aggregate?["suma","media","cierre","compuesta_pct"]:["reparto_uniforme","nivel_constante"];
+ if(!allowed.includes(regla))throw Error("Seleccioná una regla económica compatible con la dirección de conversión.");
+ const month=d=>{const x=fecha(d);return x.getUTCFullYear()*12+x.getUTCMonth()};
+ const label=t=>String(Math.floor(t/12)).padStart(4,"0")+"-"+String(t%12+1).padStart(2,"0")+"-01";
+ const by=new Map(obs.map(([d,v])=>[month(d),v])),rows=[],origin=[];
+ if(obs.length){
+  const first=month(obs[0][0]),last=month(obs.at(-1)[0]);
+  if(aggregate){
+   const start=Math.floor(first/to)*to,end=Math.floor(last/to)*to;
+   for(let t=start;t<=end;t+=to){
+    const slots=Array.from({length:to/from},(_,i)=>t+i*from),vals=slots.map(p=>by.get(p)??null);
+    let v=null;
+    if(vals.every(Number.isFinite)){
+     if(regla==="suma")v=vals.reduce((a,b)=>a+b,0);
+     if(regla==="media")v=vals.reduce((a,b)=>a+b,0)/vals.length;
+     if(regla==="cierre")v=vals.at(-1);
+     if(regla==="compuesta_pct"){if(vals.some(x=>x< -100))throw Error("Variación inferior a -100%");v=100*(vals.reduce((a,b)=>a*(1+b/100),1)-1)}
+    }
+    if(v!==null&&!Number.isFinite(v))throw Error("Resultado no finito");
+    rows.push([label(t),v]);origin.push([label(t),slots.map(label)]);
+   }
+  }else{
+   const n=from/to;
+   for(let t=first;t<=last;t+=from){
+    const v=by.get(t)??null;
+    for(let i=0;i<n;i++){
+     const x=v===null?null:regla==="reparto_uniforme"?v/n:v;
+     rows.push([label(t+i*to),x]);origin.push([label(t+i*to),[label(t)]]);
+    }
+   }
+  }
+ }
+ const valid=rows.filter(x=>x[1]!==null);
+ const conversion={version:1,desde:s.meta.frecuencia,hasta:dest,regla,naturaleza:aggregate?"agregado":"estimado",observaciones_origen:obs.filter(x=>x[1]!==null).length,politica_faltantes:"estricta; sin rellenar ni extrapolar",supuesto:aggregate?"regla elegida por usuario":"distribución intraperíodo supuesta; no observaciones independientes",vintage_origen:s.meta.vintage||null};
+ return {meta:{...s.meta,frecuencia:dest,inicio:valid[0]?.[0]??null,fin:valid.at(-1)?.[0]??null,n:valid.length,calidad:null,conversion},observaciones:rows,periodos_origen:origin};
+}
 function estimar(E,series,transformaciones=[],op={}){
  if(series.length<2||series.length>7)throw Error("Elegir una dependiente y entre 1 y 6 regresores");
+ const estimadas=series.some(s=>s.meta.conversion?.naturaleza==="estimado");if(estimadas&&!op.exploratorio)throw Error("Datos desagregados estimados: habilitá análisis exploratorio sin inferencia convencional.");
  const {f,fechas,columnas}=alinear(series,transformaciones),keep=fechas.map((d,i)=>i).filter(i=>(!op.desde||fechas[i]>=op.desde)&&(!op.hasta||fechas[i]<=op.hasta));
  const y=keep.map(i=>columnas[0][i]),X=keep.map(i=>[1,...columnas.slice(1).map(c=>c[i])]),dates=keep.map(i=>fechas[i]);
  if(y.length<series.length+5)throw Error("Muy pocas observaciones completas");
  const se=op.se||"hac";if(!["clasico","hc1","hac"].includes(se))throw Error("Tipo de error estándar no admitido");
  const fit=E.ols(y,X,{se,time:dates.map(d=>periodo(d,f))});if(!fit)throw Error(E.olsErr||"No se pudo estimar");
- return {frecuencia:f,fechas:dates,variables:series.map((s,i)=>({id:s.meta.id,vintage:s.meta.vintage||null,armonizacion:s.meta.armonizacion||null,transformacion:transformaciones[i]||"niv"})),resultado:fit,interpretacion:"Asociación estadística; no identifica causalidad."};
+ return {frecuencia:f,fechas:dates,variables:series.map((s,i)=>({id:s.meta.id,vintage:s.meta.vintage||null,armonizacion:s.meta.armonizacion||null,conversion:s.meta.conversion||null,transformacion:transformaciones[i]||"niv"})),resultado:estimadas?{b:fit.b,r2:fit.r2,warn:["Datos estimados: errores estándar, t y p no se informan; no representan observaciones independientes."]}:fit,exploratorio:estimadas,interpretacion:estimadas?"Ajuste exploratorio de datos construidos; sin inferencia convencional.":"Asociación estadística; no identifica causalidad."};
 }
-const api={frec,preparar,transformar,alinear,malla,estimar};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
+const api={frec,preparar,transformar,alinear,malla,convertir,estimar};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
 })(typeof window!=="undefined"?window:globalThis);
