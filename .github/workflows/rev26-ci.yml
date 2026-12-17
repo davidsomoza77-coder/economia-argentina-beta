@@ -1,0 +1,34 @@
+name: Rev26 - validacion beta
+on:
+  push:
+    branches: [rev26-consolidacion]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Sintaxis JavaScript
+        run: |
+          for f in *.js; do node --check "$f"; done
+          node tests-beta/contrato.cjs
+      - name: Instalar navegador
+        run: |
+          npm install --no-save --package-lock=false playwright@1.55.0
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Navegacion, recarga y almacenamiento real
+        run: node tests-beta/navegacion.cjs ${{ matrix.browser }}
