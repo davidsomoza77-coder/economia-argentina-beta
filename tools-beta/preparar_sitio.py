@@ -50,6 +50,13 @@ def construir(web,motor,dest,alcance):
         "publicacion":{"candidato":identidad,"paquete_desplegado":None,"verificacion_posterior":None},
         "pruebas":{"alcance":"parcial; controles del flujo de actualización","certificacion":False}})
     (dest/"estado_publico.js").write_text("window.ECO_ESTADO = "+json.dumps(estado,ensure_ascii=False)+";\n",encoding="utf-8")
+    # Cada archivo JS lleva una versión derivada de sus bytes. Evita mezclar código y datos de diferentes releases en la caché.
+    html=(dest/"index.html").read_text(encoding="utf-8")
+    def versionar(m):
+        src=m.group(2); p=dest/src
+        return m.group(1)+src+"?v="+digest(p)[:16]+m.group(3) if p.is_file() else m.group(0)
+    html=re.sub(r'(<script[^>]+src=")([^"?#]+)("[^>]*>)',versionar,html)
+    (dest/"index.html").write_text(html,encoding="utf-8")
     for name in re.findall(r'<script[^>]+src="([^"#?]+)',(dest/"index.html").read_text()):
         if not name.startswith("http") and not (dest/name).is_file(): raise ValueError("Script faltante: "+name)
     assert verificar(dest)==identidad
