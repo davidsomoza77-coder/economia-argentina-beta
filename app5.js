@@ -47,9 +47,16 @@ const estado = (k, L, lag) => {
 function coyRun() {
   const tc = last("tc"), bp = last("bandpos"), im = last("infm"), inu = last("infnuc"), ia = last("infa"), r12 = last("rem12"), bd = last("badlar"), tr = last("trealx"), em = last("embi"), rs = last("res"), ea = last("emaea"), de = last("desoc"), sr = last("salra"), rp = last("rprimp"), rf = last("rfinp");
   const D = E.DEUDA;
+  // Las comparaciones de IPC usan el mismo mes que el nivel general.
+  const ipcComparacion = (k, nombre) => {
+    const v = S[k]?.v[im.i];
+    if (v != null && Number.isFinite(v)) return nombre + " " + nf(v) + "%";
+    const anterior = last(k);
+    return nombre + " sin dato para " + E.lab(im.t) + (anterior ? " (último: " + E.lab(anterior.t) + ")" : "");
+  };
   // v27 (UX-28 y UX-48): ocho indicadores esenciales, cifra con su formato, período y una línea de lectura
   $("coyTiles").innerHTML = [
-    tile("Inflación mensual, " + E.lab(im.t), nf(im.v) + "%", nf(ia.v) + "% interanual; núcleo " + nf(inu.v) + "%. Esperada a 12 meses: " + nf(r12.v) + "% (REM de " + E.lab(r12.t) + ")", true),
+    tile("Inflación mensual, " + E.lab(im.t), nf(im.v) + "%", ipcComparacion("infa", "Interanual") + "; " + ipcComparacion("infnuc", "núcleo") + ". Esperada a 12 meses: " + nf(r12.v) + "% (REM de " + E.lab(r12.t) + ")", true),
     tile("Dólar mayorista, " + E.lab(tc.t), "ARS " + nf(tc.v, 0), bp ? "Al " + nf(bp.v, 0) + "% del recorrido entre piso y techo de la banda" : "Promedio mensual"),
     tile("Tasa BADLAR, " + E.lab(bd.t), nf(bd.v) + "%", "Tasa real ex ante " + sg(tr.v) + "% (" + E.lab(tr.t) + ")"),
     E.tarjetaRiesgoDiario(),

@@ -9,7 +9,7 @@ on:
     inputs:
       alcance:
         type: choice
-        options: [completo, macro, mercado, riesgo, solo-publicar, diagnostico]
+        options: [completo, macro, mercado, riesgo, ipc-pib, solo-publicar, diagnostico]
         default: completo
   push:
     branches: [main, rev26-consolidacion]
@@ -48,11 +48,13 @@ jobs:
           HORARIO: ${{ github.event.schedule }}
           INPUT: ${{ inputs.alcance }}
           RAMA: ${{ github.ref }}
+          MENSAJE: ${{ github.event.head_commit.message }}
         run: |
           if [ "$RAMA" != refs/heads/main ]; then a=diagnostico
           elif [ "$EVENTO" = schedule ]; then
             case "$HORARIO" in '40 21 * * 1-5') a=mercado;; '10 22 * * 1-5'|'05 14 * * 1-5') a=riesgo;; *) a=macro;; esac
           elif [ "$EVENTO" = workflow_dispatch ]; then a="${INPUT:-completo}"
+          elif [[ "$MENSAJE" == *"[ipc-pib]"* ]]; then a=ipc-pib
           else a=riesgo; fi
           echo "valor=$a" >> "$GITHUB_OUTPUT"
           mkdir -p "$RUNNER_TEMP/evidencia-beta"
@@ -82,6 +84,16 @@ jobs:
             python actualizar_datos.py 2>&1 | tee "$RUNNER_TEMP/evidencia-beta/macro.log"
           fi
           python actualizar_datos.py --verificar
+      - name: Actualizar IPC y PIB verificados
+        if: steps.alcance.outputs.valor == 'ipc-pib'
+        working-directory: motor
+        run: |
+          set -euo pipefail
+          solo=$(python -c 'import json; print(",".join(k for k in json.load(open("catalogo_series.json"))["series"] if k.startswith("ipc") or k in ("pibn","pibr")))')
+          python actualizar_datos.py --solo "$solo" | tee "$RUNNER_TEMP/evidencia-beta/ipc-pib.log"
+          python actualizar_datos.py --verificar
+          python tests/verificar_candidato_ipc.py
+          python tests/test_pib_oficial.py
       - name: Contrastar vigencia contra INDEC
         if: contains(fromJSON('["macro","completo","diagnostico"]'),steps.alcance.outputs.valor)
         env:
@@ -112,6 +124,14 @@ jobs:
           set -o pipefail
           python motor/series_temporales.py 2>&1 | tee "$RUNNER_TEMP/evidencia-beta/arima.log"
           python motor/cointegracion.py 2>&1 | tee "$RUNNER_TEMP/evidencia-beta/vecm.log"
+      - name: Reestimar modelos IPC y PIB
+        if: steps.alcance.outputs.valor == 'ipc-pib'
+        working-directory: motor
+        run: |
+          set -euo pipefail
+          python motor/series_temporales.py --solo infnuc,pibr
+          node tests/test_ipc_derivados.cjs
+          node tests/test_pib_integracion.cjs
       - name: Regresiones y verificación
         working-directory: motor
         run: |
@@ -121,7 +141,7 @@ jobs:
           ECOARG_WORKFLOW_BETA="$GITHUB_WORKSPACE/web/.github/workflows/actualizar-beta.yml" python tests/test_mercado.py | tee "$RUNNER_TEMP/evidencia-beta/mercado-pruebas.log"
           python actualizar_datos.py --verificar
       - name: Registrar únicamente una actualización exitosa
-        if: contains(fromJSON('["macro","mercado","riesgo","completo","diagnostico"]'),steps.alcance.outputs.valor)
+        if: contains(fromJSON('["macro","mercado","riesgo","completo","diagnostico","ipc-pib"]'),steps.alcance.outputs.valor)
         working-directory: motor
         env:
           ALCANCE: ${{ steps.alcance.outputs.valor }}
@@ -130,9 +150,9 @@ jobs:
           import json,datetime,os,pathlib
           p=pathlib.Path('beta_estado_datos.json')
           x=json.loads(p.read_text()) if p.exists() else {}
-          marca={'fecha':datetime.datetime.now(datetime.timezone.utc).isoformat(),'release':pathlib.Path('releases/ACTUAL').read_text().strip(),'estado':('IPC, EMAE e IPI verificados contra INDEC; alcance parcial' if os.environ['ALCANCE']=='diagnostico' else 'corrida validada; no implica nuevos períodos'),'run':os.environ['GITHUB_RUN_ID']}
+          marca={'fecha':datetime.datetime.now(datetime.timezone.utc).isoformat(),'release':pathlib.Path('releases/ACTUAL').read_text().strip(),'estado':('IPC, EMAE e IPI verificados contra INDEC; alcance parcial' if os.environ['ALCANCE']=='diagnostico' else ('IPC y PIB verificados; alcance parcial' if os.environ['ALCANCE']=='ipc-pib' else 'corrida validada; no implica nuevos períodos')),'run':os.environ['GITHUB_RUN_ID']}
           for k in ('macro','mercado','riesgo'):
-              if os.environ['ALCANCE'] in (k,'completo') or (k=='macro' and os.environ['ALCANCE']=='diagnostico'): x[k]=marca
+              if os.environ['ALCANCE'] in (k,'completo') or (k=='macro' and os.environ['ALCANCE'] in ('diagnostico','ipc-pib')): x[k]=marca
           p.write_text(json.dumps(x,ensure_ascii=False,indent=2))
           PY
       - name: Construir candidato, sin fuentes ni pruebas públicas
@@ -149,7 +169,7 @@ jobs:
           cd ../sitio
           node ../web/tests-beta/navegacion.cjs chromium
       - name: Guardar estado válido en rama exclusiva de datos
-        if: (github.ref == 'refs/heads/main' && contains(fromJSON('["macro","mercado","riesgo","completo"]'),steps.alcance.outputs.valor)) || (github.ref == 'refs/heads/rev26-consolidacion' && steps.alcance.outputs.valor == 'diagnostico')
+        if: (github.ref == 'refs/heads/main' && contains(fromJSON('["macro","mercado","riesgo","completo","ipc-pib"]'),steps.alcance.outputs.valor)) || (github.ref == 'refs/heads/rev26-consolidacion' && steps.alcance.outputs.valor == 'diagnostico')
         working-directory: motor
         run: |
           test "$(git remote get-url origin)" = 'https://github.com/davidsomoza77-coder/economia-argentina-beta'
