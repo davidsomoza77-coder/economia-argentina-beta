@@ -1,0 +1,43 @@
+name: Auditoría de cruces EPH y series temporales
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, beta-auditoria-utilidad-82]
+    paths: ['tools-beta/auditar_cruces_eph.cjs','.github/workflows/auditar-cruces-eph.yml']
+permissions:
+  contents: read
+jobs:
+  cruces:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: web
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 93da352fc2aeeb3dffcc94cb72a5d1f8289bf9f1
+          path: motor
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Preparar candidato idéntico a la actualización 81
+        run: |
+          python web/tools-beta/preparar_sitio.py construir --web web --motor motor --dest sitio --alcance auditoria
+          node web/tools-beta/armonizar.cjs motor sitio > "$RUNNER_TEMP/armonizacion-cruces.log"
+      - name: Ejecutar cruces reales por serie y deflactación EPH
+        run: |
+          node --check web/tools-beta/auditar_cruces_eph.cjs
+          node --max-old-space-size=4096 web/tools-beta/auditar_cruces_eph.cjs sitio evidencia-cruces
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auditoria-cruces-eph-${{ github.run_id }}
+          path: evidencia-cruces/
+          if-no-files-found: error
+          retention-days: 90
