@@ -1,0 +1,19 @@
+name: Auditoría de modelos estructurales
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['core.js','tests-beta/modelos_estructurales.cjs','.github/workflows/auditar-modelos.yml']
+permissions:
+  contents: read
+jobs:
+  modelos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Contrastar identidades y dinámica
+        run: node tests-beta/modelos_estructurales.cjs
