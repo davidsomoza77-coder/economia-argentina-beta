@@ -207,6 +207,9 @@ function run(motor,site){
   let old,bulk;try{old=legacyRows(legacy[k]);bulk=nativeRows(rows,c.f,a.escala)}catch(e){r.estado="estructura_incompatible";r.motivo=e.message;continue}
   const partial=meta[k]?.parcial?.periodo||legacy[k].pp||null;
   if(partial)old=old.filter(([d])=>d.slice(0,7)!==partial.slice(0,7));
+  const oldValid=old.filter(x=>x[1]!==null),first=oldValid[0]?.[0],last=oldValid.at(-1)?.[0],p=partial?partial.slice(0,7)+"-01":null;
+  const extraBefore=bulk.filter(([d,v])=>v!==null&&first&&d<first&&d!==p).length,extraAfter=bulk.filter(([d,v])=>v!==null&&last&&d>last&&d!==p).length;
+  r.evidencia={titulo_masivo:m.titulo,descripcion_masiva:m.descripcion,distribucion_masiva:m.distribucion_titulo,calendario_valido:m.calidad?.calendario_valido===true,fuentes_originales:c.fuentes,extra_anteriores:extraBefore,extra_posteriores:extraAfter,periodo_parcial:partial};
   r.estadisticas=contrast(old,bulk);r.estado=!r.estadisticas.comunes?"sin_solapamiento":r.estadisticas.max_rel<=1e-6?"coincidencia_numerica":"diferencias";
   if(r.estado==="diferencias"){const e=r.estadisticas;r.diagnostico=e.max_rel<=0.001?"diferencia_max_hasta_0_1_pct":e.max_rel<=0.01?"diferencia_max_hasta_1_pct":e.max_rel<=0.1?"diferencia_max_hasta_10_pct":"diferencia_max_mayor_10_pct";r.nota_diagnostico="Magnitud normalizada, no causa ni evidencia de revisión estadística.";}
   if(!eligible(policies[k],c,m,a,r.estadisticas))continue;
@@ -219,6 +222,9 @@ function run(motor,site){
  }
  const counts={},diagnosticos={};for(const r of detail){counts[r.estado]=(counts[r.estado]||0)+1;if(r.diagnostico)diagnosticos[r.diagnostico]=(diagnosticos[r.diagnostico]||0)+1;}
  const report={version:1,original:legacyManifest.id,huellas_originales:legacyHashes,masivo:manifest.id,universo_original:Object.keys(conf).length,universo_masivo:manifest.series,alias_registrados:Object.keys(aliases).length,conteos:counts,diagnosticos,detalle:detail,canonicas:canonical,nota:"Coincidencia numérica no certifica equivalencia metodológica. Sólo políticas piloto explícitas; originales preservados, no se rellenan huecos internos ni períodos parciales."};
+ const candidates=detail.filter(r=>r.estado==="coincidencia_numerica"||r.estado==="diferencias").map(r=>({clave:r.clave,nombre:r.nombre,id:r.id,estado:r.estado,unidad_original:r.unidad_original,unidad_masiva:r.unidad_masiva,frecuencia_original:r.frecuencia_original,frecuencia_masiva:r.frecuencia_masiva,escala:r.escala,fuente:r.fuente,comunes:r.estadisticas.comunes,max_rel:r.estadisticas.max_rel,...r.evidencia})).sort((a,b)=>(a.estado==="diferencias")-(b.estado==="diferencias")||a.max_rel-b.max_rel||b.extra_anteriores-a.extra_anteriores||b.comunes-a.comunes);
+ report.candidatos_revision=candidates;
+ console.log("CANDIDATOS_ARMONIZACION",JSON.stringify(candidates.filter(r=>r.estado==="coincidencia_numerica"&&r.extra_anteriores>0).sort((a,b)=>b.extra_anteriores-a.extra_anteriores).slice(0,30)));
  const bytes=Buffer.from(JSON.stringify(report));fs.writeFileSync(path.join(site,"armonizacion.json"),bytes);
  const sp=path.join(site,"estado_publico.js"),state=readJS(sp,"ECO_ESTADO");state.armonizacion={version:1,sha256:sha(bytes),bytes:bytes.length,original:report.original,masivo:report.masivo,alias:report.alias_registrados,conteos:counts,pilotos:Object.keys(canonical).length};
  fs.writeFileSync(sp,"window.ECO_ESTADO = "+JSON.stringify(state)+";\n");
