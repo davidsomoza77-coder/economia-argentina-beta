@@ -2213,6 +2213,23 @@ Object.assign(policies,{
   }
 });
 
+Object.assign(policies,{
+  "cba_indice_de_coeficiente_de_engel_desde_201": {
+    "id": "150.1_IRSA_COGEL_0_D_25",
+    "titulo": "inversa_coeficiente_engel",
+    "descripcion": "Índice de Coeficiente de Engel desde 2016",
+    "distribucion": "Canasta Básica Alimentaria y Total por adulto equivalente desde 2016. Pesos corrientes. Valores mensuales",
+    "unidad": "Pesos corrientes",
+    "original": "coeficiente (canasta total / canasta alimentaria)",
+    "fuente": "Instituto Nacional de Estadística y Censos (INDEC)",
+    "frecuencia": "M",
+    "min": 120,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Identidad oficial y 125 observaciones coincidentes. La unidad del catálogo masivo 'Pesos corrientes' pertenece a la distribución, no al cociente CBT/CBA. Conservar unidad original adimensional y valores originales; no habilitar extensión automática hasta revisar metadatos."
+  }
+});
+
 function eligible(p,c,m,alias,stats){
  return !!p&&c.f===(p.frecuencia||"M")&&m.frecuencia===({M:"R/P1M",T:"R/P3M"})[c.f]&&m.calidad?.calendario_valido===true&&p.id===m.id&&p.titulo===m.titulo&&p.unidad===m.unidad&&p.original===c.unidad&&p.fuente===m.fuente&&(!p.descripcion||p.descripcion===m.descripcion)&&(!p.distribucion||p.distribucion===m.distribucion_titulo)&&alias.escala===(p.escala??1)&&Number.isFinite(alias.escala)&&alias.escala>0&&c.fuentes?.some(x=>x.fuente==="datosgob"&&x.id===m.id&&(x.escala??1)===alias.escala)&&stats.comunes>=p.min&&stats.max_rel!==null&&stats.max_rel<=p.rel;
 }
