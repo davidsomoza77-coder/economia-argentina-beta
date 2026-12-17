@@ -16,8 +16,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/test_puente_masivo.cjs
-      - run: python motor/importacion_masiva.py --catalog sspm --out bulk
-      - run: python motor/exportar_masivo.py bulk/series.sqlite series-masivas
+      - run: python -m motor.construir_masivo --work bulk --dest series-masivas
       - uses: actions/checkout@v4
         with:
           ref: main
