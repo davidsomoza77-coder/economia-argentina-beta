@@ -1,7 +1,7 @@
 """Build an append-only EPH aggregate candidate; never change certified inputs."""
 import argparse, hashlib, io, json, os, re, subprocess, sys, tempfile, zipfile
 from pathlib import Path
-from vigencia_eph import compare_known, nextq, discover, INDEX
+from vigencia_eph import compare_known, nextq, discover, INDEX, validate_new
 from recuperar_eph import download, convert
 
 def read_js(path, name):
@@ -32,12 +32,20 @@ def stage(motor, quarantine, dest):
             raw=download(item["url"])
             if hashlib.sha256(raw).hexdigest()!=item["sha256_zip"]: raise ValueError("ZIP revisado: "+q)
             rows,metrics=convert(raw,int(q[:4]),int(q[-1]))
+            validate_new(rows,metrics)
             compact=json.dumps(rows,separators=(",",":"),allow_nan=False).encode()
             if hashlib.sha256(compact).hexdigest()!=item["sha256_compacto"] or compact!=(quarantine/f"eph_{q}.json").read_bytes():
                 raise ValueError("Compacto divergente: "+q)
             with zipfile.ZipFile(io.BytesIO(raw)) as z:
                 (rawdir/f"individual_{q}.txt").write_bytes(z.read(metrics["archivo"]))
             expected=nextq(q)
+        # Include the immediately preceding certified cut for longitudinal links.
+        previous=download(official[latest])
+        if hashlib.sha256(previous).hexdigest()!=report["ultimo_contraste"]["sha256_zip"]:
+            raise ValueError("Revisión del trimestre anterior")
+        _,prev_metrics=convert(previous,int(latest[:4]),int(latest[-1]))
+        if not compare_known(prev_metrics,series["nat"][-1]):
+            raise ValueError("Referencia anterior divergente")
         env=dict(os.environ,ECOARG_EPH=str(rawdir),ECOARG_OUT=str(out))
         subprocess.run([sys.executable,str((motor/"procesar_eph.py").resolve())],env=env,check=True)
         new=read_js(out/"eph_series.js","EPH_SERIES")
@@ -46,10 +54,36 @@ def stage(motor, quarantine, dest):
         for q,n,item in zip(new["q"],new["nat"],report["nuevos"],strict=True):
             if not compare_known(item,n): raise ValueError("Indicadores nacionales divergentes: "+q)
             if len([a for a in new_aglo if a["q"]==q])!=31: raise ValueError("Panel territorial incompleto")
+        with zipfile.ZipFile(io.BytesIO(previous)) as z:
+            (rawdir/f"individual_{latest}.txt").write_bytes(z.read(prev_metrics["archivo"]))
+        (out/"microdatos").mkdir(exist_ok=True)
+        subprocess.run([sys.executable,str((motor/"eph_panel.py").resolve()),",".join(new["q"])],env={k:v for k,v in env.items() if k!="SOLO_MICRO"},check=True)
+        old_trans=read_js(motor/"eph_trans.js","EPH_TRANS")
+        old_des=read_js(motor/"eph_desoc.js","EPH_DESOC")
+        trans=read_js(out/"eph_trans.js","EPH_TRANS")
+        des=read_js(out/"eph_desoc.js","EPH_DESOC")
+        if des["qs"]!=[latest]+new["q"] or [t["q"] for t in trans]!=([latest]+new["q"][:-1]):
+            raise ValueError("Calendario longitudinal divergente")
+        if old_des["qs"]!=series["q"] or any(t["q"]>=latest for t in old_trans):
+            raise ValueError("Histórico longitudinal incompatible")
+        if any(t["n"]<=0 for t in trans):
+            raise ValueError("Transición sin personas pareadas")
+        fields=set(old_des)-{"qs"}
+        if fields!=set(des)-{"qs"}: raise ValueError("Esquema longitudinal divergente")
+        offset=len(series["q"])-1
+        merged_des={k:old_des[k]+([v+offset for v in des[k]] if k=="q" else des[k]) for k in fields}
+        merged_des["qs"]=series["q"]+new["q"]
+        if len({len(merged_des[k]) for k in fields})!=1: raise ValueError("Columnas longitudinales divergentes")
         dest.mkdir(parents=True,exist_ok=True)
+        write_js(dest/"eph_trans.js","EPH_TRANS",old_trans+trans)
+        write_js(dest/"eph_desoc.js","EPH_DESOC",merged_des)
+        (dest/"microdatos").mkdir(exist_ok=True)
+        for q in new["q"]:
+            f=out/"microdatos"/f"eph_{q}.js"
+            (dest/"microdatos"/f.name).write_bytes(f.read_bytes())
         write_js(dest/"eph_series.js","EPH_SERIES",{"q":series["q"]+new["q"],"nat":series["nat"]+new["nat"]})
         write_js(dest/"eph_aglo.js","EPH_AGLO",aglo+new_aglo)
-        evidence={"estado":"candidato_agregado_no_publicado","base":latest,"nuevos":new["q"],"pendientes":["transiciones","pobreza","manifiestos","certificacion integral"]}
+        evidence={"estado":"candidato_agregado_no_publicado","base":latest,"nuevos":new["q"],"pendientes":["pobreza","manifiestos","certificacion integral"]}
         (dest/"promocion.json").write_text(json.dumps(evidence,ensure_ascii=False,indent=2),encoding="utf8")
     return True
 
