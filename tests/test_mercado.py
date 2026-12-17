@@ -102,7 +102,7 @@ check("160 · actualizar los bonos no sobreescribe la rueda de futuros", M2["fec
 beta_wf = os.environ.get("ECOARG_WORKFLOW_BETA")
 if beta_wf:
     wf = open(beta_wf, encoding="utf-8").read()
-    add = [l for l in wf.splitlines() if "git add -A -- data.js" in l]
+    add = [l for l in wf.splitlines() if "for item in data.js" in l or "git add -A -- data.js datos_meta.js catalogo.js nativas mercado.js" in l]
     check("149 · beta guarda los datos y estados de mercado", len(add) == 1 and " mercado.js " in add[0] and " cotizaciones.js " in add[0] and "beta_estado_datos.json" in add[0], add)
     check("149 · beta guarda crudos, releases y vintages", len(add) == 1 and all(k in add[0] for k in ("crudos","releases","vintages","registro_actualizaciones.jsonl","revisiones.jsonl")), add)
     check("149 · mercado antes de modelos, regresiones, candidato y guardado", wf.index("Actualizar mercados con protección") < wf.index("Regenerar modelos") < wf.index("Regresiones y verificación") < wf.index("Construir candidato") < wf.index("Guardar estado válido"))
