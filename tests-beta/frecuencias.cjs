@@ -21,3 +21,19 @@ require("node:assert/strict").deepEqual(old.observaciones,[["2024-04-01",1],["20
 require("node:assert/strict").equal(old.procedencia[0][1],"INDEC");
 require("node:assert/strict").equal(old.meta.n,1);
 console.log("Adaptador de series originales: calendario, nulos, parciales y procedencia OK");
+
+{
+ const assert=require("node:assert/strict"),{desagregar}=require("../motor_nativo.js");
+ const s={meta:{id:"annual",frecuencia:"R/P1Y",vintage:"v1"},observaciones:[["2024-01-01",100],["2025-01-01",200]]};
+ const aux={meta:{id:"aux",frecuencia:"R/P3M",vintage:"v2"},observaciones:Array.from({length:8},(_,i)=>[(2024+Math.floor(i/4))+"-"+String(1+3*(i%4)).padStart(2,"0")+"-01",10+i])};
+ const spec={aggregation:"sum",method:"cholette",mode:"proportional"},z=desagregar(s,"R/P3M",aux,spec);
+ assert.equal(z.meta.conversion.naturaleza,"estimado");assert.equal(z.meta.conversion.indicador.vintage,"v2");assert.equal(z.meta.id,"annual");
+ assert.equal(z.observaciones.length,8);assert.equal(z.observaciones[7][0],"2025-10-01");
+ for(let b=0;b<2;b++)assert.ok(Math.abs(z.observaciones.slice(b*4,b*4+4).reduce((a,x)=>a+x[1],0)-s.observaciones[b][1])<1e-8);
+ assert.throws(()=>desagregar(s,"R/P3M",{...aux,observaciones:aux.observaciones.slice(1)},spec));
+ assert.throws(()=>desagregar({...s,observaciones:[s.observaciones[0],["2026-01-01",200]]},"R/P3M",aux,spec));
+ assert.throws(()=>desagregar(s,"R/P1M",aux,spec));
+ assert.throws(()=>estimar({},[z,aux],[],{}),/aceptá expresamente/);
+ const fit=estimar({ols:()=>({b:[1,2],r2:.5,p:[.1,.2]})},[z,aux],[],{exploratorio:true});assert.equal(fit.resultado.p,undefined);assert.equal(fit.variables[0].conversion.indicador.id,"aux");
+ console.log("Denton nativo: calendario, restricciones, trazabilidad y consentimiento OK");
+}
