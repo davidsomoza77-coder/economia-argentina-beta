@@ -1,0 +1,14 @@
+{
+ "serie": "ipi_pinturas",
+ "fuente": "datosgob",
+ "id": "453.2_PINTURASRAS_0_0_8_67",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_PINTURASRAS_0_0_8_67&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 773,
+ "bytes": 5708,
+ "sha256": "82895ff93ec98b4023cd491266a0914b678a35ce3c156b3cd0df11e6025eb930",
+ "archivo": "20261214T090156_datosgob_453.2_PINTURASRAS_0_0_8_67_p0.json"
+}

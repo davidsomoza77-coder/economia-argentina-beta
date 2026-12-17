@@ -1,0 +1,14 @@
+{
+ "serie": "qx_impo",
+ "fuente": "datosgob",
+ "id": "81.2_IICING_0_T_47",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=81.2_IICING_0_T_47&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 431,
+ "bytes": 2352,
+ "sha256": "b5a81e1d98d5837a62957d22ebd8dcf4f0cdce57c2b776b8eff88bf6360a3cfd",
+ "archivo": "20261214T150203_datosgob_81.2_IICING_0_T_47_p0.json"
+}

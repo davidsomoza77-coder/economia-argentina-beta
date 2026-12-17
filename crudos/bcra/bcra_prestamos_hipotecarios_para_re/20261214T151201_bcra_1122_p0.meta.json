@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_prestamos_hipotecarios_para_re",
+ "fuente": "bcra",
+ "id": "1122",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1122?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 278,
+ "bytes": 6334,
+ "sha256": "6ad50b98bdd563cf5c75af030daf3e146b02d8a745cfcd7fe5f134675ef82190",
+ "archivo": "20261214T151201_bcra_1122_p0.json"
+}

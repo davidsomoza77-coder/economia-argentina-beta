@@ -1,0 +1,14 @@
+{
+ "serie": "issp_desest",
+ "fuente": "datosgob",
+ "id": "302.3_S_DESEST_NRAL_0_S_19",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=302.3_S_DESEST_NRAL_0_S_19&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 771,
+ "bytes": 5531,
+ "sha256": "ae1430453483a72ab2cf2ba721cee230a333288ba5c65c0533cf579a8e6f6aee",
+ "archivo": "20261216T030215_datosgob_302.3_S_DESEST_NRAL_0_S_19_p0.json"
+}

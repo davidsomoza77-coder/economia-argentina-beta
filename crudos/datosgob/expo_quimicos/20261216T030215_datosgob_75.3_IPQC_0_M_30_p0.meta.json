@@ -1,0 +1,14 @@
+{
+ "serie": "expo_quimicos",
+ "fuente": "datosgob",
+ "id": "75.3_IPQC_0_M_30",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=75.3_IPQC_0_M_30&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 674,
+ "bytes": 4430,
+ "sha256": "ad0448c94a9d81b73c8c8d136868a2dc05fbebbe0d243ee4053ed4c6b5fc1af4",
+ "archivo": "20261216T030215_datosgob_75.3_IPQC_0_M_30_p0.json"
+}

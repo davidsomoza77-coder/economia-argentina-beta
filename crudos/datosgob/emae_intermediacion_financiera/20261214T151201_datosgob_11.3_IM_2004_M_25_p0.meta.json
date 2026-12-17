@@ -1,0 +1,14 @@
+{
+ "serie": "emae_intermediacion_financiera",
+ "fuente": "datosgob",
+ "id": "11.3_IM_2004_M_25",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_IM_2004_M_25&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 835,
+ "bytes": 5748,
+ "sha256": "ee1c767363083322d19901b61dc905472238a3d42ed273745460bed1ad38f147",
+ "archivo": "20261214T151201_datosgob_11.3_IM_2004_M_25_p0.json"
+}

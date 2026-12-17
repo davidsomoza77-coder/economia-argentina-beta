@@ -1,0 +1,14 @@
+{
+ "serie": "salarios_total",
+ "fuente": "datosgob",
+ "id": "149.1_TL_INDIIOS_OCTU_0_21",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=149.1_TL_INDIIOS_OCTU_0_21&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 738,
+ "bytes": 4076,
+ "sha256": "60506531563f98103291a3148fbb79b87765b64f956fd1cebd028c63b8e6352e",
+ "archivo": "20261214T145126_datosgob_149.1_TL_INDIIOS_OCTU_0_21_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "gasto_jubilaciones",
+ "fuente": "datosgob",
+ "id": "452.2_JUBILACIONVAS_0_T_36_18",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=452.2_JUBILACIONVAS_0_T_36_18&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 738,
+ "bytes": 4889,
+ "sha256": "261d7a6c58d5cc056a5e3c74fb72962eeffa8699972cda0d79f0d39d1ba31bc7",
+ "archivo": "20261215T153321_datosgob_452.2_JUBILACIONVAS_0_T_36_18_p0.json"
+}

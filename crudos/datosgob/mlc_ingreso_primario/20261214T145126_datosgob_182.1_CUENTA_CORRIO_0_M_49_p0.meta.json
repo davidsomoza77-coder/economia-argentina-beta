@@ -1,0 +1,14 @@
+{
+ "serie": "mlc_ingreso_primario",
+ "fuente": "datosgob",
+ "id": "182.1_CUENTA_CORRIO_0_M_49",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=182.1_CUENTA_CORRIO_0_M_49&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 822,
+ "bytes": 4926,
+ "sha256": "fd244357e610104d38683791b40bbb8156ce62f0146372e43368845c6098fdf1",
+ "archivo": "20261214T145126_datosgob_182.1_CUENTA_CORRIO_0_M_49_p0.json"
+}

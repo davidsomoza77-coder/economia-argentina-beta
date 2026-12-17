@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_ng_noa",
+ "fuente": "datosgob",
+ "id": "148.3_INIVELNOA_DICI_M_21",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_INIVELNOA_DICI_M_21&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 255,
+ "bytes": 4389,
+ "sha256": "fc2847de763035fd2ba8547ee24db1d22d8a9b91d8428a0a7a374530c0a98985",
+ "archivo": "20261214T150203_datosgob_148.3_INIVELNOA_DICI_M_21_p0.json"
+}

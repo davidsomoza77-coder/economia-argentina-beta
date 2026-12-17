@@ -1,0 +1,14 @@
+{
+ "serie": "auto_expo_util",
+ "fuente": "datosgob",
+ "id": "330.3_EXPORTACIOIOS__25",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=330.3_EXPORTACIOIOS__25&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 464,
+ "bytes": 4354,
+ "sha256": "b008755413df153cabd4bece43670fa04cd7b69d3be878be8a640f390e43c9ba",
+ "archivo": "20261214T150203_datosgob_330.3_EXPORTACIOIOS__25_p0.json"
+}

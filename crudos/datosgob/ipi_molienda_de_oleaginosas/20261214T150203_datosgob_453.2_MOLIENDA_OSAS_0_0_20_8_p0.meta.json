@@ -1,0 +1,14 @@
+{
+ "serie": "ipi_molienda_de_oleaginosas",
+ "fuente": "datosgob",
+ "id": "453.2_MOLIENDA_OSAS_0_0_20_8",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_MOLIENDA_OSAS_0_0_20_8&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 539,
+ "bytes": 5775,
+ "sha256": "46d49f4dd8b5a6f003c027537cc3266e06f5ce5893c06be04ef6ff90e0509930",
+ "archivo": "20261214T150203_datosgob_453.2_MOLIENDA_OSAS_0_0_20_8_p0.json"
+}

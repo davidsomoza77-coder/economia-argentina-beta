@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_est_nea",
+ "fuente": "datosgob",
+ "id": "148.3_IESTACINEA_DICI_M_20",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_IESTACINEA_DICI_M_20&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 444,
+ "bytes": 4387,
+ "sha256": "1c57c8ef9c9cb07a4cc71f8a4fd206096894aa73c2ad52b45a432e2db61bff6b",
+ "archivo": "20261214T150203_datosgob_148.3_IESTACINEA_DICI_M_20_p0.json"
+}

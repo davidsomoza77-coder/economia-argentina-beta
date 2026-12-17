@@ -1,0 +1,14 @@
+{
+ "serie": "desoc_nea",
+ "fuente": "datosgob",
+ "id": "45.2_ECTDTNE_0_T_42",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=45.2_ECTDTNE_0_T_42&start_date=2016-04-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 685,
+ "bytes": 2145,
+ "sha256": "369b9b0971dc14cc00a883c817d8a29c89f3ef4e45b9030e0ed3e2d9e689d381",
+ "archivo": "20261216T030215_datosgob_45.2_ECTDTNE_0_T_42_p0.json"
+}

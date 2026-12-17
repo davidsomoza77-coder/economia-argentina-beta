@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_div_equi",
+ "fuente": "datosgob",
+ "id": "146.3_IEQUIPANAL_DICI_M_46",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=146.3_IEQUIPANAL_DICI_M_46&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 311,
+ "bytes": 4387,
+ "sha256": "8ec04b29aca0b906fa974163a2d61d8291e791800dddf34236276d4c304e1f64",
+ "archivo": "20261214T151201_datosgob_146.3_IEQUIPANAL_DICI_M_46_p0.json"
+}

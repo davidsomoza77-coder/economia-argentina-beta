@@ -1,0 +1,14 @@
+{
+ "serie": "isac_articulos_sanitarios_de_ceramica_serie_s",
+ "fuente": "datosgob",
+ "id": "33.4_ISAC_ARTICICA_0_0_37_66",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_ARTICICA_0_0_37_66&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T10:31:28",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 288,
+ "bytes": 5756,
+ "sha256": "d459ddee285dbbc67098450ec3b37c7ed8d8573cc6e69a3f2056193a9fc5a8ff",
+ "archivo": "20261214T103128_datosgob_33.4_ISAC_ARTICICA_0_0_37_66_p0.json"
+}

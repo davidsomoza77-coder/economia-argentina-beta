@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_div_educ",
+ "fuente": "datosgob",
+ "id": "146.3_IEDUCACNAL_DICI_M_22",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=146.3_IEDUCACNAL_DICI_M_22&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 286,
+ "bytes": 4362,
+ "sha256": "0b93f6615a57462425a275aafea7c4ac4147f31fa47b3cfc15dc467983e0edba",
+ "archivo": "20261214T151201_datosgob_146.3_IEDUCACNAL_DICI_M_22_p0.json"
+}

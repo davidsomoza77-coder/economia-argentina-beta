@@ -1,0 +1,14 @@
+{
+ "serie": "ipi_fueloil",
+ "fuente": "datosgob",
+ "id": "453.2_FUELOILOIL_0_0_7_2",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_FUELOILOIL_0_0_7_2&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 777,
+ "bytes": 5690,
+ "sha256": "07c90bfcd3ffced091e3ec3344d249424742f208b955c7e6c4f7f516e969aa91",
+ "archivo": "20261215T153321_datosgob_453.2_FUELOILOIL_0_0_7_2_p0.json"
+}

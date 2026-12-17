@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_bien_nea",
+ "fuente": "datosgob",
+ "id": "147.3_IBIENESNEA_DICI_T_14",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=147.3_IBIENESNEA_DICI_T_14&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 802,
+ "bytes": 4367,
+ "sha256": "c30917f35564160a824d7c715dc44352634803549b170b70268149789c21de4f",
+ "archivo": "20261214T145126_datosgob_147.3_IBIENESNEA_DICI_T_14_p0.json"
+}

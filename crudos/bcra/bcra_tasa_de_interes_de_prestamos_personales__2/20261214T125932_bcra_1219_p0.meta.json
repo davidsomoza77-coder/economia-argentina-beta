@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_interes_de_prestamos_personales__2",
+ "fuente": "bcra",
+ "id": "1219",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1219?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T12:59:32",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 301,
+ "bytes": 6157,
+ "sha256": "2a5a19aadc4151f0ba3808c60ea9e60b4a83dc546a3f48ca4d2a88591f4f202b",
+ "archivo": "20261214T125932_bcra_1219_p0.json"
+}

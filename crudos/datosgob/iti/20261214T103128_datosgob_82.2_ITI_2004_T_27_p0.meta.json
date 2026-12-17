@@ -1,0 +1,14 @@
+{
+ "serie": "iti",
+ "fuente": "datosgob",
+ "id": "82.2_ITI_2004_T_27",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=82.2_ITI_2004_T_27&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T10:31:28",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 286,
+ "bytes": 2646,
+ "sha256": "c72909c3be0a7118573ffe87e31510d1461a3f2d2b94ffdc08a255db32d0e972",
+ "archivo": "20261214T103128_datosgob_82.2_ITI_2004_T_27_p0.json"
+}

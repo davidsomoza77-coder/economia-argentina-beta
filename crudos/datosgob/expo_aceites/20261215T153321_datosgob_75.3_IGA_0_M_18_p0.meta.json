@@ -1,0 +1,14 @@
+{
+ "serie": "expo_aceites",
+ "fuente": "datosgob",
+ "id": "75.3_IGA_0_M_18",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=75.3_IGA_0_M_18&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 717,
+ "bytes": 4406,
+ "sha256": "60eb1e60cfd2fb984392873550646f0ad3b08a95ae5a864d228cbff1582d14a1",
+ "archivo": "20261215T153321_datosgob_75.3_IGA_0_M_18_p0.json"
+}

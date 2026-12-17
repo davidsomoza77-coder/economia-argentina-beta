@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_reg_nea",
+ "fuente": "datosgob",
+ "id": "148.3_IREGULANEA_DICI_M_17",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_IREGULANEA_DICI_M_17&start_date=2016-12-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 824,
+ "bytes": 4403,
+ "sha256": "8fe95a301913769a2e02fa66f56720e08c0c18c305bb3f1fff1f60f08d6235dd",
+ "archivo": "20261215T153321_datosgob_148.3_IREGULANEA_DICI_M_17_p0.json"
+}

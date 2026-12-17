@@ -1,0 +1,14 @@
+{
+ "serie": "ipi_agroquimicos",
+ "fuente": "datosgob",
+ "id": "453.2_AGROQUIMICCOS_0_0_12_6",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_AGROQUIMICCOS_0_0_12_6&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 823,
+ "bytes": 5762,
+ "sha256": "de3657e72e7a982dab581d3450b552133631994a65a18fc4514e1e1f01580ed9",
+ "archivo": "20261215T153321_datosgob_453.2_AGROQUIMICCOS_0_0_12_6_p0.json"
+}

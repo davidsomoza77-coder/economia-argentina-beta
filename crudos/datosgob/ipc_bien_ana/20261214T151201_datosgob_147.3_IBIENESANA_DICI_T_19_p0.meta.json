@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_bien_ana",
+ "fuente": "datosgob",
+ "id": "147.3_IBIENESANA_DICI_T_19",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=147.3_IBIENESANA_DICI_T_19&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 451,
+ "bytes": 4369,
+ "sha256": "9fc49ea2116d1d8b9778a4faf7efccab2f2de90a6617806d5f9ad55403a05896",
+ "archivo": "20261214T151201_datosgob_147.3_IBIENESANA_DICI_T_19_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "recaud_dex",
+ "fuente": "datosgob",
+ "id": "142.3_DEREC_2001_M_20",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=142.3_DEREC_2001_M_20&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 780,
+ "bytes": 5386,
+ "sha256": "b84d161f6eefdcd2ba6973b131b946b9dd552baadf3693683e114242f2ab8183",
+ "archivo": "20261215T153321_datosgob_142.3_DEREC_2001_M_20_p0.json"
+}

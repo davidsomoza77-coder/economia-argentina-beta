@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_depositos_del_sector_privado_n_usd",
+ "fuente": "bcra",
+ "id": "108",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/108?desde=2016-01-01&hasta=2026-12-16&limit=3000&offset=0",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 419,
+ "bytes": 130412,
+ "sha256": "44ef83390132d61536ca1b36822da2003e0fa036c57666097ebb139155d86b61",
+ "archivo": "20261216T030215_bcra_108_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "desoc_mendoza",
+ "fuente": "datosgob",
+ "id": "45.2_ECTDTGM_0_T_46",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=45.2_ECTDTGM_0_T_46&start_date=2016-04-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 959,
+ "bytes": 2112,
+ "sha256": "e49344bfd7ac3f0753069f00a688f90d2fb5f2d7f39fc91564808504520f3c94",
+ "archivo": "20261215T153321_datosgob_45.2_ECTDTGM_0_T_46_p0.json"
+}

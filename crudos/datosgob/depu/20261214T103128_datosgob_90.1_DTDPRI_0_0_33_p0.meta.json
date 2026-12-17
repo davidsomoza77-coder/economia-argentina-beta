@@ -1,0 +1,14 @@
+{
+ "serie": "depu",
+ "fuente": "datosgob",
+ "id": "90.1_DTDPRI_0_0_33",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=90.1_DTDPRI_0_0_33&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T10:31:28",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 320,
+ "bytes": 5070,
+ "sha256": "81de14c8e9ae314692f3f646f08d731008ac5d5b458439a242032005d2e0f74f",
+ "archivo": "20261214T103128_datosgob_90.1_DTDPRI_0_0_33_p0.json"
+}

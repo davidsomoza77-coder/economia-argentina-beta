@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_efecto_monetario_de_otras_oper",
+ "fuente": "bcra",
+ "id": "59",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/59?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 596,
+ "bytes": 128671,
+ "sha256": "f75985fac3a0e5e37f0601687929f5a5007f70fa995ef4ff7157b74c8d682ead",
+ "archivo": "20261214T145126_bcra_59_p0.json"
+}

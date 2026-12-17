@@ -1,0 +1,14 @@
+{
+ "serie": "fed",
+ "fuente": "fred",
+ "id": "FEDFUNDS",
+ "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDFUNDS",
+ "consulta": "2026-12-13T09:19:05",
+ "pagina": 0,
+ "estado_http": 0,
+ "intentos": 4,
+ "ms": 8026,
+ "bytes": 0,
+ "sha256": null,
+ "archivo": null
+}

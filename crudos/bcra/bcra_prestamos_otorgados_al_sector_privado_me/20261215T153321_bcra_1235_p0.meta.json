@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_prestamos_otorgados_al_sector_privado_me",
+ "fuente": "bcra",
+ "id": "1235",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1235?desde=2016-01-01&hasta=2026-12-15&limit=3000&offset=0",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 521,
+ "bytes": 135455,
+ "sha256": "b2b822c904d7b7624cb218dd302892e136713e06eb17c84521d9e5758c09cc27",
+ "archivo": "20261215T153321_bcra_1235_p0.json"
+}

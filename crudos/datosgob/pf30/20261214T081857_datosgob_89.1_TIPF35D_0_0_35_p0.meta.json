@@ -1,0 +1,14 @@
+{
+ "serie": "pf30",
+ "fuente": "datosgob",
+ "id": "89.1_TIPF35D_0_0_35",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=89.1_TIPF35D_0_0_35&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T08:18:57",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 699,
+ "bytes": 5089,
+ "sha256": "d1d76fd0a99f9b1116a0708613793f607110a742bd1fee249a1514684e00566b",
+ "archivo": "20261214T081857_datosgob_89.1_TIPF35D_0_0_35_p0.json"
+}

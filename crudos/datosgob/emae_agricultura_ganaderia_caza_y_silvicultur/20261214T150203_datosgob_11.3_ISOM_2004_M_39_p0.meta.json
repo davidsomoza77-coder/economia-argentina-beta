@@ -1,0 +1,14 @@
+{
+ "serie": "emae_agricultura_ganaderia_caza_y_silvicultur",
+ "fuente": "datosgob",
+ "id": "11.3_ISOM_2004_M_39",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_ISOM_2004_M_39&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 433,
+ "bytes": 5730,
+ "sha256": "3745af454abb2901d66e1d6664a5704f111c0a3df9279e6fd7cf4aa703b81aec",
+ "archivo": "20261214T150203_datosgob_11.3_ISOM_2004_M_39_p0.json"
+}

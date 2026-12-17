@@ -1,0 +1,14 @@
+{
+ "serie": "ipi_vino",
+ "fuente": "datosgob",
+ "id": "453.2_VINOINO_0_0_4_89",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_VINOINO_0_0_4_89&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 859,
+ "bytes": 5733,
+ "sha256": "d6340a18faf67219e4257a41e9a433abacf3c7eb3c592255f83d3627078a765a",
+ "archivo": "20261214T151201_datosgob_453.2_VINOINO_0_0_4_89_p0.json"
+}

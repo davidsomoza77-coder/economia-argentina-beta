@@ -1,0 +1,14 @@
+{
+ "serie": "uci_utilizacion_de_la_capacidad_instalada_en_8",
+ "fuente": "datosgob",
+ "id": "31.3_UPC_2004_M_17",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=31.3_UPC_2004_M_17&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T12:59:32",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 801,
+ "bytes": 4130,
+ "sha256": "5191e4f5e1f70e1185d59068da630f12b81f5605dd9c193ee43a28a2251dd80c",
+ "archivo": "20261214T125932_datosgob_31.3_UPC_2004_M_17_p0.json"
+}

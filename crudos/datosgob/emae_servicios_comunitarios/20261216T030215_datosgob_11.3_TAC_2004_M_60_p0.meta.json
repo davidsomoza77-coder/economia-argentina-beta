@@ -1,0 +1,14 @@
+{
+ "serie": "emae_servicios_comunitarios",
+ "fuente": "datosgob",
+ "id": "11.3_TAC_2004_M_60",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_TAC_2004_M_60&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 747,
+ "bytes": 5748,
+ "sha256": "ca2c5d024c4e1ff14971cf6dd0dcb189b6dc6eef376c63e4340cf1648d9fef1e",
+ "archivo": "20261216T030215_datosgob_11.3_TAC_2004_M_60_p0.json"
+}

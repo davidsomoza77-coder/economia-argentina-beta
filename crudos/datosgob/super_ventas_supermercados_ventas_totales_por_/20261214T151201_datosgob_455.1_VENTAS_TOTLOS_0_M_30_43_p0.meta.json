@@ -1,0 +1,14 @@
+{
+ "serie": "super_ventas_supermercados_ventas_totales_por_",
+ "fuente": "datosgob",
+ "id": "455.1_VENTAS_TOTLOS_0_M_30_43",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_VENTAS_TOTLOS_0_M_30_43&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 441,
+ "bytes": 5328,
+ "sha256": "927ed68eec26b8e6076754c6254696203f4592caac9fb0edd48a2eb7c7770f39",
+ "archivo": "20261214T151201_datosgob_455.1_VENTAS_TOTLOS_0_M_30_43_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_alim_ana",
+ "fuente": "datosgob",
+ "id": "146.3_IALIMENANA_DICI_M_45",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=146.3_IALIMENANA_DICI_M_45&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 440,
+ "bytes": 4412,
+ "sha256": "9bc0c369920069d062b17c2bd929e9353fd5f42f03e8e25fe3e4b2b5a9896892",
+ "archivo": "20261214T151201_datosgob_146.3_IALIMENANA_DICI_M_45_p0.json"
+}

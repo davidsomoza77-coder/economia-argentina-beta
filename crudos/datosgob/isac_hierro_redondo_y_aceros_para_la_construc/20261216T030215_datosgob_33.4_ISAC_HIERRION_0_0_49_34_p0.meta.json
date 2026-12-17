@@ -1,0 +1,14 @@
+{
+ "serie": "isac_hierro_redondo_y_aceros_para_la_construc",
+ "fuente": "datosgob",
+ "id": "33.4_ISAC_HIERRION_0_0_49_34",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_HIERRION_0_0_49_34&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 759,
+ "bytes": 5771,
+ "sha256": "c90061c529120739141a55d650c453c408e2fe6ee6006558b42a0d8fbea98811",
+ "archivo": "20261216T030215_datosgob_33.4_ISAC_HIERRION_0_0_49_34_p0.json"
+}

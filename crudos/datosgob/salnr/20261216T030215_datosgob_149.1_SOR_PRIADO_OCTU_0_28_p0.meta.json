@@ -1,0 +1,14 @@
+{
+ "serie": "salnr",
+ "fuente": "datosgob",
+ "id": "149.1_SOR_PRIADO_OCTU_0_28",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=149.1_SOR_PRIADO_OCTU_0_28&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 1352,
+ "bytes": 4043,
+ "sha256": "b4cee802bef1f46f8c27b5e24a276dfdc9e8c566f293f0d187fc32e29a47715c",
+ "archivo": "20261216T030215_datosgob_149.1_SOR_PRIADO_OCTU_0_28_p0.json"
+}

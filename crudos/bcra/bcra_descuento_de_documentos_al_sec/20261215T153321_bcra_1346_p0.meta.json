@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_descuento_de_documentos_al_sec",
+ "fuente": "bcra",
+ "id": "1346",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1346?desde=2016-01-01&hasta=2026-12-15&limit=3000&offset=0",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 497,
+ "bytes": 132886,
+ "sha256": "a056e09cb5ad4c243b5012d2782ee1512a70959a62dcf239a6c9a10661e97069",
+ "archivo": "20261215T153321_bcra_1346_p0.json"
+}

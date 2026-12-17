@@ -1,0 +1,14 @@
+{
+ "serie": "bp_servicios",
+ "fuente": "datosgob",
+ "id": "160.2_CTA_CORIOS_0_T_49",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=160.2_CTA_CORIOS_0_T_49&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 760,
+ "bytes": 2646,
+ "sha256": "8bb3a021fe4f3d32d57571ca2e662c3b75e9cfc62c7948a3adc4d8d5b03970cc",
+ "archivo": "20261215T153321_datosgob_160.2_CTA_CORIOS_0_T_49_p0.json"
+}

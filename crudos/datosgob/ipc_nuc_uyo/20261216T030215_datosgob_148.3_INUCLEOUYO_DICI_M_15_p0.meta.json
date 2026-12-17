@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_nuc_uyo",
+ "fuente": "datosgob",
+ "id": "148.3_INUCLEOUYO_DICI_M_15",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_INUCLEOUYO_DICI_M_15&start_date=2016-12-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 769,
+ "bytes": 4379,
+ "sha256": "87d656a9554d60af3c5028da54cfa4a53894397b4756817cd9802d3019bed240",
+ "archivo": "20261216T030215_datosgob_148.3_INUCLEOUYO_DICI_M_15_p0.json"
+}

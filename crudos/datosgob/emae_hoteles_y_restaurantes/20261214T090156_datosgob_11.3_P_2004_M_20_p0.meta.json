@@ -1,0 +1,14 @@
+{
+ "serie": "emae_hoteles_y_restaurantes",
+ "fuente": "datosgob",
+ "id": "11.3_P_2004_M_20",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_P_2004_M_20&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 744,
+ "bytes": 5739,
+ "sha256": "f1433404346757748ecd2803262f8f0bf5ba23a5037ef005ae685fe22cc3ead4",
+ "archivo": "20261214T090156_datosgob_11.3_P_2004_M_20_p0.json"
+}

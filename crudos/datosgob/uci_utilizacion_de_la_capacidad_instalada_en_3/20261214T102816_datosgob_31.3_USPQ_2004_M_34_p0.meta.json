@@ -1,0 +1,14 @@
+{
+ "serie": "uci_utilizacion_de_la_capacidad_instalada_en_3",
+ "fuente": "datosgob",
+ "id": "31.3_USPQ_2004_M_34",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=31.3_USPQ_2004_M_34&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T10:28:16",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 773,
+ "bytes": 4124,
+ "sha256": "da23bc9793ca2aabcb5501b33832c73b807f6a460522a2580a24bdf69d99c528",
+ "archivo": "20261214T102816_datosgob_31.3_USPQ_2004_M_34_p0.json"
+}

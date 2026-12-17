@@ -1,0 +1,14 @@
+{
+ "serie": "super_const",
+ "fuente": "datosgob",
+ "id": "455.1_VENTAS_PRETES_0_M_25_98",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_VENTAS_PRETES_0_M_25_98&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 773,
+ "bytes": 5394,
+ "sha256": "13db42b0ff661214e92234b1dc0f7d90dee826920ad830be01beef8f34d7be3b",
+ "archivo": "20261215T153321_datosgob_455.1_VENTAS_PRETES_0_M_25_98_p0.json"
+}

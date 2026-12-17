@@ -1,0 +1,14 @@
+{
+ "serie": "isac_cemento_portland_serie_sin_estacionalida",
+ "fuente": "datosgob",
+ "id": "33.4_ISAC_CEMENAND_0_0_21_24",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_CEMENAND_0_0_21_24&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 764,
+ "bytes": 5737,
+ "sha256": "4234e87f521d726bacc8c0fa4f9c5bad6feacd45bb17eae54733cf385cb1287b",
+ "archivo": "20261214T090156_datosgob_33.4_ISAC_CEMENAND_0_0_21_24_p0.json"
+}

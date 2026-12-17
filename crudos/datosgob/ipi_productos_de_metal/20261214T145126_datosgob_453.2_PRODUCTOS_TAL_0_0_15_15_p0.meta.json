@@ -1,0 +1,14 @@
+{
+ "serie": "ipi_productos_de_metal",
+ "fuente": "datosgob",
+ "id": "453.2_PRODUCTOS_TAL_0_0_15_15",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_PRODUCTOS_TAL_0_0_15_15&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 748,
+ "bytes": 5739,
+ "sha256": "4469c6c9e1b39dcbfc9d4db99ecd72e2af431214a9f30c4106a3202563f3c9d4",
+ "archivo": "20261214T145126_datosgob_453.2_PRODUCTOS_TAL_0_0_15_15_p0.json"
+}

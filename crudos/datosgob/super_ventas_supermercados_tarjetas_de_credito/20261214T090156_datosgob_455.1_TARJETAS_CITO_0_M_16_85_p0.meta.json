@@ -1,0 +1,14 @@
+{
+ "serie": "super_ventas_supermercados_tarjetas_de_credito",
+ "fuente": "datosgob",
+ "id": "455.1_TARJETAS_CITO_0_M_16_85",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_TARJETAS_CITO_0_M_16_85&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 879,
+ "bytes": 5285,
+ "sha256": "47e7622daa54afab8d60f613219dace944397bcb130244848dc76c16c742d0ca",
+ "archivo": "20261214T090156_datosgob_455.1_TARJETAS_CITO_0_M_16_85_p0.json"
+}

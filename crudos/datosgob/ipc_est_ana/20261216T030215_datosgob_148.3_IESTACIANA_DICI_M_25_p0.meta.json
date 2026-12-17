@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_est_ana",
+ "fuente": "datosgob",
+ "id": "148.3_IESTACIANA_DICI_M_25",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_IESTACIANA_DICI_M_25&start_date=2016-12-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 752,
+ "bytes": 4400,
+ "sha256": "3e3a5210f55d49367acf29ebf414a9b5fc6174b2d103d23be518a8da37e2ecd2",
+ "archivo": "20261216T030215_datosgob_148.3_IESTACIANA_DICI_M_25_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_efecto_monetario_de_las_compra",
+ "fuente": "bcra",
+ "id": "47",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/47?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 860,
+ "bytes": 126187,
+ "sha256": "c294a8d09416987b16ed7797afe4b286595c2d590ddad188b46df17af3540613",
+ "archivo": "20261214T145126_bcra_47_p0.json"
+}

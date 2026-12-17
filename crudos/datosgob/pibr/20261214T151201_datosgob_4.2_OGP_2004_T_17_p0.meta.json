@@ -1,0 +1,14 @@
+{
+ "serie": "pibr",
+ "fuente": "datosgob",
+ "id": "4.2_OGP_2004_T_17",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=4.2_OGP_2004_T_17&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 271,
+ "bytes": 2659,
+ "sha256": "84dce4cee303ad3f40a9cad0b1b998e66d6966693fc4a6209ab336653a547591",
+ "archivo": "20261214T151201_datosgob_4.2_OGP_2004_T_17_p0.json"
+}

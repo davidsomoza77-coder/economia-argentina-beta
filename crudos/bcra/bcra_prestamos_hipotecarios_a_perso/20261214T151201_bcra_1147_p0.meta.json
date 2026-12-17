@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_prestamos_hipotecarios_a_perso",
+ "fuente": "bcra",
+ "id": "1147",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1147?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 294,
+ "bytes": 6539,
+ "sha256": "063abff78b988a1392376ed9ec12588b04dccf2e90a00e37bb7b54d2c35bb60b",
+ "archivo": "20261214T151201_bcra_1147_p0.json"
+}

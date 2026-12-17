@@ -1,0 +1,14 @@
+{
+ "serie": "icc_utdt_interior",
+ "fuente": "datosgob",
+ "id": "380.3_DESAGREGACIOR_0_T_31",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=380.3_DESAGREGACIOR_0_T_31&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 785,
+ "bytes": 4610,
+ "sha256": "7ba053e507a77db08c70f3fc66f3e2efacbc090a6aed2b3e39757d9f85384f41",
+ "archivo": "20261215T153321_datosgob_380.3_DESAGREGACIOR_0_T_31_p0.json"
+}

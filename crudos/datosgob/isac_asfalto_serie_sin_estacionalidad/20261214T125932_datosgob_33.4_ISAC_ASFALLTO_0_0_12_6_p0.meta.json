@@ -1,0 +1,14 @@
+{
+ "serie": "isac_asfalto_serie_sin_estacionalidad",
+ "fuente": "datosgob",
+ "id": "33.4_ISAC_ASFALLTO_0_0_12_6",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_ASFALLTO_0_0_12_6&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T12:59:32",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 955,
+ "bytes": 5722,
+ "sha256": "5b6aeeb2a57d3bc1385b0a7ee2df767be6218802c058328c1d3c8b853398cfe2",
+ "archivo": "20261214T125932_datosgob_33.4_ISAC_ASFALLTO_0_0_12_6_p0.json"
+}

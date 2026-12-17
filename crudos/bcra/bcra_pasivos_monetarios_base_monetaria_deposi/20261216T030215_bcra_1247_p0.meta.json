@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_pasivos_monetarios_base_monetaria_deposi",
+ "fuente": "bcra",
+ "id": "1247",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1247?desde=2016-01-01&hasta=2026-12-16&limit=3000&offset=0",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 779,
+ "bytes": 136327,
+ "sha256": "66986f6c6ee537bfbafef353ebd68ca06315f7470e23a873f4d45d067cd9505a",
+ "archivo": "20261216T030215_bcra_1247_p0.json"
+}

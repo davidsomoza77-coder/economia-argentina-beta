@@ -1,0 +1,14 @@
+{
+ "serie": "mlc_fae",
+ "fuente": "datosgob",
+ "id": "182.1_C_K_FINC_CINC_0_M_56",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=182.1_C_K_FINC_CINC_0_M_56&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 775,
+ "bytes": 5028,
+ "sha256": "994398235933c232dc1ba296e59bd366c84ac1d5331c4796cf90056faf438dba",
+ "archivo": "20261214T145126_datosgob_182.1_C_K_FINC_CINC_0_M_56_p0.json"
+}

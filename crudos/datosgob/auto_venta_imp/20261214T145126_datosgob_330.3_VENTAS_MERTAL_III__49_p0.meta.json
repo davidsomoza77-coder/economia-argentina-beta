@@ -1,0 +1,14 @@
+{
+ "serie": "auto_venta_imp",
+ "fuente": "datosgob",
+ "id": "330.3_VENTAS_MERTAL_III__49",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=330.3_VENTAS_MERTAL_III__49&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 800,
+ "bytes": 4408,
+ "sha256": "eb1561e33cce1033084a331cf6693781bf16c70d3592196f19a50e3f04372fa6",
+ "archivo": "20261214T145126_datosgob_330.3_VENTAS_MERTAL_III__49_p0.json"
+}

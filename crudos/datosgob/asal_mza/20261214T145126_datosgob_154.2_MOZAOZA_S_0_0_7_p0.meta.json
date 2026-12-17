@@ -1,0 +1,14 @@
+{
+ "serie": "asal_mza",
+ "fuente": "datosgob",
+ "id": "154.2_MOZAOZA_S_0_0_7",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=154.2_MOZAOZA_S_0_0_7&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 796,
+ "bytes": 4440,
+ "sha256": "b8960bf0911f921f6164dc593163fc2c0b227983713a616ad9ce0f0ee554604d",
+ "archivo": "20261214T145126_datosgob_154.2_MOZAOZA_S_0_0_7_p0.json"
+}

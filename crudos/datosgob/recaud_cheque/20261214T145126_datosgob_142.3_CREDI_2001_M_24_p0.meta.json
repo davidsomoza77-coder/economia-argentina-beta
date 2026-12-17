@@ -1,0 +1,14 @@
+{
+ "serie": "recaud_cheque",
+ "fuente": "datosgob",
+ "id": "142.3_CREDI_2001_M_24",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=142.3_CREDI_2001_M_24&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 810,
+ "bytes": 5411,
+ "sha256": "fdee81c7ad1edc93bcdf995cf6fa6d68567639e3f4c83f0e3ee67778f591b92a",
+ "archivo": "20261214T145126_datosgob_142.3_CREDI_2001_M_24_p0.json"
+}

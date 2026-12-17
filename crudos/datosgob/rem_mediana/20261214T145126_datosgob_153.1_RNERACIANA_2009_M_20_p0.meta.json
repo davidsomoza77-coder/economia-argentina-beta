@@ -1,0 +1,14 @@
+{
+ "serie": "rem_mediana",
+ "fuente": "datosgob",
+ "id": "153.1_RNERACIANA_2009_M_20",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=153.1_RNERACIANA_2009_M_20&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 766,
+ "bytes": 4711,
+ "sha256": "27162b07095858a6ca5ffd25b39523c7088c117d920278e122af38dff9e9c286",
+ "archivo": "20261214T145126_datosgob_153.1_RNERACIANA_2009_M_20_p0.json"
+}

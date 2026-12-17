@@ -1,0 +1,15 @@
+# Archivo de bloqueo de ECONOMÍA Argentina (revisión 09, punto 89). Versiones exactas con las que se generan el release y el
+# laboratorio de series temporales, y con las que corre la integración continua.
+# Python 3.13 · Node 20 o posterior. Instalación limpia: pip install -r requirements.lock
+# Matriz probada del motor: statsmodels 0.15.0 (este archivo) y 0.14.6 (trabajo "compatibilidad" de .github/workflows/pruebas.yml);
+# entre ambas, los 8 modelos publicados eligen el mismo orden y dan los mismos ACF y PACF, con pronósticos iguales hasta 10⁻⁴ relativo.
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+statsmodels==0.15.0
+patsy==1.0.3
+openpyxl==3.1.5
+et_xmlfile==2.0.0
+python-dateutil==2.9.0.post0
+six==1.17.0
+packaging==26.3

@@ -1,0 +1,3232 @@
+{
+ "_doc": "Revisión 11, puntos 112 a 115: contratos versionados de los resultados de los motores y de la especificación de informes. Es la única fuente: la usan motor/contrato.py y la página (esquemas.js se genera de este archivo con python motor/contrato.py --js y las pruebas exigen que coincidan). Gramática: t = obj | lista | tupla | num | ent | str | bool | cualq | ref | segun | o; nulo admite null; obj: c (campos), opc (opcionales), libre (esquema de los campos adicionales; sin libre, un campo desconocido se rechaza); lista: i, min, max; tupla: i (uno por posición); num y ent: min, max; str: enum, re (expresión completa), min; segun: campo y casos; o: alt (alternativas).",
+ "version": "1.6.0",
+ "excluidos_huella": {
+  "_doc": "Metadatos operativos mutables que no entran en la huella del resultado. Todo lo demás entra, con el orden de claves, los tipos, los faltantes y cada número con sus 64 bits.",
+  "arima": [
+   "huella_resultado",
+   "estado_publicacion",
+   "calculado",
+   "segundos",
+   "fallo",
+   "desde_cache"
+  ],
+  "vecm": [
+   "huella_resultado",
+   "estado_publicacion",
+   "calculado",
+   "segundos",
+   "fallo",
+   "desde_cache"
+  ],
+  "mco": [
+   "huella_resultado",
+   "estado_publicacion",
+   "calculado",
+   "segundos",
+   "fallo",
+   "desde_cache"
+  ],
+  "escenario": [
+   "huella_resultado",
+   "calculado"
+  ]
+ },
+ "contratos": {
+  "arima": "ecoarg-resultado-arima-v2",
+  "vecm": "ecoarg-resultado-vecm-v1",
+  "mco": "ecoarg-resultado-mco-v1",
+  "escenario": "ecoarg-resultado-escenario-v1"
+ },
+ "defs": {
+  "texto": {
+   "t": "str"
+  },
+  "texto_o_nulo": {
+   "t": "str",
+   "nulo": true
+  },
+  "prob": {
+   "t": "num",
+   "min": 0,
+   "max": 1
+  },
+  "prob_o_nulo": {
+   "t": "num",
+   "min": 0,
+   "max": 1,
+   "nulo": true
+  },
+  "noneg": {
+   "t": "num",
+   "min": 0
+  },
+  "entero_noneg": {
+   "t": "ent",
+   "min": 0
+  },
+  "huella": {
+   "t": "str",
+   "re": "[0-9a-f]{32}"
+  },
+  "periodo": {
+   "t": "str",
+   "re": "[0-9]{4}-(0[1-9]|1[0-2])|[0-9]{4}Q[1-4]"
+  },
+  "periodos": {
+   "t": "lista",
+   "i": {
+    "t": "ref",
+    "r": "periodo"
+   }
+  },
+  "numeros": {
+   "t": "lista",
+   "i": {
+    "t": "num"
+   }
+  },
+  "numeros_o_nulos": {
+   "t": "lista",
+   "i": {
+    "t": "num",
+    "nulo": true
+   }
+  },
+  "orden": {
+   "t": "tupla",
+   "i": [
+    {
+     "t": "ent",
+     "min": 0,
+     "max": 6
+    },
+    {
+     "t": "ent",
+     "min": 0,
+     "max": 2
+    },
+    {
+     "t": "ent",
+     "min": 0,
+     "max": 6
+    }
+   ]
+  },
+  "orden_estacional": {
+   "t": "tupla",
+   "nulo": true,
+   "i": [
+    {
+     "t": "ent",
+     "min": 0,
+     "max": 2
+    },
+    {
+     "t": "ent",
+     "min": 0,
+     "max": 2
+    },
+    {
+     "t": "ent",
+     "min": 0,
+     "max": 2
+    },
+    {
+     "t": "ent",
+     "enum": [
+      4,
+      12
+     ]
+    }
+   ]
+  },
+  "versiones": {
+   "t": "obj",
+   "c": {
+    "python": {
+     "t": "ref",
+     "r": "texto"
+    },
+    "statsmodels": {
+     "t": "ref",
+     "r": "texto"
+    },
+    "numpy": {
+     "t": "ref",
+     "r": "texto"
+    },
+    "pandas": {
+     "t": "ref",
+     "r": "texto"
+    },
+    "scipy": {
+     "t": "ref",
+     "r": "texto"
+    }
+   }
+  },
+  "fallo": {
+   "t": "obj",
+   "c": {
+    "fecha": {
+     "t": "str"
+    },
+    "motivos": {
+     "t": "lista",
+     "i": {
+      "t": "str"
+     }
+    }
+   }
+  },
+  "estado_publicacion": {
+   "t": "str",
+   "enum": [
+    "vigente",
+    "último válido",
+    "propio",
+    "sin modelo válido"
+   ]
+  },
+  "diferencias": {
+   "t": "obj",
+   "c": {},
+   "libre": {
+    "t": "o",
+    "alt": [
+     {
+      "t": "num",
+      "nulo": true
+     },
+     {
+      "t": "str"
+     }
+    ]
+   }
+  },
+  "candidato": {
+   "t": "obj",
+   "c": {
+    "orden": {
+     "t": "ref",
+     "r": "orden"
+    },
+    "estacional": {
+     "t": "ref",
+     "r": "orden_estacional"
+    },
+    "aic": {
+     "t": "num",
+     "nulo": true
+    },
+    "bic": {
+     "t": "num",
+     "nulo": true
+    },
+    "convergio": {
+     "t": "bool"
+    },
+    "avisos": {
+     "t": "lista",
+     "i": {
+      "t": "str"
+     }
+    },
+    "diferencias": {
+     "t": "ref",
+     "r": "diferencias"
+    },
+    "error": {
+     "t": "str"
+    }
+   },
+   "opc": [
+    "avisos",
+    "error",
+    "diferencias"
+   ]
+  },
+  "parametro": {
+   "t": "obj",
+   "c": {
+    "nombre": {
+     "t": "str",
+     "min": 1
+    },
+    "valor": {
+     "t": "num"
+    },
+    "ee": {
+     "t": "num",
+     "min": 0,
+     "nulo": true
+    },
+    "p": {
+     "t": "ref",
+     "r": "prob_o_nulo"
+    }
+   }
+  },
+  "ljung_box": {
+   "t": "segun",
+   "campo": "estado",
+   "casos": {
+    "calculado": {
+     "t": "obj",
+     "c": {
+      "rezagos": {
+       "t": "ent",
+       "min": 1
+      },
+      "model_df": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "n_residuos": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "estado": {
+       "t": "str"
+      },
+      "gl": {
+       "t": "ent",
+       "min": 1
+      },
+      "estadistico": {
+       "t": "ref",
+       "r": "noneg"
+      },
+      "p": {
+       "t": "ref",
+       "r": "prob"
+      },
+      "nota": {
+       "t": "str"
+      }
+     },
+     "opc": [
+      "nota"
+     ]
+    },
+    "no calculable": {
+     "t": "obj",
+     "c": {
+      "rezagos": {
+       "t": "ent",
+       "min": 1
+      },
+      "model_df": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "n_residuos": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "estado": {
+       "t": "str"
+      },
+      "motivo": {
+       "t": "str",
+       "min": 1
+      },
+      "nota": {
+       "t": "str"
+      }
+     },
+     "opc": [
+      "nota"
+     ]
+    }
+   }
+  },
+  "dm": {
+   "t": "segun",
+   "campo": "estado",
+   "casos": {
+    "calculado": {
+     "t": "obj",
+     "c": {
+      "n": {
+       "t": "ent",
+       "min": 8
+      },
+      "ancho_de_banda": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "estimador": {
+       "t": "str"
+      },
+      "estado": {
+       "t": "str"
+      },
+      "estadistico": {
+       "t": "num"
+      },
+      "p": {
+       "t": "ref",
+       "r": "prob"
+      },
+      "hln": {
+       "t": "bool"
+      },
+      "orígenes_consecutivos": {
+       "t": "bool"
+      },
+      "perdida_media_diferencia": {
+       "t": "num"
+      }
+     }
+    },
+    "no calculable": {
+     "t": "obj",
+     "c": {
+      "n": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "ancho_de_banda": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "estimador": {
+       "t": "str"
+      },
+      "estado": {
+       "t": "str"
+      },
+      "causa": {
+       "t": "str",
+       "min": 1
+      }
+     },
+     "opc": [
+      "ancho_de_banda",
+      "estimador"
+     ]
+    }
+   }
+  },
+  "comparacion": {
+   "t": "o",
+   "alt": [
+    {
+     "t": "obj",
+     "c": {
+      "n": {
+       "t": "ent",
+       "min": 1
+      },
+      "sin_referencia": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "rmse_modelo": {
+       "t": "ref",
+       "r": "noneg"
+      },
+      "rmse_referencia": {
+       "t": "ref",
+       "r": "noneg"
+      },
+      "mae_modelo": {
+       "t": "ref",
+       "r": "noneg"
+      },
+      "mae_referencia": {
+       "t": "ref",
+       "r": "noneg"
+      },
+      "desde": {
+       "t": "ref",
+       "r": "periodo"
+      },
+      "hasta": {
+       "t": "ref",
+       "r": "periodo"
+      },
+      "rmse_modelo_nivel": {
+       "t": "ref",
+       "r": "noneg"
+      },
+      "rmse_referencia_nivel": {
+       "t": "ref",
+       "r": "noneg"
+      },
+      "dm": {
+       "t": "ref",
+       "r": "dm"
+      }
+     },
+     "opc": [
+      "rmse_modelo_nivel",
+      "rmse_referencia_nivel"
+     ]
+    },
+    {
+     "t": "obj",
+     "c": {
+      "n": {
+       "t": "ent",
+       "min": 0,
+       "max": 0
+      },
+      "sin_referencia": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "dm": {
+       "t": "ref",
+       "r": "dm"
+      }
+     }
+    }
+   ]
+  },
+  "registro": {
+   "t": "tupla",
+   "i": [
+    {
+     "t": "ref",
+     "r": "periodo"
+    },
+    {
+     "t": "ref",
+     "r": "periodo"
+    },
+    {
+     "t": "ent",
+     "min": 1
+    },
+    {
+     "t": "str",
+     "enum": [
+      "ok",
+      "fallo de ajuste",
+      "objetivo faltante"
+     ]
+    },
+    {
+     "t": "num",
+     "nulo": true
+    },
+    {
+     "t": "num",
+     "nulo": true
+    },
+    {
+     "t": "num",
+     "nulo": true
+    },
+    {
+     "t": "num",
+     "nulo": true
+    }
+   ]
+  },
+  "fila_evaluacion": {
+   "t": "obj",
+   "c": {
+    "h": {
+     "t": "ent",
+     "min": 1
+    },
+    "registros": {
+     "t": "ref",
+     "r": "entero_noneg"
+    },
+    "por_estado": {
+     "t": "obj",
+     "c": {
+      "ok": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "fallo de ajuste": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "objetivo faltante": {
+       "t": "ref",
+       "r": "entero_noneg"
+      }
+     }
+    },
+    "comparaciones": {
+     "t": "obj",
+     "c": {
+      "ingenuo": {
+       "t": "ref",
+       "r": "comparacion"
+      },
+      "estacional": {
+       "t": "ref",
+       "r": "comparacion"
+      }
+     }
+    }
+   }
+  },
+  "evaluacion_tipo": {
+   "t": "obj",
+   "c": {
+    "ventana": {
+     "t": "ent",
+     "min": 1
+    },
+    "origenes": {
+     "t": "ent",
+     "min": 1
+    },
+    "fallos_de_ajuste": {
+     "t": "ref",
+     "r": "entero_noneg"
+    },
+    "horizontes": {
+     "t": "lista",
+     "min": 1,
+     "i": {
+      "t": "ref",
+      "r": "fila_evaluacion"
+     }
+    },
+    "registros": {
+     "t": "lista",
+     "i": {
+      "t": "ref",
+      "r": "registro"
+     }
+    }
+   },
+   "opc": [
+    "ventana"
+   ]
+  },
+  "arima": {
+   "t": "obj",
+   "c": {
+    "contrato": {
+     "t": "str",
+     "enum": [
+      "ecoarg-resultado-arima-v2"
+     ]
+    },
+    "serie": {
+     "t": "str",
+     "min": 1
+    },
+    "id": {
+     "t": "str",
+     "min": 1
+    },
+    "formula": {
+     "t": "ref",
+     "r": "texto_o_nulo"
+    },
+    "nombre": {
+     "t": "str"
+    },
+    "unidad": {
+     "t": "ref",
+     "r": "texto_o_nulo"
+    },
+    "frecuencia": {
+     "t": "str",
+     "enum": [
+      "M",
+      "T"
+     ]
+    },
+    "transformacion": {
+     "t": "str",
+     "enum": [
+      "niv",
+      "log"
+     ]
+    },
+    "estacional": {
+     "t": "bool"
+    },
+    "especificacion": {
+     "t": "obj",
+     "c": {
+      "transformacion": {
+       "t": "str",
+       "enum": [
+        "niv",
+        "log"
+       ]
+      },
+      "estacional": {
+       "t": "bool"
+      },
+      "seleccion": {
+       "t": "str",
+       "enum": [
+        "auto",
+        "manual"
+       ]
+      },
+      "orden": {
+       "t": "lista",
+       "i": {
+        "t": "ent",
+        "min": 0
+       }
+      },
+      "orden_estacional": {
+       "t": "lista",
+       "i": {
+        "t": "ent",
+        "min": 0
+       }
+      },
+      "tendencia": {
+       "t": "str",
+       "enum": [
+        "auto",
+        "n",
+        "c",
+        "t",
+        "ct"
+       ]
+      },
+      "desde": {
+       "t": "str"
+      },
+      "hasta": {
+       "t": "str"
+      },
+      "frecuencia": {
+       "t": "str"
+      },
+      "serie": {
+       "t": "str"
+      },
+      "formula": {
+       "t": "str"
+      },
+      "horizonte": {
+       "t": "ent",
+       "min": 1,
+       "max": 36
+      },
+      "evaluacion": {
+       "t": "obj",
+       "c": {
+        "origenes": {
+         "t": "ent",
+         "min": 1
+        },
+        "ventana": {
+         "t": "ent",
+         "min": 1,
+         "nulo": true
+        }
+       },
+       "opc": [
+        "origenes",
+        "ventana"
+       ]
+      }
+     },
+     "opc": [
+      "transformacion",
+      "estacional",
+      "seleccion",
+      "orden",
+      "orden_estacional",
+      "tendencia",
+      "desde",
+      "hasta",
+      "frecuencia",
+      "serie",
+      "formula",
+      "horizonte",
+      "evaluacion"
+     ]
+    },
+    "regla_trimestral": {
+     "t": "ref",
+     "r": "texto_o_nulo"
+    },
+    "avisos_formula": {
+     "t": "lista",
+     "nulo": true,
+     "i": {
+      "t": "str"
+     }
+    },
+    "muestra": {
+     "t": "obj",
+     "c": {
+      "desde": {
+       "t": "ref",
+       "r": "periodo"
+      },
+      "hasta": {
+       "t": "ref",
+       "r": "periodo"
+      },
+      "n": {
+       "t": "ent",
+       "min": 1
+      },
+      "periodos_calendario": {
+       "t": "ent",
+       "min": 1
+      },
+      "faltantes": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "politica_faltantes": {
+       "t": "str"
+      },
+      "tramo_continuo_pruebas": {
+       "t": "ent",
+       "min": 1
+      }
+     }
+    },
+    "huella_insumos": {
+     "t": "ref",
+     "r": "huella"
+    },
+    "datos_globales": {
+     "t": "ref",
+     "r": "texto_o_nulo"
+    },
+    "estacionariedad": {
+     "t": "obj",
+     "c": {
+      "adf": {
+       "t": "obj",
+       "c": {
+        "estadistico": {
+         "t": "num"
+        },
+        "p": {
+         "t": "ref",
+         "r": "prob"
+        },
+        "rezagos": {
+         "t": "ref",
+         "r": "entero_noneg"
+        }
+       }
+      },
+      "kpss": {
+       "t": "obj",
+       "c": {
+        "estadistico": {
+         "t": "ref",
+         "r": "noneg"
+        },
+        "p": {
+         "t": "ref",
+         "r": "prob"
+        }
+       }
+      }
+     }
+    },
+    "acf": {
+     "t": "lista",
+     "min": 2,
+     "i": {
+      "t": "num",
+      "min": -1.0000001,
+      "max": 1.0000001
+     }
+    },
+    "pacf": {
+     "t": "lista",
+     "min": 2,
+     "i": {
+      "t": "num"
+     }
+    },
+    "banda": {
+     "t": "ref",
+     "r": "noneg"
+    },
+    "seleccion": {
+     "t": "obj",
+     "c": {
+      "tipo": {
+       "t": "str",
+       "enum": [
+        "auto",
+        "manual"
+       ]
+      },
+      "criterio": {
+       "t": "str"
+      },
+      "diferencias": {
+       "t": "ref",
+       "r": "diferencias"
+      },
+      "modelo": {
+       "t": "ref",
+       "r": "candidato"
+      },
+      "mejor_bic": {
+       "t": "ref",
+       "r": "candidato"
+      },
+      "coinciden": {
+       "t": "bool"
+      },
+      "ajustes": {
+       "t": "ent",
+       "min": 1
+      },
+      "no_convergieron": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "top": {
+       "t": "lista",
+       "min": 1,
+       "i": {
+        "t": "ref",
+        "r": "candidato"
+       }
+      },
+      "tendencia": {
+       "t": "str",
+       "enum": [
+        "n",
+        "c",
+        "t",
+        "ct"
+       ]
+      }
+     }
+    },
+    "modelo": {
+     "t": "obj",
+     "c": {
+      "convergio": {
+       "t": "bool"
+      },
+      "parametros": {
+       "t": "lista",
+       "min": 1,
+       "i": {
+        "t": "ref",
+        "r": "parametro"
+       }
+      },
+      "aic": {
+       "t": "num"
+      },
+      "bic": {
+       "t": "num"
+      },
+      "loglik": {
+       "t": "num"
+      },
+      "sigma2": {
+       "t": "num",
+       "min": 0,
+       "nulo": true
+      }
+     }
+    },
+    "diagnostico": {
+     "t": "obj",
+     "c": {
+      "ljung_box": {
+       "t": "lista",
+       "min": 1,
+       "i": {
+        "t": "ref",
+        "r": "ljung_box"
+       }
+      },
+      "residuos_descartados": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "residuos": {
+       "t": "obj",
+       "c": {
+        "tipo": {
+         "t": "str"
+        },
+        "validas": {
+         "t": "ref",
+         "r": "entero_noneg"
+        },
+        "tramo": {
+         "t": "ref",
+         "r": "entero_noneg"
+        },
+        "huecos": {
+         "t": "bool"
+        },
+        "descartados": {
+         "t": "ref",
+         "r": "entero_noneg"
+        }
+       }
+      },
+      "jarque_bera": {
+       "t": "obj",
+       "c": {
+        "estadistico": {
+         "t": "ref",
+         "r": "noneg"
+        },
+        "p": {
+         "t": "ref",
+         "r": "prob"
+        }
+       }
+      },
+      "acf_residuos": {
+       "t": "lista",
+       "min": 1,
+       "i": {
+        "t": "num"
+       }
+      }
+     }
+    },
+    "pronostico": {
+     "t": "obj",
+     "c": {
+      "periodos": {
+       "t": "lista",
+       "min": 1,
+       "max": 36,
+       "i": {
+        "t": "ref",
+        "r": "periodo"
+       }
+      },
+      "media": {
+       "t": "ref",
+       "r": "numeros"
+      },
+      "inf80": {
+       "t": "ref",
+       "r": "numeros"
+      },
+      "sup80": {
+       "t": "ref",
+       "r": "numeros"
+      },
+      "inf95": {
+       "t": "ref",
+       "r": "numeros"
+      },
+      "sup95": {
+       "t": "ref",
+       "r": "numeros"
+      },
+      "nota": {
+       "t": "ref",
+       "r": "texto_o_nulo"
+      }
+     }
+    },
+    "historia": {
+     "t": "obj",
+     "c": {
+      "periodos": {
+       "t": "lista",
+       "min": 1,
+       "i": {
+        "t": "ref",
+        "r": "periodo"
+       }
+      },
+      "valores": {
+       "t": "ref",
+       "r": "numeros_o_nulos"
+      }
+     }
+    },
+    "evaluacion": {
+     "t": "obj",
+     "c": {
+      "tipo": {
+       "t": "str"
+      },
+      "orden_fijo": {
+       "t": "obj",
+       "c": {
+        "orden": {
+         "t": "ref",
+         "r": "orden"
+        },
+        "estacional": {
+         "t": "ref",
+         "r": "orden_estacional"
+        },
+        "elegido_hasta": {
+         "t": "ref",
+         "r": "periodo"
+        }
+       }
+      },
+      "horizontes": {
+       "t": "lista",
+       "min": 1,
+       "i": {
+        "t": "ent",
+        "min": 1
+       }
+      },
+      "expansiva": {
+       "t": "ref",
+       "r": "evaluacion_tipo"
+      },
+      "movil": {
+       "t": "ref",
+       "r": "evaluacion_tipo"
+      },
+      "columnas_registros": {
+       "t": "lista",
+       "i": {
+        "t": "str"
+       }
+      },
+      "escala": {
+       "t": "str",
+       "enum": [
+        "nivel",
+        "logaritmo"
+       ]
+      }
+     }
+    },
+    "versiones": {
+     "t": "ref",
+     "r": "versiones"
+    },
+    "codigo": {
+     "t": "str",
+     "min": 1
+    },
+    "version_motor": {
+     "t": "str"
+    },
+    "huella_resultado": {
+     "t": "ref",
+     "r": "huella"
+    },
+    "estado_publicacion": {
+     "t": "ref",
+     "r": "estado_publicacion"
+    },
+    "calculado": {
+     "t": "str"
+    },
+    "segundos": {
+     "t": "ref",
+     "r": "noneg"
+    },
+    "fallo": {
+     "t": "ref",
+     "r": "fallo"
+    },
+    "desde_cache": {
+     "t": "bool"
+    }
+   },
+   "opc": [
+    "version_motor",
+    "huella_resultado",
+    "estado_publicacion",
+    "calculado",
+    "segundos",
+    "fallo",
+    "desde_cache"
+   ]
+  },
+  "matriz": {
+   "t": "lista",
+   "min": 1,
+   "i": {
+    "t": "lista",
+    "i": {
+     "t": "num"
+    }
+   }
+  },
+  "integracion": {
+   "t": "obj",
+   "c": {
+    "niveles": {
+     "t": "obj",
+     "c": {
+      "adf_p": {
+       "t": "ref",
+       "r": "prob"
+      },
+      "kpss_p": {
+       "t": "ref",
+       "r": "prob"
+      }
+     }
+    },
+    "diferencias": {
+     "t": "obj",
+     "c": {
+      "adf_p": {
+       "t": "ref",
+       "r": "prob"
+      },
+      "kpss_p": {
+       "t": "ref",
+       "r": "prob"
+      }
+     }
+    },
+    "adf_p_segundas_diferencias": {
+     "t": "ref",
+     "r": "prob"
+    },
+    "clase": {
+     "t": "str",
+     "enum": [
+      "I(0)",
+      "I(1)",
+      "posible I(2)",
+      "contradictorio"
+     ]
+    },
+    "lectura": {
+     "t": "str"
+    }
+   }
+  },
+  "fila_rango": {
+   "t": "obj",
+   "c": {
+    "r0": {
+     "t": "ref",
+     "r": "entero_noneg"
+    },
+    "traza": {
+     "t": "ref",
+     "r": "noneg"
+    },
+    "traza_crit": {
+     "t": "lista",
+     "min": 3,
+     "max": 3,
+     "i": {
+      "t": "ref",
+      "r": "noneg"
+     }
+    },
+    "max_autovalor": {
+     "t": "ref",
+     "r": "noneg"
+    },
+    "max_crit": {
+     "t": "lista",
+     "min": 3,
+     "max": 3,
+     "i": {
+      "t": "ref",
+      "r": "noneg"
+     }
+    },
+    "autovalor": {
+     "t": "num",
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  "sensibilidad": {
+   "t": "obj",
+   "c": {
+    "k_ar_diff": {
+     "t": "ref",
+     "r": "entero_noneg"
+    },
+    "rango_traza": {
+     "t": "ref",
+     "r": "entero_noneg"
+    },
+    "rango_max_autovalor": {
+     "t": "ref",
+     "r": "entero_noneg"
+    }
+   }
+  },
+  "serie_pronostico": {
+   "t": "obj",
+   "c": {
+    "media": {
+     "t": "ref",
+     "r": "numeros"
+    },
+    "inf95": {
+     "t": "ref",
+     "r": "numeros"
+    },
+    "sup95": {
+     "t": "ref",
+     "r": "numeros"
+    }
+   }
+  },
+  "vecm": {
+   "t": "obj",
+   "c": {
+    "contrato": {
+     "t": "str",
+     "enum": [
+      "ecoarg-resultado-vecm-v1"
+     ]
+    },
+    "id": {
+     "t": "str",
+     "min": 1
+    },
+    "nombre": {
+     "t": "str"
+    },
+    "variables": {
+     "t": "lista",
+     "min": 2,
+     "max": 6,
+     "i": {
+      "t": "obj",
+      "c": {
+       "serie": {
+        "t": "str",
+        "min": 1
+       },
+       "nombre": {
+        "t": "str"
+       },
+       "unidad": {
+        "t": "str"
+       },
+       "transformacion": {
+        "t": "str",
+        "enum": [
+         "niv",
+         "log"
+        ]
+       }
+      }
+     }
+    },
+    "frecuencia": {
+     "t": "str",
+     "enum": [
+      "M",
+      "T"
+     ]
+    },
+    "muestra": {
+     "t": "obj",
+     "c": {
+      "desde": {
+       "t": "ref",
+       "r": "periodo"
+      },
+      "hasta": {
+       "t": "ref",
+       "r": "periodo"
+      },
+      "n": {
+       "t": "ent",
+       "min": 1
+      },
+      "con_dato_en_todas": {
+       "t": "ent",
+       "min": 1
+      }
+     }
+    },
+    "integracion": {
+     "t": "obj",
+     "c": {},
+     "libre": {
+      "t": "ref",
+      "r": "integracion"
+     }
+    },
+    "rezagos": {
+     "t": "obj",
+     "c": {
+      "k_ar_diff": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "criterio": {
+       "t": "str"
+      },
+      "aic": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "bic": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "hqic": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "maximo": {
+       "t": "ent",
+       "min": 1
+      }
+     }
+    },
+    "deterministico": {
+     "t": "str"
+    },
+    "deterministico_clave": {
+     "t": "str",
+     "enum": [
+      "n",
+      "co",
+      "lo"
+     ]
+    },
+    "orientacion": {
+     "t": "obj",
+     "c": {
+      "tipo": {
+       "t": "str",
+       "enum": [
+        "VAR en niveles",
+        "VAR en primeras diferencias",
+        "VECM",
+        "exploratorio",
+        "revisar la especificación"
+       ]
+      },
+      "vecm": {
+       "t": "bool"
+      },
+      "admisible": {
+       "t": "bool"
+      },
+      "texto": {
+       "t": "str"
+      }
+     }
+    },
+    "justificacion": {
+     "t": "ref",
+     "r": "texto_o_nulo"
+    },
+    "deriva_t": {
+     "t": "obj",
+     "c": {},
+     "libre": {
+      "t": "num"
+     }
+    },
+    "alternativa_experimental": {
+     "t": "obj",
+     "nulo": true,
+     "c": {
+      "criterio": {
+       "t": "str"
+      },
+      "criticos": {
+       "t": "obj",
+       "c": {
+        "traza": {
+         "t": "ref",
+         "r": "noneg"
+        },
+        "max_autovalor": {
+         "t": "ref",
+         "r": "noneg"
+        },
+        "replicas": {
+         "t": "ent",
+         "min": 1
+        },
+        "semilla": {
+         "t": "ref",
+         "r": "entero_noneg"
+        }
+       }
+      },
+      "traza_5": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "max_autovalor_5": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "traza_0": {
+       "t": "ref",
+       "r": "noneg"
+      },
+      "max_0": {
+       "t": "ref",
+       "r": "noneg"
+      }
+     }
+    },
+    "rango": {
+     "t": "obj",
+     "c": {
+      "tabla": {
+       "t": "lista",
+       "min": 1,
+       "i": {
+        "t": "ref",
+        "r": "fila_rango"
+       }
+      },
+      "traza_5": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "max_autovalor_5": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "elegido": {
+       "t": "ref",
+       "r": "entero_noneg"
+      },
+      "criterio": {
+       "t": "str"
+      },
+      "coinciden": {
+       "t": "bool"
+      },
+      "sensibilidad_rezagos": {
+       "t": "obj",
+       "c": {
+        "AIC": {
+         "t": "ref",
+         "r": "sensibilidad"
+        },
+        "BIC": {
+         "t": "ref",
+         "r": "sensibilidad"
+        },
+        "HQ": {
+         "t": "ref",
+         "r": "sensibilidad"
+        }
+       }
+      },
+      "robusto": {
+       "t": "bool"
+      }
+     }
+    },
+    "avisos": {
+     "t": "lista",
+     "i": {
+      "t": "str"
+     }
+    },
+    "interpretacion": {
+     "t": "str"
+    },
+    "conclusion": {
+     "t": "str"
+    },
+    "modelo": {
+     "t": "obj",
+     "nulo": true,
+     "c": {
+      "alpha": {
+       "t": "ref",
+       "r": "matriz"
+      },
+      "alpha_ee": {
+       "t": "ref",
+       "r": "matriz"
+      },
+      "beta": {
+       "t": "ref",
+       "r": "matriz"
+      },
+      "beta_ee": {
+       "t": "ref",
+       "r": "matriz"
+      },
+      "gamma": {
+       "t": "ref",
+       "r": "matriz"
+      },
+      "constante": {
+       "t": "lista",
+       "nulo": true,
+       "i": {
+        "t": "num"
+       }
+      },
+      "loglik": {
+       "t": "num"
+      },
+      "normalizacion": {
+       "t": "str"
+      },
+      "relacion": {
+       "t": "lista",
+       "min": 1,
+       "i": {
+        "t": "str"
+       }
+      },
+      "reconstruccion_max_error": {
+       "t": "ref",
+       "r": "noneg"
+      }
+     }
+    },
+    "diagnostico": {
+     "t": "obj",
+     "c": {
+      "blancura": {
+       "t": "obj",
+       "c": {
+        "estadistico": {
+         "t": "ref",
+         "r": "noneg"
+        },
+        "p": {
+         "t": "ref",
+         "r": "prob"
+        },
+        "gl": {
+         "t": "ent",
+         "min": 1
+        },
+        "rezagos": {
+         "t": "ent",
+         "min": 1
+        }
+       }
+      },
+      "normalidad": {
+       "t": "obj",
+       "c": {
+        "estadistico": {
+         "t": "ref",
+         "r": "noneg"
+        },
+        "p": {
+         "t": "ref",
+         "r": "prob"
+        }
+       }
+      }
+     }
+    },
+    "pronostico": {
+     "t": "obj",
+     "c": {
+      "periodos": {
+       "t": "lista",
+       "min": 1,
+       "max": 36,
+       "i": {
+        "t": "ref",
+        "r": "periodo"
+       }
+      },
+      "series": {
+       "t": "obj",
+       "c": {},
+       "libre": {
+        "t": "ref",
+        "r": "serie_pronostico"
+       }
+      },
+      "historia": {
+       "t": "obj",
+       "c": {
+        "periodos": {
+         "t": "lista",
+         "min": 1,
+         "i": {
+          "t": "ref",
+          "r": "periodo"
+         }
+        },
+        "series": {
+         "t": "obj",
+         "c": {},
+         "libre": {
+          "t": "ref",
+          "r": "numeros_o_nulos"
+         }
+        }
+       }
+      },
+      "nota": {
+       "t": "str"
+      }
+     }
+    },
+    "impulso_respuesta": {
+     "t": "obj",
+     "c": {
+      "identificacion": {
+       "t": "str"
+      },
+      "periodos": {
+       "t": "ent",
+       "min": 1
+      },
+      "respuestas": {
+       "t": "obj",
+       "c": {},
+       "libre": {
+        "t": "ref",
+        "r": "numeros"
+       }
+      }
+     }
+    },
+    "versiones": {
+     "t": "ref",
+     "r": "versiones"
+    },
+    "especificacion": {
+     "t": "obj",
+     "c": {
+      "desde": {
+       "t": "ref",
+       "r": "texto_o_nulo"
+      },
+      "hasta": {
+       "t": "ref",
+       "r": "texto_o_nulo"
+      },
+      "rezagos": {
+       "t": "ent",
+       "min": 0,
+       "nulo": true
+      },
+      "rango": {
+       "t": "ent",
+       "min": 0,
+       "nulo": true
+      },
+      "senal": {
+       "t": "cualq"
+      },
+      "deterministico": {
+       "t": "str",
+       "nulo": true,
+       "enum": [
+        "n",
+        "co",
+        "lo"
+       ]
+      },
+      "justificacion": {
+       "t": "ref",
+       "r": "texto_o_nulo"
+      },
+      "frecuencia": {
+       "t": "str",
+       "nulo": true,
+       "enum": [
+        "M",
+        "T"
+       ]
+      },
+      "horizonte": {
+       "t": "ent",
+       "min": 1,
+       "max": 36,
+       "nulo": true
+      }
+     },
+     "opc": [
+      "frecuencia",
+      "horizonte"
+     ]
+    },
+    "codigo": {
+     "t": "str",
+     "min": 1
+    },
+    "huella_insumos": {
+     "t": "ref",
+     "r": "huella"
+    },
+    "huella_resultado": {
+     "t": "ref",
+     "r": "huella"
+    },
+    "estado_publicacion": {
+     "t": "ref",
+     "r": "estado_publicacion"
+    },
+    "calculado": {
+     "t": "str"
+    },
+    "segundos": {
+     "t": "ref",
+     "r": "noneg"
+    },
+    "fallo": {
+     "t": "ref",
+     "r": "fallo"
+    },
+    "desde_cache": {
+     "t": "bool"
+    }
+   },
+   "opc": [
+    "diagnostico",
+    "pronostico",
+    "impulso_respuesta",
+    "huella_resultado",
+    "estado_publicacion",
+    "calculado",
+    "segundos",
+    "fallo",
+    "desde_cache"
+   ]
+  },
+  "mes": {
+   "t": "str",
+   "re": "[0-9]{4}-(0[1-9]|1[0-2])"
+  },
+  "indicador_informe": {
+   "t": "obj",
+   "c": {
+    "serie": {
+     "t": "str",
+     "min": 1
+    },
+    "formula": {
+     "t": "str",
+     "min": 1
+    },
+    "nombre": {
+     "t": "str"
+    },
+    "transformacion": {
+     "t": "str",
+     "enum": [
+      "niv",
+      "vp",
+      "vi",
+      "dif",
+      "difa",
+      "log",
+      "b100"
+     ]
+    },
+    "base": {
+     "t": "ref",
+     "r": "mes",
+     "nulo": true
+    },
+    "frecuencia": {
+     "t": "str",
+     "enum": [
+      "M",
+      "T"
+     ],
+     "nulo": true
+    },
+    "destacado": {
+     "t": "bool"
+    }
+   },
+   "opc": [
+    "serie",
+    "formula",
+    "nombre",
+    "transformacion",
+    "base",
+    "frecuencia",
+    "destacado"
+   ]
+  },
+  "informe": {
+   "t": "obj",
+   "c": {
+    "version": {
+     "t": "str",
+     "enum": [
+      "ecoarg-informe-v2"
+     ]
+    },
+    "tipo": {
+     "t": "str",
+     "enum": [
+      "coyuntura",
+      "personalizado"
+     ]
+    },
+    "titulo": {
+     "t": "str",
+     "min": 1
+    },
+    "notas": {
+     "t": "str",
+     "nulo": true
+    },
+    "periodo": {
+     "t": "obj",
+     "c": {
+      "desde": {
+       "t": "ref",
+       "r": "mes",
+       "nulo": true
+      },
+      "hasta": {
+       "t": "ref",
+       "r": "mes",
+       "nulo": true
+      },
+      "meses": {
+       "t": "ent",
+       "min": 6,
+       "max": 240,
+       "nulo": true
+      },
+      "muestra_comun": {
+       "t": "bool"
+      }
+     },
+     "opc": [
+      "desde",
+      "hasta",
+      "meses",
+      "muestra_comun"
+     ]
+    },
+    "frecuencia": {
+     "t": "str",
+     "enum": [
+      "M",
+      "T"
+     ],
+     "nulo": true
+    },
+    "incluir_datos_propios": {
+     "t": "bool"
+    },
+    "secciones": {
+     "t": "lista",
+     "min": 1,
+     "max": 20,
+     "i": {
+      "t": "obj",
+      "c": {
+       "id": {
+        "t": "str",
+        "re": "[a-z0-9_]{1,40}"
+       },
+       "titulo": {
+        "t": "str",
+        "min": 1
+       },
+       "notas": {
+        "t": "str",
+        "nulo": true
+       },
+       "indicadores": {
+        "t": "lista",
+        "max": 40,
+        "i": {
+         "t": "ref",
+         "r": "indicador_informe"
+        }
+       },
+       "graficos": {
+        "t": "lista",
+        "max": 6,
+        "i": {
+         "t": "obj",
+         "c": {
+          "titulo": {
+           "t": "str",
+           "min": 1
+          },
+          "indicadores": {
+           "t": "lista",
+           "min": 1,
+           "max": 6,
+           "i": {
+            "t": "ref",
+            "r": "indicador_informe"
+           }
+          },
+          "ejes": {
+           "t": "str",
+           "enum": [
+            "paneles",
+            "dos_ejes",
+            "base100"
+           ]
+          }
+         },
+         "opc": [
+          "ejes"
+         ]
+        }
+       }
+      },
+      "opc": [
+       "notas",
+       "indicadores",
+       "graficos"
+      ]
+     }
+    },
+    "modelos": {
+     "t": "lista",
+     "max": 10,
+     "i": {
+      "t": "obj",
+      "c": {
+       "tipo": {
+        "t": "str",
+        "enum": [
+         "arima",
+         "registro",
+         "vecm"
+        ]
+       },
+       "id": {
+        "t": "str",
+        "min": 1
+       }
+      }
+     }
+    },
+    "creado": {
+     "t": "str"
+    },
+    "id_datos": {
+     "t": "str",
+     "nulo": true
+    },
+    "motor_informe": {
+     "t": "str"
+    },
+    "plantilla": {
+     "t": "str"
+    }
+   },
+   "opc": [
+    "notas",
+    "periodo",
+    "frecuencia",
+    "incluir_datos_propios",
+    "modelos",
+    "creado",
+    "id_datos",
+    "motor_informe",
+    "plantilla"
+   ]
+  },
+  "mco": {
+   "t": "obj",
+   "c": {
+    "contrato": {
+     "t": "str",
+     "enum": [
+      "ecoarg-resultado-mco-v1"
+     ]
+    },
+    "id": {
+     "t": "str",
+     "min": 1
+    },
+    "nombre": {
+     "t": "str"
+    },
+    "especificacion": {
+     "t": "obj",
+     "c": {
+      "version": {
+       "t": "str",
+       "enum": [
+        "mco-spec-v1"
+       ]
+      },
+      "y": {
+       "t": "str",
+       "min": 1
+      },
+      "x": {
+       "t": "lista",
+       "min": 1,
+       "max": 6,
+       "i": {
+        "t": "str",
+        "min": 1
+       }
+      },
+      "rezagos": {
+       "t": "ent",
+       "min": 0,
+       "max": 12
+      },
+      "rezago_y": {
+       "t": "bool"
+      },
+      "desde": {
+       "t": "ref",
+       "r": "mes",
+       "nulo": true
+      },
+      "hasta": {
+       "t": "ref",
+       "r": "mes",
+       "nulo": true
+      },
+      "errores": {
+       "t": "str",
+       "enum": [
+        "hac",
+        "robusto",
+        "clasico"
+       ]
+      }
+     },
+     "opc": [
+      "rezagos",
+      "rezago_y",
+      "desde",
+      "hasta",
+      "errores"
+     ]
+    },
+    "frecuencia": {
+     "t": "str",
+     "enum": [
+      "M",
+      "T"
+     ]
+    },
+    "muestra": {
+     "t": "obj",
+     "c": {
+      "desde": {
+       "t": "ref",
+       "r": "periodo"
+      },
+      "hasta": {
+       "t": "ref",
+       "r": "periodo"
+      },
+      "n": {
+       "t": "ent",
+       "min": 1
+      }
+     }
+    },
+    "coeficientes": {
+     "t": "lista",
+     "min": 1,
+     "max": 120,
+     "i": {
+      "t": "obj",
+      "c": {
+       "nombre": {
+        "t": "str"
+       },
+       "b": {
+        "t": "num"
+       },
+       "ee": {
+        "t": "num",
+        "nulo": true
+       },
+       "t": {
+        "t": "num",
+        "nulo": true
+       },
+       "p": {
+        "t": "num",
+        "nulo": true
+       }
+      }
+     }
+    },
+    "r2": {
+     "t": "num",
+     "nulo": true
+    },
+    "errores": {
+     "t": "str"
+    },
+    "avisos": {
+     "t": "lista",
+     "i": {
+      "t": "str"
+     }
+    },
+    "traspaso": {
+     "t": "obj",
+     "nulo": true,
+     "c": {
+      "acumulado_1": {
+       "t": "num"
+      },
+      "acumulado_3": {
+       "t": "num"
+      },
+      "acumulado_6": {
+       "t": "num"
+      },
+      "acumulado_12": {
+       "t": "num"
+      },
+      "largo_plazo": {
+       "t": "num",
+       "nulo": true
+      },
+      "acumulado_3_ee": {
+       "t": "num",
+       "nulo": true
+      },
+      "persistencia": {
+       "t": "num"
+      }
+     }
+    },
+    "huella_insumos": {
+     "t": "ref",
+     "r": "huella"
+    },
+    "version_motor": {
+     "t": "str"
+    },
+    "interpretacion": {
+     "t": "str"
+    },
+    "huella_resultado": {
+     "t": "ref",
+     "r": "huella"
+    },
+    "estado_publicacion": {
+     "t": "str"
+    },
+    "calculado": {
+     "t": "str"
+    },
+    "segundos": {
+     "t": "num",
+     "nulo": true
+    },
+    "fallo": {
+     "t": "cualq"
+    },
+    "desde_cache": {
+     "t": "bool"
+    }
+   },
+   "opc": [
+    "traspaso",
+    "huella_resultado",
+    "estado_publicacion",
+    "calculado",
+    "segundos",
+    "fallo",
+    "desde_cache"
+   ]
+  },
+  "presupuesto": {
+   "t": "obj",
+   "c": {
+    "version": {
+     "t": "str",
+     "enum": [
+      "ecoarg-presupuesto-v1"
+     ]
+    },
+    "nombre": {
+     "t": "str",
+     "min": 1,
+     "max": 120
+    },
+    "moneda": {
+     "t": "str",
+     "enum": [
+      "ARS"
+     ]
+    },
+    "unidad": {
+     "t": "str",
+     "min": 1,
+     "max": 60
+    },
+    "meses": {
+     "t": "lista",
+     "min": 1,
+     "max": 36,
+     "i": {
+      "t": "ref",
+      "r": "mes"
+     }
+    },
+    "caja_inicial": {
+     "t": "num"
+    },
+    "cxc_inicial": {
+     "t": "num",
+     "min": 0
+    },
+    "cxp_inicial": {
+     "t": "num",
+     "min": 0
+    },
+    "tipo_cambio": {
+     "t": "lista",
+     "min": 1,
+     "max": 36,
+     "i": {
+      "t": "num",
+      "min": 1e-06
+     }
+    },
+    "inflacion": {
+     "t": "lista",
+     "min": 1,
+     "max": 36,
+     "i": {
+      "t": "num",
+      "min": -5,
+      "max": 50
+     }
+    },
+    "deuda": {
+     "t": "obj",
+     "nulo": true,
+     "c": {
+      "saldo_inicial": {
+       "t": "num",
+       "min": 0
+      },
+      "tasa_mensual": {
+       "t": "num",
+       "min": 0,
+       "max": 20
+      },
+      "amortizacion": {
+       "t": "lista",
+       "max": 36,
+       "i": {
+        "t": "num",
+        "min": 0
+       }
+      },
+      "desembolsos": {
+       "t": "lista",
+       "max": 36,
+       "i": {
+        "t": "num",
+        "min": 0
+       }
+      }
+     }
+    },
+    "cuentas": {
+     "t": "lista",
+     "min": 1,
+     "max": 200,
+     "i": {
+      "t": "obj",
+      "c": {
+       "id": {
+        "t": "str",
+        "re": "[A-Za-z0-9_]{1,40}"
+       },
+       "nombre": {
+        "t": "str",
+        "max": 120
+       },
+       "tipo": {
+        "t": "str",
+        "enum": [
+         "ingreso",
+         "costo",
+         "gasto"
+        ]
+       },
+       "valores": {
+        "t": "lista",
+        "min": 1,
+        "max": 36,
+        "i": {
+         "t": "num",
+         "min": 0
+        }
+       },
+       "cantidades": {
+        "t": "lista",
+        "min": 1,
+        "max": 36,
+        "i": {
+         "t": "num",
+         "min": 0
+        }
+       },
+       "precios": {
+        "t": "lista",
+        "min": 1,
+        "max": 36,
+        "i": {
+         "t": "num",
+         "min": 0
+        }
+       },
+       "exposicion_fx": {
+        "t": "num",
+        "min": 0,
+        "max": 1
+       },
+       "indexacion": {
+        "t": "num",
+        "min": 0,
+        "max": 1
+       },
+       "traspaso_fx": {
+        "t": "num",
+        "min": 0,
+        "max": 1
+       },
+       "elasticidad": {
+        "t": "num",
+        "min": -5,
+        "max": 0
+       },
+       "rezago_ajuste": {
+        "t": "ent",
+        "min": 0,
+        "max": 6,
+        "exacto": true
+       },
+       "cobro_pago": {
+        "t": "obj",
+        "c": {
+         "contado": {
+          "t": "num",
+          "min": 0,
+          "max": 1
+         },
+         "rezago": {
+          "t": "ent",
+          "min": 0,
+          "max": 6,
+          "exacto": true
+         }
+        }
+       }
+      },
+      "opc": [
+       "nombre",
+       "valores",
+       "cantidades",
+       "precios",
+       "exposicion_fx",
+       "indexacion",
+       "traspaso_fx",
+       "elasticidad",
+       "rezago_ajuste",
+       "cobro_pago"
+      ]
+     }
+    }
+   },
+   "opc": [
+    "caja_inicial",
+    "cxc_inicial",
+    "cxp_inicial",
+    "deuda"
+   ]
+  },
+  "escenario_spec": {
+   "t": "obj",
+   "c": {
+    "version": {
+     "t": "str",
+     "enum": [
+      "ecoarg-escenario-v1"
+     ]
+    },
+    "nombre": {
+     "t": "str",
+     "min": 1,
+     "max": 120
+    },
+    "tipo": {
+     "t": "str",
+     "enum": [
+      "escenario",
+      "pronostico",
+      "causal"
+     ]
+    },
+    "clase": {
+     "t": "str",
+     "enum": [
+      "identidad contable",
+      "supuesto de usuario",
+      "referencia de expectativas o mercado",
+      "trayectoria estadística",
+      "escenario estructural",
+      "estimación causal identificada"
+     ]
+    },
+    "mecanismo": {
+     "t": "str",
+     "min": 1,
+     "max": 600
+    },
+    "fuente": {
+     "t": "str",
+     "min": 1,
+     "max": 300
+    },
+    "probabilidad": {
+     "t": "num",
+     "min": 0,
+     "max": 1,
+     "nulo": true
+    },
+    "identificacion": {
+     "t": "str",
+     "max": 600
+    },
+    "tc": {
+     "t": "lista",
+     "max": 36,
+     "i": {
+      "t": "num",
+      "min": -90,
+      "max": 300
+     }
+    },
+    "inflacion": {
+     "t": "lista",
+     "max": 36,
+     "i": {
+      "t": "num",
+      "min": -5,
+      "max": 50
+     }
+    },
+    "shocks": {
+     "t": "lista",
+     "max": 12,
+     "i": {
+      "t": "obj",
+      "c": {
+       "variable": {
+        "t": "str",
+        "enum": [
+         "tc",
+         "inflacion"
+        ]
+       },
+       "desde": {
+        "t": "ref",
+        "r": "mes"
+       },
+       "magnitud": {
+        "t": "num"
+       }
+      }
+     }
+    },
+    "parametros": {
+     "t": "obj",
+     "c": {
+      "traspaso_fx": {
+       "t": "num",
+       "min": 0,
+       "max": 1
+      },
+      "rezago_ajuste": {
+       "t": "ent",
+       "min": 0,
+       "max": 6,
+       "exacto": true
+      }
+     },
+     "opc": [
+      "traspaso_fx",
+      "rezago_ajuste"
+     ]
+    }
+   },
+   "opc": [
+    "probabilidad",
+    "identificacion",
+    "tc",
+    "inflacion",
+    "shocks",
+    "parametros"
+   ]
+  },
+  "escenario": {
+   "t": "obj",
+   "c": {
+    "contrato": {
+     "t": "str",
+     "enum": [
+      "ecoarg-resultado-escenario-v1"
+     ]
+    },
+    "id": {
+     "t": "str",
+     "re": "esc_[0-9a-f]{8}_[0-9a-f]{8}"
+    },
+    "nombre": {
+     "t": "str"
+    },
+    "tipo": {
+     "t": "str",
+     "enum": [
+      "escenario",
+      "pronostico",
+      "causal"
+     ]
+    },
+    "clase": {
+     "t": "str"
+    },
+    "escenario": {
+     "t": "ref",
+     "r": "escenario_spec"
+    },
+    "presupuesto": {
+     "t": "obj",
+     "c": {
+      "nombre": {
+       "t": "str"
+      },
+      "unidad": {
+       "t": "str"
+      },
+      "huella": {
+       "t": "ref",
+       "r": "huella"
+      }
+     }
+    },
+    "meses": {
+     "t": "lista",
+     "min": 1,
+     "max": 36,
+     "i": {
+      "t": "ref",
+      "r": "mes"
+     }
+    },
+    "camino": {
+     "t": "obj",
+     "c": {
+      "tc": {
+       "t": "lista",
+       "max": 36,
+       "i": {
+        "t": "num"
+       }
+      },
+      "inflacion": {
+       "t": "lista",
+       "max": 36,
+       "i": {
+        "t": "num"
+       }
+      }
+     }
+    },
+    "filas": {
+     "t": "obj",
+     "c": {},
+     "libre": {
+      "t": "lista",
+      "max": 36,
+      "i": {
+       "t": "num",
+       "nulo": true
+      }
+     }
+    },
+    "reales": {
+     "t": "obj",
+     "c": {},
+     "libre": {
+      "t": "lista",
+      "max": 36,
+      "i": {
+       "t": "num",
+       "nulo": true
+      }
+     }
+    },
+    "dolares": {
+     "t": "obj",
+     "c": {},
+     "libre": {
+      "t": "lista",
+      "max": 36,
+      "i": {
+       "t": "num",
+       "nulo": true
+      }
+     }
+    },
+    "cuentas": {
+     "t": "lista",
+     "max": 200,
+     "i": {
+      "t": "cualq"
+     }
+    },
+    "totales": {
+     "t": "obj",
+     "c": {},
+     "libre": {
+      "t": "num",
+      "nulo": true
+     }
+    },
+    "identidades": {
+     "t": "obj",
+     "c": {
+      "caja": {
+       "t": "bool"
+      },
+      "cxc": {
+       "t": "bool"
+      },
+      "cxp": {
+       "t": "bool"
+      }
+     }
+    },
+    "supuestos": {
+     "t": "lista",
+     "i": {
+      "t": "str"
+     }
+    },
+    "interpretacion": {
+     "t": "str"
+    },
+    "privado": {
+     "t": "bool"
+    },
+    "calculado": {
+     "t": "str"
+    },
+    "huella_resultado": {
+     "t": "ref",
+     "r": "huella"
+    }
+   },
+   "opc": [
+    "calculado",
+    "huella_resultado"
+   ]
+  },
+  "data_snapshot": {
+   "t": "obj",
+   "c": {
+    "version": {
+     "t": "str",
+     "enum": [
+      "ecoarg-snapshot-v1"
+     ]
+    },
+    "release": {
+     "t": "str",
+     "re": "\\d{8}T\\d{6}"
+    },
+    "id_datos": {
+     "t": "str",
+     "re": "[0-9a-f]{20}"
+    },
+    "corte": {
+     "t": "str"
+    },
+    "series": {
+     "t": "ent",
+     "min": 1
+    },
+    "as_of": {
+     "t": "str",
+     "nulo": true
+    },
+    "vintage": {
+     "t": "str",
+     "enum": [
+      "actual",
+      "captura",
+      "publicacion"
+     ]
+    }
+   },
+   "opc": [
+    "as_of",
+    "vintage"
+   ]
+  },
+  "registro_resultado": {
+   "t": "obj",
+   "c": {
+    "registro": {
+     "t": "str",
+     "enum": [
+      "ecoarg-registro-v1"
+     ]
+    },
+    "id": {
+     "t": "str",
+     "min": 1
+    },
+    "tipo": {
+     "t": "str",
+     "enum": [
+      "arima",
+      "vecm",
+      "mco",
+      "escenario"
+     ]
+    },
+    "creado": {
+     "t": "str"
+    },
+    "contenido": {
+     "t": "obj",
+     "c": {},
+     "libre": {
+      "t": "cualq"
+     }
+    },
+    "meta": {
+     "t": "obj",
+     "c": {
+      "etiqueta": {
+       "t": "str"
+      },
+      "notas": {
+       "t": "str"
+      },
+      "editado": {
+       "t": "str",
+       "nulo": true
+      }
+     },
+     "opc": [
+      "notas",
+      "editado"
+     ]
+    },
+    "huella_registro": {
+     "t": "ref",
+     "r": "huella"
+    }
+   }
+  },
+  "proyecto": {
+   "t": "obj",
+   "c": {
+    "paquete": {
+     "t": "str",
+     "enum": [
+      "ecoarg-paquete-proyecto-v1"
+     ]
+    },
+    "exportado": {
+     "t": "str"
+    },
+    "proyecto": {
+     "t": "obj",
+     "c": {},
+     "libre": {
+      "t": "cualq"
+     }
+    },
+    "registros": {
+     "t": "lista",
+     "i": {
+      "t": "ref",
+      "r": "registro_resultado"
+     }
+    },
+    "omitidos_por_datos_propios": {
+     "t": "lista",
+     "i": {
+      "t": "str"
+     }
+    },
+    "privados_incluidos": {
+     "t": "bool"
+    },
+    "datos_referencia": {
+     "t": "obj",
+     "c": {
+      "id_datos": {
+       "t": "str",
+       "nulo": true
+      },
+      "release": {
+       "t": "str",
+       "nulo": true
+      }
+     }
+    }
+   }
+  }
+ },
+ "solicitudes": {
+  "_doc": "Revisión 13, punto 129: esquemas de las solicitudes que recibe el motor (línea de comandos y servicio local), versionados y separados de los contratos de resultado. Tipos exactos (un booleano no es un entero), meses válidos del calendario, límites de tamaño y de costo, sin campos extra.",
+  "arima-spec-v1": {
+   "t": "obj",
+   "c": {
+    "version": {
+     "t": "str",
+     "enum": [
+      "arima-spec-v1"
+     ]
+    },
+    "serie": {
+     "t": "str",
+     "re": "[A-Za-z0-9_]{1,60}"
+    },
+    "formula": {
+     "t": "str",
+     "min": 1,
+     "max": 300
+    },
+    "nombre": {
+     "t": "str",
+     "max": 200
+    },
+    "frecuencia": {
+     "t": "str",
+     "enum": [
+      "",
+      "M",
+      "T"
+     ],
+     "nulo": true
+    },
+    "desde": {
+     "t": "ref",
+     "r": "mes",
+     "nulo": true
+    },
+    "hasta": {
+     "t": "ref",
+     "r": "mes",
+     "nulo": true
+    },
+    "transformacion": {
+     "t": "str",
+     "enum": [
+      "niv",
+      "log"
+     ]
+    },
+    "estacional": {
+     "t": "bool"
+    },
+    "faltantes": {
+     "t": "str",
+     "enum": [
+      "kalman"
+     ],
+     "nulo": true
+    },
+    "seleccion": {
+     "t": "str",
+     "enum": [
+      "auto",
+      "manual"
+     ]
+    },
+    "orden": {
+     "t": "tupla",
+     "i": [
+      {
+       "t": "ent",
+       "min": 0,
+       "max": 6,
+       "exacto": true
+      },
+      {
+       "t": "ent",
+       "min": 0,
+       "max": 2,
+       "exacto": true
+      },
+      {
+       "t": "ent",
+       "min": 0,
+       "max": 6,
+       "exacto": true
+      }
+     ]
+    },
+    "orden_estacional": {
+     "t": "tupla",
+     "nulo": true,
+     "i": [
+      {
+       "t": "ent",
+       "min": 0,
+       "max": 2,
+       "exacto": true
+      },
+      {
+       "t": "ent",
+       "min": 0,
+       "max": 2,
+       "exacto": true
+      },
+      {
+       "t": "ent",
+       "min": 0,
+       "max": 2,
+       "exacto": true
+      }
+     ]
+    },
+    "tendencia": {
+     "t": "str",
+     "enum": [
+      "auto",
+      "n",
+      "c",
+      "t",
+      "ct"
+     ]
+    },
+    "horizonte": {
+     "t": "ent",
+     "min": 1,
+     "max": 36,
+     "exacto": true
+    },
+    "evaluacion": {
+     "t": "obj",
+     "c": {
+      "origenes": {
+       "t": "ent",
+       "min": 1,
+       "max": 120,
+       "exacto": true
+      },
+      "ventana": {
+       "t": "ent",
+       "min": 24,
+       "max": 600,
+       "exacto": true,
+       "nulo": true
+      }
+     },
+     "opc": [
+      "origenes",
+      "ventana"
+     ]
+    },
+    "huella_insumos_esperada": {
+     "t": "str",
+     "re": "[0-9a-f]{32}"
+    },
+    "datos": {
+     "t": "str",
+     "max": 64,
+     "nulo": true
+    },
+    "creada": {
+     "t": "str",
+     "max": 40
+    },
+    "id": {
+     "t": "str",
+     "re": "[A-Za-z0-9_:.-]{1,80}"
+    }
+   },
+   "opc": [
+    "serie",
+    "formula",
+    "nombre",
+    "frecuencia",
+    "desde",
+    "hasta",
+    "transformacion",
+    "estacional",
+    "faltantes",
+    "seleccion",
+    "orden",
+    "orden_estacional",
+    "tendencia",
+    "horizonte",
+    "evaluacion",
+    "huella_insumos_esperada",
+    "datos",
+    "creada",
+    "id"
+   ]
+  },
+  "vecm-spec-v1": {
+   "t": "obj",
+   "c": {
+    "version": {
+     "t": "str",
+     "enum": [
+      "vecm-spec-v1"
+     ]
+    },
+    "id": {
+     "t": "str",
+     "re": "[A-Za-z0-9_:.-]{1,80}"
+    },
+    "nombre": {
+     "t": "str",
+     "max": 200
+    },
+    "variables": {
+     "t": "lista",
+     "min": 2,
+     "max": 4,
+     "i": {
+      "t": "obj",
+      "c": {
+       "serie": {
+        "t": "str",
+        "re": "[A-Za-z0-9_]{1,60}"
+       },
+       "transformacion": {
+        "t": "str",
+        "enum": [
+         "niv",
+         "log"
+        ]
+       }
+      },
+      "opc": [
+       "transformacion"
+      ]
+     }
+    },
+    "desde": {
+     "t": "ref",
+     "r": "mes",
+     "nulo": true
+    },
+    "hasta": {
+     "t": "ref",
+     "r": "mes",
+     "nulo": true
+    },
+    "frecuencia": {
+     "t": "str",
+     "enum": [
+      "",
+      "M",
+      "T"
+     ],
+     "nulo": true
+    },
+    "rezagos": {
+     "t": "ent",
+     "min": 0,
+     "max": 12,
+     "exacto": true,
+     "nulo": true
+    },
+    "rango": {
+     "t": "ent",
+     "min": 0,
+     "max": 4,
+     "exacto": true,
+     "nulo": true
+    },
+    "deterministico": {
+     "t": "str",
+     "enum": [
+      "n",
+      "co",
+      "lo"
+     ]
+    },
+    "horizonte": {
+     "t": "ent",
+     "min": 1,
+     "max": 36,
+     "exacto": true
+    },
+    "justificacion": {
+     "t": "str",
+     "min": 20,
+     "max": 600,
+     "nulo": true
+    },
+    "huella_insumos_esperada": {
+     "t": "str",
+     "re": "[0-9a-f]{32}"
+    },
+    "datos": {
+     "t": "str",
+     "max": 64,
+     "nulo": true
+    },
+    "creada": {
+     "t": "str",
+     "max": 40
+    }
+   },
+   "opc": [
+    "id",
+    "nombre",
+    "desde",
+    "hasta",
+    "frecuencia",
+    "rezagos",
+    "rango",
+    "deterministico",
+    "horizonte",
+    "justificacion",
+    "huella_insumos_esperada",
+    "datos",
+    "creada"
+   ]
+  }
+ },
+ "dominio": {
+  "_doc": "Revisión 13, punto 138: contratos de dominio que comparten la página, el motor local y el asistente. Cada nombre apunta a un esquema de defs (o de solicitudes); las capas se comunican solo con estos objetos.",
+  "DataSnapshot": "data_snapshot",
+  "AnalysisSpec": [
+   "solicitudes:arima-spec-v1",
+   "solicitudes:vecm-spec-v1",
+   "mco:especificacion"
+  ],
+  "ResultRecord": "registro_resultado",
+  "ReportSpec": "informe",
+  "Project": "proyecto",
+  "ScenarioSpec": "escenario_spec",
+  "Presupuesto": "presupuesto",
+  "ResultadoEscenario": "escenario"
+ }
+}

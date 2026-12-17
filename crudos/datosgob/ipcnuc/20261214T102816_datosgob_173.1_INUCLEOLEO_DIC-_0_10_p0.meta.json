@@ -1,0 +1,14 @@
+{
+ "serie": "ipcnuc",
+ "fuente": "datosgob",
+ "id": "173.1_INUCLEOLEO_DIC-_0_10",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=173.1_INUCLEOLEO_DIC-_0_10&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T10:28:16",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 736,
+ "bytes": 5461,
+ "sha256": "ce9fd2e40d2094390daee1c9b102e8a3317a68f8dd75909517bc5e72f5a3a203",
+ "archivo": "20261214T102816_datosgob_173.1_INUCLEOLEO_DIC-_0_10_p0.json"
+}

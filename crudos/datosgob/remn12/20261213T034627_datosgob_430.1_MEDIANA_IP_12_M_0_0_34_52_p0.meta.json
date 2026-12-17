@@ -1,0 +1,13 @@
+{
+ "serie": "remn12",
+ "fuente": "datosgob",
+ "id": "430.1_MEDIANA_IP_12_M_0_0_34_52",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=430.1_MEDIANA_IP_12_M_0_0_34_52&start_date=2017-07-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-13T03:46:27",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "bytes": 3943,
+ "sha256": "bd46ad6a9f0fd87fad682b4c82c5e354d11e07c54c0275bac8751308bb95d997",
+ "archivo": "20261213T034627_datosgob_430.1_MEDIANA_IP_12_M_0_0_34_52_p0.json"
+}

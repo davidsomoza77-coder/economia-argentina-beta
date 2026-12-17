@@ -1,0 +1,14 @@
+{
+ "serie": "super_ventas_supermercados_canales_on_line",
+ "fuente": "datosgob",
+ "id": "455.1_CANALES_ONINE_0_M_15_84",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_CANALES_ONINE_0_M_15_84&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 806,
+ "bytes": 5024,
+ "sha256": "0af0412a3c0b0e5584efd38830d6773770a93b579ffb5e434cafe8e21adc5e42",
+ "archivo": "20261214T090156_datosgob_455.1_CANALES_ONINE_0_M_15_84_p0.json"
+}

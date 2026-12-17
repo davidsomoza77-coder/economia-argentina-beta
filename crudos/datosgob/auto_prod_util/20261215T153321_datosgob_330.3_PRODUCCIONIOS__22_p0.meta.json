@@ -1,0 +1,14 @@
+{
+ "serie": "auto_prod_util",
+ "fuente": "datosgob",
+ "id": "330.3_PRODUCCIONIOS__22",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=330.3_PRODUCCIONIOS__22&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 702,
+ "bytes": 4364,
+ "sha256": "5c9066ef0f2bad5c42b1b73e83af3eeddf971077b540928c01af356685f0d81e",
+ "archivo": "20261215T153321_datosgob_330.3_PRODUCCIONIOS__22_p0.json"
+}

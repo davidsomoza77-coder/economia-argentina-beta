@@ -1,0 +1,14 @@
+{
+ "serie": "rem24",
+ "fuente": "datosgob",
+ "id": "430.1_MEDIANA_IP_24_M_0_0_28_4",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=430.1_MEDIANA_IP_24_M_0_0_28_4&start_date=2016-06-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 288,
+ "bytes": 4130,
+ "sha256": "0d44992441b6c8fce75ac278cf9f148c101807183f40a1e5513dcfdc80dd4176",
+ "archivo": "20261214T090156_datosgob_430.1_MEDIANA_IP_24_M_0_0_28_4_p0.json"
+}

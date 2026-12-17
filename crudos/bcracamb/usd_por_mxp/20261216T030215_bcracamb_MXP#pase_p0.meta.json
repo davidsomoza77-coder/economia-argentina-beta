@@ -1,0 +1,14 @@
+{
+ "serie": "usd_por_mxp",
+ "fuente": "bcracamb",
+ "id": "MXP#pase",
+ "url": "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/MXP?fechadesde=2016-01-01&fechahasta=2026-12-16&limit=1000&offset=0",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 1695,
+ "bytes": 139024,
+ "sha256": "5cb9458576332b1bc032ba9a93e6dae5682f841f959b1f59f06327b2c2f57235",
+ "archivo": "20261216T030215_bcracamb_MXP#pase_p0.json"
+}

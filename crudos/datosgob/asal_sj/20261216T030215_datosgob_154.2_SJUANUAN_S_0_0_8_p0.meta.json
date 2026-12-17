@@ -1,0 +1,14 @@
+{
+ "serie": "asal_sj",
+ "fuente": "datosgob",
+ "id": "154.2_SJUANUAN_S_0_0_8",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=154.2_SJUANUAN_S_0_0_8&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 698,
+ "bytes": 4316,
+ "sha256": "fc1f10f9b12959ef488e808cb80c64e4c9b61e685cd30ab4be55492734c0212d",
+ "archivo": "20261216T030215_datosgob_154.2_SJUANUAN_S_0_0_8_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_depositos_de_las_entidades_financieras_e",
+ "fuente": "bcra",
+ "id": "19",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/19?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 626,
+ "bytes": 134525,
+ "sha256": "b3e169d1e489cf168d1d6edbd5b7ad8bc808cfb6dc79edaa6eff847aed5deaf4",
+ "archivo": "20261214T150203_bcra_19_p0.json"
+}

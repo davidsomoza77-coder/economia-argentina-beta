@@ -1,0 +1,13 @@
+{
+ "serie": "gan",
+ "fuente": "datosgob",
+ "id": "452.2_GANANCIASIAS_0_T_9_51",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=452.2_GANANCIASIAS_0_T_9_51&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-13T03:46:27",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "bytes": 4306,
+ "sha256": "5bc3e53190269e66789acd414ebe099adc6d6165aba352b568af7f118b405792",
+ "archivo": "20261213T034627_datosgob_452.2_GANANCIASIAS_0_T_9_51_p0.json"
+}

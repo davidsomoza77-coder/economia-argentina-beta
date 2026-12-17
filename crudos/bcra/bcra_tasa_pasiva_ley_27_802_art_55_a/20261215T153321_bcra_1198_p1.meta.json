@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_pasiva_ley_27_802_art_55_a",
+ "fuente": "bcra",
+ "id": "1198",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1198?desde=2016-01-01&hasta=2026-12-15&limit=3000&offset=3000",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 1,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 289,
+ "bytes": 48221,
+ "sha256": "1d4da40c72d271615155fb86e7d9432b7a3073f6623a3bb84ecc8b82205c6e60",
+ "archivo": "20261215T153321_bcra_1198_p1.json"
+}

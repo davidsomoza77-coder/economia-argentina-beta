@@ -1,0 +1,14 @@
+{
+ "serie": "super_ventas_supermercados_lacteos",
+ "fuente": "datosgob",
+ "id": "455.1_LACTEOSEOS_0_M_7_27",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_LACTEOSEOS_0_M_7_27&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T10:28:16",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 758,
+ "bytes": 5266,
+ "sha256": "1933ac63c63692549609e12ec4190cb9ff29465ef8298ed88b805d842b33a719",
+ "archivo": "20261214T102816_datosgob_455.1_LACTEOSEOS_0_M_7_27_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "auto_venta_nac",
+ "fuente": "datosgob",
+ "id": "330.3_VENTAS_MERTAL__49",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=330.3_VENTAS_MERTAL__49&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 734,
+ "bytes": 4383,
+ "sha256": "335d99e9fa9b8392635d7aa7a6da8ffe6f5cdb40dd370dd4fdaa40a8e3958945",
+ "archivo": "20261215T153321_datosgob_330.3_VENTAS_MERTAL__49_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "asal_mis",
+ "fuente": "datosgob",
+ "id": "154.2_MONESNES_S_0_0_8",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=154.2_MONESNES_S_0_0_8&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 734,
+ "bytes": 4421,
+ "sha256": "d094132934d3618b851730953eea3ed955d3a33a4036e59eb0e768fe94d2f42b",
+ "archivo": "20261215T153321_datosgob_154.2_MONESNES_S_0_0_8_p0.json"
+}

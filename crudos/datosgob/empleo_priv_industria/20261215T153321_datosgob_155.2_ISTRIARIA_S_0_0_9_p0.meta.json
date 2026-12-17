@@ -1,0 +1,14 @@
+{
+ "serie": "empleo_priv_industria",
+ "fuente": "datosgob",
+ "id": "155.2_ISTRIARIA_S_0_0_9",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=155.2_ISTRIARIA_S_0_0_9&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 1071,
+ "bytes": 2386,
+ "sha256": "685787ad9c123702108b867017932e9c60f63eb9590e714c8d62afa4c718376f",
+ "archivo": "20261215T153321_datosgob_155.2_ISTRIARIA_S_0_0_9_p0.json"
+}

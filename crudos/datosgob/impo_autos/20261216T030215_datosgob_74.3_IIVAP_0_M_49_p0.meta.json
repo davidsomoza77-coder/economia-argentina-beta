@@ -1,0 +1,14 @@
+{
+ "serie": "impo_autos",
+ "fuente": "datosgob",
+ "id": "74.3_IIVAP_0_M_49",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=74.3_IIVAP_0_M_49&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 690,
+ "bytes": 4398,
+ "sha256": "1d00daba26b4f4ff960b70aa0a31aef61ec34af7d27d396fdf7ba4fc772afda0",
+ "archivo": "20261216T030215_datosgob_74.3_IIVAP_0_M_49_p0.json"
+}

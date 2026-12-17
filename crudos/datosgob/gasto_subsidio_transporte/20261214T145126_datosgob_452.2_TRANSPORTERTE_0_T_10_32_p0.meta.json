@@ -1,0 +1,14 @@
+{
+ "serie": "gasto_subsidio_transporte",
+ "fuente": "datosgob",
+ "id": "452.2_TRANSPORTERTE_0_T_10_32",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=452.2_TRANSPORTERTE_0_T_10_32&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 789,
+ "bytes": 4775,
+ "sha256": "21400a39ccb9f257411309121ba992973ee2c5b53c34a31f02e389abe6a939a3",
+ "archivo": "20261214T145126_datosgob_452.2_TRANSPORTERTE_0_T_10_32_p0.json"
+}

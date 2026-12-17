@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_otros_prestamos_otorgados_al_s",
+ "fuente": "bcra",
+ "id": "1353",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1353?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 842,
+ "bytes": 132762,
+ "sha256": "7c89bd98f4ae8a473fa59d5f591cfc180e53a5e832cd2f93f26c7a2d07490f61",
+ "archivo": "20261214T150203_bcra_1353_p0.json"
+}

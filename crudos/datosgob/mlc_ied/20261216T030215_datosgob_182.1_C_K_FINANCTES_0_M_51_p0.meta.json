@@ -1,0 +1,14 @@
+{
+ "serie": "mlc_ied",
+ "fuente": "datosgob",
+ "id": "182.1_C_K_FINANCTES_0_M_51",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=182.1_C_K_FINANCTES_0_M_51&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 744,
+ "bytes": 4567,
+ "sha256": "bd18853d8f6d8e8985242d8d75a200023d4e5565bd467d886b45fa284dc5974d",
+ "archivo": "20261216T030215_datosgob_182.1_C_K_FINANCTES_0_M_51_p0.json"
+}

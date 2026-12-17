@@ -1,0 +1,14 @@
+{
+ "serie": "asal_ctes",
+ "fuente": "datosgob",
+ "id": "154.2_CIENTESTES_S_0_0_10",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=154.2_CIENTESTES_S_0_0_10&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 322,
+ "bytes": 4323,
+ "sha256": "6962138f8d5dcfb4b9c491ab9a78f4190869e8a60065c78803f85b9824a93396",
+ "archivo": "20261214T151201_datosgob_154.2_CIENTESTES_S_0_0_10_p0.json"
+}

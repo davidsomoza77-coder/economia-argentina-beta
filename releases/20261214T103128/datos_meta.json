@@ -1,0 +1,5950 @@
+{
+ "series": {
+  "ipc": {
+   "ultimo_periodo": "2026-10",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_INIVELNAL_DICI_M_26&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "6ef0173aa08e2d8a606a7c65f22a24c62a81574ae1625317c30771970a1c5f60",
+     "intentos": 1,
+     "ms": 485,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:148.3_INIVELNAL_DICI_M_26",
+     "desde": "2017-01",
+     "hasta": "2026-10"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "1aaca3fd8dbd79be"
+  },
+  "tc": {
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=92.1_TCV_0_0_21&start_date=2016-12-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "4861506eb877ed022b216eda4ccdd0e69aa2df36899511f3f7bbd8e0d3e76608",
+     "intentos": 1,
+     "ms": 364,
+     "estado_http": 200
+    },
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/5?desde=2016-12-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "0bc78a0f665cf95bab31a5b6013c7f688acdd331ddd88542a5ccad091136415c",
+     "intentos": 1,
+     "ms": 635,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:92.1_TCV_0_0_21",
+     "desde": "2016-12",
+     "hasta": "2026-09"
+    },
+    {
+     "fuente": "bcra:5",
+     "desde": "2026-10",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 7,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "4735dd807f1b964f"
+  },
+  "emae": {
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=143.3_NO_PR_2004_A_31&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "87b2b4b9b61d54c6d2083d7f228815ed7e00f6d1d479c1bee2f799bd77f89e4b",
+     "intentos": 1,
+     "ms": 287,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:143.3_NO_PR_2004_A_31",
+     "desde": "2017-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "27675d8ad16fc828"
+  },
+  "sal": {
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=149.1_TL_REGIADO_OCTU_0_16&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "6a9da5a7216bcf2698656fd5c5b0a7d7ee1c9f549afda8cf74c9adb2f10e60b1",
+     "intentos": 1,
+     "ms": 327,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:149.1_TL_REGIADO_OCTU_0_16",
+     "desde": "2017-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "c9c20e8319a3d1ee"
+  },
+  "badlar": {
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=89.1_TIB_0_0_20&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "86cd539d890268819eca4d33280bb9bf3d516c30f3928e550c5717909a96ed46",
+     "intentos": 1,
+     "ms": 298,
+     "estado_http": 200
+    },
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/7?desde=2017-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "6a9677a06a50d4d9e5b70361a1a58872c0a972a78aeb8579e0b44c99278222ff",
+     "intentos": 1,
+     "ms": 536,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:89.1_TIB_0_0_20",
+     "desde": "2017-01",
+     "hasta": "2026-09"
+    },
+    {
+     "fuente": "bcra:7",
+     "desde": "2026-10",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 6,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "a6c25ca669b25bde"
+  },
+  "desoc": {
+   "ultimo_periodo": "2026-06",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=42.3_EPH_PUNTUATAL_0_M_30&start_date=2016-04-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "edb8fa2cbc26ecaa256b8f2273b78f6bb21b078c4dfa832e90d592bee44c159e",
+     "intentos": 1,
+     "ms": 297,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:42.3_EPH_PUNTUATAL_0_M_30",
+     "desde": "2016-06",
+     "hasta": "2026-06"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "7eea9d2c2a75e4fc"
+  },
+  "reservas": {
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1?desde=2017-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "cbb561078ef6e8a760e1397c537308958022c396b46d5045f7569e3ef470217a",
+     "intentos": 1,
+     "ms": 682,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1",
+     "desde": "2017-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "5500c97b129a5c7c"
+  },
+  "base": {
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=331.1_SALDO_BASERIA__15&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "f04f72002f88e202af5f5ab8c0f7a2c8282bbb9a6a2cef112751f82d3999c8bc",
+     "intentos": 1,
+     "ms": 287,
+     "estado_http": 200
+    },
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/15?desde=2017-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "027748b822bb4bd06fff6d930bd1ffbf6adb6b7ac907d2f4134afb18c5a30cd4",
+     "intentos": 1,
+     "ms": 579,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:331.1_SALDO_BASERIA__15",
+     "desde": "2017-01",
+     "hasta": "2026-05"
+    },
+    {
+     "fuente": "bcra:15",
+     "desde": "2026-06",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "c118aade78674b7b",
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261213T091905"
+   }
+  },
+  "recaud": {
+   "ultimo_periodo": "2026-10",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=172.3_TL_RECAION_M_0_0_17&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "42103237a499ce66f30de98fe822d04aeb928cd0e644f6cb548765c026d3b5ca",
+     "intentos": 1,
+     "ms": 900,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:172.3_TL_RECAION_M_0_0_17",
+     "desde": "2017-01",
+     "hasta": "2026-10"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "5239caef220169c7"
+  },
+  "salnr": {
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=149.1_SOR_PRIADO_OCTU_0_28&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "b4cee802bef1f46f8c27b5e24a276dfdc9e8c566f293f0d187fc32e29a47715c",
+     "intentos": 1,
+     "ms": 293,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:149.1_SOR_PRIADO_OCTU_0_28",
+     "desde": "2017-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "459c75813280a785"
+  },
+  "salpr": {
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=149.1_SOR_PRIADO_OCTU_0_25&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "a1d4fdb1eb645e62da0275dbf26efb1b2349794b6059a2cecb677becc27ba01a",
+     "intentos": 1,
+     "ms": 331,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:149.1_SOR_PRIADO_OCTU_0_25",
+     "desde": "2017-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "2b4f6aa7de09b7ea"
+  },
+  "salpu": {
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=149.1_SOR_PUBICO_OCTU_0_14&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "5d48156748eef1b5af4e7388db1eaac9f0a3eaa8afb5f10c58f13a05e3b4030c",
+     "intentos": 1,
+     "ms": 269,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:149.1_SOR_PUBICO_OCTU_0_14",
+     "desde": "2017-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "9191e7b1977cfb8e"
+  },
+  "ipi": {
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.1_SERIE_DESEADA_0_0_24_58&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "8b18f8e96af377e35ced62b0432aeb3b272b3b24dff0d0c03c0c609b32be8891",
+     "intentos": 1,
+     "ms": 761,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.1_SERIE_DESEADA_0_0_24_58",
+     "desde": "2017-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "62b185042802a3a0"
+  },
+  "sipa": {
+   "ultimo_periodo": "2026-07",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=151.1_TL_SIN_TAC_2012_M_15&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "f92bf59a59218b6915d7c7bf04713d4edd7a59dfac0f2ada966165236619fbd5",
+     "intentos": 1,
+     "ms": 314,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:151.1_TL_SIN_TAC_2012_M_15",
+     "desde": "2017-01",
+     "hasta": "2026-07"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "e169a7798174bf3d"
+  },
+  "expo": {
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=74.3_IET_0_M_16&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "56606149413f94ac21398210a3ca129ce0bde66b1cc97d7094e6ca0d19c73869",
+     "intentos": 1,
+     "ms": 269,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:74.3_IET_0_M_16",
+     "desde": "2017-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "35e84f132a4f13fd"
+  },
+  "impo": {
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=74.3_IIT_0_M_25&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "8fa7cf4e3c53974a682e6a4bb3e0f70e78d7051149f9af1172d9d4055f22eb88",
+     "intentos": 1,
+     "ms": 277,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:74.3_IIT_0_M_25",
+     "desde": "2017-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "698be2263bfcb983"
+  },
+  "ccl": {
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "argdatos",
+     "url": "https://api.argentinadatos.com/v1/cotizaciones/dolares/contadoconliqui",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "a263318ff82c8737626a05c67b2d6df72cf653d226516417b895ac046b09111f",
+     "intentos": 1,
+     "ms": 302,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "argdatos:cotizaciones/dolares/contadoconliqui",
+     "desde": "2013-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 14,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "97e6b44de5bed4cd"
+  },
+  "mep": {
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "argdatos",
+     "url": "https://api.argentinadatos.com/v1/cotizaciones/dolares/bolsa",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "b96d57c512299eef006ce1d236a12d224ce4746734dd70520c69733888dc8fb2",
+     "intentos": 1,
+     "ms": 370,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "argdatos:cotizaciones/dolares/bolsa",
+     "desde": "2018-11",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 14,
+    "corte": "2026-12-14"
+   },
+   "faltantes": {
+    "2018-10": "cobertura 3 de 23 observaciones esperadas"
+   },
+   "imputados": null,
+   "huella_valores": "5f72c39cb318a90f"
+  },
+  "blue": {
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "argdatos",
+     "url": "https://api.argentinadatos.com/v1/cotizaciones/dolares/blue",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "e54addf88a4bd9a8a7aa9ddff72437fc7a182124b2252db267acc27213e854a0",
+     "intentos": 1,
+     "ms": 290,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "argdatos:cotizaciones/dolares/blue",
+     "desde": "2011-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 14,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "94f434c518843054"
+  },
+  "itcrm": {
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=116.3_TCRMA_0_M_36&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "3c1b58f4eff48f6d0b09f007cfb602222a976a0dd72a0fcbfc7bd4bb189442a6",
+     "intentos": 1,
+     "ms": 306,
+     "estado_http": 200
+    },
+    {
+     "fuente": "bcraxlsx",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/ITCRMSerie.xlsx",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "035c8083738c20b45aa5c316a5d0d4a84cc6913cca9460ed1747d252682f8668",
+     "intentos": 1,
+     "ms": 153,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:116.3_TCRMA_0_M_36",
+     "desde": "2017-01",
+     "hasta": "2024-12"
+    },
+    {
+     "fuente": "bcraxlsx:ITCRMSerie.xlsx#ITCRM y bilaterales prom. mens.#ITCRM",
+     "desde": "2025-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "375c56a6d4ce23b6",
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T081857"
+   }
+  },
+  "rem12": {
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=430.1_MEDIANA_IP_12_M_0_0_27_96&start_date=2016-06-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "1c386bd3b67db480591cc7e884bab2d46ee4821837b7fc6b8243b8c9488fd824",
+     "intentos": 1,
+     "ms": 284,
+     "estado_http": 200
+    },
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/29?desde=2016-06-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "c4ec44670daffd5bb416513af1fba6fee33322380511adceff1f9901231dc05f",
+     "intentos": 1,
+     "ms": 261,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:430.1_MEDIANA_IP_12_M_0_0_27_96",
+     "desde": "2016-06",
+     "hasta": "2025-12"
+    },
+    {
+     "fuente": "bcra:29",
+     "desde": "2026-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "009cf6276a4e9a62"
+  },
+  "rem24": {
+   "ultimo_periodo": "2025-12",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=430.1_MEDIANA_IP_24_M_0_0_28_4&start_date=2016-06-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "0d44992441b6c8fce75ac278cf9f148c101807183f40a1e5513dcfdc80dd4176",
+     "intentos": 1,
+     "ms": 302,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:430.1_MEDIANA_IP_24_M_0_0_28_4",
+     "desde": "2016-06",
+     "hasta": "2025-12"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "4ca9200e69b385d5"
+  },
+  "remn12": {
+   "ultimo_periodo": "2025-12",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=430.1_MEDIANA_IP_12_M_0_0_34_52&start_date=2017-07-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "bd46ad6a9f0fd87fad682b4c82c5e354d11e07c54c0275bac8751308bb95d997",
+     "intentos": 1,
+     "ms": 318,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:430.1_MEDIANA_IP_12_M_0_0_34_52",
+     "desde": "2017-07",
+     "hasta": "2025-12"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "a1b77b45af703b92"
+  },
+  "remm1": {
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=430.1_MEDIANA_IPT_1_M_0_0_31_29&start_date=2016-06-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "755f02461b136e5c148db85cc1f1d7cdcb27517fcc761ca1c01014bb3b709f83",
+     "intentos": 1,
+     "ms": 279,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:430.1_MEDIANA_IPT_1_M_0_0_31_29",
+     "desde": "2016-06",
+     "hasta": "2025-12"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "e82f4a27ee755166"
+  },
+  "utdt": {
+   "ultimo_periodo": "2026-01",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=431.1_EXPECTATIVANA_M_0_0_29_85&start_date=2006-08-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "910a7e263a14ff6fcd3aedebe5718dabafb36383d2647dc12a5225c45f6d1f7b",
+     "intentos": 1,
+     "ms": 320,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:431.1_EXPECTATIVANA_M_0_0_29_85",
+     "desde": "2006-08",
+     "hasta": "2026-01"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "22eb4da71f6e83a1"
+  },
+  "m2p": {
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=90.1_AMTMA_0_0_39&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "c84e60c775b639c1cad083ef36b89937da1886c54f36eac88862221ef422a260",
+     "intentos": 1,
+     "ms": 265,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:90.1_AMTMA_0_0_39",
+     "desde": "2017-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "f659ebea094d444c"
+  },
+  "depp": {
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=90.1_DTPPRI_0_0_31&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "7c1004a3ff39db737560e0200bd934582471c83deef86659ba99ec794c42619b",
+     "intentos": 1,
+     "ms": 305,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:90.1_DTPPRI_0_0_31",
+     "desde": "2017-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "57f5499e963b7e71"
+  },
+  "depu": {
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=90.1_DTDPRI_0_0_33&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "81de14c8e9ae314692f3f646f08d731008ac5d5b458439a242032005d2e0f74f",
+     "intentos": 1,
+     "ms": 320,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:90.1_DTDPRI_0_0_33",
+     "desde": "2017-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "5610b45e334a5b22"
+  },
+  "prestp": {
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=91.1_DETALLE_PRPOT_0_0_25&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "7515e65fcd859646d2b916ccb0c82f98ea910719452c15e10e9f6e9f94857f26",
+     "intentos": 1,
+     "ms": 311,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:91.1_DETALLE_PRPOT_0_0_25",
+     "desde": "2017-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "be4757ac1a54877e"
+  },
+  "circ": {
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=90.1_BMCMP_0_0_44&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "9413c164d2964c4749ee0d256db535c74da2ce9f3fee8e500cb150cb95eb9c83",
+     "intentos": 1,
+     "ms": 285,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:90.1_BMCMP_0_0_44",
+     "desde": "2017-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "8949eded7318b3f5"
+  },
+  "rprim": {
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=452.3_RESULTADO_RIO_0_M_18_54&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "e643537cfcafe6280b621ff1b9c498cc8835488db02c68f3e14cb1f08a513b56",
+     "intentos": 1,
+     "ms": 263,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:452.3_RESULTADO_RIO_0_M_18_54",
+     "desde": "2017-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "54b2e51ee048d884"
+  },
+  "rfin": {
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=452.3_RESULTADO_ERO_0_M_20_25&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "b2f21628a9fc2c1396c793809537d2cff7f2b4a0e8f681570d70c5d922e225c1",
+     "intentos": 1,
+     "ms": 316,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:452.3_RESULTADO_ERO_0_M_20_25",
+     "desde": "2017-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "0c34396dc9bb3f6f"
+  },
+  "iva": {
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=452.2_IVA_NETO_RROS_0_T_19_67&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "50d2de302007f48594dd6c286f29f6487876526bf12afa3ea2d129385d98ee1f",
+     "intentos": 1,
+     "ms": 288,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:452.2_IVA_NETO_RROS_0_T_19_67",
+     "desde": "2017-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "99fb09d7e9e3bc29"
+  },
+  "gan": {
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=452.2_GANANCIASIAS_0_T_9_51&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "5bc3e53190269e66789acd414ebe099adc6d6165aba352b568af7f118b405792",
+     "intentos": 1,
+     "ms": 323,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:452.2_GANANCIASIAS_0_T_9_51",
+     "desde": "2017-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "ab3b72c9986772be"
+  },
+  "dex": {
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=452.2_DERECHOS_EION_0_T_20_42&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "95af652920668f9bd3782d405fa5e9de71dbf3d7a7c11dfbf450d01dd7eb39a2",
+     "intentos": 1,
+     "ms": 280,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:452.2_DERECHOS_EION_0_T_20_42",
+     "desde": "2017-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "68f5357fc797f569"
+  },
+  "apor": {
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=452.2_APORTES_COIAL_0_T_39_29&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "6db3e9661328dfe99332c3f3b888d88e25483421ae2df0753afa13aa7e8772ce",
+     "intentos": 1,
+     "ms": 332,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:452.2_APORTES_COIAL_0_T_39_29",
+     "desde": "2017-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "4eb5daf8bf1de7f1"
+  },
+  "pibn": {
+   "ultimo_periodo": "2026-06",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=4.4_OGP_2004_T_17&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "295e0ccab7b7a0f07a5f1686c0b7c14d8d8f13c77a9f372955a129ed07f47e19",
+     "intentos": 1,
+     "ms": 276,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:4.4_OGP_2004_T_17",
+     "desde": "2016-03",
+     "hasta": "2026-06"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "a54e77981d077783"
+  },
+  "pibr": {
+   "ultimo_periodo": "2026-06",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=4.2_OGP_2004_T_17&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "84dce4cee303ad3f40a9cad0b1b998e66d6966693fc4a6209ab336653a547591",
+     "intentos": 1,
+     "ms": 329,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:4.2_OGP_2004_T_17",
+     "desde": "2016-03",
+     "hasta": "2026-06"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "435f0e1b5d93f1b3"
+  },
+  "ipcnuc": {
+   "ultimo_periodo": "2026-10",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=173.1_INUCLEOLEO_DIC-_0_10&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "ce9fd2e40d2094390daee1c9b102e8a3317a68f8dd75909517bc5e72f5a3a203",
+     "intentos": 1,
+     "ms": 351,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:173.1_INUCLEOLEO_DIC-_0_10",
+     "desde": "2017-01",
+     "hasta": "2026-10"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "6a96b46ee762f402"
+  },
+  "ipcreg": {
+   "ultimo_periodo": "2026-10",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=173.1_RLADOSDOS_DIC-_0_9&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "1dfaecbf1ef2de8ff540606e7c4fa83dd41645d8e07d18d97b8b1a46f0d3f0e2",
+     "intentos": 1,
+     "ms": 306,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:173.1_RLADOSDOS_DIC-_0_9",
+     "desde": "2017-01",
+     "hasta": "2026-10"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "d845667b500dcd0d"
+  },
+  "ipcest": {
+   "ultimo_periodo": "2026-10",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=173.1_ECIONALLES_DIC-_0_12&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "5949618793125ac58db2376ccfd21479116f0c4f64247c73a5f75fe5b6dc6ec6",
+     "intentos": 1,
+     "ms": 316,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:173.1_ECIONALLES_DIC-_0_12",
+     "desde": "2017-01",
+     "hasta": "2026-10"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "e4d7b437301a369a"
+  },
+  "tpm": {
+   "ultimo_periodo": "2025-06",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=89.1_IR_BCRARIA_0_M_34&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "f2f5597fed972147aa264751c55cedc02271e8980aae7490cd4a72cfb9c2a2c7",
+     "intentos": 1,
+     "ms": 271,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:89.1_IR_BCRARIA_0_M_34",
+     "desde": "2017-01",
+     "hasta": "2025-06"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "cb639ef5d81f54ed"
+  },
+  "pf30": {
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=89.1_TIPF35D_0_0_35&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "d1d76fd0a99f9b1116a0708613793f607110a742bd1fee249a1514684e00566b",
+     "intentos": 1,
+     "ms": 303,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:89.1_TIPF35D_0_0_35",
+     "desde": "2017-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "9391aca12907b2f9"
+  },
+  "smvm": {
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=57.1_SMVMM_0_M_34&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "d1909a90d69dcc2bf989e52f21f435676a84142fb04478e0d078c4486fc693f3",
+     "intentos": 1,
+     "ms": 419,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:57.1_SMVMM_0_M_34",
+     "desde": "2017-01",
+     "hasta": "2027-04"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "4cf7c6cf4b56290b"
+  },
+  "hmin": {
+   "ultimo_periodo": "2026-10",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=58.1_MP_0_M_13&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "5825dfc8579d148603b97aadb7c0b3c3ae79887d694bb4452b91956fb8b4c082",
+     "intentos": 1,
+     "ms": 299,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:58.1_MP_0_M_13",
+     "desde": "2017-01",
+     "hasta": "2026-10"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "e53b14001a50e972"
+  },
+  "isac": {
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.2_ISAC_SIN_EDAD_0_M_23_56&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "560b7a3a2cb954480ae77ba4c639fea35620e6ef3976f7ca98d5e1a9357970e6",
+     "intentos": 1,
+     "ms": 281,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:33.2_ISAC_SIN_EDAD_0_M_23_56",
+     "desde": "2017-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "8b053f19664542d1"
+  },
+  "iti": {
+   "ultimo_periodo": "2026-06",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=82.2_ITI_2004_T_27&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "c72909c3be0a7118573ffe87e31510d1461a3f2d2b94ffdc08a255db32d0e972",
+     "intentos": 1,
+     "ms": 286,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:82.2_ITI_2004_T_27",
+     "desde": "2016-03",
+     "hasta": "2026-06"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "910d8e70232a80db"
+  },
+  "embi": {
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "argdatos",
+     "url": "https://api.argentinadatos.com/v1/finanzas/indices/riesgo-pais",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "3476be8f81b8e6e005fb8e684599ede7fabc1d6b8caa9b027d91c51e63657a12",
+     "intentos": 1,
+     "ms": 679,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "argdatos:finanzas/indices/riesgo-pais",
+     "desde": "1999-02",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 9,
+    "corte": "2026-12-14"
+   },
+   "faltantes": {
+    "1999-01": "cobertura 1 de 21 observaciones esperadas"
+   },
+   "imputados": null,
+   "huella_valores": "686daad65caa701d"
+  },
+  "cer": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261213T034448"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/30?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "6bb86953134a0e2db0af1e3b347b46af7495af06b8bcc7d5a5b8cc3f0a9be6d4",
+     "intentos": 1,
+     "ms": 1061,
+     "estado_http": 200
+    },
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/30?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=3000",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "4a7918a9785858ce2e8f2f93915b9f6f94c62187d3877e30ce9f0fb55fe2cf65",
+     "intentos": 1,
+     "ms": 319,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:30",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 14,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "03fd235f81146188"
+  },
+  "uva": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261213T034448"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/31?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "63fcb131d91221ec78d455b38cbaa1523a80bb2753afa65fa437d540dde09372",
+     "intentos": 1,
+     "ms": 543,
+     "estado_http": 200
+    },
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/31?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=3000",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "3a5788315ae0d11676f51d88bde8d81752769e39f5f9e75780f7ae58b7032f22",
+     "intentos": 1,
+     "ms": 304,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:31",
+     "desde": "2016-04",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 14,
+    "corte": "2026-12-14"
+   },
+   "faltantes": {
+    "2016-03": "cobertura 1 de 23 observaciones esperadas"
+   },
+   "imputados": null,
+   "huella_valores": "04429fe5d9f7b443"
+  },
+  "uvi": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261213T034448"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/32?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "b0fdabe2bb0da3a8f5b0c2b6330f606a9fac0aa18430ca9dbaf23940fc6119e4",
+     "intentos": 1,
+     "ms": 545,
+     "estado_http": 200
+    },
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/32?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=3000",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "088269cba0871eec318976f0011cb731afd5f7d0f752575cbef503e274f33b31",
+     "intentos": 1,
+     "ms": 325,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:32",
+     "desde": "2016-04",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 14,
+    "corte": "2026-12-14"
+   },
+   "faltantes": {
+    "2016-03": "cobertura 1 de 23 observaciones esperadas"
+   },
+   "imputados": null,
+   "huella_valores": "e5c0988f4cbd56df"
+  },
+  "tamar": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261213T034448"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/44?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "abbfbb03faa4c1086525ef2b7c7a0ff4b19b79bbfa585ce291c1281d00fbfed6",
+     "intentos": 1,
+     "ms": 289,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:44",
+     "desde": "2024-10",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 6,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "f923db995faa5ad8"
+  },
+  "tdep30": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261213T034448"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/12?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "c2ec5ccd29f9d53344539fc3eb44c23709939b40221fc31b5017e3f680467064",
+     "intentos": 1,
+     "ms": 553,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:12",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 6,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "c52d3c677d82b20f"
+  },
+  "tpers": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261213T034448"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/14?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "cbc6b83a73cf6339b93fcc15a119adfd859a4f93022a18b14cc9ddcb5a76c637",
+     "intentos": 1,
+     "ms": 705,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:14",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 6,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "99b5df18da3aa08b"
+  },
+  "tcmin": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261213T034448"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/4?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "6cbc08c1362c89234da4577c17214ec8461ffeb17a93ec1fe0d15b3eabc27593",
+     "intentos": 1,
+     "ms": 600,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:4",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 7,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "69b6eb5c375f7d1a"
+  },
+  "m2": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261213T034448"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/109?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "7c6adb6de11efb6bbc800576b0053334c698fc90c2970b0ab85bfbefaef16140",
+     "intentos": 1,
+     "ms": 586,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:109",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 4,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "ff0608b62b61a309"
+  },
+  "deptot": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261213T034448"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/105?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "5f121d9208a0a728f5e93826d91555f012b488cab99daf8ea3a34c64caaf0aff",
+     "intentos": 1,
+     "ms": 714,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:105",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 4,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "b02ffe2760ed899e"
+  },
+  "prest": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261213T034448"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/26?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "9562d2f16da88ff7a2123c53673c47a1977b528f7c47f220fbf0abff8b8f1236",
+     "intentos": 1,
+     "ms": 593,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:26",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "17857b5f9fce3fce"
+  },
+  "fed": {
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "fred",
+     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDFUNDS",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "7e5e2231b51b81124cf04ec3b8bb9c0fa789fa61a18d0de72560683ab8c02849",
+     "intentos": 1,
+     "ms": 108,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "fred:FEDFUNDS",
+     "desde": "1954-07",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "dcbe8ea62506fbbc"
+  },
+  "uscpi": {
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "fred",
+     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "4e5106a77e46ea483177288858343ee0d4d121dad1db846e6176d6ea50659080",
+     "intentos": 1,
+     "ms": 110,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "fred:CPIAUCSL",
+     "desde": "1947-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": {
+    "2025-10": 324.65374237023667
+   },
+   "huella_valores": "e3f51d4a05f6ec98"
+  },
+  "emae_pesca": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_VIPAA_2004_M_5&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "84876d9a28bf5b03e00caeecafa56ea7c6359448ae28f1860161a764eb08638c",
+     "intentos": 1,
+     "ms": 271,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:11.3_VIPAA_2004_M_5",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "88db53d96c86c937"
+  },
+  "emae_ensenanza": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_CMMR_2004_M_10&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "88359dc5c56ac5c59cd679c767724e4b6e906fe928b567e46938fee50725fa1f",
+     "intentos": 1,
+     "ms": 324,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:11.3_CMMR_2004_M_10",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "7b7b26899eabf982"
+  },
+  "emae_construccion": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_VMATC_2004_M_12&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "c27b928874a9f03dbab37d3b472e3db8972efdc9becf2a8969051ccb16005a2e",
+     "intentos": 1,
+     "ms": 268,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:11.3_VMATC_2004_M_12",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "3881a7af7462c27f"
+  },
+  "emae_industria_manufacturera": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_VMASD_2004_M_23&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "576b03fee444b9b90c7bbf3ae467d01a4860e2b2e627c6effd5bd84254a3ab6c",
+     "intentos": 1,
+     "ms": 266,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:11.3_VMASD_2004_M_23",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "e470484079fa8a3b"
+  },
+  "emae_subsidios_netos": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_IF_2004_M_25&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "7d34dcd7079c32ce456b915aae93e99474ac451b30028c1b33324458f2c40169",
+     "intentos": 1,
+     "ms": 271,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:11.3_IF_2004_M_25",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "06111350821ab6f5"
+  },
+  "emae_intermediacion_financiera": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_IM_2004_M_25&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "ee1c767363083322d19901b61dc905472238a3d42ed273745460bed1ad38f147",
+     "intentos": 1,
+     "ms": 321,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:11.3_IM_2004_M_25",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "bec6f0a1876fc003"
+  },
+  "emae_inmobiliarias_empresariales_y_alquiler": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_SEGA_2004_M_48&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "ed7a8eba5b2bec66e3a0f6d81d2cb1f4d79b0ce53e66478d4d0ff5e99610f295",
+     "intentos": 1,
+     "ms": 274,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:11.3_SEGA_2004_M_48",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "47d192d4c3682279"
+  },
+  "emae_servicios_comunitarios": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_TAC_2004_M_60&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "ca2c5d024c4e1ff14971cf6dd0dcb189b6dc6eef376c63e4340cf1648d9fef1e",
+     "intentos": 1,
+     "ms": 273,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:11.3_TAC_2004_M_60",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "1848164af0e30d68"
+  },
+  "emae_servicios_sociales_salud": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_HR_2004_M_24&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "9ee5a72d9f8159126c5671dac19ffbb5cf4cada23e178586de060708bd28dd8f",
+     "intentos": 1,
+     "ms": 280,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:11.3_HR_2004_M_24",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "fb9ff34408247b39"
+  },
+  "emae_hoteles_y_restaurantes": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_P_2004_M_20&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "f1433404346757748ecd2803262f8f0bf5ba23a5037ef005ae685fe22cc3ead4",
+     "intentos": 1,
+     "ms": 298,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:11.3_P_2004_M_20",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "401062ae948fb9f0"
+  },
+  "emae_transporte_almacenamiento_y_comunicacion": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_EMC_2004_M_25&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "af94edb77b9a52a92e72fa56bb7cf4cae8f715be2c32ad401fcd823b6418e80a",
+     "intentos": 1,
+     "ms": 296,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:11.3_EMC_2004_M_25",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "1985ab6a9bf3e7a7"
+  },
+  "emae_electricidad_gas_y_agua": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_ITC_2004_M_21&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "b85fa56a101a47bb3927a2f30d98383432cb00c7f6bf2fc79c54cd1cbb1beb05",
+     "intentos": 1,
+     "ms": 295,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:11.3_ITC_2004_M_21",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "5c1b8a5530bde78e"
+  },
+  "emae_agricultura_ganaderia_caza_y_silvicultur": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_ISOM_2004_M_39&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "3745af454abb2901d66e1d6664a5704f111c0a3df9279e6fd7cf4aa703b81aec",
+     "intentos": 1,
+     "ms": 305,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:11.3_ISOM_2004_M_39",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "289f172f6161ed27"
+  },
+  "emae_comercio_mayorista_y_minorista_y_reparac": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_AGCS_2004_M_41&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "7c572e04cd904ea11adb36c241f1fb7060df156797c260e5cb96c396c78a7b76",
+     "intentos": 1,
+     "ms": 776,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:11.3_AGCS_2004_M_41",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "44c9e1b3ae36c5ea"
+  },
+  "emae_administracion_publica_defensa_y_segurid": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_C_2004_M_60&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "10815143a661666a2671d7fc7135824b03b57f0608f7b8c7e83e8ad2c7a28fdf",
+     "intentos": 1,
+     "ms": 271,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:11.3_C_2004_M_60",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "1ea4347a0ae76897"
+  },
+  "emae_explotacion_de_minas_y_canteras": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_ISD_2004_M_26&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "d43ee42a67e1806e1d27b87e179a152cd0ee622323bffc6559c0e5d080047de1",
+     "intentos": 1,
+     "ms": 327,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:11.3_ISD_2004_M_26",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "979e487e6da35136"
+  },
+  "ipi_autopartes": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_AUTOPARTESTES_0_0_10_100&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "b0e2b286c535574be6d20633c27600f1f21f9e46910f47354f896110f4610cf7",
+     "intentos": 1,
+     "ms": 292,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_AUTOPARTESTES_0_0_10_100",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "a71a54e9de08334f"
+  },
+  "ipi_asfaltos": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_ASFALTOSTOS_0_0_8_16&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "23bf4500b345da131eb2a98bb9a0b14c7c32d8116a8e331ec0720cab349cb185",
+     "intentos": 1,
+     "ms": 727,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_ASFALTOSTOS_0_0_8_16",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "31cd9577c7e0f913"
+  },
+  "ipi_fueloil": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_FUELOILOIL_0_0_7_2&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "07c90bfcd3ffced091e3ec3344d249424742f208b955c7e6c4f7f516e969aa91",
+     "intentos": 1,
+     "ms": 629,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_FUELOILOIL_0_0_7_2",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "b006f0947fb8e11f"
+  },
+  "ipi_cigarrillos": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_CIGARRILLOLOS_0_0_11_16&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "fec91a77f76039bdbdae149cfc5f8093292ead32b8a22b65a4820bf53175bb2e",
+     "intentos": 1,
+     "ms": 266,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_CIGARRILLOLOS_0_0_11_16",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "e28fb6d64e7ef355"
+  },
+  "ipi_cemento": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_CEMENTONTO_0_0_7_59&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "032535e8be17ab6e07aabd4c1682dfe136b5f0b18f9a9bf2dbf9a7b215585c7d",
+     "intentos": 1,
+     "ms": 269,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_CEMENTONTO_0_0_7_59",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "ef18828c8d7ac3e8"
+  },
+  "ipi_pinturas": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_PINTURASRAS_0_0_8_67&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "82895ff93ec98b4023cd491266a0914b678a35ce3c156b3cd0df11e6025eb930",
+     "intentos": 1,
+     "ms": 282,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_PINTURASRAS_0_0_8_67",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "9f0395ab7b9a3fa5"
+  },
+  "ipi_agroquimicos": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_AGROQUIMICCOS_0_0_12_6&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "de3657e72e7a982dab581d3450b552133631994a65a18fc4514e1e1f01580ed9",
+     "intentos": 1,
+     "ms": 275,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_AGROQUIMICCOS_0_0_12_6",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "492b6874cadd72d4"
+  },
+  "ipi_gasoil": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_GASOILOIL_0_0_6_78&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "48b82ba7b0353ea2ad5ee869b18ff1d04a7a65c19ffdf3a67b2dd7cc373b1af4",
+     "intentos": 1,
+     "ms": 289,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_GASOILOIL_0_0_6_78",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "40df32d253d58e97"
+  },
+  "ipi_vino": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_VINOINO_0_0_4_89&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "d6340a18faf67219e4257a41e9a433abacf3c7eb3c592255f83d3627078a765a",
+     "intentos": 1,
+     "ms": 286,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_VINOINO_0_0_4_89",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "22cefc313a91fcb3"
+  },
+  "ipi_motocicletas": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_MOTOCICLETTAS_0_0_12_50&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "423ff29b54db6f995bb6b1425be110abc4b7abb168bde5320e339594a90001d2",
+     "intentos": 1,
+     "ms": 261,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_MOTOCICLETTAS_0_0_12_50",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "b67f08a1842d7b77"
+  },
+  "ipi_naftas": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_NAFTASTAS_0_0_6_13&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "e4a755c155637224a7ff6208821506cc9e403e10cad0a0476e32b1749b989a5d",
+     "intentos": 1,
+     "ms": 310,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_NAFTASTAS_0_0_6_13",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "bfa82fe0ffbbafd7"
+  },
+  "ipi_industria_siderurgica": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_INDUSTRIA_ICA_0_0_21_100&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "35e8102fd711f036f46bd02a786e4115e6484bc989e28e5a174e471214fa050e",
+     "intentos": 1,
+     "ms": 278,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_INDUSTRIA_ICA_0_0_21_100",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "502ec37a917057ed"
+  },
+  "ipi_productos_farmaceuticos": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_PRODUCTOS_COS_0_0_23_90&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "dd4ab1c6eded9136875fa6e31a4c7a77cf1e9b6297435c5a3f209760c454b030",
+     "intentos": 1,
+     "ms": 256,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_PRODUCTOS_COS_0_0_23_90",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "cae5d7c99e4e2841"
+  },
+  "ipi_carne_aviar": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_CARNE_AVIAIAR_0_0_11_85&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "56889628f4ac115b6f2554b0ab19e925e08bb4bf90ee5ddfe3e55f87efc989f7",
+     "intentos": 1,
+     "ms": 323,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_CARNE_AVIAIAR_0_0_11_85",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "a255330050928ff5"
+  },
+  "ipi_maquinaria_agropecuaria": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_MAQUINARIARIA_0_0_23_78&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "43b16ab38bc176d34322023a61e04f42d780e65951ba052f657daba3a92f57fa",
+     "intentos": 1,
+     "ms": 264,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_MAQUINARIARIA_0_0_23_78",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "fa2b33fef96b6277"
+  },
+  "ipi_maquinaria_y_equipo": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_MAQUINARIAIPO_0_0_17_14&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "70efb38e3b0b6104406b6fb73c6e842a795301dc037d94da636fdb91202e7276",
+     "intentos": 1,
+     "ms": 277,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_MAQUINARIAIPO_0_0_17_14",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "0c0711faec343b15"
+  },
+  "ipi_productos_de_metal": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_PRODUCTOS_TAL_0_0_15_15&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "4469c6c9e1b39dcbfc9d4db99ecd72e2af431214a9f30c4106a3202563f3c9d4",
+     "intentos": 1,
+     "ms": 331,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_PRODUCTOS_TAL_0_0_15_15",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "a0b503bd51ca3e0a"
+  },
+  "ipi_fundicion_de_metales": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_FUNDICION_LES_0_0_17_29&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "5af1d98146ebc88a7043234a171c464a279f09daabe646a052a5946b7484c7a1",
+     "intentos": 1,
+     "ms": 270,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_FUNDICION_LES_0_0_17_29",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "25943cc4167c4852"
+  },
+  "ipi_otros_productos_alimenticios": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_OTROS_PRODIOS_0_0_28_20&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "0d1c7e537276040e1230f0648b54d3954aecce8c19cf25d421522bbfd4b988f4",
+     "intentos": 1,
+     "ms": 328,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_OTROS_PRODIOS_0_0_28_20",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "332b77932c9e6da1"
+  },
+  "ipi_molienda_de_oleaginosas": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_MOLIENDA_OSAS_0_0_20_8&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "46d49f4dd8b5a6f003c027537cc3266e06f5ce5893c06be04ef6ff90e0509930",
+     "intentos": 1,
+     "ms": 275,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_MOLIENDA_OSAS_0_0_20_8",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "18e5527f16813d40"
+  },
+  "ipi_otros_productos_quimicos": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_OTROS_PRODCOS_0_0_24_57&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "e5135817395400b06338c52c548103a3f4aeeb8af54908c268078e849178e024",
+     "intentos": 1,
+     "ms": 286,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_OTROS_PRODCOS_0_0_24_57",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "42ee20b6cb0c9d67"
+  },
+  "ipi_cal_y_yeso": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_CAL_YESOESO_0_0_8_92&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "30d7127e6fe3d670a21bb3316a9ea7766fa941e27f82435ca58e64eae7823fa8",
+     "intentos": 1,
+     "ms": 295,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:453.2_CAL_YESOESO_0_0_8_92",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "12e0b078473ac58d"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=31.3_UIMB_2004_M_33&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "83282e9637b5853307030e53375d9f4acfb115c2c65c18750996d0eb42ec5ddf",
+     "intentos": 1,
+     "ms": 290,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:31.3_UIMB_2004_M_33",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "455ca84c35e6c138"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_2": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=31.3_UPT_2004_M_23&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "931004aaea551f02e03dae71812db4d1e9752b2280efc7961c6148b80cb88509",
+     "intentos": 1,
+     "ms": 285,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:31.3_UPT_2004_M_23",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "75e3b0ae7666f463"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_3": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=31.3_USPQ_2004_M_34&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "da23bc9793ca2aabcb5501b33832c73b807f6a460522a2580a24bdf69d99c528",
+     "intentos": 1,
+     "ms": 274,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:31.3_USPQ_2004_M_34",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "47e936f8e17d5df9"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_4": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=31.3_UV_2004_M_25&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "9fa4a98a94eb7b98e4df1333e8220189afdd328637e3a42cabacc407dc091d6d",
+     "intentos": 1,
+     "ms": 277,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:31.3_UV_2004_M_25",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "bb2b7a188b1d6aa5"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_5": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=31.3_UNG_2004_M_18&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "93f54acfb20f065931c37d27cd6b530437059d2cd5d49ebbcb746863566dec7a",
+     "intentos": 1,
+     "ms": 264,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:31.3_UNG_2004_M_18",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "1d748f3212200fab"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_6": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=31.3_UEI_2004_M_22&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "55b3aad684bf558aab34c9789e4e94d5e7a7250e8cd664baee29df2a598c3869",
+     "intentos": 1,
+     "ms": 283,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:31.3_UEI_2004_M_22",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "8dc26af28fd67064"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_7": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=31.3_UMNIA_2004_M_42&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "e6eca323449ab6100500536e7edacff3d1e6f67ab7152fab161f923e5bd48505",
+     "intentos": 1,
+     "ms": 312,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:31.3_UMNIA_2004_M_42",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "b84174637a6c7b9b"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_8": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=31.3_UPC_2004_M_17&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "5191e4f5e1f70e1185d59068da630f12b81f5605dd9c193ee43a28a2251dd80c",
+     "intentos": 1,
+     "ms": 270,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:31.3_UPC_2004_M_17",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "44f240468d34b149"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_9": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=31.3_UCP_2004_M_20&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "8a9e7c41eb5155e7cda0a7b44659d632c39a558b0ef4756d25194130b160678c",
+     "intentos": 1,
+     "ms": 300,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:31.3_UCP_2004_M_20",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "8474848f9f7aa498"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_10": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=31.3_UMNM_2004_M_27&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "afc60ac69329a7b2d5f4bcc5061a24b36aef46479fc4ca0f5e94233c112df414",
+     "intentos": 1,
+     "ms": 284,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:31.3_UMNM_2004_M_27",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "0120a45245767da3"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_11": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=31.3_UPAB_2004_M_35&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "557b1bda3dcb68e5e993ea011b88a3b692f1386d8353eca1fc69b9d841022ce1",
+     "intentos": 1,
+     "ms": 289,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:31.3_UPAB_2004_M_35",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "f35db49d786b85a5"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_12": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=31.3_URP_2004_M_24&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "bcdc519d112a61fb097166955577de928ebe8fe94679e0c4419b7423899ca511",
+     "intentos": 1,
+     "ms": 308,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:31.3_URP_2004_M_24",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "61e0472accdb3fab"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_13": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=31.3_UPT_2004_M_21&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "408dfdbad2b31c666cf92db211e562bf2008d75ce4e0c2c34ebd7090f7b7c6da",
+     "intentos": 1,
+     "ms": 298,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:31.3_UPT_2004_M_21",
+     "desde": "2016-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "8916a697ce78ee33"
+  },
+  "super_ventas_supermercados_otros": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_OTROSROS_0_M_5_60&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "87d2f4f415a03cc9fdeb15371e374fa01a97a6362aa57066fd62cbe4a67a282c",
+     "intentos": 1,
+     "ms": 301,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:455.1_OTROSROS_0_M_5_60",
+     "desde": "2017-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "d924f84d74d43b7d"
+  },
+  "super_ventas_supermercados_lacteos": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_LACTEOSEOS_0_M_7_27&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "1933ac63c63692549609e12ec4190cb9ff29465ef8298ed88b805d842b33a719",
+     "intentos": 1,
+     "ms": 292,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:455.1_LACTEOSEOS_0_M_7_27",
+     "desde": "2017-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "56fdc8fcc47c736e"
+  },
+  "super_ventas_supermercados_salon_de_ventas": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_SALON_VENTTAS_0_M_12_82&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "3ba978c54e2f52f1ab73d940488dfbbb6e8b1474b564c2afa554651b95102e41",
+     "intentos": 1,
+     "ms": 276,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:455.1_SALON_VENTTAS_0_M_12_82",
+     "desde": "2017-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "cfa317b5856bd94e"
+  },
+  "super_ventas_supermercados_tarjetas_de_credito": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_TARJETAS_CITO_0_M_16_85&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "d1ad98a8a44d8e470a72cbcf861a35338be4a3adc9baedbb6b6b3b44a2b01bda",
+     "intentos": 1,
+     "ms": 286,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:455.1_TARJETAS_CITO_0_M_16_85",
+     "desde": "2017-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "837d6922ea59afeb"
+  },
+  "super_ventas_supermercados_carnes": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_CARNESNES_0_M_6_38&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "053b4c3a902597a828e874be2da65dc4edf8f88c50ef2811b2c9200f5f40bafc",
+     "intentos": 1,
+     "ms": 263,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:455.1_CARNESNES_0_M_6_38",
+     "desde": "2017-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "dbe289423ce3c0cf"
+  },
+  "super_ventas_supermercados_canales_on_line": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_CANALES_ONINE_0_M_15_84&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "e5ffb005099b5417a0cf19879efef32e8f55af91651ebce70f2702200e5060db",
+     "intentos": 1,
+     "ms": 264,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:455.1_CANALES_ONINE_0_M_15_84",
+     "desde": "2017-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "547746620f9ddd6a"
+  },
+  "super_ventas_supermercados_bebidas": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_BEBIDASDAS_0_M_7_9&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "758953ba212d48acae7d074bb0de1170accbbee254362cc7cadb2c792e8535ec",
+     "intentos": 1,
+     "ms": 301,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:455.1_BEBIDASDAS_0_M_7_9",
+     "desde": "2017-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "0050a735d29b6654"
+  },
+  "super_ventas_supermercados_almacen": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_ALMACENCEN_0_M_7_95&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "be8b88bdc17fb94da899930d66a7c8537c27f9ea6d74488c60beeab8820a192b",
+     "intentos": 1,
+     "ms": 327,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:455.1_ALMACENCEN_0_M_7_95",
+     "desde": "2017-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "3ecf1bc295a182c6"
+  },
+  "super_ventas_supermercados_ventas_totales_por_": {
+   "incorporado": {
+    "periodo": "2026-08",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-08",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_VENTAS_TOTLOS_0_M_30_43&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "927ed68eec26b8e6076754c6254696203f4592caac9fb0edd48a2eb7c7770f39",
+     "intentos": 1,
+     "ms": 283,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:455.1_VENTAS_TOTLOS_0_M_30_43",
+     "desde": "2017-01",
+     "hasta": "2026-08"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "99f635906ba05f0c"
+  },
+  "isac_cemento_portland_serie_sin_estacionalida": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_CEMENAND_0_0_21_24&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "4234e87f521d726bacc8c0fa4f9c5bad6feacd45bb17eae54733cf385cb1287b",
+     "intentos": 1,
+     "ms": 285,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:33.4_ISAC_CEMENAND_0_0_21_24",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "fb04be91041483ab"
+  },
+  "isac_yeso_serie_sin_estacionalidad": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_YESOESO_0_0_9_99&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "f4ebff5e810f63b8cf02759fb71d69c4cd2947ff51f1ab3d444aabeb6907feb6",
+     "intentos": 1,
+     "ms": 270,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:33.4_ISAC_YESOESO_0_0_9_99",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "1dd2de5d0687b43b"
+  },
+  "isac_pinturas_para_construccion_serie_sin_est": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_PINTUION_0_0_31_26&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "99c68adb704a2720ec67f98c35898b731d51708f074ed2348080f4a1abc0ed8c",
+     "intentos": 1,
+     "ms": 298,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:33.4_ISAC_PINTUION_0_0_31_26",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "ae23a15dd4be238c"
+  },
+  "isac_pisos_y_revestimientos_ceramicos_serie_s": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_PISOSCOS_0_0_37_54&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "e6e50caba47bc885dd2016f8a6212ee1faeb936a12317905f2fd1b3939356cbf",
+     "intentos": 1,
+     "ms": 291,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:33.4_ISAC_PISOSCOS_0_0_37_54",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "71c2cfd66265540b"
+  },
+  "isac_ladrillos_huecos_serie_sin_estacionalida": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_LADRICOS_0_0_21_3&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "61af1ff186b7e1cd398005b0f986c02785b2db7e68622ff393d3e7d07c97c759",
+     "intentos": 1,
+     "ms": 337,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:33.4_ISAC_LADRICOS_0_0_21_3",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "38a2e2f36d0758e6"
+  },
+  "isac_hormigon_elaborado_serie_sin_estacionali": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_HORMIADO_0_0_23_66&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "2b7df7e0c50f3b1525bf5b1b4a395a5b35fe853c5cdcb2226cbc0838d68dd732",
+     "intentos": 1,
+     "ms": 313,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:33.4_ISAC_HORMIADO_0_0_23_66",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "617c6f6d43058714"
+  },
+  "isac_asfalto_serie_sin_estacionalidad": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_ASFALLTO_0_0_12_6&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "5b6aeeb2a57d3bc1385b0a7ee2df767be6218802c058328c1d3c8b853398cfe2",
+     "intentos": 1,
+     "ms": 273,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:33.4_ISAC_ASFALLTO_0_0_12_6",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "ab6a4dd11b335b39"
+  },
+  "isac_articulos_sanitarios_de_ceramica_serie_s": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_ARTICICA_0_0_37_66&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "d459ddee285dbbc67098450ec3b37c7ed8d8573cc6e69a3f2056193a9fc5a8ff",
+     "intentos": 1,
+     "ms": 288,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:33.4_ISAC_ARTICICA_0_0_37_66",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "9998b8c7c6168922"
+  },
+  "isac_cales_serie_sin_estacionalidad": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_CALESLES_0_0_10_20&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "432e4ee77c691586db0d7bfc8137e7fc6e1af00a8460d1eeb02b5a7b197a8a3c",
+     "intentos": 1,
+     "ms": 271,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:33.4_ISAC_CALESLES_0_0_10_20",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "f5e5cdda18854ac1"
+  },
+  "isac_mosaicos_graniticos_y_calcareos_serie_si": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_MOSAIEOS_0_0_36_95&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "8cda3ff6b89562fb159659342b5be52f48127a0ec200b840e99f5e97b655e7ca",
+     "intentos": 1,
+     "ms": 277,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:33.4_ISAC_MOSAIEOS_0_0_36_95",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "b13efe656dd2af3b"
+  },
+  "isac_hierro_redondo_y_aceros_para_la_construc": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_HIERRION_0_0_49_34&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "c90061c529120739141a55d650c453c408e2fe6ee6006558b42a0d8fbea98811",
+     "intentos": 1,
+     "ms": 290,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:33.4_ISAC_HIERRION_0_0_49_34",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "d9597105d428aeb6"
+  },
+  "isac_placas_de_yeso_serie_sin_estacionalidad": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_PLACAESO_0_0_19_55&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "757360b71099d6c93dbbe369d9dd0b0a620a2bba1ec0244f1438efaf26b11b82",
+     "intentos": 1,
+     "ms": 295,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:33.4_ISAC_PLACAESO_0_0_19_55",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "921014b08403f6fc"
+  },
+  "isac_resto_serie_sin_estacionalidad": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_RESTOSTO_0_0_10_0&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "f8fe8880661ad4539a589a8627d31b45607e7758fbccfa815415295f5a68dd82",
+     "intentos": 1,
+     "ms": 327,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:33.4_ISAC_RESTOSTO_0_0_10_0",
+     "desde": "2016-01",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "504b0d1f88a2146e"
+  },
+  "cba_canasta_basica_alimentaria_desde_2016_pe": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=150.1_CSTA_BARIA_0_D_26&start_date=2016-04-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "54998da9f38765c367335a0d6277653347fcb58f14b1983638b504c357481fe9",
+     "intentos": 1,
+     "ms": 265,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:150.1_CSTA_BARIA_0_D_26",
+     "desde": "2016-04",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "5335f9f3fa8a07f8"
+  },
+  "cba_canasta_basica_total_desde_2016_pesos_co": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=150.1_CSTA_BATAL_0_D_20&start_date=2016-04-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "c1006960bb93743a0965641c30fceb5a564dd5e32624024a9ae9b71b349b76d2",
+     "intentos": 1,
+     "ms": 277,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:150.1_CSTA_BATAL_0_D_20",
+     "desde": "2016-04",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "0a6d3c0918e494d6"
+  },
+  "cba_linea_de_indigencia_desde_2016_pesos_cor": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=150.1_LA_INDICIA_0_D_16&start_date=2016-04-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "487d582840ffb5b1e4c5bc3dca2fc4c18be5eb2fcb5c2f77fb2d8abf7c9d31bd",
+     "intentos": 1,
+     "ms": 293,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:150.1_LA_INDICIA_0_D_16",
+     "desde": "2016-04",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "33942dd2eecb26cc"
+  },
+  "cba_linea_de_pobreza_desde_2016_pesos_corrie": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=150.1_LA_POBREZA_0_D_13&start_date=2016-04-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "16db5b8cfe980ca0d63f0426a0f3b79f59d07da2c4dc3fa26d8391ceac7f9a49",
+     "intentos": 1,
+     "ms": 277,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:150.1_LA_POBREZA_0_D_13",
+     "desde": "2016-04",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "90d21f39aab76799"
+  },
+  "cba_indice_de_coeficiente_de_engel_desde_201": {
+   "incorporado": {
+    "periodo": "2026-09",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-09",
+   "consultas": [
+    {
+     "fuente": "datosgob",
+     "url": "https://apis.datos.gob.ar/series/api/series/?ids=150.1_IRSA_COGEL_0_D_25&start_date=2016-04-01&limit=1000&start=0&format=json&metadata=simple",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "a06ec8ead27d9cbbc9797c854dba18f8e0d3e3508fec478ef45f9d1d04904047",
+     "intentos": 1,
+     "ms": 282,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "datosgob:150.1_IRSA_COGEL_0_D_25",
+     "desde": "2016-04",
+     "hasta": "2026-09"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "1c026912c5088105"
+  },
+  "bcra_tasa_de_interes_tm20_de_bancos_privados": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/8?desde=2017-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "6fd6188007829fc15cbb936a1d7cb412a71d5d729ccf0ba8d26c2b8db0bf5566",
+     "intentos": 1,
+     "ms": 421,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:8",
+     "desde": "2017-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 6,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "58032e61bb22f1a0"
+  },
+  "bcra_tasa_de_interes_de_prestamos_entre_entid": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/11?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "d9492eea5b76ceb68aea23a0480540f94b8582e7b5e281af4e6c1c451db916f5",
+     "intentos": 1,
+     "ms": 701,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:11",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 6,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "09895156c8cd388c"
+  },
+  "bcra_tasa_de_interes_por_adelantos_en_cuenta_": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/13?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "176eb64cc6d4bf12738971b543c9a0491d34147c803a415edd9987029308c77c",
+     "intentos": 1,
+     "ms": 692,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:13",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 6,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "f8348a1434db5ca9"
+  },
+  "bcra_circulacion_monetaria": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/16?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "402ca260b26b5b0519f1d61e3a4cc7cbe5fd39e6acd37648b24455dbbc5e3441",
+     "intentos": 1,
+     "ms": 548,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:16",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "f6cdf366cfb857c7"
+  },
+  "bcra_billetes_y_monedas_en_poder_del_publico": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/17?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "2601199305ecc78a227d89719e0ccf661abce24694c4cabc6ea3546e540a3142",
+     "intentos": 1,
+     "ms": 731,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:17",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "821af30c09bb6b9c"
+  },
+  "bcra_efectivo_en_entidades_financieras": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/18?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "7cf45fbb4ce729a2787c1924382b88a38f33659da4b2a404b9fcc3e2cf8d8135",
+     "intentos": 1,
+     "ms": 559,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:18",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "e6cc20b66571d7f1"
+  },
+  "bcra_depositos_de_las_entidades_financieras_e": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/19?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "b3e169d1e489cf168d1d6edbd5b7ad8bc808cfb6dc79edaa6eff847aed5deaf4",
+     "intentos": 1,
+     "ms": 658,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:19",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "1f4ec18317cee774"
+  },
+  "bcra_variacion_interanual_del_promedio_movil_": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/25?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "51951084194f627161149ae6fa033aa3ca58d6f58978c07b9177f0ba740ad2b8",
+     "intentos": 1,
+     "ms": 551,
+     "estado_http": 200
+    },
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/25?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=3000",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "27287368fd9c268f31235c0764e51b579cedd3cb056423dde533da319098937b",
+     "intentos": 1,
+     "ms": 321,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:25",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 9,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "b905f8a70a0e47e2"
+  },
+  "bcra_tasa_de_interes_badlar_de_bancos_privado": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/35?desde=2020-02-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "e97b090cb7c284f7dc4a57f0a4b074fb34c130676f9c94acc885a526cddcbe04",
+     "intentos": 1,
+     "ms": 361,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:35",
+     "desde": "2020-02",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 6,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "ff470248de62ab34"
+  },
+  "bcra_indice_para_contratos_de_locacion_base_3": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/40?desde=2020-07-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "961a9caffe1317ce65cd88eb6481d16437250dbd78277ec910b8c30b80113a4b",
+     "intentos": 1,
+     "ms": 371,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:40",
+     "desde": "2020-07",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 14,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "9c50fd4ac54ff1a8"
+  },
+  "bcra_tasa_de_interes_comunicado_p_14_290_uso_": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/43?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "d3bbea5042fe15f9c285471bc72ab07519d185c61543b648af45f90fc04319ea",
+     "intentos": 1,
+     "ms": 580,
+     "estado_http": 200
+    },
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/43?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=3000",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "436e984243a2eb686b99576ddfeecdff147676cb75d7251776f15689ba78f6c5",
+     "intentos": 1,
+     "ms": 326,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:43",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 14,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "f372de16a20af0d5"
+  },
+  "bcra_tasa_de_interes_tamar_de_bancos_privados": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/45?desde=2024-10-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "53de20a8194c58ad7fdf48cd47a3579fb7c688938167b35b24091cc214a1ec3f",
+     "intentos": 1,
+     "ms": 302,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:45",
+     "desde": "2024-10",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 6,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "4a828d252efb6b58"
+  },
+  "bcra_regimen_de_bandas_cambiarias_limite_infe": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1187?desde=2025-05-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "18808e7d42f912225c8901a33b42d0ae96b859a3bab3b43f510320d81983cf0d",
+     "intentos": 1,
+     "ms": 289,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1187",
+     "desde": "2025-05",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 8,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "ba83097927f60c91"
+  },
+  "bcra_regimen_de_bandas_cambiarias_limite_supe": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1188?desde=2025-05-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "c72e33a45ba6a70e58d36e7b10f39fbba2b8be61bebe3eccc668235c104e9998",
+     "intentos": 1,
+     "ms": 290,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1188",
+     "desde": "2025-05",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 8,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "42c5134c61403937"
+  },
+  "bcra_tasa_de_intereses_moratorios_tim_ccc_art": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1197?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "58abf87c9df3148cdeef52750b56ef502aedc7f3e9ac709348499876cb94fe1f",
+     "intentos": 1,
+     "ms": 704,
+     "estado_http": 200
+    },
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1197?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=3000",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "8ad33f317c47f53daf143060f3fd77b421fbd295c88ba3c44c1f9b0f44a63d50",
+     "intentos": 1,
+     "ms": 354,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1197",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 14,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "aceaa6ce94298d0a"
+  },
+  "bcra_tasa_pasiva_ley_27_802_art_55_a": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1198?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "82280cbc2a1562e92b3a657ffa9f927bcd1ddf9f3be7df8101e06a8282560dd9",
+     "intentos": 1,
+     "ms": 580,
+     "estado_http": 200
+    },
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1198?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=3000",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "7ee1536be969deba28efb86d1cca569bc5b86afacbb8fd4767a3dceceb5067cc",
+     "intentos": 1,
+     "ms": 749,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1198",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 14,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "71f1cc2db7e32925"
+  },
+  "bcra_tasa_de_interes_de_adelantos_en_cuenta_c_2": {
+   "incorporado": {
+    "periodo": "2026-10",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-10",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1199?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "943ace584a61ca0b7f14fb74fd41a1d58b86f925d880b016827e44037128f2f3",
+     "intentos": 1,
+     "ms": 276,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1199",
+     "desde": "2016-01",
+     "hasta": "2026-10"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "bd59aaff79c0e629"
+  },
+  "bcra_efectivo_en_moneda_extranjera_en_entidad": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1200?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "3c224fbb48fd43680cf18f01ec5d44d98791eaafffa08fd5c2eb22306bc09692",
+     "intentos": 1,
+     "ms": 580,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1200",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "a28fa3d40334ccc1"
+  },
+  "bcra_tasas_de_interes_de_depositos_en_cajas_d": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1203?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "8c0a03cfee98d5c5fbb5e8edef9ef8989082bb4f739cf938a26bb0f059808dc3",
+     "intentos": 1,
+     "ms": 568,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1203",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 6,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "2357631e389832a4"
+  },
+  "bcra_tasa_de_interes_de_documentos_a_sola_fir": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1216?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "f2d21c4a26c5a0f466377801d91422548e27a489ec5461350ffe67d0e4d81947",
+     "intentos": 1,
+     "ms": 277,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1216",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "23e095e90a4ec5b2"
+  },
+  "bcra_tasa_de_interes_de_prestamos_hipotecario": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1217?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "4769f35a3a68b9ca79a52c7ef6c9d1318a744f596824f3b65e8a6587a46f794b",
+     "intentos": 1,
+     "ms": 268,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1217",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "01a2c24f1c62ab7b"
+  },
+  "bcra_tasa_de_interes_de_prestamos_prendarios_": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1218?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "73f6e1f6e6cf98f927a06f95a0ea5a6de251ca4fefec44636df534e20167fc6b",
+     "intentos": 1,
+     "ms": 295,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1218",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "4672a74feb6f3dc9"
+  },
+  "bcra_tasa_de_interes_de_prestamos_personales__2": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1219?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "2a5a19aadc4151f0ba3808c60ea9e60b4a83dc546a3f48ca4d2a88591f4f202b",
+     "intentos": 1,
+     "ms": 269,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1219",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "542993b708180093"
+  },
+  "bcra_tasa_de_interes_de_financiaciones_con_ta_2": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1220?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "c339da7eb3d62c10d822ca974c64a4518c945b833bddad99dad71cf7109cdb48",
+     "intentos": 1,
+     "ms": 283,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1220",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "07d259bd3f80c7eb"
+  },
+  "bcra_liquidez_en_pesos_de_las_entidades_finan": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1221?desde=2017-07-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "62838f3b609d513455c74081a17291cf84b05af38d2379d21a8acf8071e419d7",
+     "intentos": 1,
+     "ms": 646,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1221",
+     "desde": "2017-07",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "d5873ba3610b2501"
+  },
+  "bcra_cheques_cancelatorios_en_moneda_extranje": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1222?desde=2018-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "63baddb89b126f4f288a22c5f8ebc38200a0e886cdf29257f8ea7e74477e653a",
+     "intentos": 1,
+     "ms": 396,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1222",
+     "desde": "2018-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "715a326f3bbdc3ee"
+  },
+  "bcra_creditos_del_bcra_al_sistema_financiero": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1224?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "88f32477abd24b16b582dd38d36aafe5f768264eafa47fa44ad88676786fcf13",
+     "intentos": 1,
+     "ms": 570,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1224",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 6,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "afdc7c0d4b18fc90"
+  },
+  "bcra_adelantos_transitorios_del_bcra_al_gobie": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1225?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "4af906279a74b86997367999187111a93508eb633e9fe29e2a578d87513d059a",
+     "intentos": 1,
+     "ms": 574,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1225",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 6,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "a5f6ef23b79f5c4c"
+  },
+  "bcra_reservas_internacionales_expresadas_en_p": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1226?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "44eeeccec3ca713ce14bc0e3784e6a42c65c1f50219829c942608957496b4cd5",
+     "intentos": 1,
+     "ms": 724,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1226",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 6,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "9f35f3d4fc7eb526"
+  },
+  "bcra_tasa_de_interes_de_depositos_a_plazo_fij_14": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1227?desde=2016-07-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "80aad46b0968c96e89d61db22fe93f993d32b59d414108bc43f397b15927bd03",
+     "intentos": 1,
+     "ms": 539,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1227",
+     "desde": "2016-07",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 6,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "e4a4ac3ac245a402"
+  },
+  "bcra_liquidez_de_las_entidades_financieras_en": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1228?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "1062a232ad5fdbdb5aee9a6d781bb82b4bb084aec0597dcafb1df2ea5b92d7c7",
+     "intentos": 1,
+     "ms": 574,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1228",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "57e9a5764a55aba3"
+  },
+  "bcra_depositos_del_sector_publico": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1229?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "2e6f6e7675991624a4a5ac2e0b37ed91e938fae0dba756b5a604b401a38ae08a",
+     "intentos": 1,
+     "ms": 557,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1229",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "1d1920231422bcd9"
+  },
+  "bcra_depositos_a_la_vista_del_sector_publico_": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1230?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "72b52f067aaaf47c01dd006b6b9ca91ed13757f6d73307cffc4bafd0b1fb702c",
+     "intentos": 1,
+     "ms": 580,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1230",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "0edea73bc499e684"
+  },
+  "bcra_depositos_a_plazo_del_sector_publico_a_p": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1231?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "84a9f11ae2884775e1e4aff16217fa9cad765f14dec459cd009739d4b3919e8e",
+     "intentos": 1,
+     "ms": 571,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1231",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "609a8f776699121e"
+  },
+  "bcra_m1_billetes_y_monedas_en_poder_del_publi": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1232?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "3948d75dd829a6c7247044e304b65bc517c044d54a46df638ac7bbd03cb76c63",
+     "intentos": 1,
+     "ms": 729,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1232",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "72e5a7877e1251fa"
+  },
+  "bcra_m3_m2_depositos_a_plazo_y_otros_deposito": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1234?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "6d319aed5d81216fe847d3f9aa64ed6f28ba991cf0e24752f3d3111cb4348882",
+     "intentos": 1,
+     "ms": 849,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1234",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "f28db4dad39c9672"
+  },
+  "bcra_prestamos_otorgados_al_sector_privado_me": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1235?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "c7d35071a11206a20c3c2d744f7e36710c800a8f3f06f7a266c5bd0bca6cc9ae",
+     "intentos": 1,
+     "ms": 686,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1235",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "ae204bc4db283100"
+  },
+  "bcra_prestamos_personales_y_mediante_tarjetas": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1236?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "fb04b236a4dbfd366aa36ff9d1767a649c5368889728392c0433e72a8ab166fc",
+     "intentos": 1,
+     "ms": 545,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1236",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "850c040c1505151d"
+  },
+  "bcra_prestamos_hipotecarios_y_prendarios_otor": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1237?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "8ca7fa68a92cb4f4b1cd222867b9500f7bd6ceccd1243030a092678a5867593c",
+     "intentos": 1,
+     "ms": 760,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1237",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "c8fe39f7a86c51b0"
+  },
+  "bcra_otros_prestamos_otorgados_al_sector_priv_3": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1238?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "b9783908a6c57586405026f20fdff8a8e128eea91540fbcde8654166dc7a812d",
+     "intentos": 1,
+     "ms": 633,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1238",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "19a6ff8a34f298db"
+  },
+  "bcra_m2_privado_billetes_y_monedas_en_poder_d": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1239?desde=2017-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "d4d26aa748c2ba886613a46807ca84512f385380483073a0e256207a166eda9c",
+     "intentos": 1,
+     "ms": 531,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1239",
+     "desde": "2017-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "4c2efbb70c78c37e"
+  },
+  "bcra_tasa_de_interes_de_prestamos_hipotecario_2": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1240?desde=2016-05-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "6568724dcc1c061570ea2b773cfbd10e6382f756b5dab2ff9e31509c9bf11ef0",
+     "intentos": 1,
+     "ms": 282,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1240",
+     "desde": "2016-05",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": null,
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "e1708277f653a62b"
+  },
+  "bcra_depositos_a_la_vista_del_sector_privado_": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1241?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "9f317bedffce4f5ed77633d0ad3fb8368220b4417ff90e738d2300186190d994",
+     "intentos": 1,
+     "ms": 660,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1241",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "9c0e3758efe77042"
+  },
+  "bcra_depositos_a_plazo_del_sector_privado_a_p": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1242?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "ecb62fda76a65b7b8130064a52f0da9ec4e8455cee61a0fc582a512be4008e12",
+     "intentos": 1,
+     "ms": 695,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1242",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "149004c0030bbcad"
+  },
+  "bcra_cuentas_corrientes_en_moneda_extranjera_": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1243?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "eedd2ac61fe7d0da3914d78079727af1628a26f3b020a586b17b9cd03ff28844",
+     "intentos": 1,
+     "ms": 657,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1243",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "e028d6700843a222"
+  },
+  "bcra_pasivos_monetarios_base_monetaria_deposi": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1247?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "a8f801c9c961d6bec922de40e016490398d81455deb9e24d9aa549babaf78aa6",
+     "intentos": 1,
+     "ms": 697,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1247",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "dd04e39ba5bd4b2b"
+  },
+  "bcra_depositos_y_otros_pasivos_monetarios_en_": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1254?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "d621fd483ff535940f22a7e56a0b8f841c0211454acb2d1ac613a2e82c7b9d11",
+     "intentos": 1,
+     "ms": 548,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1254",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "fb1ee52fb3b73e73"
+  },
+  "bcra_cuenta_corriente_en_moneda_extranjera_en": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1256?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "2ca6da18e6796d6f345ebf4361073037b2e88a2b41c1458356ba094fd30b4b4f",
+     "intentos": 1,
+     "ms": 572,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1256",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "ceaaab09c0b54e9e"
+  },
+  "bcra_cedin_y_cheques_cancelatorios_en_moneda_": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1257?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "dc66860b537063f4559537dd0e8a8b8dc3ed3aecfe2617ac9e54ef2d2ce956b4",
+     "intentos": 1,
+     "ms": 579,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1257",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "6d53aa7d4bfdf7fa"
+  },
+  "bcra_lebac_nobac_y_otras_letras_emitidas_por_": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1258?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "f6487367413d5aad790af8f98375336a85f4c2622c0b5a3f93a09d5ae5cf1746",
+     "intentos": 1,
+     "ms": 726,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1258",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "9f3438f581bf1557"
+  },
+  "bcra_lebac_nobac_y_otras_letras_emitidas_por__2": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1259?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "e9ebac471152c3b6c99c873ca60db67a3f683712e8f27a2bd713702fc17e6ee0",
+     "intentos": 1,
+     "ms": 586,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1259",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "240c4f1dc69c2786"
+  },
+  "bcra_leliq_y_notaliq": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1260?desde=2018-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "6467e39ca31bce0c37daf5dc148135b6aa10b5bf4f38f66558ef2883aedcce2a",
+     "intentos": 1,
+     "ms": 392,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1260",
+     "desde": "2018-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "565f5a1a6fe51dbc"
+  },
+  "bcra_posicion_neta_de_pases_pasivos_activos": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1261?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "0fe117ae67983b72ef49ea9a6c8056d3b75f4da3951de28f9347f76f9e4b747d",
+     "intentos": 1,
+     "ms": 682,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1261",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "98c561d56ebd6cf6"
+  },
+  "bcra_posicion_de_pases_pasivos": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1262?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "a2e44c13403027890b9f5fe0f2f25791e558b2c250d2d9c19659e0ae5a56c33a",
+     "intentos": 1,
+     "ms": 417,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1262",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "79669ed21bba9550"
+  },
+  "bcra_posicion_de_pases_activos": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1263?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "5c5d94dbff83d786a7ccf5d7d94cd3a511c7f409fdf643bdedb2654c046785ef",
+     "intentos": 1,
+     "ms": 406,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1263",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "a02ee86eafddf2f0"
+  },
+  "bcra_depositos_del_gobierno_en_el_bcra": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1264?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "ddde70d6df681ae6c8e39e5abd819b5beb5871dd6c52df21f71bceedcea87ca0",
+     "intentos": 1,
+     "ms": 745,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1264",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "d86155c77dc27ecf"
+  },
+  "bcra_depositos_del_gobierno_en_el_bcra_en_pes": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1265?desde=2024-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "86160d030ef1de785ec613f61fa7082904579d08cdf98e2838b4cecaee2acaeb",
+     "intentos": 1,
+     "ms": 329,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1265",
+     "desde": "2024-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "25dfd14a55ea5e85"
+  },
+  "bcra_depositos_del_gobierno_en_el_bcra_en_mon": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1266?desde=2024-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "9cf2c3a77e76ea751395c6d3e6ef58f79900bb2eb633dc9fffe33d44b22c40c1",
+     "intentos": 1,
+     "ms": 339,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1266",
+     "desde": "2024-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "21adf59542d78cfa"
+  },
+  "bcra_redescuentos_y_adelantos_por_iliquidez_o": {
+   "incorporado": {
+    "periodo": "2026-11",
+    "fecha": "20261214T090156"
+   },
+   "ultimo_periodo": "2026-11",
+   "consultas": [
+    {
+     "fuente": "bcra",
+     "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1267?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+     "consulta": "2026-12-14T10:31:28",
+     "sha256": "2e57bdeea4f37b5a49186cf5395fbdcf4b2a273c1f78c1735fce3df1a6b7012b",
+     "intentos": 1,
+     "ms": 734,
+     "estado_http": 200
+    }
+   ],
+   "origen": [
+    {
+     "fuente": "bcra:1267",
+     "desde": "2016-01",
+     "hasta": "2026-11"
+    }
+   ],
+   "parcial": {
+    "periodo": "2026-12",
+    "n": 5,
+    "corte": "2026-12-14"
+   },
+   "faltantes": null,
+   "imputados": null,
+   "huella_valores": "df1c6d128c262810"
+  }
+ },
+ "generado": "2026-12-14T10:31:28",
+ "release": "20261214T103128"
+}

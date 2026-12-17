@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_serv_uyo",
+ "fuente": "datosgob",
+ "id": "147.3_ISERVICUYO_DICI_T_18",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=147.3_ISERVICUYO_DICI_T_18&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 798,
+ "bytes": 4351,
+ "sha256": "a4656931127a81affc9b7a0a640af334a56b8929818558645fae3cae69d9870e",
+ "archivo": "20261214T145126_datosgob_147.3_ISERVICUYO_DICI_T_18_p0.json"
+}

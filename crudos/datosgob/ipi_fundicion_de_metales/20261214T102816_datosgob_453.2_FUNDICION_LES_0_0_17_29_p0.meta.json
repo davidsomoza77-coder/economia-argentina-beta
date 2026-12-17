@@ -1,0 +1,14 @@
+{
+ "serie": "ipi_fundicion_de_metales",
+ "fuente": "datosgob",
+ "id": "453.2_FUNDICION_LES_0_0_17_29",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_FUNDICION_LES_0_0_17_29&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T10:28:16",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 739,
+ "bytes": 5757,
+ "sha256": "5af1d98146ebc88a7043234a171c464a279f09daabe646a052a5946b7484c7a1",
+ "archivo": "20261214T102816_datosgob_453.2_FUNDICION_LES_0_0_17_29_p0.json"
+}

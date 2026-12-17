@@ -1,0 +1,14 @@
+{
+ "serie": "mlc_prestamos",
+ "fuente": "datosgob",
+ "id": "182.1_C_K_FINC_CRED_0_M_52",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=182.1_C_K_FINC_CRED_0_M_52&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 440,
+ "bytes": 5027,
+ "sha256": "0464bec92c2282da0f618a8d3cf845fd747441f22322712eed20d809156fa955",
+ "archivo": "20261214T150203_datosgob_182.1_C_K_FINC_CRED_0_M_52_p0.json"
+}

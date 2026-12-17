@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_div_rest",
+ "fuente": "datosgob",
+ "id": "146.3_IRESTAUNAL_DICI_M_33",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=146.3_IRESTAUNAL_DICI_M_33&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 799,
+ "bytes": 4388,
+ "sha256": "26be9a7dbcb754506b5d06f46f31515d1a0ebb404b128b6e817be65a6911a696",
+ "archivo": "20261214T145126_datosgob_146.3_IRESTAUNAL_DICI_M_33_p0.json"
+}

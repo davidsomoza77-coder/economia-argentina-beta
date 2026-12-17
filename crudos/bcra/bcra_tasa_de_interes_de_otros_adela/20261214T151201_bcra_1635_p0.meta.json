@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_interes_de_otros_adela",
+ "fuente": "bcra",
+ "id": "1635",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1635?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 277,
+ "bytes": 6155,
+ "sha256": "62ea29f834de40187ca2326f6142725edd9b364c3d2493e2d9ba977ff176ea06",
+ "archivo": "20261214T151201_bcra_1635_p0.json"
+}

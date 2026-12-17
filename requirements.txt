@@ -1,0 +1,6 @@
+# Rango admitido. Para reproducir exactamente un release, usar requirements.lock.
+numpy>=1.26
+pandas>=2.1
+openpyxl>=3.1
+scipy>=1.11
+statsmodels>=0.14.6,<0.16

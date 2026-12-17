@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasas_de_interes_de_depositos_en_cajas_d",
+ "fuente": "bcra",
+ "id": "1203",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1203?desde=2016-01-01&hasta=2026-12-15&limit=3000&offset=0",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 633,
+ "bytes": 120614,
+ "sha256": "7c2079e5361adc6d7286d0ff1139b97f57dc51f5848d4cdb5c1b975c5e5b9097",
+ "archivo": "20261215T153321_bcra_1203_p0.json"
+}

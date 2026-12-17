@@ -1,0 +1,100 @@
+{
+ "lote": "1",
+ "rama": "expansion-lote1",
+ "fecha_medicion": "2026-12-13",
+ "estado": "promovido al catálogo estable el 2026-12-14, con aprobación de David de los puntos 84 a 88",
+ "condicion_para_promover": "resolver el punto 83 y aprobación de David de los puntos 84 a 88 (Revisión 08, punto 80)",
+ "catalogo": {
+  "series_estables": 58,
+  "series_nuevas": 150,
+  "series_en_catalogo_rama": 210,
+  "series_efectivas": 208,
+  "por_fuente_nuevas": {
+   "bcra": 70,
+   "ipi": 22,
+   "emae": 16,
+   "uci": 13,
+   "isac": 13,
+   "super": 11,
+   "cba": 5
+  }
+ },
+ "sincronizacion": {
+  "duracion_s": 127,
+  "publicadas": 151,
+  "sin_cambios": 57,
+  "rechazadas": 0,
+  "fallidas": 0,
+  "consultas": 220,
+  "http_200": 220,
+  "latencia_ms": {
+   "mediana": 548,
+   "p95": 755
+  },
+  "crudos_mb": 15.3
+ },
+ "auditoria": {
+  "certificadas": 208,
+  "nuevas_certificadas": "150/150",
+  "bloqueantes": [],
+  "denominadores": {
+   "esperados": 25100,
+   "comparados": 25089,
+   "omitidos": 0,
+   "excluidos": 345,
+   "sin_explicar": 0
+  }
+ },
+ "tamanos_bytes": {
+  "data_js_estable": 74940,
+  "data_js_rama": 281759,
+  "catalogo_js_rama": 193842
+ },
+ "navegador": {
+  "estable": {
+   "carga_s": 0.41,
+   "heap_mb": 14.2,
+   "series": 134
+  },
+  "rama": {
+   "carga_s": 0.4,
+   "heap_mb": 16.3,
+   "series": 284,
+   "busqueda_ms": 69,
+   "errores_pagina": 0
+  }
+ },
+ "siguiente": "lote 2 hasta 500 series después de aprobar el lote 1; revisar duplicados semánticos entre BCRA y datos.gob.ar antes de sumar más",
+ "limitaciones": [
+  "El descubrimiento de variables del BCRA usó un listado cortado en 3000 de 4037 variables (límite de página). El script ya pagina; el lote 2 debe partir del listado completo.",
+  "La inferencia de tipo y regla de agregación es por reglas explícitas sobre nombre y unidad: antes de promover conviene revisar a mano las 150 series nuevas."
+ ],
+ "revision_previa_a_promover": {
+  "excluidas": {
+   "bcra_cuenta_corriente_en_pesos_en_el_bcra_de_": "todos los valores son cero",
+   "bcra_fondo_de_liquidez_bancaria_en_pesos": "todos los valores son cero",
+   "bcra_fondo_de_liquidez_bancaria_en_moneda_ext": "todos los valores son cero",
+   "bcra_m2_m1_cajas_de_ahorro_del_s_privado_y_de": "duplica m2 del catálogo estable (diferencia máxima 0,12%)",
+   "bcra_oro_divisas_colocaciones_a_plazo_y_otros_2": "idéntica a reservas del catálogo estable",
+   "super_ventas_supermercados_ventas_totales_por__2": "idéntica al total de ventas por grupo de artículos",
+   "super_ventas_supermercados_ventas_totales_por__3": "idéntica al total de ventas por grupo de artículos",
+   "bcra_tasa_de_interes_de_financiaciones_con_ta": "idéntica en todo su tramo a la serie de tarjetas más larga",
+   "bcra_cuenta_corriente_en_pesos_en_el_bcra": "idéntica a depósitos de las entidades financieras en cuenta corriente en el BCRA",
+   "bcra_cuenta_corriente_en_pesos_en_el_bcra_de__2": "idéntica a depósitos de las entidades financieras en cuenta corriente en el BCRA",
+   "bcra_legar_y_lemin": "idéntica en todo su tramo a Lebac, nobac y otras letras en pesos",
+   "bcra_inflacion_mensual": "redundante con vp(ipc), que la plataforma calcula del IPC del INDEC; difiere hasta 0,43 puntos",
+   "bcra_inflacion_interanual": "redundante con via(ipc), que la plataforma calcula del IPC del INDEC"
+  },
+  "corregidas": {
+   "cba_indice_de_coeficiente_de_engel_desde_201": "unidad: era pesos corrientes; es un coeficiente",
+   "super_ventas_supermercados_ventas_totales_por_": "nombre: Ventas totales"
+  },
+  "promovidas": 137,
+  "con_muchos_ceros": [
+   "bcra_lebac_nobac_y_otras_letras_emitidas_por__2",
+   "bcra_posicion_de_pases_activos",
+   "bcra_redescuentos_y_adelantos_por_iliquidez_o"
+  ],
+  "metodo": "comparación de valores contra todas las series estables y del lote en los meses comunes (diferencia relativa máxima menor que 2%), series en cero y revisión de tipo, unidad y regla de agregación"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_interes_badlar_de_bancos_privado",
+ "fuente": "bcra",
+ "id": "35",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/35?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 482,
+ "bytes": 77000,
+ "sha256": "fb916507c95a5611bf9a09be11c3502abdb4f5f3197aa655511e1204e8d35537",
+ "archivo": "20261214T090156_bcra_35_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "asal_cat",
+ "fuente": "datosgob",
+ "id": "154.2_CMARCARCA_S_0_0_9",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=154.2_CMARCARCA_S_0_0_9&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 819,
+ "bytes": 4315,
+ "sha256": "2550d5bd4d439d9da7ed3a7de950078d8e38d13e432b634f50555db34694b139",
+ "archivo": "20261214T150203_datosgob_154.2_CMARCARCA_S_0_0_9_p0.json"
+}

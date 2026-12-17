@@ -1,0 +1,14 @@
+{
+ "serie": "expo",
+ "fuente": "datosgob",
+ "id": "74.3_IET_0_M_16",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=74.3_IET_0_M_16&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T08:18:57",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 739,
+ "bytes": 4206,
+ "sha256": "56606149413f94ac21398210a3ca129ce0bde66b1cc97d7094e6ca0d19c73869",
+ "archivo": "20261214T081857_datosgob_74.3_IET_0_M_16_p0.json"
+}

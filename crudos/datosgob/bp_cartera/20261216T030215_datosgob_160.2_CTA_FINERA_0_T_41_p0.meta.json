@@ -1,0 +1,14 @@
+{
+ "serie": "bp_cartera",
+ "fuente": "datosgob",
+ "id": "160.2_CTA_FINERA_0_T_41",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=160.2_CTA_FINERA_0_T_41&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 658,
+ "bytes": 2621,
+ "sha256": "06a2a66bb0a26793cb90eab2eb441b224f480f1d99ba5203bee7901a18862a9f",
+ "archivo": "20261216T030215_datosgob_160.2_CTA_FINERA_0_T_41_p0.json"
+}

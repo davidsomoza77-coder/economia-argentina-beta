@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_depositos_a_plazo_fijo_del_sec",
+ "fuente": "bcra",
+ "id": "1625",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1625?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 274,
+ "bytes": 7094,
+ "sha256": "cae8adeb2bb9a0907bdca863d2154fe8c94d6ebf8acfa8ba8a8ec33f0e8c777b",
+ "archivo": "20261214T145126_bcra_1625_p0.json"
+}

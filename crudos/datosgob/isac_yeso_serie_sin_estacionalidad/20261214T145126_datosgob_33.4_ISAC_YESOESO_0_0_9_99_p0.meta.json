@@ -1,0 +1,14 @@
+{
+ "serie": "isac_yeso_serie_sin_estacionalidad",
+ "fuente": "datosgob",
+ "id": "33.4_ISAC_YESOESO_0_0_9_99",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_YESOESO_0_0_9_99&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 777,
+ "bytes": 5714,
+ "sha256": "f4ebff5e810f63b8cf02759fb71d69c4cd2947ff51f1ab3d444aabeb6907feb6",
+ "archivo": "20261214T145126_datosgob_33.4_ISAC_YESOESO_0_0_9_99_p0.json"
+}

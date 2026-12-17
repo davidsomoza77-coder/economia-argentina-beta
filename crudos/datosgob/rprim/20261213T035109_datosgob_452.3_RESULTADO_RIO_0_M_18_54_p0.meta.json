@@ -1,0 +1,13 @@
+{
+ "serie": "rprim",
+ "fuente": "datosgob",
+ "id": "452.3_RESULTADO_RIO_0_M_18_54",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=452.3_RESULTADO_RIO_0_M_18_54&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-13T03:51:09",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "bytes": 5382,
+ "sha256": "e643537cfcafe6280b621ff1b9c498cc8835488db02c68f3e14cb1f08a513b56",
+ "archivo": "20261213T035109_datosgob_452.3_RESULTADO_RIO_0_M_18_54_p0.json"
+}

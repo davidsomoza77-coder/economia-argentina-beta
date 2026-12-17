@@ -1,0 +1,14 @@
+{
+ "serie": "shopping_corr",
+ "fuente": "datosgob",
+ "id": "458.1_VENTAS_TOTTES_ABRI_M_33_26",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=458.1_VENTAS_TOTTES_ABRI_M_33_26&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 325,
+ "bytes": 4890,
+ "sha256": "9fdcc106304352ce723bda644516c0a3866251f2ef369affb680d5d6ecefb3e5",
+ "archivo": "20261214T150203_datosgob_458.1_VENTAS_TOTTES_ABRI_M_33_26_p0.json"
+}

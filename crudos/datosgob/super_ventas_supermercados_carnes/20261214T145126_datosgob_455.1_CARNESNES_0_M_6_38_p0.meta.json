@@ -1,0 +1,14 @@
+{
+ "serie": "super_ventas_supermercados_carnes",
+ "fuente": "datosgob",
+ "id": "455.1_CARNESNES_0_M_6_38",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_CARNESNES_0_M_6_38&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 787,
+ "bytes": 5305,
+ "sha256": "053b4c3a902597a828e874be2da65dc4edf8f88c50ef2811b2c9200f5f40bafc",
+ "archivo": "20261214T145126_datosgob_455.1_CARNESNES_0_M_6_38_p0.json"
+}

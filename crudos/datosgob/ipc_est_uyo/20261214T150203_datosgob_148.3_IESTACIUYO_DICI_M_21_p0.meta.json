@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_est_uyo",
+ "fuente": "datosgob",
+ "id": "148.3_IESTACIUYO_DICI_M_21",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_IESTACIUYO_DICI_M_21&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 265,
+ "bytes": 4382,
+ "sha256": "6b7066f21ed5aaffc3424258bb0ede7b5a208698133f826149d1482c1595214c",
+ "archivo": "20261214T150203_datosgob_148.3_IESTACIUYO_DICI_M_21_p0.json"
+}

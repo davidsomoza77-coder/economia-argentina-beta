@@ -1,0 +1,14 @@
+{
+ "serie": "usd_por_clp",
+ "fuente": "bcracamb",
+ "id": "CLP#pase",
+ "url": "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/CLP?fechadesde=2016-01-01&fechahasta=2026-12-14&limit=1000&offset=1000",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 1,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 1857,
+ "bytes": 137093,
+ "sha256": "b8a28e9c0c664db8611b63a154b47cc5f156d4f77de2f948a8b23033534767a9",
+ "archivo": "20261214T150203_bcracamb_CLP#pase_p1.json"
+}

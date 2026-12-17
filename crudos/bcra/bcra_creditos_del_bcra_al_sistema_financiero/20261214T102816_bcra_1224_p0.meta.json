@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_creditos_del_bcra_al_sistema_financiero",
+ "fuente": "bcra",
+ "id": "1224",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1224?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T10:28:16",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 599,
+ "bytes": 126236,
+ "sha256": "88f32477abd24b16b582dd38d36aafe5f768264eafa47fa44ad88676786fcf13",
+ "archivo": "20261214T102816_bcra_1224_p0.json"
+}

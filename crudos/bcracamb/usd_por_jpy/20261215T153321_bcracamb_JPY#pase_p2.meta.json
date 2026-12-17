@@ -1,0 +1,14 @@
+{
+ "serie": "usd_por_jpy",
+ "fuente": "bcracamb",
+ "id": "JPY#pase",
+ "url": "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/JPY?fechadesde=2016-01-01&fechahasta=2026-12-15&limit=1000&offset=2000",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 2,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 1065,
+ "bytes": 86888,
+ "sha256": "58ae98d4f1cfb46bbc30183b4116371d8e2ede16d5915ff0936765511827b63d",
+ "archivo": "20261215T153321_bcracamb_JPY#pase_p2.json"
+}

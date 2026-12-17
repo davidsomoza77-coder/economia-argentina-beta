@@ -1,0 +1,13 @@
+{
+ "serie": "hmin",
+ "fuente": "datosgob",
+ "id": "58.1_MP_0_M_13",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=58.1_MP_0_M_13&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-13T03:44:48",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "bytes": 4246,
+ "sha256": "5825dfc8579d148603b97aadb7c0b3c3ae79887d694bb4452b91956fb8b4c082",
+ "archivo": "20261213T034448_datosgob_58.1_MP_0_M_13_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "ipi_otros_productos_alimenticios",
+ "fuente": "datosgob",
+ "id": "453.2_OTROS_PRODIOS_0_0_28_20",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_OTROS_PRODIOS_0_0_28_20&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 314,
+ "bytes": 5782,
+ "sha256": "0d1c7e537276040e1230f0648b54d3954aecce8c19cf25d421522bbfd4b988f4",
+ "archivo": "20261214T151201_datosgob_453.2_OTROS_PRODIOS_0_0_28_20_p0.json"
+}

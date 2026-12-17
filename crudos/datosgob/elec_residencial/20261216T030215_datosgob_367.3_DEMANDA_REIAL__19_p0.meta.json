@@ -1,0 +1,14 @@
+{
+ "serie": "elec_residencial",
+ "fuente": "datosgob",
+ "id": "367.3_DEMANDA_REIAL__19",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=367.3_DEMANDA_REIAL__19&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 669,
+ "bytes": 5395,
+ "sha256": "3b67533ac30adc4730cb6bc7ddaf75675b895bc46bcd373518437fe197605b4b",
+ "archivo": "20261216T030215_datosgob_367.3_DEMANDA_REIAL__19_p0.json"
+}

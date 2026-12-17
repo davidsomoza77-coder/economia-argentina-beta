@@ -1,0 +1,14 @@
+{
+ "serie": "emae_explotacion_de_minas_y_canteras",
+ "fuente": "datosgob",
+ "id": "11.3_ISD_2004_M_26",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_ISD_2004_M_26&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 758,
+ "bytes": 5696,
+ "sha256": "d43ee42a67e1806e1d27b87e179a152cd0ee622323bffc6559c0e5d080047de1",
+ "archivo": "20261214T090156_datosgob_11.3_ISD_2004_M_26_p0.json"
+}

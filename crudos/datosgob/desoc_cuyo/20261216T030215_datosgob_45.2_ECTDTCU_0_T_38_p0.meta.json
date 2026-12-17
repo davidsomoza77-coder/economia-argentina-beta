@@ -1,0 +1,14 @@
+{
+ "serie": "desoc_cuyo",
+ "fuente": "datosgob",
+ "id": "45.2_ECTDTCU_0_T_38",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=45.2_ECTDTCU_0_T_38&start_date=2016-04-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 651,
+ "bytes": 2127,
+ "sha256": "2e70c9112dc9ecdfc6ee57e03b5f17cbbaf3410eba79fd0b8f8f6df153d9a9b6",
+ "archivo": "20261216T030215_datosgob_45.2_ECTDTCU_0_T_38_p0.json"
+}

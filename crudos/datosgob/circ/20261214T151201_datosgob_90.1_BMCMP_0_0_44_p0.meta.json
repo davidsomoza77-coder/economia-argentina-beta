@@ -1,0 +1,14 @@
+{
+ "serie": "circ",
+ "fuente": "datosgob",
+ "id": "90.1_BMCMP_0_0_44",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=90.1_BMCMP_0_0_44&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 477,
+ "bytes": 5085,
+ "sha256": "9413c164d2964c4749ee0d256db535c74da2ce9f3fee8e500cb150cb95eb9c83",
+ "archivo": "20261214T151201_datosgob_90.1_BMCMP_0_0_44_p0.json"
+}

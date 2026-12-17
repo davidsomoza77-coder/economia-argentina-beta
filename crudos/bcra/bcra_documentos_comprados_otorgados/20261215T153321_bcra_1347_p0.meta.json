@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_documentos_comprados_otorgados",
+ "fuente": "bcra",
+ "id": "1347",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1347?desde=2016-01-01&hasta=2026-12-15&limit=3000&offset=0",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 856,
+ "bytes": 131749,
+ "sha256": "1cf2db6982c7042db6298c2ba75bc41b6408c0be616008bf054977d83f3eaa82",
+ "archivo": "20261215T153321_bcra_1347_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "ipi_productos_farmaceuticos",
+ "fuente": "datosgob",
+ "id": "453.2_PRODUCTOS_COS_0_0_23_90",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_PRODUCTOS_COS_0_0_23_90&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 753,
+ "bytes": 5781,
+ "sha256": "dd4ab1c6eded9136875fa6e31a4c7a77cf1e9b6297435c5a3f209760c454b030",
+ "archivo": "20261214T145126_datosgob_453.2_PRODUCTOS_COS_0_0_23_90_p0.json"
+}

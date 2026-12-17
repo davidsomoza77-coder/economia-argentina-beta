@@ -1,0 +1,14 @@
+{
+ "serie": "emae_inmobiliarias_empresariales_y_alquiler",
+ "fuente": "datosgob",
+ "id": "11.3_SEGA_2004_M_48",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_SEGA_2004_M_48&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T12:59:32",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 855,
+ "bytes": 5779,
+ "sha256": "ed7a8eba5b2bec66e3a0f6d81d2cb1f4d79b0ce53e66478d4d0ff5e99610f295",
+ "archivo": "20261214T125932_datosgob_11.3_SEGA_2004_M_48_p0.json"
+}

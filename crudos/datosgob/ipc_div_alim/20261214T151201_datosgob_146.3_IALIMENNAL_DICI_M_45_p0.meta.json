@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_div_alim",
+ "fuente": "datosgob",
+ "id": "146.3_IALIMENNAL_DICI_M_45",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=146.3_IALIMENNAL_DICI_M_45&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 443,
+ "bytes": 4402,
+ "sha256": "498b2d8c3eb6fd8c65f02dc0bea660a60f8f1d3897c1bb5a4ae2458c8eff0f12",
+ "archivo": "20261214T151201_datosgob_146.3_IALIMENNAL_DICI_M_45_p0.json"
+}

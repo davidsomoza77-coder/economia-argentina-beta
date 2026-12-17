@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_creditos_documentarios_otorgad",
+ "fuente": "bcra",
+ "id": "1352",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1352?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 428,
+ "bytes": 121090,
+ "sha256": "92ba56b7519636f2ed285d8115b9deee4ee3ed0b692c5b594844e292cea5add5",
+ "archivo": "20261214T151201_bcra_1352_p0.json"
+}

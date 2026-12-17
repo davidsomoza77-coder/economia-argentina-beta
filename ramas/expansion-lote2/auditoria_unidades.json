@@ -1,0 +1,49 @@
+{
+ "criticos": {
+  "recaud": {
+   "catalogo": "$ miles",
+   "fuente": "Millones de pesos",
+   "corregida": "$ millones",
+   "nombre": "Recaudación tributaria total ($ millones)"
+  },
+  "m2p": {
+   "catalogo": "$ miles",
+   "fuente": "Millones de pesos",
+   "corregida": "$ millones",
+   "nombre": "M2 privado (millones de pesos)"
+  },
+  "depp": {
+   "catalogo": "$ miles",
+   "fuente": "Millones de pesos",
+   "corregida": "$ millones",
+   "nombre": "Depósitos privados en pesos (millones de pesos)"
+  },
+  "prestp": {
+   "catalogo": "$ miles",
+   "fuente": "Millones de pesos",
+   "corregida": "$ millones",
+   "nombre": "Préstamos al sector privado en pesos (millones de pesos)"
+  },
+  "circ": {
+   "catalogo": "$ miles",
+   "fuente": "Millones de pesos",
+   "corregida": "$ millones",
+   "nombre": "Circulante en poder del público (millones de pesos)"
+  },
+  "pibn": {
+   "catalogo": "$ miles (anualizado)",
+   "fuente": "Millones de pesos",
+   "corregida": "$ millones",
+   "nombre": "PIB a precios corrientes (millones de pesos, trimestral anualizado)"
+  }
+ },
+ "verificadas": 195,
+ "sin_metadatos": [],
+ "documentadas": {
+  "depu": {
+   "catalogo": "$ millones",
+   "fuente": "Millones de dólares",
+   "evidencia": "Revisión 10, punto 103: la fuente se contradice (la variable dice millones de dólares; el conjunto y la distribución, millones de pesos). Se resolvió con una identidad del mismo archivo: esta serie di"
+  }
+ }
+}

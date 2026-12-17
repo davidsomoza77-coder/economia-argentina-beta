@@ -1,0 +1,14 @@
+{
+ "serie": "ipc",
+ "fuente": "datosgob",
+ "id": "148.3_INIVELNAL_DICI_M_26",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_INIVELNAL_DICI_M_26&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 462,
+ "bytes": 4362,
+ "sha256": "6ef0173aa08e2d8a606a7c65f22a24c62a81574ae1625317c30771970a1c5f60",
+ "archivo": "20261214T090156_datosgob_148.3_INIVELNAL_DICI_M_26_p0.json"
+}

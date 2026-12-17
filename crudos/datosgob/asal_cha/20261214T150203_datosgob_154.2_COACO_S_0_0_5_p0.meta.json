@@ -1,0 +1,14 @@
+{
+ "serie": "asal_cha",
+ "fuente": "datosgob",
+ "id": "154.2_COACO_S_0_0_5",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=154.2_COACO_S_0_0_5&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 459,
+ "bytes": 4298,
+ "sha256": "83909b34e5f0d39c448961e5ecaa5215b14eb2c4c644784b4e9b46f337509c43",
+ "archivo": "20261214T150203_datosgob_154.2_COACO_S_0_0_5_p0.json"
+}

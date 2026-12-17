@@ -1,0 +1,14 @@
+{
+ "serie": "empleo_priv_comercio",
+ "fuente": "datosgob",
+ "id": "155.2_CRCIOCIO_S_0_0_8",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=155.2_CRCIOCIO_S_0_0_8&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 768,
+ "bytes": 2382,
+ "sha256": "bd282a2971f9171aa768f8586bef658cdfafc26e4561e938cb1a34801bd19fc0",
+ "archivo": "20261215T153321_datosgob_155.2_CRCIOCIO_S_0_0_8_p0.json"
+}

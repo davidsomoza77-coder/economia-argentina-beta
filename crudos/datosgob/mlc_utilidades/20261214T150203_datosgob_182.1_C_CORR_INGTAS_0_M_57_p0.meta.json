@@ -1,0 +1,14 @@
+{
+ "serie": "mlc_utilidades",
+ "fuente": "datosgob",
+ "id": "182.1_C_CORR_INGTAS_0_M_57",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=182.1_C_CORR_INGTAS_0_M_57&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 336,
+ "bytes": 4606,
+ "sha256": "42ace85f91e7231ae759fec1117f944407fa0456f222d9c284ae82e94c91958b",
+ "archivo": "20261214T150203_datosgob_182.1_C_CORR_INGTAS_0_M_57_p0.json"
+}

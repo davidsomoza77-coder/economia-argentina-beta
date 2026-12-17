@@ -1,0 +1,14 @@
+{
+ "serie": "ripte",
+ "fuente": "datosgob",
+ "id": "158.1_REPTE_0_0_5",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=158.1_REPTE_0_0_5&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 1026,
+ "bytes": 4724,
+ "sha256": "22ad2acb2e6a6e5d3681c72196fd40247103d0e79b0dc6e6ab53f3be317846ea",
+ "archivo": "20261215T153321_datosgob_158.1_REPTE_0_0_5_p0.json"
+}

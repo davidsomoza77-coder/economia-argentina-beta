@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_depositos_a_plazo_no_ajustable",
+ "fuente": "bcra",
+ "id": "96",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/96?desde=2016-01-01&hasta=2026-12-16&limit=3000&offset=0",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 476,
+ "bytes": 135863,
+ "sha256": "502b656de651c49c3efed57bec497a0d5b969b5e549155aa6dadd4738b8f72c0",
+ "archivo": "20261216T030215_bcra_96_p0.json"
+}

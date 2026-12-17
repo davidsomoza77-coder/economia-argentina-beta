@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_otros_adelantos_otorgados_al_s_usd",
+ "fuente": "bcra",
+ "id": "1358",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1358?desde=2016-01-01&hasta=2026-12-16&limit=3000&offset=0",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 340,
+ "bytes": 124220,
+ "sha256": "2757c9c8df39144725655f0e538bbc256dfe7b01423cff00902122dd0f980b2e",
+ "archivo": "20261216T030215_bcra_1358_p0.json"
+}

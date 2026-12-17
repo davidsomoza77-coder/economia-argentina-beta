@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_liquidez_de_las_entidades_financieras_en",
+ "fuente": "bcra",
+ "id": "1228",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1228?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T10:28:16",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 614,
+ "bytes": 122390,
+ "sha256": "1062a232ad5fdbdb5aee9a6d781bb82b4bb084aec0597dcafb1df2ea5b92d7c7",
+ "archivo": "20261214T102816_bcra_1228_p0.json"
+}

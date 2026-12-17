@@ -1,0 +1,14 @@
+{
+ "serie": "recaud_bbpp",
+ "fuente": "datosgob",
+ "id": "142.3_BIENE_2001_M_17",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=142.3_BIENE_2001_M_17&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 775,
+ "bytes": 5291,
+ "sha256": "3831f2173461faf68e26ac36928a0754a2e3f000d3fcf481067ef61d6ff0c34e",
+ "archivo": "20261215T153321_datosgob_142.3_BIENE_2001_M_17_p0.json"
+}

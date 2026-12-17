@@ -1,0 +1,14 @@
+{
+ "serie": "mlc_bienes",
+ "fuente": "datosgob",
+ "id": "182.1_CUENTA_CORNES_0_M_39",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=182.1_CUENTA_CORNES_0_M_39&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 432,
+ "bytes": 5242,
+ "sha256": "217579ceaa62d900dc8a039536bc619119d92f67d0689aca4b512e4b026a6453",
+ "archivo": "20261214T151201_datosgob_182.1_CUENTA_CORNES_0_M_39_p0.json"
+}

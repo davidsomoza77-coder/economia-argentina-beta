@@ -1,0 +1,14 @@
+{
+ "serie": "sipa_autonomos",
+ "fuente": "datosgob",
+ "id": "151.1_IPENDIETAC_2012_M_34",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=151.1_IPENDIETAC_2012_M_34&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 744,
+ "bytes": 4521,
+ "sha256": "1b1236e9f67b305b02512f36c8b8147684de83db086a9be15ec8407a9d194bdd",
+ "archivo": "20261214T145126_datosgob_151.1_IPENDIETAC_2012_M_34_p0.json"
+}

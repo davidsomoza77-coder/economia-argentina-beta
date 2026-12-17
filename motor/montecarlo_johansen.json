@@ -1,0 +1,214 @@
+{
+ "generado": "2026-12-14 13:05",
+ "motor": "1.1.0",
+ "rezagos_k_ar_diff": 1,
+ "nivel": 0.05,
+ "segundos": 10.3,
+ "disenos": [
+  {
+   "diseno": "tamaño · 2 paseos sin deriva · T = 100",
+   "medida": "tamaño",
+   "hipotesis_nula": "r ≤ 0",
+   "deterministico": "co",
+   "semilla": 101,
+   "replicas": 500,
+   "rechazo_estandar": 0.148,
+   "ic95_estandar": [
+    0.1196,
+    0.1818
+   ],
+   "replicas_con_alternativa": 444,
+   "rechazo_simulado": 0.0405,
+   "ic95_simulado": [
+    0.0258,
+    0.0632
+   ]
+  },
+  {
+   "diseno": "tamaño · 2 paseos sin deriva · T = 240",
+   "medida": "tamaño",
+   "hipotesis_nula": "r ≤ 0",
+   "deterministico": "co",
+   "semilla": 102,
+   "replicas": 500,
+   "rechazo_estandar": 0.114,
+   "ic95_estandar": [
+    0.089,
+    0.1448
+   ],
+   "replicas_con_alternativa": 452,
+   "rechazo_simulado": 0.0354,
+   "ic95_simulado": [
+    0.0219,
+    0.0567
+   ]
+  },
+  {
+   "diseno": "tamaño · 2 paseos con deriva · T = 240",
+   "medida": "tamaño",
+   "hipotesis_nula": "r ≤ 0",
+   "deterministico": "co",
+   "semilla": 103,
+   "replicas": 500,
+   "rechazo_estandar": 0.066,
+   "ic95_estandar": [
+    0.0474,
+    0.0912
+   ]
+  },
+  {
+   "diseno": "tamaño · innovaciones correlacionadas (ρ = 0,6) sin deriva · T = 240",
+   "medida": "tamaño",
+   "hipotesis_nula": "r ≤ 0",
+   "deterministico": "co",
+   "semilla": 104,
+   "replicas": 500,
+   "rechazo_estandar": 0.114,
+   "ic95_estandar": [
+    0.089,
+    0.1448
+   ],
+   "replicas_con_alternativa": 450,
+   "rechazo_simulado": 0.0333,
+   "ic95_simulado": [
+    0.0203,
+    0.0543
+   ]
+  },
+  {
+   "diseno": "tamaño · 3 paseos sin deriva · T = 240",
+   "medida": "tamaño",
+   "hipotesis_nula": "r ≤ 0",
+   "deterministico": "co",
+   "semilla": 105,
+   "replicas": 500,
+   "rechazo_estandar": 0.076,
+   "ic95_estandar": [
+    0.0559,
+    0.1026
+   ],
+   "replicas_con_alternativa": 406,
+   "rechazo_simulado": 0.0493,
+   "ic95_simulado": [
+    0.0321,
+    0.0749
+   ]
+  },
+  {
+   "diseno": "tamaño de r ≤ 1 · 3 variables con rango verdadero 1 · T = 240",
+   "medida": "tamaño",
+   "hipotesis_nula": "r ≤ 1",
+   "deterministico": "co",
+   "semilla": 106,
+   "replicas": 500,
+   "rechazo_estandar": 0.12,
+   "ic95_estandar": [
+    0.0944,
+    0.1514
+   ]
+  },
+  {
+   "diseno": "potencia · rango 1, ajuste φ = 0,5 · T = 100",
+   "medida": "potencia",
+   "hipotesis_nula": "r ≤ 0",
+   "deterministico": "co",
+   "semilla": 107,
+   "replicas": 500,
+   "rechazo_estandar": 0.992,
+   "ic95_estandar": [
+    0.9796,
+    0.9969
+   ],
+   "replicas_con_alternativa": 463,
+   "rechazo_simulado": 0.9525,
+   "ic95_simulado": [
+    0.9291,
+    0.9684
+   ]
+  },
+  {
+   "diseno": "potencia · rango 1, ajuste φ = 0,5 · T = 240",
+   "medida": "potencia",
+   "hipotesis_nula": "r ≤ 0",
+   "deterministico": "co",
+   "semilla": 108,
+   "replicas": 500,
+   "rechazo_estandar": 1.0,
+   "ic95_estandar": [
+    0.9924,
+    1.0
+   ],
+   "replicas_con_alternativa": 475,
+   "rechazo_simulado": 1.0,
+   "ic95_simulado": [
+    0.992,
+    1.0
+   ]
+  },
+  {
+   "diseno": "potencia · rango 1, ajuste lento φ = 0,9 · T = 240",
+   "medida": "potencia",
+   "hipotesis_nula": "r ≤ 0",
+   "deterministico": "co",
+   "semilla": 109,
+   "replicas": 500,
+   "rechazo_estandar": 0.712,
+   "ic95_estandar": [
+    0.6708,
+    0.75
+   ],
+   "replicas_con_alternativa": 475,
+   "rechazo_simulado": 0.4547,
+   "ic95_simulado": [
+    0.4105,
+    0.4997
+   ]
+  },
+  {
+   "diseno": "potencia · rango 1 con ruptura de 3 desvíos a mitad de muestra · T = 240",
+   "medida": "potencia",
+   "hipotesis_nula": "r ≤ 0",
+   "deterministico": "co",
+   "semilla": 110,
+   "replicas": 500,
+   "rechazo_estandar": 0.994,
+   "ic95_estandar": [
+    0.9825,
+    0.998
+   ],
+   "replicas_con_alternativa": 471,
+   "rechazo_simulado": 0.9278,
+   "ic95_simulado": [
+    0.9008,
+    0.9479
+   ]
+  },
+  {
+   "diseno": "tamaño · sin términos determinísticos, paseos sin deriva · T = 240",
+   "medida": "tamaño",
+   "hipotesis_nula": "r ≤ 0",
+   "deterministico": "n",
+   "semilla": 111,
+   "replicas": 500,
+   "rechazo_estandar": 0.054,
+   "ic95_estandar": [
+    0.0374,
+    0.0774
+   ]
+  },
+  {
+   "diseno": "tamaño · constante y tendencia, paseos con deriva · T = 240",
+   "medida": "tamaño",
+   "hipotesis_nula": "r ≤ 0",
+   "deterministico": "lo",
+   "semilla": 112,
+   "replicas": 500,
+   "rechazo_estandar": 0.19,
+   "ic95_estandar": [
+    0.158,
+    0.2267
+   ]
+  }
+ ],
+ "nota": "Tamaño = tasa de rechazo con la hipótesis nula verdadera (ideal 5%); potencia = tasa de rechazo con la nula falsa. La alternativa simulada se aplica solo al contraste de rango 0 cuando ninguna variable tiene deriva significativa."
+}

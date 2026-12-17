@@ -1,0 +1,14 @@
+{
+ "serie": "issp_agua",
+ "fuente": "datosgob",
+ "id": "302.3_ELEC_GAS_A_M3_0_S_30",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=302.3_ELEC_GAS_A_M3_0_S_30&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 1100,
+ "bytes": 4781,
+ "sha256": "27b8b03b6f7b825e5901e058080811f6adba421c7821bf762f3bdee670f3804d",
+ "archivo": "20261216T030215_datosgob_302.3_ELEC_GAS_A_M3_0_S_30_p0.json"
+}

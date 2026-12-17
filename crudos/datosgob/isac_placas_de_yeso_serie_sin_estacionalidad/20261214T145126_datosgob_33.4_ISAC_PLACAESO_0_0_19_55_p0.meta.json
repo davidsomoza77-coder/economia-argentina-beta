@@ -1,0 +1,14 @@
+{
+ "serie": "isac_placas_de_yeso_serie_sin_estacionalidad",
+ "fuente": "datosgob",
+ "id": "33.4_ISAC_PLACAESO_0_0_19_55",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_PLACAESO_0_0_19_55&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 782,
+ "bytes": 5737,
+ "sha256": "757360b71099d6c93dbbe369d9dd0b0a620a2bba1ec0244f1438efaf26b11b82",
+ "archivo": "20261214T145126_datosgob_33.4_ISAC_PLACAESO_0_0_19_55_p0.json"
+}

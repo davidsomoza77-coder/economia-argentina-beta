@@ -1,0 +1,14 @@
+{
+ "serie": "expo_moi",
+ "fuente": "datosgob",
+ "id": "74.3_IEMOI_0_M_46",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=74.3_IEMOI_0_M_46&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 801,
+ "bytes": 4639,
+ "sha256": "2b15f517710d3ee17101c3f7056d07533159c68290895a64048670069cdc732e",
+ "archivo": "20261214T145126_datosgob_74.3_IEMOI_0_M_46_p0.json"
+}

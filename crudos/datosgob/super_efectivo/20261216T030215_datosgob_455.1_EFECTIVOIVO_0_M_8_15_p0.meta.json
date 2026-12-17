@@ -1,0 +1,14 @@
+{
+ "serie": "super_efectivo",
+ "fuente": "datosgob",
+ "id": "455.1_EFECTIVOIVO_0_M_8_15",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_EFECTIVOIVO_0_M_8_15&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 785,
+ "bytes": 5312,
+ "sha256": "cf212e0c76513e1373e2b7ae32816139fc2641a6e5033c69c76c4363e2dbf13f",
+ "archivo": "20261216T030215_datosgob_455.1_EFECTIVOIVO_0_M_8_15_p0.json"
+}

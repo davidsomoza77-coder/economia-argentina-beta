@@ -1,0 +1,10 @@
+- Análisis profesional › Coyuntura: Panorama de 8 indicadores, explorador de series y vistas por tema. Vistas: Panorama, Explorador, Actividad e ingresos, Precios y expectativas, Fiscal, Monetario y externo, Economía regional.
+- Análisis profesional › Mercados y finanzas: Dólar en vivo e histórico, renta fija en pesos y en dólares, acciones, dólar futuro y expectativas, con calculadoras. Vistas: Dólar hoy, Monitor, Renta fija, Acciones, Dólar futuro y expectativas, Estrategias y calculadoras.
+- Análisis profesional › Empresas: Presupuesto mensual bajo escenarios, en 5 pasos. Vistas: Presupuesto, Validación, Exposición, Escenarios, Resultados.
+- Investigación › Econometría: Métodos agrupados por objetivo. Vistas: Regresión, Pronósticos, Dinámica multivariada, Evaluación de impacto, Panel, Respuesta limitada, Diseño de investigación, Modos de trabajo.
+- Investigación › Microdatos EPH: Encuesta Permanente de Hogares por fenómeno. Vistas: Mercado laboral, Ingresos y desigualdad, Pobreza, Dinámica laboral, Investigación microeconométrica, Microsimulación.
+- Investigación › Modelos y simulación: Simulación de políticas y biblioteca de modelos. Vistas: Simulación de políticas, Mercados y organización industrial, Macro de economía cerrada, Macro de economía abierta, Comercio internacional, Crecimiento, Finanzas públicas, Finanzas teóricas.
+- Espacio de trabajo › Informes: Informe de coyuntura e informes personalizados.
+- Espacio de trabajo › Proyectos: Análisis guardados, presupuestos y registro de resultados.
+- Espacio de trabajo › Metodología y ayuda: Organización, lectura de cifras, estado de datos, fuentes y glosario.
+- Barra superior: Menú, Buscador global de series, vistas y modelos, Release de datos, Guardar análisis, Asistente.

@@ -1,0 +1,14 @@
+{
+ "serie": "mlc_servicios",
+ "fuente": "datosgob",
+ "id": "182.1_CUENTA_CORIOS_0_M_42",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=182.1_CUENTA_CORIOS_0_M_42&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 641,
+ "bytes": 5118,
+ "sha256": "6c6ce345c9f9cb540fc7bca0de05eaa73bdaa855f507e9c468f981aea029dfc0",
+ "archivo": "20261216T030215_datosgob_182.1_CUENTA_CORIOS_0_M_42_p0.json"
+}

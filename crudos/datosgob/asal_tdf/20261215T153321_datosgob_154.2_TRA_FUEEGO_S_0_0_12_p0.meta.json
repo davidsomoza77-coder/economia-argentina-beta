@@ -1,0 +1,14 @@
+{
+ "serie": "asal_tdf",
+ "fuente": "datosgob",
+ "id": "154.2_TRA_FUEEGO_S_0_0_12",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=154.2_TRA_FUEEGO_S_0_0_12&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 757,
+ "bytes": 4378,
+ "sha256": "d85fe9c89fb24708ed168ce17353e0728d3e128ae66d585355eb1a9955ebc46c",
+ "archivo": "20261215T153321_datosgob_154.2_TRA_FUEEGO_S_0_0_12_p0.json"
+}

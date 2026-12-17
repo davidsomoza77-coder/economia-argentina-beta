@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_regimen_de_bandas_cambiarias_limite_supe",
+ "fuente": "bcra",
+ "id": "1188",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1188?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 308,
+ "bytes": 19321,
+ "sha256": "eca40e04c1d77334dfd46a25c8379a7bde13fad4c81b715ac817668445dbb02b",
+ "archivo": "20261214T090156_bcra_1188_p0.json"
+}

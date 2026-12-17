@@ -1,0 +1,14 @@
+{
+ "serie": "super_ventas_supermercados_otros",
+ "fuente": "datosgob",
+ "id": "455.1_OTROSROS_0_M_5_60",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_OTROSROS_0_M_5_60&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 752,
+ "bytes": 5247,
+ "sha256": "6c96ae5170876e86319c96d4f69937a9927c5ccbacdf56a3be0a008a6b2f5747",
+ "archivo": "20261214T090156_datosgob_455.1_OTROSROS_0_M_5_60_p0.json"
+}

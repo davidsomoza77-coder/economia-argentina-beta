@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_interes_de_prestamos_p",
+ "fuente": "bcra",
+ "id": "1639",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1639?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 272,
+ "bytes": 6139,
+ "sha256": "2f3915c81153580b575bba2d10dfc1afb0c1ed9ba069468730e75469166ebb15",
+ "archivo": "20261214T151201_bcra_1639_p0.json"
+}

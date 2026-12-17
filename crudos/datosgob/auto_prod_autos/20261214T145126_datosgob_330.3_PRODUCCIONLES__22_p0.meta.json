@@ -1,0 +1,14 @@
+{
+ "serie": "auto_prod_autos",
+ "fuente": "datosgob",
+ "id": "330.3_PRODUCCIONLES__22",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=330.3_PRODUCCIONLES__22&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 2180,
+ "bytes": 4351,
+ "sha256": "84edfdf55e22e1e951f87b78bf54965809f031ff27a7b6e9d397a94f088777f1",
+ "archivo": "20261214T145126_datosgob_330.3_PRODUCCIONLES__22_p0.json"
+}

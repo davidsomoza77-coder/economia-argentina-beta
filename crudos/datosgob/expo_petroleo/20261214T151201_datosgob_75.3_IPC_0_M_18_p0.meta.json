@@ -1,0 +1,14 @@
+{
+ "serie": "expo_petroleo",
+ "fuente": "datosgob",
+ "id": "75.3_IPC_0_M_18",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=75.3_IPC_0_M_18&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 329,
+ "bytes": 4327,
+ "sha256": "5631407bc86ecc86405a8093414ad5a1f741d67431767288bab2fbceea0e2403",
+ "archivo": "20261214T151201_datosgob_75.3_IPC_0_M_18_p0.json"
+}

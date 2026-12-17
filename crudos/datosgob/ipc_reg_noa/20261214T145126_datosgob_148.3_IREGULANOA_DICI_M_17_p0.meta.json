@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_reg_noa",
+ "fuente": "datosgob",
+ "id": "148.3_IREGULANOA_DICI_M_17",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_IREGULANOA_DICI_M_17&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 789,
+ "bytes": 4400,
+ "sha256": "d78f6a019d650fe8673f0cba0338677a924460ff8f8c51dca630d6757c37681d",
+ "archivo": "20261214T145126_datosgob_148.3_IREGULANOA_DICI_M_17_p0.json"
+}

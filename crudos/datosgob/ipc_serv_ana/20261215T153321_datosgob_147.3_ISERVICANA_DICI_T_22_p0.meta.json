@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_serv_ana",
+ "fuente": "datosgob",
+ "id": "147.3_ISERVICANA_DICI_T_22",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=147.3_ISERVICANA_DICI_T_22&start_date=2016-12-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 791,
+ "bytes": 4365,
+ "sha256": "682cfb28d851956e3abb7d5b22f9514b1485703186ffaacb39321801a44ab6c4",
+ "archivo": "20261215T153321_datosgob_147.3_ISERVICANA_DICI_T_22_p0.json"
+}

@@ -1,0 +1,13 @@
+{
+ "serie": "m2",
+ "fuente": "bcra",
+ "id": "109",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/109?desde=2016-01-01&hasta=2026-12-13&limit=3000&offset=0",
+ "consulta": "2026-12-13T03:51:09",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "bytes": 136543,
+ "sha256": "7c6adb6de11efb6bbc800576b0053334c698fc90c2970b0ab85bfbefaef16140",
+ "archivo": "20261213T035109_bcra_109_p0.json"
+}

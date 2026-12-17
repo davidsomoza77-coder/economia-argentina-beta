@@ -1,0 +1,14 @@
+{
+ "serie": "gasto_asignaciones",
+ "fuente": "datosgob",
+ "id": "452.2_ASIGNACIONIJO_0_T_26_67",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=452.2_ASIGNACIONIJO_0_T_26_67&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 777,
+ "bytes": 4709,
+ "sha256": "59d7d11a816eb0f5dd7f02c5bec81fce718d3b8b9d24a4b236972b93f25532b9",
+ "archivo": "20261215T153321_datosgob_452.2_ASIGNACIONIJO_0_T_26_67_p0.json"
+}

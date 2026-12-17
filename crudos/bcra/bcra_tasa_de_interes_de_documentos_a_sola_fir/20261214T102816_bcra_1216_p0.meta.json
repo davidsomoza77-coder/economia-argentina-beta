@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_interes_de_documentos_a_sola_fir",
+ "fuente": "bcra",
+ "id": "1216",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1216?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T10:28:16",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 277,
+ "bytes": 6153,
+ "sha256": "f2d21c4a26c5a0f466377801d91422548e27a489ec5461350ffe67d0e4d81947",
+ "archivo": "20261214T102816_bcra_1216_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_interes_de_prestamos_hipotecario",
+ "fuente": "bcra",
+ "id": "1217",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1217?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 276,
+ "bytes": 6150,
+ "sha256": "4769f35a3a68b9ca79a52c7ef6c9d1318a744f596824f3b65e8a6587a46f794b",
+ "archivo": "20261214T151201_bcra_1217_p0.json"
+}

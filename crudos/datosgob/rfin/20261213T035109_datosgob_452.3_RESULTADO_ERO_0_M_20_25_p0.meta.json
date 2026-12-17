@@ -1,0 +1,13 @@
+{
+ "serie": "rfin",
+ "fuente": "datosgob",
+ "id": "452.3_RESULTADO_ERO_0_M_20_25",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=452.3_RESULTADO_ERO_0_M_20_25&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-13T03:51:09",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "bytes": 5377,
+ "sha256": "b2f21628a9fc2c1396c793809537d2cff7f2b4a0e8f681570d70c5d922e225c1",
+ "archivo": "20261213T035109_datosgob_452.3_RESULTADO_ERO_0_M_20_25_p0.json"
+}

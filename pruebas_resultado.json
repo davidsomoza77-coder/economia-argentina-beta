@@ -1,0 +1,150 @@
+{
+ "fecha": "2026-12-16 01:06",
+ "python": "3.13.18",
+ "suites": [
+  {
+   "suite": "cálculo (JavaScript)",
+   "pasaron": 301,
+   "fallaron": 0,
+   "codigo": 0,
+   "segundos": 12.7
+  },
+  {
+   "suite": "actualizador",
+   "pasaron": 69,
+   "fallaron": 0,
+   "codigo": 0,
+   "segundos": 20.9
+  },
+  {
+   "suite": "paquete y manifiesto",
+   "pasaron": 22,
+   "fallaron": 0,
+   "codigo": 0,
+   "segundos": 44.7
+  },
+  {
+   "suite": "contrastes con SciPy",
+   "pasaron": 4,
+   "fallaron": 0,
+   "codigo": 0,
+   "segundos": 2.2
+  },
+  {
+   "suite": "motor de series temporales",
+   "pasaron": 68,
+   "fallaron": 0,
+   "codigo": 0,
+   "segundos": 34.6
+  },
+  {
+   "suite": "cointegración y VECM",
+   "pasaron": 31,
+   "fallaron": 0,
+   "codigo": 0,
+   "segundos": 10.0
+  },
+  {
+   "suite": "contratos de resultados",
+   "pasaron": 65,
+   "fallaron": 0,
+   "codigo": 0,
+   "segundos": 21.1
+  },
+  {
+   "suite": "informes PDF y Excel",
+   "pasaron": 21,
+   "fallaron": 0,
+   "codigo": 0,
+   "segundos": 3.8
+  },
+  {
+   "suite": "servicio local y VECM configurable",
+   "pasaron": 45,
+   "fallaron": 0,
+   "codigo": 0,
+   "segundos": 43.7
+  },
+  {
+   "suite": "asistente y evaluación de 60 casos",
+   "pasaron": 17,
+   "fallaron": 0,
+   "codigo": 0,
+   "segundos": 1.3
+  },
+  {
+   "suite": "proveedor del asistente",
+   "pasaron": 15,
+   "fallaron": 0,
+   "codigo": 0,
+   "segundos": 2.1
+  },
+  {
+   "suite": "empresas, escenarios y contratos de dominio",
+   "pasaron": 47,
+   "fallaron": 0,
+   "codigo": 0,
+   "segundos": 0.9
+  },
+  {
+   "suite": "vintages",
+   "pasaron": 13,
+   "fallaron": 0,
+   "codigo": 0,
+   "segundos": 0.2
+  },
+  {
+   "suite": "datos de mercado al cierre",
+   "pasaron": 29,
+   "fallaron": 0,
+   "codigo": 0,
+   "segundos": 0.9
+  },
+  {
+   "suite": "aprobación técnica y publicación",
+   "pasaron": 52,
+   "fallaron": 0,
+   "codigo": 0,
+   "segundos": 1.0
+  },
+  {
+   "suite": "cotizaciones: dólar, soberanos y acciones (JavaScript)",
+   "pasaron": 23,
+   "fallaron": 0,
+   "codigo": 0,
+   "segundos": 0.1
+  },
+  {
+   "suite": "cotizaciones: dólar, soberanos y acciones (actualizador)",
+   "pasaron": 26,
+   "fallaron": 0,
+   "codigo": 0,
+   "segundos": 0.3
+  },
+  {
+   "suite": "navegación (Chromium y WebKit) · WebKit",
+   "pasaron": 80,
+   "fallaron": 0,
+   "codigo": 0,
+   "segundos": 366.9
+  },
+  {
+   "suite": "navegación (Chromium y WebKit)",
+   "pasaron": 201,
+   "fallaron": 0,
+   "codigo": 0,
+   "segundos": 366.9
+  }
+ ],
+ "statsmodels": "0.15.0",
+ "total_pasaron": 1129,
+ "total_fallaron": 0,
+ "completo": true,
+ "huellas": {
+  "codigo": "855b1215caf79122",
+  "configuracion": "b3ac9c28b5e5319c",
+  "catalogo": "fb6dfb6c14dd0567",
+  "motor": "6872abb0c6bbf5f9",
+  "interfaz": "f34478c4aadb805c"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "cba_canasta_basica_total_desde_2016_pesos_co",
+ "fuente": "datosgob",
+ "id": "150.1_CSTA_BATAL_0_D_20",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=150.1_CSTA_BATAL_0_D_20&start_date=2016-04-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T10:31:28",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 277,
+ "bytes": 4537,
+ "sha256": "c1006960bb93743a0965641c30fceb5a564dd5e32624024a9ae9b71b349b76d2",
+ "archivo": "20261214T103128_datosgob_150.1_CSTA_BATAL_0_D_20_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "uscpi",
+ "fuente": "fred",
+ "id": "CPIAUCSL",
+ "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 127,
+ "bytes": 17801,
+ "sha256": "4e5106a77e46ea483177288858343ee0d4d121dad1db846e6176d6ea50659080",
+ "archivo": "20261214T145126_fred_CPIAUCSL_p0.csv"
+}

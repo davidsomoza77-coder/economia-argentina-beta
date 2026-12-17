@@ -1,0 +1,14 @@
+{
+ "serie": "sipa_mono_social",
+ "fuente": "datosgob",
+ "id": "151.1_IPENDIETAC_2012_M_43",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=151.1_IPENDIETAC_2012_M_43&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 839,
+ "bytes": 4534,
+ "sha256": "cb9076e2e15f0394628418f1c17dcf0a859ebaad1c9e251d1d14f595bff494c7",
+ "archivo": "20261214T150203_datosgob_151.1_IPENDIETAC_2012_M_43_p0.json"
+}

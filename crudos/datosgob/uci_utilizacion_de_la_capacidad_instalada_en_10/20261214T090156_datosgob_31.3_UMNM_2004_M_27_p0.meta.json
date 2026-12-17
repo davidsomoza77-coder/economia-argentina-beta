@@ -1,0 +1,14 @@
+{
+ "serie": "uci_utilizacion_de_la_capacidad_instalada_en_10",
+ "fuente": "datosgob",
+ "id": "31.3_UMNM_2004_M_27",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=31.3_UMNM_2004_M_27&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 845,
+ "bytes": 4138,
+ "sha256": "afc60ac69329a7b2d5f4bcc5061a24b36aef46479fc4ca0f5e94233c112df414",
+ "archivo": "20261214T090156_datosgob_31.3_UMNM_2004_M_27_p0.json"
+}

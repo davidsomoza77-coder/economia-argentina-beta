@@ -1,0 +1,14 @@
+{
+ "serie": "isac_cales_serie_sin_estacionalidad",
+ "fuente": "datosgob",
+ "id": "33.4_ISAC_CALESLES_0_0_10_20",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_CALESLES_0_0_10_20&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T10:28:16",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 1317,
+ "bytes": 5728,
+ "sha256": "432e4ee77c691586db0d7bfc8137e7fc6e1af00a8460d1eeb02b5a7b197a8a3c",
+ "archivo": "20261214T102816_datosgob_33.4_ISAC_CALESLES_0_0_10_20_p0.json"
+}

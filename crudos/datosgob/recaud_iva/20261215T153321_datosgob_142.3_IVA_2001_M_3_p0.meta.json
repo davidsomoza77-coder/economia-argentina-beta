@@ -1,0 +1,14 @@
+{
+ "serie": "recaud_iva",
+ "fuente": "datosgob",
+ "id": "142.3_IVA_2001_M_3",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=142.3_IVA_2001_M_3&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 724,
+ "bytes": 5495,
+ "sha256": "f1c6a9d690efd0a62f6dc9e6e9fd774b138f20b9cf31cb1ecfbdfea070a115f6",
+ "archivo": "20261215T153321_datosgob_142.3_IVA_2001_M_3_p0.json"
+}

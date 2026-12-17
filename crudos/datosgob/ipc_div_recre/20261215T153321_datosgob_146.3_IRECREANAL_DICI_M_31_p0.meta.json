@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_div_recre",
+ "fuente": "datosgob",
+ "id": "146.3_IRECREANAL_DICI_M_31",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=146.3_IRECREANAL_DICI_M_31&start_date=2016-12-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 767,
+ "bytes": 4380,
+ "sha256": "e207439bcad05eb41c5e6d776a4496f07236c1680c76ed3e059f3ae9a72861da",
+ "archivo": "20261215T153321_datosgob_146.3_IRECREANAL_DICI_M_31_p0.json"
+}

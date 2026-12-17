@@ -1,0 +1,14 @@
+{
+ "serie": "impo_bi",
+ "fuente": "datosgob",
+ "id": "74.3_IIBI_0_M_36",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=74.3_IIBI_0_M_36&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 402,
+ "bytes": 4508,
+ "sha256": "4cdb1b34289cc6da501594da4ffb83c81776fb7ad3ea08d743ae0864c1ba3143",
+ "archivo": "20261214T150203_datosgob_74.3_IIBI_0_M_36_p0.json"
+}

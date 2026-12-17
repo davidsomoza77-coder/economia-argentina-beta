@@ -1,0 +1,14 @@
+{
+ "serie": "fed",
+ "fuente": "fred",
+ "id": "FEDFUNDS",
+ "url": "https://api.stlouisfed.org/fred/series/observations?series_id=FEDFUNDS&api_key=***&file_type=json&observation_start=2016-12-01",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 354,
+ "bytes": 11676,
+ "sha256": "c93a6435c4072fe788659c038da13af965dc8d44d7906b2dbb8004524d0ef6de",
+ "archivo": "20261216T030215_fred_FEDFUNDS_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_ng_nia",
+ "fuente": "datosgob",
+ "id": "148.3_INIVELNIA_DICI_M_27",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_INIVELNIA_DICI_M_27&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 467,
+ "bytes": 4390,
+ "sha256": "2ca99c221190259d77b2246b62467637776d421f2c5dfa9171fb147f7f942e84",
+ "archivo": "20261214T150203_datosgob_148.3_INIVELNIA_DICI_M_27_p0.json"
+}

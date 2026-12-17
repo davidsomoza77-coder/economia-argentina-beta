@@ -1,0 +1,14 @@
+{
+ "serie": "isac_hormigon_elaborado_serie_sin_estacionali",
+ "fuente": "datosgob",
+ "id": "33.4_ISAC_HORMIADO_0_0_23_66",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_HORMIADO_0_0_23_66&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 812,
+ "bytes": 5740,
+ "sha256": "2b7df7e0c50f3b1525bf5b1b4a395a5b35fe853c5cdcb2226cbc0838d68dd732",
+ "archivo": "20261214T145126_datosgob_33.4_ISAC_HORMIADO_0_0_23_66_p0.json"
+}

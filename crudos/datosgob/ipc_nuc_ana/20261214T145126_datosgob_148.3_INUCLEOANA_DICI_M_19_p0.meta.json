@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_nuc_ana",
+ "fuente": "datosgob",
+ "id": "148.3_INUCLEOANA_DICI_M_19",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_INUCLEOANA_DICI_M_19&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 745,
+ "bytes": 4400,
+ "sha256": "a86198abc3acc0fa56106996e4604b2184ee9e2cdbe9be076fbe22723c053f23",
+ "archivo": "20261214T145126_datosgob_148.3_INUCLEOANA_DICI_M_19_p0.json"
+}

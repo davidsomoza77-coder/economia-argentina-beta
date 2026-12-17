@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_cajas_de_ahorro_del_sector_pri_me",
+ "fuente": "bcra",
+ "id": "1621",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1621?desde=2016-01-01&hasta=2026-12-15&limit=3000&offset=0",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 245,
+ "bytes": 7112,
+ "sha256": "f311a69928ac6512f0e0c7ef1be277a52bd7d85961b8d952b24c4087f5240552",
+ "archivo": "20261215T153321_bcra_1621_p0.json"
+}

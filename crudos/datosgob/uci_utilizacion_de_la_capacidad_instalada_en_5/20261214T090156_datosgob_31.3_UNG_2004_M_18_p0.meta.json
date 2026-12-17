@@ -1,0 +1,14 @@
+{
+ "serie": "uci_utilizacion_de_la_capacidad_instalada_en_5",
+ "fuente": "datosgob",
+ "id": "31.3_UNG_2004_M_18",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=31.3_UNG_2004_M_18&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 778,
+ "bytes": 4067,
+ "sha256": "93f54acfb20f065931c37d27cd6b530437059d2cd5d49ebbcb746863566dec7a",
+ "archivo": "20261214T090156_datosgob_31.3_UNG_2004_M_18_p0.json"
+}

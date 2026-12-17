@@ -1,0 +1,14 @@
+{
+ "serie": "asal_sal",
+ "fuente": "datosgob",
+ "id": "154.2_SALTA_S_0_0_5",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=154.2_SALTA_S_0_0_5&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 684,
+ "bytes": 4427,
+ "sha256": "27521e3f2fb598ed7c98144e0accd7da89b3f081ec32e5343c59d2fc1a99bc8d",
+ "archivo": "20261215T153321_datosgob_154.2_SALTA_S_0_0_5_p0.json"
+}

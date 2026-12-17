@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_est_noa",
+ "fuente": "datosgob",
+ "id": "148.3_IESTACINOA_DICI_M_20",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_IESTACINOA_DICI_M_20&start_date=2016-12-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 775,
+ "bytes": 4388,
+ "sha256": "cae859ef85b3966618e56e6aab06a45070a3f93d8b148f55f923f6310a2c1661",
+ "archivo": "20261216T030215_datosgob_148.3_IESTACINOA_DICI_M_20_p0.json"
+}

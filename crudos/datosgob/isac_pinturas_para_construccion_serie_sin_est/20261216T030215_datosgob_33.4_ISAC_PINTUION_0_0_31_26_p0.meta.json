@@ -1,0 +1,14 @@
+{
+ "serie": "isac_pinturas_para_construccion_serie_sin_est",
+ "fuente": "datosgob",
+ "id": "33.4_ISAC_PINTUION_0_0_31_26",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_PINTUION_0_0_31_26&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 766,
+ "bytes": 5743,
+ "sha256": "99c68adb704a2720ec67f98c35898b731d51708f074ed2348080f4a1abc0ed8c",
+ "archivo": "20261216T030215_datosgob_33.4_ISAC_PINTUION_0_0_31_26_p0.json"
+}

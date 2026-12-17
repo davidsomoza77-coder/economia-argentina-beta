@@ -1,0 +1,14 @@
+{
+ "serie": "super_debito",
+ "fuente": "datosgob",
+ "id": "455.1_TARJETAS_DITO_0_M_15_92",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_TARJETAS_DITO_0_M_15_92&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 802,
+ "bytes": 5300,
+ "sha256": "fe754dac2f928457dd87fbb4caae5c497acb5ecc7b89f5699376dd9c90d83664",
+ "archivo": "20261214T145126_datosgob_455.1_TARJETAS_DITO_0_M_15_92_p0.json"
+}

@@ -1,0 +1,8 @@
+__pycache__/
+staging/
+.actualizar.lock
+eph_raw/
+*.tmp
+_sitio/
+.venv/
+motor/cache/

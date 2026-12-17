@@ -1,0 +1,13 @@
+{
+ "serie": "salpr",
+ "fuente": "datosgob",
+ "id": "149.1_SOR_PRIADO_OCTU_0_25",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=149.1_SOR_PRIADO_OCTU_0_25&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-13T03:46:27",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "bytes": 4040,
+ "sha256": "a1d4fdb1eb645e62da0275dbf26efb1b2349794b6059a2cecb677becc27ba01a",
+ "archivo": "20261213T034627_datosgob_149.1_SOR_PRIADO_OCTU_0_25_p0.json"
+}

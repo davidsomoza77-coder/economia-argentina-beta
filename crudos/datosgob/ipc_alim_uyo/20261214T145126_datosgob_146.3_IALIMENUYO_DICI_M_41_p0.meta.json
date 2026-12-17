@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_alim_uyo",
+ "fuente": "datosgob",
+ "id": "146.3_IALIMENUYO_DICI_M_41",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=146.3_IALIMENUYO_DICI_M_41&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 787,
+ "bytes": 4398,
+ "sha256": "135489049fa4f65034950b0cf0ed36471148aa594e9c9ef8d817bfd578d70174",
+ "archivo": "20261214T145126_datosgob_146.3_IALIMENUYO_DICI_M_41_p0.json"
+}

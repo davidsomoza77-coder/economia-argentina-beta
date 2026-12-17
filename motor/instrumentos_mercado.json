@@ -1,0 +1,110 @@
+{
+ "_doc": "Instrumentos de tasa fija en pesos (LECAP y BONCAP, cero cupón) que actualizar_mercado.py valúa con precios diarios. Cada uno lleva su pago final por cada 100 de valor nominal y las fuentes con que se verificó (al menos dos que coinciden; para las LECAP emitidas en 2026 también la fórmula de capitalización con la TEM de licitación, base 30/360). El actualizador solo publica TIR de instrumentos con verificado = true; un instrumento nuevo se agrega acá cuando sus términos estén verificados.",
+ "fija": [
+  {
+   "ticker": "T15E7",
+   "vencimiento": "2027-01-15",
+   "pago_final": 161.1,
+   "pago_final_derivado_anterior": 161.0,
+   "verificado": true,
+   "fuentes": [
+    "IAMC, resumen de negociación (monto al vencimiento 161,10)",
+    "Rava, flujo de fondos (161,10)",
+    "La Macro (161,10)"
+   ],
+   "verificado_el": "2026-12-15"
+  },
+  {
+   "ticker": "S29E7",
+   "vencimiento": "2027-01-29",
+   "pago_final": 111.68,
+   "pago_final_derivado_anterior": 111.61,
+   "verificado": true,
+   "fuentes": [
+    "Boston AM, ficha de la LECAP (111,68)",
+    "sinelefantesblancos.com.ar (111,685)",
+    "acuantoesta.com.ar (1,1168 por VN 1)",
+    "emitida el 31/08/2026 a TEM 2,25%: 100 × 1,0225^(149/30) = 111,67"
+   ],
+   "verificado_el": "2026-12-15"
+  },
+  {
+   "ticker": "S16F7",
+   "vencimiento": "2027-02-16",
+   "pago_final": 105.668,
+   "pago_final_derivado_anterior": 105.6,
+   "verificado": true,
+   "fuentes": [
+    "sinelefantesblancos.com.ar (105,668)",
+    "Welfi (105.668 por cada 100.000)",
+    "acuantoesta.com.ar (1,0567 por VN 1)",
+    "emitida el 30/11/2026 a TEM 2,20%: 100 × 1,022^(76/30) = 105,67"
+   ],
+   "verificado_el": "2026-12-15"
+  },
+  {
+   "ticker": "S26F7",
+   "vencimiento": "2027-02-26",
+   "pago_final": 108.368,
+   "pago_final_derivado_anterior": 108.3,
+   "verificado": true,
+   "fuentes": [
+    "sinelefantesblancos.com.ar (108,368)",
+    "acuantoesta.com.ar (1,0837 por VN 1)"
+   ],
+   "verificado_el": "2026-12-15"
+  },
+  {
+   "ticker": "T30A7",
+   "vencimiento": "2027-04-30",
+   "pago_final": 157.34,
+   "pago_final_derivado_anterior": 157.18,
+   "verificado": true,
+   "fuentes": [
+    "IAMC, resumen de negociación (157,34)",
+    "La Macro (157,34)",
+    "Cocos Capital (157,34)"
+   ],
+   "verificado_el": "2026-12-15"
+  },
+  {
+   "ticker": "T31Y7",
+   "vencimiento": "2027-05-31",
+   "pago_final": 151.56,
+   "pago_final_derivado_anterior": 151.42,
+   "verificado": true,
+   "fuentes": [
+    "IAMC, resumen de negociación (151,56)",
+    "La Macro (151,56)",
+    "Cocos Capital (151,56)"
+   ],
+   "verificado_el": "2026-12-15"
+  },
+  {
+   "ticker": "T30J7",
+   "vencimiento": "2027-06-30",
+   "pago_final": 156.04,
+   "pago_final_derivado_anterior": 155.89,
+   "verificado": true,
+   "fuentes": [
+    "La Macro (156,04)",
+    "Cocos Capital (156,04)",
+    "sinelefantesblancos.com.ar (156,037)"
+   ],
+   "verificado_el": "2026-12-15"
+  },
+  {
+   "ticker": "S16L7",
+   "vencimiento": "2027-07-16",
+   "pago_final": 120.44,
+   "pago_final_derivado_anterior": 120.36,
+   "verificado": true,
+   "fuentes": [
+    "mercadosargentina.com.ar, cronograma de pagos (120,44)",
+    "Welfi (120.444 por cada 100.000)",
+    "emitida el 30/11/2026 a TEM 2,50%: 100 × 1,025^(226/30) = 120,44"
+   ],
+   "verificado_el": "2026-12-15"
+  }
+ ]
+}

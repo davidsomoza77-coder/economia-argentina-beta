@@ -1,0 +1,14 @@
+{
+ "serie": "elec_demanda",
+ "fuente": "datosgob",
+ "id": "367.3_DEMANDA_TOTAL__13",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=367.3_DEMANDA_TOTAL__13&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 801,
+ "bytes": 5387,
+ "sha256": "2e920c08e83a61d39f72d51db1f6fc9e97de72778139da9244adb6944e187e31",
+ "archivo": "20261214T145126_datosgob_367.3_DEMANDA_TOTAL__13_p0.json"
+}

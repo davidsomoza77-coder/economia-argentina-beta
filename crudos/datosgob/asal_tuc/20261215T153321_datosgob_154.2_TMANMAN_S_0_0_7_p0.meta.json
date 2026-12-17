@@ -1,0 +1,14 @@
+{
+ "serie": "asal_tuc",
+ "fuente": "datosgob",
+ "id": "154.2_TMANMAN_S_0_0_7",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=154.2_TMANMAN_S_0_0_7&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 722,
+ "bytes": 4440,
+ "sha256": "da59d460103d344ba8b6f7b5dca44e454e0a75fb9d7cae41fed13055a1263295",
+ "archivo": "20261215T153321_datosgob_154.2_TMANMAN_S_0_0_7_p0.json"
+}

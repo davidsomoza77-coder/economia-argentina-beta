@@ -1,0 +1,14 @@
+{
+ "serie": "autoserv_const",
+ "fuente": "datosgob",
+ "id": "456.1_VENTAS_PRETES_0_M_25_67",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=456.1_VENTAS_PRETES_0_M_25_67&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 286,
+ "bytes": 5409,
+ "sha256": "d12ad938c9742c785a7f695a1d1f98b5a2213ecace6300e4434a3c8061f7e0ac",
+ "archivo": "20261214T150203_datosgob_456.1_VENTAS_PRETES_0_M_25_67_p0.json"
+}

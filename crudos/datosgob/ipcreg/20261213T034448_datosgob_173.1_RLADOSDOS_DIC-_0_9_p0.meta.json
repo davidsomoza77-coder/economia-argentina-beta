@@ -1,0 +1,13 @@
+{
+ "serie": "ipcreg",
+ "fuente": "datosgob",
+ "id": "173.1_RLADOSDOS_DIC-_0_9",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=173.1_RLADOSDOS_DIC-_0_9&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-13T03:44:48",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "bytes": 5479,
+ "sha256": "1dfaecbf1ef2de8ff540606e7c4fa83dd41645d8e07d18d97b8b1a46f0d3f0e2",
+ "archivo": "20261213T034448_datosgob_173.1_RLADOSDOS_DIC-_0_9_p0.json"
+}

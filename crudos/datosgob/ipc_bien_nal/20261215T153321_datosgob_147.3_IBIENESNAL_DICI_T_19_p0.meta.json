@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_bien_nal",
+ "fuente": "datosgob",
+ "id": "147.3_IBIENESNAL_DICI_T_19",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=147.3_IBIENESNAL_DICI_T_19&start_date=2016-12-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 740,
+ "bytes": 4360,
+ "sha256": "fee450086f552108e2bffe34cbeb8193d57a92acb5107276bbc0606e277eb39a",
+ "archivo": "20261215T153321_datosgob_147.3_IBIENESNAL_DICI_T_19_p0.json"
+}

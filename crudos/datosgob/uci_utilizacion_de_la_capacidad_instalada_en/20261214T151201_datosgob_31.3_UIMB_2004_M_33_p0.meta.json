@@ -1,0 +1,14 @@
+{
+ "serie": "uci_utilizacion_de_la_capacidad_instalada_en",
+ "fuente": "datosgob",
+ "id": "31.3_UIMB_2004_M_33",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=31.3_UIMB_2004_M_33&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 491,
+ "bytes": 4121,
+ "sha256": "83282e9637b5853307030e53375d9f4acfb115c2c65c18750996d0eb42ec5ddf",
+ "archivo": "20261214T151201_datosgob_31.3_UIMB_2004_M_33_p0.json"
+}

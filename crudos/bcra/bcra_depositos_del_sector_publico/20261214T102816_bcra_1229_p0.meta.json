@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_depositos_del_sector_publico",
+ "fuente": "bcra",
+ "id": "1229",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1229?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T10:28:16",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 591,
+ "bytes": 135243,
+ "sha256": "2e6f6e7675991624a4a5ac2e0b37ed91e938fae0dba756b5a604b401a38ae08a",
+ "archivo": "20261214T102816_bcra_1229_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_depositos_del_gobierno_en_el_bcra",
+ "fuente": "bcra",
+ "id": "1264",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1264?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 732,
+ "bytes": 132989,
+ "sha256": "ddde70d6df681ae6c8e39e5abd819b5beb5871dd6c52df21f71bceedcea87ca0",
+ "archivo": "20261214T090156_bcra_1264_p0.json"
+}

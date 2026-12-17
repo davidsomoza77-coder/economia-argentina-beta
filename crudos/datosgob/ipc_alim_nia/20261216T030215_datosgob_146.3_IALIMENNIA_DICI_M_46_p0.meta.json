@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_alim_nia",
+ "fuente": "datosgob",
+ "id": "146.3_IALIMENNIA_DICI_M_46",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=146.3_IALIMENNIA_DICI_M_46&start_date=2016-12-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 740,
+ "bytes": 4400,
+ "sha256": "999bfd944adf319416f9cc436897d61ebc9d28c64346dbbecfc2269a9409e953",
+ "archivo": "20261216T030215_datosgob_146.3_IALIMENNIA_DICI_M_46_p0.json"
+}

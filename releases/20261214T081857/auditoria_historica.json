@@ -1,0 +1,1743 @@
+{
+ "corrida": "20261214T081857",
+ "corte": "2026-12-14",
+ "series": 60,
+ "bloqueantes": [],
+ "detalle": {
+  "tc": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 120,
+    "comparados": 120,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [
+    {
+     "fuente": "bcra:5",
+     "periodos_superpuestos": 118,
+     "max_dif_relativa": 0.012990546247310636
+    }
+   ],
+   "excepciones": [],
+   "periodos_publicados": 120,
+   "periodos_recalculados": 120,
+   "clases": {
+    "coincide": 120
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:92.1_TCV_0_0_21",
+    "bcra:5"
+   ],
+   "desde_fuente": "2016-12",
+   "hasta_fuente": "2026-11"
+  },
+  "badlar": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 119,
+    "comparados": 119,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [
+    {
+     "fuente": "bcra:7",
+     "periodos_superpuestos": 117,
+     "max_dif_relativa": 0.004035925420645703
+    }
+   ],
+   "excepciones": [],
+   "periodos_publicados": 119,
+   "periodos_recalculados": 119,
+   "clases": {
+    "coincide": 119
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:89.1_TIB_0_0_20",
+    "bcra:7"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-11"
+  },
+  "reservas": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 119,
+    "comparados": 119,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 119,
+   "periodos_recalculados": 119,
+   "clases": {
+    "coincide": 119
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "bcra:1"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-11"
+  },
+  "base": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 118,
+    "comparados": 118,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [
+    {
+     "fuente": "bcra:15",
+     "periodos_superpuestos": 112,
+     "max_dif_relativa": 0.09483626463419664
+    }
+   ],
+   "excepciones": [],
+   "periodos_publicados": 118,
+   "periodos_recalculados": 118,
+   "clases": {
+    "coincide": 118,
+    "faltante en ambos": 1
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:331.1_SALDO_BASERIA__15",
+    "bcra:15"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-11"
+  },
+  "ccl": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 119,
+    "comparados": 119,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 48,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 119,
+   "periodos_recalculados": 167,
+   "clases": {
+    "anterior al inicio publicado": 48,
+    "coincide": 119
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "argdatos:cotizaciones/dolares/contadoconliqui"
+   ],
+   "desde_fuente": "2013-01",
+   "hasta_fuente": "2026-11"
+  },
+  "mep": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 97,
+    "comparados": 97,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 97,
+   "periodos_recalculados": 97,
+   "clases": {
+    "coincide": 97
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "argdatos:cotizaciones/dolares/bolsa"
+   ],
+   "desde_fuente": "2018-11",
+   "hasta_fuente": "2026-11"
+  },
+  "blue": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 119,
+    "comparados": 119,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 72,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 119,
+   "periodos_recalculados": 191,
+   "clases": {
+    "anterior al inicio publicado": 72,
+    "coincide": 119
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "argdatos:cotizaciones/dolares/blue"
+   ],
+   "desde_fuente": "2011-01",
+   "hasta_fuente": "2026-11"
+  },
+  "itcrm": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 117,
+    "comparados": 117,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [
+    {
+     "fuente": "bcraxlsx:ITCRMSerie.xlsx#ITCRM y bilaterales prom. mens.#ITCRM",
+     "periodos_superpuestos": 96,
+     "max_dif_relativa": 0.008928919679705959
+    }
+   ],
+   "excepciones": [],
+   "periodos_publicados": 117,
+   "periodos_recalculados": 117,
+   "clases": {
+    "coincide": 117
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:116.3_TCRMA_0_M_36",
+    "bcraxlsx:ITCRMSerie.xlsx#ITCRM y bilaterales prom. mens.#ITCRM"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-09"
+  },
+  "embi": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 120,
+    "comparados": 120,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 214,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 120,
+   "periodos_recalculados": 334,
+   "clases": {
+    "anterior al inicio publicado": 214,
+    "coincide": 120
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "argdatos:finanzas/indices/riesgo-pais"
+   ],
+   "desde_fuente": "1999-02",
+   "hasta_fuente": "2026-11"
+  },
+  "fed": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 120,
+    "comparados": 120,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 749,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 120,
+   "periodos_recalculados": 869,
+   "clases": {
+    "anterior al inicio publicado": 749,
+    "coincide": 120
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "fred:FEDFUNDS"
+   ],
+   "desde_fuente": "1954-07",
+   "hasta_fuente": "2026-11"
+  },
+  "uscpi": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 119,
+    "comparados": 119,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 839,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 119,
+   "periodos_recalculados": 958,
+   "clases": {
+    "anterior al inicio publicado": 839,
+    "coincide": 119,
+    "faltante en ambos": 1
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "fred:CPIAUCSL"
+   ],
+   "desde_fuente": "1947-01",
+   "hasta_fuente": "2026-11"
+  },
+  "cer": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 131,
+    "comparados": 131,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 131,
+   "periodos_recalculados": 131,
+   "clases": {
+    "coincide": 131
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "bcra:30"
+   ],
+   "desde_fuente": "2016-01",
+   "hasta_fuente": "2026-11"
+  },
+  "uva": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 128,
+    "comparados": 128,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 128,
+   "periodos_recalculados": 128,
+   "clases": {
+    "coincide": 128
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "bcra:31"
+   ],
+   "desde_fuente": "2016-04",
+   "hasta_fuente": "2026-11"
+  },
+  "uvi": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 128,
+    "comparados": 128,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 128,
+   "periodos_recalculados": 128,
+   "clases": {
+    "coincide": 128
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "bcra:32"
+   ],
+   "desde_fuente": "2016-04",
+   "hasta_fuente": "2026-11"
+  },
+  "tamar": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 26,
+    "comparados": 26,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 26,
+   "periodos_recalculados": 26,
+   "clases": {
+    "coincide": 26
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "bcra:44"
+   ],
+   "desde_fuente": "2024-10",
+   "hasta_fuente": "2026-11"
+  },
+  "tdep30": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 131,
+    "comparados": 131,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 131,
+   "periodos_recalculados": 131,
+   "clases": {
+    "coincide": 131
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "bcra:12"
+   ],
+   "desde_fuente": "2016-01",
+   "hasta_fuente": "2026-11"
+  },
+  "tpers": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 131,
+    "comparados": 131,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 131,
+   "periodos_recalculados": 131,
+   "clases": {
+    "coincide": 131
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "bcra:14"
+   ],
+   "desde_fuente": "2016-01",
+   "hasta_fuente": "2026-11"
+  },
+  "tcmin": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 131,
+    "comparados": 131,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 131,
+   "periodos_recalculados": 131,
+   "clases": {
+    "coincide": 131
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "bcra:4"
+   ],
+   "desde_fuente": "2016-01",
+   "hasta_fuente": "2026-11"
+  },
+  "m2": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 131,
+    "comparados": 131,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 131,
+   "periodos_recalculados": 131,
+   "clases": {
+    "coincide": 131
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "bcra:109"
+   ],
+   "desde_fuente": "2016-01",
+   "hasta_fuente": "2026-11"
+  },
+  "deptot": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 131,
+    "comparados": 131,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 131,
+   "periodos_recalculados": 131,
+   "clases": {
+    "coincide": 131
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "bcra:105"
+   ],
+   "desde_fuente": "2016-01",
+   "hasta_fuente": "2026-11"
+  },
+  "prest": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 131,
+    "comparados": 131,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 131,
+   "periodos_recalculados": 131,
+   "clases": {
+    "coincide": 131
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "bcra:26"
+   ],
+   "desde_fuente": "2016-01",
+   "hasta_fuente": "2026-11"
+  },
+  "ipc": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 118,
+    "comparados": 118,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 118,
+   "periodos_recalculados": 118,
+   "clases": {
+    "coincide": 118
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:148.3_INIVELNAL_DICI_M_26"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-10"
+  },
+  "emae": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 116,
+    "comparados": 116,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 116,
+   "periodos_recalculados": 116,
+   "clases": {
+    "coincide": 116
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:143.3_NO_PR_2004_A_31"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-08"
+  },
+  "sal": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 116,
+    "comparados": 116,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 116,
+   "periodos_recalculados": 116,
+   "clases": {
+    "coincide": 116
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:149.1_TL_REGIADO_OCTU_0_16"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-08"
+  },
+  "desoc": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 41,
+    "comparados": 41,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 41,
+   "periodos_recalculados": 41,
+   "clases": {
+    "coincide": 41
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:42.3_EPH_PUNTUATAL_0_M_30"
+   ],
+   "desde_fuente": "2016-06",
+   "hasta_fuente": "2026-06"
+  },
+  "recaud": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 118,
+    "comparados": 118,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 118,
+   "periodos_recalculados": 118,
+   "clases": {
+    "coincide": 118
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:172.3_TL_RECAION_M_0_0_17"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-10"
+  },
+  "salnr": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 116,
+    "comparados": 116,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 116,
+   "periodos_recalculados": 116,
+   "clases": {
+    "coincide": 116
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:149.1_SOR_PRIADO_OCTU_0_28"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-08"
+  },
+  "salpr": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 116,
+    "comparados": 116,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 116,
+   "periodos_recalculados": 116,
+   "clases": {
+    "coincide": 116
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:149.1_SOR_PRIADO_OCTU_0_25"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-08"
+  },
+  "salpu": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 116,
+    "comparados": 116,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 116,
+   "periodos_recalculados": 116,
+   "clases": {
+    "coincide": 116
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:149.1_SOR_PUBICO_OCTU_0_14"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-08"
+  },
+  "ipi": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 117,
+    "comparados": 117,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 117,
+   "periodos_recalculados": 117,
+   "clases": {
+    "coincide": 117
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:453.1_SERIE_DESEADA_0_0_24_58"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-09"
+  },
+  "sipa": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 115,
+    "comparados": 115,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 115,
+   "periodos_recalculados": 115,
+   "clases": {
+    "coincide": 115
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:151.1_TL_SIN_TAC_2012_M_15"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-07"
+  },
+  "expo": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 117,
+    "comparados": 117,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 117,
+   "periodos_recalculados": 117,
+   "clases": {
+    "coincide": 117
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:74.3_IET_0_M_16"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-09"
+  },
+  "impo": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 117,
+    "comparados": 117,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 117,
+   "periodos_recalculados": 117,
+   "clases": {
+    "coincide": 117
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:74.3_IIT_0_M_25"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-09"
+  },
+  "rem12": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 126,
+    "comparados": 126,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [
+    {
+     "fuente": "bcra:29",
+     "periodos_superpuestos": 115,
+     "max_dif_relativa": 0.0036346760990509795
+    }
+   ],
+   "excepciones": [],
+   "periodos_publicados": 126,
+   "periodos_recalculados": 126,
+   "clases": {
+    "coincide": 126
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:430.1_MEDIANA_IP_12_M_0_0_27_96",
+    "bcra:29"
+   ],
+   "desde_fuente": "2016-06",
+   "hasta_fuente": "2026-11"
+  },
+  "rem24": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 115,
+    "comparados": 115,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 115,
+   "periodos_recalculados": 115,
+   "clases": {
+    "coincide": 115
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:430.1_MEDIANA_IP_24_M_0_0_28_4"
+   ],
+   "desde_fuente": "2016-06",
+   "hasta_fuente": "2025-12"
+  },
+  "remn12": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 102,
+    "comparados": 102,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 102,
+   "periodos_recalculados": 102,
+   "clases": {
+    "coincide": 102
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:430.1_MEDIANA_IP_12_M_0_0_34_52"
+   ],
+   "desde_fuente": "2017-07",
+   "hasta_fuente": "2025-12"
+  },
+  "remm1": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 126,
+    "comparados": 115,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 11,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 126,
+   "periodos_recalculados": 115,
+   "clases": {
+    "coincide": 115,
+    "tramo manual declarado": 11
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:430.1_MEDIANA_IPT_1_M_0_0_31_29"
+   ],
+   "desde_fuente": "2016-06",
+   "hasta_fuente": "2025-12"
+  },
+  "utdt": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 234,
+    "comparados": 234,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 234,
+   "periodos_recalculados": 234,
+   "clases": {
+    "coincide": 234
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:431.1_EXPECTATIVANA_M_0_0_29_85"
+   ],
+   "desde_fuente": "2006-08",
+   "hasta_fuente": "2026-01"
+  },
+  "m2p": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 117,
+    "comparados": 117,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 117,
+   "periodos_recalculados": 117,
+   "clases": {
+    "coincide": 117
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:90.1_AMTMA_0_0_39"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-09"
+  },
+  "depp": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 117,
+    "comparados": 117,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 117,
+   "periodos_recalculados": 117,
+   "clases": {
+    "coincide": 117
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:90.1_DTPPRI_0_0_31"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-09"
+  },
+  "depu": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 117,
+    "comparados": 117,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 117,
+   "periodos_recalculados": 117,
+   "clases": {
+    "coincide": 117
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:90.1_DTDPRI_0_0_33"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-09"
+  },
+  "prestp": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 117,
+    "comparados": 117,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 117,
+   "periodos_recalculados": 117,
+   "clases": {
+    "coincide": 117
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:91.1_DETALLE_PRPOT_0_0_25"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-09"
+  },
+  "circ": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 117,
+    "comparados": 117,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 117,
+   "periodos_recalculados": 117,
+   "clases": {
+    "coincide": 117
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:90.1_BMCMP_0_0_44"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-09"
+  },
+  "rprim": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 117,
+    "comparados": 117,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 117,
+   "periodos_recalculados": 117,
+   "clases": {
+    "coincide": 117
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:452.3_RESULTADO_RIO_0_M_18_54"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-09"
+  },
+  "rfin": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 117,
+    "comparados": 117,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 117,
+   "periodos_recalculados": 117,
+   "clases": {
+    "coincide": 117
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:452.3_RESULTADO_ERO_0_M_20_25"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-09"
+  },
+  "iva": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 117,
+    "comparados": 117,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 117,
+   "periodos_recalculados": 117,
+   "clases": {
+    "coincide": 117
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:452.2_IVA_NETO_RROS_0_T_19_67"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-09"
+  },
+  "gan": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 117,
+    "comparados": 117,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 117,
+   "periodos_recalculados": 117,
+   "clases": {
+    "coincide": 117
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:452.2_GANANCIASIAS_0_T_9_51"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-09"
+  },
+  "dex": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 117,
+    "comparados": 117,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 117,
+   "periodos_recalculados": 117,
+   "clases": {
+    "coincide": 117
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:452.2_DERECHOS_EION_0_T_20_42"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-09"
+  },
+  "apor": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 117,
+    "comparados": 117,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 117,
+   "periodos_recalculados": 117,
+   "clases": {
+    "coincide": 117
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:452.2_APORTES_COIAL_0_T_39_29"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-09"
+  },
+  "pibn": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 42,
+    "comparados": 42,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 42,
+   "periodos_recalculados": 42,
+   "clases": {
+    "coincide": 42
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:4.4_OGP_2004_T_17"
+   ],
+   "desde_fuente": "2016-03",
+   "hasta_fuente": "2026-06"
+  },
+  "pibr": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 42,
+    "comparados": 42,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 42,
+   "periodos_recalculados": 42,
+   "clases": {
+    "coincide": 42
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:4.2_OGP_2004_T_17"
+   ],
+   "desde_fuente": "2016-03",
+   "hasta_fuente": "2026-06"
+  },
+  "ipcnuc": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 118,
+    "comparados": 118,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 118,
+   "periodos_recalculados": 118,
+   "clases": {
+    "coincide": 118
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:173.1_INUCLEOLEO_DIC-_0_10"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-10"
+  },
+  "ipcreg": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 118,
+    "comparados": 118,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 118,
+   "periodos_recalculados": 118,
+   "clases": {
+    "coincide": 118
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:173.1_RLADOSDOS_DIC-_0_9"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-10"
+  },
+  "ipcest": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 118,
+    "comparados": 118,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 118,
+   "periodos_recalculados": 118,
+   "clases": {
+    "coincide": 118
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:173.1_ECIONALLES_DIC-_0_12"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-10"
+  },
+  "tpm": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 102,
+    "comparados": 102,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 102,
+   "periodos_recalculados": 102,
+   "clases": {
+    "coincide": 102
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:89.1_IR_BCRARIA_0_M_34"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2025-06"
+  },
+  "pf30": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 117,
+    "comparados": 117,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 117,
+   "periodos_recalculados": 117,
+   "clases": {
+    "coincide": 117
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:89.1_TIPF35D_0_0_35"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-09"
+  },
+  "smvm": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 119,
+    "comparados": 119,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 119,
+   "periodos_recalculados": 119,
+   "clases": {
+    "coincide": 119
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:57.1_SMVMM_0_M_34"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-11"
+  },
+  "hmin": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 118,
+    "comparados": 118,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 118,
+   "periodos_recalculados": 118,
+   "clases": {
+    "coincide": 118
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:58.1_MP_0_M_13"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-10"
+  },
+  "isac": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 117,
+    "comparados": 117,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 117,
+   "periodos_recalculados": 117,
+   "clases": {
+    "coincide": 117
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:33.2_ISAC_SIN_EDAD_0_M_23_56"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-09"
+  },
+  "iti": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 42,
+    "comparados": 42,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 42,
+   "periodos_recalculados": 42,
+   "clases": {
+    "coincide": 42
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:82.2_ITI_2004_T_27"
+   ],
+   "desde_fuente": "2016-03",
+   "hasta_fuente": "2026-06"
+  }
+ },
+ "certificadas": [
+  "apor",
+  "badlar",
+  "base",
+  "blue",
+  "ccl",
+  "cer",
+  "circ",
+  "depp",
+  "deptot",
+  "depu",
+  "desoc",
+  "dex",
+  "emae",
+  "embi",
+  "expo",
+  "fed",
+  "gan",
+  "hmin",
+  "impo",
+  "ipc",
+  "ipcest",
+  "ipcnuc",
+  "ipcreg",
+  "ipi",
+  "isac",
+  "itcrm",
+  "iti",
+  "iva",
+  "m2",
+  "m2p",
+  "mep",
+  "pf30",
+  "pibn",
+  "pibr",
+  "prest",
+  "prestp",
+  "recaud",
+  "rem12",
+  "rem24",
+  "remm1",
+  "remn12",
+  "reservas",
+  "rfin",
+  "rprim",
+  "sal",
+  "salnr",
+  "salpr",
+  "salpu",
+  "sipa",
+  "smvm",
+  "tamar",
+  "tc",
+  "tcmin",
+  "tdep30",
+  "tpers",
+  "tpm",
+  "uscpi",
+  "utdt",
+  "uva",
+  "uvi"
+ ],
+ "degradadas": [],
+ "denominadores": {
+  "esperados": 6852,
+  "comparados": 6841,
+  "omitidos": 0,
+  "retenidos": 0,
+  "excluidos": 1933,
+  "sin_explicar": 0
+ },
+ "periodos_comparados": 6841
+}

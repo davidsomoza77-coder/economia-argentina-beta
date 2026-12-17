@@ -1,0 +1,14 @@
+{
+ "serie": "emae_construccion",
+ "fuente": "datosgob",
+ "id": "11.3_VMATC_2004_M_12",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_VMATC_2004_M_12&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T10:28:16",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 772,
+ "bytes": 5744,
+ "sha256": "c27b928874a9f03dbab37d3b472e3db8972efdc9becf2a8969051ccb16005a2e",
+ "archivo": "20261214T102816_datosgob_11.3_VMATC_2004_M_12_p0.json"
+}

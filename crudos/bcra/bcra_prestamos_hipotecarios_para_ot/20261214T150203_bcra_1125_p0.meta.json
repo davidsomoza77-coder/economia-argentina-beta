@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_prestamos_hipotecarios_para_ot",
+ "fuente": "bcra",
+ "id": "1125",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1125?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 280,
+ "bytes": 6519,
+ "sha256": "73a4a9f4bb4d0c91962a2434d44722fcbe5393aa8a257890ebfae90d34349eb3",
+ "archivo": "20261214T150203_bcra_1125_p0.json"
+}

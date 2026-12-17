@@ -1,0 +1,14 @@
+{
+ "serie": "usd_por_bob",
+ "fuente": "bcracamb",
+ "id": "BOB#pase",
+ "url": "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/BOB?fechadesde=2016-01-01&fechahasta=2026-12-15&limit=1000&offset=0",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 1853,
+ "bytes": 136816,
+ "sha256": "866235bca7ac1e97fcdd92c4ebd8c4c58230378f42c8ecb3447aa094f49b5b1e",
+ "archivo": "20261215T153321_bcracamb_BOB#pase_p0.json"
+}

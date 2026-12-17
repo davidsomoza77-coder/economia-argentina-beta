@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_alim_gba",
+ "fuente": "datosgob",
+ "id": "146.3_IALIMENGBA_DICI_M_40",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=146.3_IALIMENGBA_DICI_M_40&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 808,
+ "bytes": 4395,
+ "sha256": "aed9f53d9f4ac68da6c9ce0af3d10b7808ea3196a77a80f4fb3785ee72a1de8f",
+ "archivo": "20261214T145126_datosgob_146.3_IALIMENGBA_DICI_M_40_p0.json"
+}

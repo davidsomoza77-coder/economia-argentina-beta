@@ -1,0 +1,14 @@
+{
+ "serie": "ipi_maquinaria_y_equipo",
+ "fuente": "datosgob",
+ "id": "453.2_MAQUINARIAIPO_0_0_17_14",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_MAQUINARIAIPO_0_0_17_14&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 716,
+ "bytes": 5769,
+ "sha256": "70efb38e3b0b6104406b6fb73c6e842a795301dc037d94da636fdb91202e7276",
+ "archivo": "20261215T153321_datosgob_453.2_MAQUINARIAIPO_0_0_17_14_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "base",
+ "fuente": "datosgob",
+ "id": "331.1_SALDO_BASERIA__15",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=331.1_SALDO_BASERIA__15&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-13T09:19:05",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 749,
+ "bytes": 4164,
+ "sha256": "f04f72002f88e202af5f5ab8c0f7a2c8282bbb9a6a2cef112751f82d3999c8bc",
+ "archivo": "20261213T091905_datosgob_331.1_SALDO_BASERIA__15_p0.json"
+}

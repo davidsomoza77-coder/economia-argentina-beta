@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_nuc_nia",
+ "fuente": "datosgob",
+ "id": "148.3_INUCLEONIA_DICI_M_20",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_INUCLEONIA_DICI_M_20&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 791,
+ "bytes": 4385,
+ "sha256": "787a61709692515a17e0f7d668b0f99be3f8fd8681c9598c4373b6e9850daf35",
+ "archivo": "20261214T145126_datosgob_148.3_INUCLEONIA_DICI_M_20_p0.json"
+}

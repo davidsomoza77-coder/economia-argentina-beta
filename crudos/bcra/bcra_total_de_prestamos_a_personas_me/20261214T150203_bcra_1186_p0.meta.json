@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_total_de_prestamos_a_personas_me",
+ "fuente": "bcra",
+ "id": "1186",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1186?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 275,
+ "bytes": 6703,
+ "sha256": "8043fb5ab28817dacf48449baa9cb66291829551555e7c22b5c09f448bcb6d9a",
+ "archivo": "20261214T150203_bcra_1186_p0.json"
+}

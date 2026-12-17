@@ -1,0 +1,14 @@
+{
+ "serie": "impo_piezas",
+ "fuente": "datosgob",
+ "id": "74.3_IIPABC_0_M_50",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=74.3_IIPABC_0_M_50&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 478,
+ "bytes": 4487,
+ "sha256": "29efc5f16116dd68adf471b32a74d3b867ac24a46b0f76814e7853ae92e3ebb2",
+ "archivo": "20261214T151201_datosgob_74.3_IIPABC_0_M_50_p0.json"
+}

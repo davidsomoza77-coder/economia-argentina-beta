@@ -1,0 +1,14 @@
+{
+ "serie": "emae_ensenanza",
+ "fuente": "datosgob",
+ "id": "11.3_CMMR_2004_M_10",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_CMMR_2004_M_10&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 751,
+ "bytes": 5753,
+ "sha256": "88359dc5c56ac5c59cd679c767724e4b6e906fe928b567e46938fee50725fa1f",
+ "archivo": "20261214T145126_datosgob_11.3_CMMR_2004_M_10_p0.json"
+}

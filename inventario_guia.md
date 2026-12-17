@@ -1,0 +1,8 @@
+- Release de datos 20261216T030215 (identificador de datos 3ada740bc92d520341a0).
+- Series de fuente que descarga y audita el actualizador: 510 (datos.gob.ar 335, BCRA 149, BCRA cambiario 20, ArgentinaDatos 4, FRED 2); certificadas en el release: 510, degradadas: 0; el universo esperado reconcilia.
+- Series publicadas en data.js: 512, 512 con datos. Con las 79 derivadas que calcula la página, el navegador muestra 585 series con datos.
+- Indicadores: 509 vigentes y 1 con estado «indicador discontinuado».
+- FRED: 2 de 2 consultas con respuesta 200 en la corrida del release.
+- Modelos ARIMA y SARIMA: 8 precalculados con el motor 2.1.0 (statsmodels 0.15.0); además, cualquier serie, fórmula o frecuencia con el motor local.
+- Cointegración y VECM: 4 ejemplos; con rango positivo: ccl_mep.
+- Pruebas del 16 de diciembre de 2026 (Python 3.13.18, statsmodels 0.15.0): cálculo (JavaScript) 301 de 301; actualizador 69 de 69; paquete y manifiesto 22 de 22; contrastes con SciPy 4 de 4; motor de series temporales 68 de 68; cointegración y VECM 31 de 31; contratos de resultados 65 de 65; informes PDF y Excel 21 de 21; servicio local y VECM configurable 45 de 45; asistente y evaluación de 60 casos 17 de 17; proveedor del asistente 15 de 15; empresas, escenarios y contratos de dominio 47 de 47; vintages 13 de 13; datos de mercado al cierre 29 de 29; aprobación técnica y publicación 52 de 52; cotizaciones: dólar, soberanos y acciones (JavaScript) 23 de 23; cotizaciones: dólar, soberanos y acciones (actualizador) 26 de 26; navegación en WebKit 80 de 80; navegación en Chromium 201 de 201. En total 1.129 pruebas, sin fallas.

@@ -1,0 +1,14 @@
+{
+ "serie": "uci_utilizacion_de_la_capacidad_instalada_en_7",
+ "fuente": "datosgob",
+ "id": "31.3_UMNIA_2004_M_42",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=31.3_UMNIA_2004_M_42&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T10:28:16",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 1138,
+ "bytes": 4144,
+ "sha256": "e6eca323449ab6100500536e7edacff3d1e6f67ab7152fab161f923e5bd48505",
+ "archivo": "20261214T102816_datosgob_31.3_UMNIA_2004_M_42_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "depuca",
+ "fuente": "datosgob",
+ "id": "90.1_DET_DESAGRIV_0_0_38",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=90.1_DET_DESAGRIV_0_0_38&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 461,
+ "bytes": 5533,
+ "sha256": "11e55183f4e79e80b7e6354b52adaec7509a720b5bd18cfad08227b270ee78b5",
+ "archivo": "20261214T151201_datosgob_90.1_DET_DESAGRIV_0_0_38_p0.json"
+}

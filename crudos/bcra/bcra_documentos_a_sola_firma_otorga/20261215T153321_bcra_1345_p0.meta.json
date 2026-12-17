@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_documentos_a_sola_firma_otorga",
+ "fuente": "bcra",
+ "id": "1345",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1345?desde=2016-01-01&hasta=2026-12-15&limit=3000&offset=0",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 492,
+ "bytes": 134510,
+ "sha256": "a256637a5f8c8e4533f7b1bb82f636812091c954b4c1a3a505bb145f655d0ed2",
+ "archivo": "20261215T153321_bcra_1345_p0.json"
+}

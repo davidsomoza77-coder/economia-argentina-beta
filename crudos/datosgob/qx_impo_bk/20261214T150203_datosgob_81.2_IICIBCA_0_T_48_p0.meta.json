@@ -1,0 +1,14 @@
+{
+ "serie": "qx_impo_bk",
+ "fuente": "datosgob",
+ "id": "81.2_IICIBCA_0_T_48",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=81.2_IICIBCA_0_T_48&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 436,
+ "bytes": 2368,
+ "sha256": "1901e315664bf6ec3d4a52222846870d06cfd81a804bd8ca050ae08e3ac6c30e",
+ "archivo": "20261214T150203_datosgob_81.2_IICIBCA_0_T_48_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "bp_cuenta_financiera",
+ "fuente": "datosgob",
+ "id": "160.2_TL_CUENERA_0_T_23",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=160.2_TL_CUENERA_0_T_23&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 464,
+ "bytes": 2604,
+ "sha256": "a68a59c0a59dd6b66311d24992c790de91df1b76bcbcc9a2d194dd04c46dd45d",
+ "archivo": "20261214T150203_datosgob_160.2_TL_CUENERA_0_T_23_p0.json"
+}

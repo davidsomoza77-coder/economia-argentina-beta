@@ -1,0 +1,14 @@
+{
+ "serie": "sipa_asal_pub",
+ "fuente": "datosgob",
+ "id": "151.1_AARIADOTAC_2012_M_25",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=151.1_AARIADOTAC_2012_M_25&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 643,
+ "bytes": 4661,
+ "sha256": "864749aa5b7f57d728bfee1e489398c02f9720ec6fb294705a1e25a32ddb9ea1",
+ "archivo": "20261216T030215_datosgob_151.1_AARIADOTAC_2012_M_25_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "itcrm",
+ "fuente": "bcraxlsx",
+ "id": "ITCRMSerie.xlsx#ITCRM y bilaterales prom. mens.#ITCRM",
+ "url": "https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/ITCRMSerie.xlsx",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 879,
+ "bytes": 3670465,
+ "sha256": "035c8083738c20b45aa5c316a5d0d4a84cc6913cca9460ed1747d252682f8668",
+ "archivo": "20261216T030215_bcraxlsx_ITCRMSerie.xlsx#ITCRM y bilaterales prom. mens.#ITCRM_p0.xlsx"
+}

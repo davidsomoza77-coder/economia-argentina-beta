@@ -1,0 +1,14 @@
+{
+ "serie": "tc",
+ "fuente": "datosgob",
+ "id": "92.1_TCV_0_0_21",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=92.1_TCV_0_0_21&start_date=2016-12-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T12:59:32",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 834,
+ "bytes": 5386,
+ "sha256": "4861506eb877ed022b216eda4ccdd0e69aa2df36899511f3f7bbd8e0d3e76608",
+ "archivo": "20261214T125932_datosgob_92.1_TCV_0_0_21_p0.json"
+}

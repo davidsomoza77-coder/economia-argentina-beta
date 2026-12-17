@@ -1,0 +1,14 @@
+{
+ "serie": "super_ventas_supermercados_almacen",
+ "fuente": "datosgob",
+ "id": "455.1_ALMACENCEN_0_M_7_95",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_ALMACENCEN_0_M_7_95&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T12:59:32",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 867,
+ "bytes": 5295,
+ "sha256": "be8b88bdc17fb94da899930d66a7c8537c27f9ea6d74488c60beeab8820a192b",
+ "archivo": "20261214T125932_datosgob_455.1_ALMACENCEN_0_M_7_95_p0.json"
+}

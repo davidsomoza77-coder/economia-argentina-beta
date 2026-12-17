@@ -1,0 +1,69 @@
+{
+ "_descripcion": "Especificaciones de cointegración de Johansen y VECM (revisión 09, punto 98). variables: serie y transformación (niv o log), en el orden que usa la identificación de Cholesky del impulso-respuesta. rezagos y rango: opcionales (por defecto AIC y traza al 5%).",
+ "especificaciones": [
+  {
+   "id": "ccl_mep",
+   "nombre": "Dólares financieros: contado con liquidación y MEP",
+   "variables": [
+    {
+     "serie": "ccl",
+     "transformacion": "log"
+    },
+    {
+     "serie": "mep",
+     "transformacion": "log"
+    }
+   ],
+   "horizonte": 12
+  },
+  {
+   "id": "tasas",
+   "nombre": "Tasas pasivas: BADLAR y plazo fijo a 30 días",
+   "variables": [
+    {
+     "serie": "badlar",
+     "transformacion": "niv"
+    },
+    {
+     "serie": "tdep30",
+     "transformacion": "niv"
+    }
+   ],
+   "horizonte": 12
+  },
+  {
+   "id": "ppp",
+   "nombre": "Paridad de poder de compra: tipo de cambio mayorista, IPC e IPC de EE. UU.",
+   "variables": [
+    {
+     "serie": "tc",
+     "transformacion": "log"
+    },
+    {
+     "serie": "ipc",
+     "transformacion": "log"
+    },
+    {
+     "serie": "uscpi",
+     "transformacion": "log"
+    }
+   ],
+   "horizonte": 12
+  },
+  {
+   "id": "dinero",
+   "nombre": "Dinero y precios: M2 e IPC",
+   "variables": [
+    {
+     "serie": "m2",
+     "transformacion": "log"
+    },
+    {
+     "serie": "ipc",
+     "transformacion": "log"
+    }
+   ],
+   "horizonte": 12
+  }
+ ]
+}

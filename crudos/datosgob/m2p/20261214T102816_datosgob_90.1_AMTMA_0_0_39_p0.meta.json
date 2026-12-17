@@ -1,0 +1,14 @@
+{
+ "serie": "m2p",
+ "fuente": "datosgob",
+ "id": "90.1_AMTMA_0_0_39",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=90.1_AMTMA_0_0_39&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T10:28:16",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 755,
+ "bytes": 5117,
+ "sha256": "c84e60c775b639c1cad083ef36b89937da1886c54f36eac88862221ef422a260",
+ "archivo": "20261214T102816_datosgob_90.1_AMTMA_0_0_39_p0.json"
+}

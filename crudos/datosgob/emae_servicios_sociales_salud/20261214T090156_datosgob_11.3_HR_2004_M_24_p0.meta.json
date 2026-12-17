@@ -1,0 +1,14 @@
+{
+ "serie": "emae_servicios_sociales_salud",
+ "fuente": "datosgob",
+ "id": "11.3_HR_2004_M_24",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_HR_2004_M_24&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 779,
+ "bytes": 5746,
+ "sha256": "9ee5a72d9f8159126c5671dac19ffbb5cf4cada23e178586de060708bd28dd8f",
+ "archivo": "20261214T090156_datosgob_11.3_HR_2004_M_24_p0.json"
+}

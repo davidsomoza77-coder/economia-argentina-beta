@@ -1,0 +1,14 @@
+{
+ "serie": "asal_er",
+ "fuente": "datosgob",
+ "id": "154.2_EE_RIOSIOS_S_0_0_10",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=154.2_EE_RIOSIOS_S_0_0_10&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 793,
+ "bytes": 4453,
+ "sha256": "0aca032dbbeb2d5b80f0c8a16a73dc159b9aa368e9831162ab89e49cb8c409de",
+ "archivo": "20261214T150203_datosgob_154.2_EE_RIOSIOS_S_0_0_10_p0.json"
+}

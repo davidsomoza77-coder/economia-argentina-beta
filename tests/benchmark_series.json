@@ -1,0 +1,31 @@
+{
+ "fecha": "2026-12-15T03:14",
+ "node": "v22.23.5",
+ "nota": "Series sintéticas mensuales de 120 meses agregadas a los datos publicados; mide el motor de la página en Node, no el navegador.",
+ "resultados": [
+  {
+   "n": 1000,
+   "data_js_mb": 1.11,
+   "carga_ms": 11,
+   "armado_ms": 52,
+   "consulta_ms": 1,
+   "memoria_mb": 10.4,
+   "series_plataforma": 1585,
+   "comun": 60,
+   "informe_ms": 25,
+   "informe_kb": 155
+  },
+  {
+   "n": 5000,
+   "data_js_mb": 5.55,
+   "carga_ms": 57,
+   "armado_ms": 153,
+   "consulta_ms": 0,
+   "memoria_mb": 37.2,
+   "series_plataforma": 5585,
+   "comun": 60,
+   "informe_ms": 34,
+   "informe_kb": 155
+  }
+ ]
+}

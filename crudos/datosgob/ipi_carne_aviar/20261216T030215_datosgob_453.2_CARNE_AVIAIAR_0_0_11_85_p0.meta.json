@@ -1,0 +1,14 @@
+{
+ "serie": "ipi_carne_aviar",
+ "fuente": "datosgob",
+ "id": "453.2_CARNE_AVIAIAR_0_0_11_85",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_CARNE_AVIAIAR_0_0_11_85&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 1275,
+ "bytes": 5738,
+ "sha256": "56889628f4ac115b6f2554b0ab19e925e08bb4bf90ee5ddfe3e55f87efc989f7",
+ "archivo": "20261216T030215_datosgob_453.2_CARNE_AVIAIAR_0_0_11_85_p0.json"
+}

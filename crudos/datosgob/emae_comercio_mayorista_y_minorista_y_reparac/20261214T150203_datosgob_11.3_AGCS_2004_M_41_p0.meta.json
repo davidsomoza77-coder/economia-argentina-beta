@@ -1,0 +1,14 @@
+{
+ "serie": "emae_comercio_mayorista_y_minorista_y_reparac",
+ "fuente": "datosgob",
+ "id": "11.3_AGCS_2004_M_41",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_AGCS_2004_M_41&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 516,
+ "bytes": 5782,
+ "sha256": "7c572e04cd904ea11adb36c241f1fb7060df156797c260e5cb96c396c78a7b76",
+ "archivo": "20261214T150203_datosgob_11.3_AGCS_2004_M_41_p0.json"
+}

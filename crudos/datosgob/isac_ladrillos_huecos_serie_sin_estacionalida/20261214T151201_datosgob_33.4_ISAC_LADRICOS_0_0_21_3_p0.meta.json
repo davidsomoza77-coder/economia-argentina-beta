@@ -1,0 +1,14 @@
+{
+ "serie": "isac_ladrillos_huecos_serie_sin_estacionalida",
+ "fuente": "datosgob",
+ "id": "33.4_ISAC_LADRICOS_0_0_21_3",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_LADRICOS_0_0_21_3&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 305,
+ "bytes": 5732,
+ "sha256": "61af1ff186b7e1cd398005b0f986c02785b2db7e68622ff393d3e7d07c97c759",
+ "archivo": "20261214T151201_datosgob_33.4_ISAC_LADRICOS_0_0_21_3_p0.json"
+}

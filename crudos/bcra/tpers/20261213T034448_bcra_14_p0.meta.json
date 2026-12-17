@@ -1,0 +1,13 @@
+{
+ "serie": "tpers",
+ "fuente": "bcra",
+ "id": "14",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/14?desde=2016-01-01&hasta=2026-12-13&limit=3000&offset=0",
+ "consulta": "2026-12-13T03:44:48",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "bytes": 122627,
+ "sha256": "cbc6b83a73cf6339b93fcc15a119adfd859a4f93022a18b14cc9ddcb5a76c637",
+ "archivo": "20261213T034448_bcra_14_p0.json"
+}

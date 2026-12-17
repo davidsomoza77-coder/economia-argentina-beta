@@ -1,0 +1,14 @@
+{
+ "serie": "emae",
+ "fuente": "datosgob",
+ "id": "143.3_NO_PR_2004_A_31",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=143.3_NO_PR_2004_A_31&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-13T09:19:05",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 1148,
+ "bytes": 5287,
+ "sha256": "87b2b4b9b61d54c6d2083d7f228815ed7e00f6d1d479c1bee2f799bd77f89e4b",
+ "archivo": "20261213T091905_datosgob_143.3_NO_PR_2004_A_31_p0.json"
+}

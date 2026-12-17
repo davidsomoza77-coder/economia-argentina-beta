@@ -1,0 +1,14 @@
+{
+ "serie": "expo_oro",
+ "fuente": "datosgob",
+ "id": "75.3_IPMP_0_M_29",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=75.3_IPMP_0_M_29&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 651,
+ "bytes": 4415,
+ "sha256": "1766cac55e9f0f06e2ec3cbe6a97b5995a91a5ce1f69a10d8d8e141583e5fae4",
+ "archivo": "20261216T030215_datosgob_75.3_IPMP_0_M_29_p0.json"
+}

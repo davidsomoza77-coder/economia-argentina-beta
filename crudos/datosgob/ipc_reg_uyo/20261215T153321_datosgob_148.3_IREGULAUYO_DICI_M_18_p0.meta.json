@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_reg_uyo",
+ "fuente": "datosgob",
+ "id": "148.3_IREGULAUYO_DICI_M_18",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_IREGULAUYO_DICI_M_18&start_date=2016-12-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 749,
+ "bytes": 4382,
+ "sha256": "73c9d8942ce6650f43a746c092863ae72e9a70b0939b84f677621ea8140548ee",
+ "archivo": "20261215T153321_datosgob_148.3_IREGULAUYO_DICI_M_18_p0.json"
+}

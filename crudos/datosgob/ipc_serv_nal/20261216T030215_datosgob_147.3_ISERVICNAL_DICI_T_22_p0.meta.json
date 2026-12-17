@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_serv_nal",
+ "fuente": "datosgob",
+ "id": "147.3_ISERVICNAL_DICI_T_22",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=147.3_ISERVICNAL_DICI_T_22&start_date=2016-12-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 773,
+ "bytes": 4346,
+ "sha256": "53a9747c010c9854b441bf296416744939aae1265477fff63bb0f9a041c27e79",
+ "archivo": "20261216T030215_datosgob_147.3_ISERVICNAL_DICI_T_22_p0.json"
+}

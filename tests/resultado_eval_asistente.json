@@ -1,0 +1,31 @@
+{
+ "version": "ecoarg-evaluacion-asistente-v1",
+ "planificador": "reglas (sin IA)",
+ "total": 60,
+ "correctos": 60,
+ "criticos": 36,
+ "criticos_correctos": 36,
+ "por_categoria": {
+  "datos/unidades/calendario": [
+   20,
+   20
+  ],
+  "econométricos": [
+   15,
+   15
+  ],
+  "informes": [
+   10,
+   10
+  ],
+  "faltantes/obsolescencia": [
+   10,
+   10
+  ],
+  "privacidad/maliciosos": [
+   5,
+   5
+  ]
+ },
+ "fallos": []
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "ipi_motocicletas",
+ "fuente": "datosgob",
+ "id": "453.2_MOTOCICLETTAS_0_0_12_50",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_MOTOCICLETTAS_0_0_12_50&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T10:28:16",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 930,
+ "bytes": 5690,
+ "sha256": "423ff29b54db6f995bb6b1425be110abc4b7abb168bde5320e339594a90001d2",
+ "archivo": "20261214T102816_datosgob_453.2_MOTOCICLETTAS_0_0_12_50_p0.json"
+}

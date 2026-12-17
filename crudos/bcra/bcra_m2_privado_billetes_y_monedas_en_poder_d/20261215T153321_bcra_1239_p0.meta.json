@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_m2_privado_billetes_y_monedas_en_poder_d",
+ "fuente": "bcra",
+ "id": "1239",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1239?desde=2017-01-01&hasta=2026-12-15&limit=3000&offset=0",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 506,
+ "bytes": 124108,
+ "sha256": "c4aab6369f872ac6618207d80b22d5893c3f790759d8453fc2261504ff2e10e9",
+ "archivo": "20261215T153321_bcra_1239_p0.json"
+}

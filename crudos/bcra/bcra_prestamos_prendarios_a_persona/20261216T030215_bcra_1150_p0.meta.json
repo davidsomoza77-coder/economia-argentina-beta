@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_prestamos_prendarios_a_persona",
+ "fuente": "bcra",
+ "id": "1150",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1150?desde=2016-01-01&hasta=2026-12-16&limit=3000&offset=0",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 235,
+ "bytes": 6568,
+ "sha256": "e9ea5d138821ea60d2ecd0a2cc6652d8443942088b98e7e995190fbf40dc3dbe",
+ "archivo": "20261216T030215_bcra_1150_p0.json"
+}

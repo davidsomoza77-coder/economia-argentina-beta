@@ -1,0 +1,14 @@
+{
+ "serie": "icc_utdt",
+ "fuente": "datosgob",
+ "id": "380.3_ICC_NACIONNAL_0_T_12",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=380.3_ICC_NACIONNAL_0_T_12&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 782,
+ "bytes": 4572,
+ "sha256": "b5d9d54907110c370b40300de49355297f3c0b0c8117f3d3cddf0a486f7a4757",
+ "archivo": "20261215T153321_datosgob_380.3_ICC_NACIONNAL_0_T_12_p0.json"
+}

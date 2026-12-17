@@ -1,0 +1,14 @@
+{
+ "serie": "emae_industria_manufacturera",
+ "fuente": "datosgob",
+ "id": "11.3_VMASD_2004_M_23",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_VMASD_2004_M_23&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T10:31:28",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 266,
+ "bytes": 5767,
+ "sha256": "576b03fee444b9b90c7bbf3ae467d01a4860e2b2e627c6effd5bd84254a3ab6c",
+ "archivo": "20261214T103128_datosgob_11.3_VMASD_2004_M_23_p0.json"
+}

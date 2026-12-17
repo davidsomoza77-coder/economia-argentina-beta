@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_cajas_de_ahorro_del_sector_pub",
+ "fuente": "bcra",
+ "id": "1620",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1620?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 273,
+ "bytes": 6916,
+ "sha256": "e5b77bd064c552b91732954282d6ceadcdd751032d33a071e04a54ca2332792b",
+ "archivo": "20261214T151201_bcra_1620_p0.json"
+}

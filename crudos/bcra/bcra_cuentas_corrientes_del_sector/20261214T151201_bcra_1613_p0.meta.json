@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_cuentas_corrientes_del_sector",
+ "fuente": "bcra",
+ "id": "1613",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1613?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 263,
+ "bytes": 7068,
+ "sha256": "088359bf8ac9829615b63f854e8c5a107b830c3b38c29046c6e66745d79b39db",
+ "archivo": "20261214T151201_bcra_1613_p0.json"
+}

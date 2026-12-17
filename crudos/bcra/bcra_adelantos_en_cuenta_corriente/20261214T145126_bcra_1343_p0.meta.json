@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_adelantos_en_cuenta_corriente",
+ "fuente": "bcra",
+ "id": "1343",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1343?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 574,
+ "bytes": 133494,
+ "sha256": "ff43387662a01b2401824f71788b764972a757d295cc8e4461c31cb4e3da832e",
+ "archivo": "20261214T145126_bcra_1343_p0.json"
+}

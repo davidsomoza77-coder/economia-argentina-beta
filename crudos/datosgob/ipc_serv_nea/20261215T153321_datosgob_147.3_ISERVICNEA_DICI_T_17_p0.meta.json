@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_serv_nea",
+ "fuente": "datosgob",
+ "id": "147.3_ISERVICNEA_DICI_T_17",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=147.3_ISERVICNEA_DICI_T_17&start_date=2016-12-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 756,
+ "bytes": 4368,
+ "sha256": "fcb26093835cd3c9cee2e8cda0ddfbe60ab0f6d61b4b8e4d1deb9866db31dea0",
+ "archivo": "20261215T153321_datosgob_147.3_ISERVICNEA_DICI_T_17_p0.json"
+}

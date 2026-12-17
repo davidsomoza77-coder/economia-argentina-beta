@@ -1,0 +1,14 @@
+{
+ "serie": "emae_electricidad_gas_y_agua",
+ "fuente": "datosgob",
+ "id": "11.3_ITC_2004_M_21",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_ITC_2004_M_21&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T10:31:28",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 295,
+ "bytes": 5743,
+ "sha256": "b85fa56a101a47bb3927a2f30d98383432cb00c7f6bf2fc79c54cd1cbb1beb05",
+ "archivo": "20261214T103128_datosgob_11.3_ITC_2004_M_21_p0.json"
+}

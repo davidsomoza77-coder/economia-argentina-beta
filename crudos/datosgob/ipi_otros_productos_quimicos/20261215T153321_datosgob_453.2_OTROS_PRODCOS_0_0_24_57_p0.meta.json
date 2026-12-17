@@ -1,0 +1,14 @@
+{
+ "serie": "ipi_otros_productos_quimicos",
+ "fuente": "datosgob",
+ "id": "453.2_OTROS_PRODCOS_0_0_24_57",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_OTROS_PRODCOS_0_0_24_57&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 739,
+ "bytes": 5774,
+ "sha256": "e5135817395400b06338c52c548103a3f4aeeb8af54908c268078e849178e024",
+ "archivo": "20261215T153321_datosgob_453.2_OTROS_PRODCOS_0_0_24_57_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "cba_linea_de_indigencia_desde_2016_pesos_cor",
+ "fuente": "datosgob",
+ "id": "150.1_LA_INDICIA_0_D_16",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=150.1_LA_INDICIA_0_D_16&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 989,
+ "bytes": 4581,
+ "sha256": "a868996155c880c46f54b7b5cfc57693e0e95f82971ec94be6001c5e4483e3d4",
+ "archivo": "20261214T090156_datosgob_150.1_LA_INDICIA_0_D_16_p0.json"
+}

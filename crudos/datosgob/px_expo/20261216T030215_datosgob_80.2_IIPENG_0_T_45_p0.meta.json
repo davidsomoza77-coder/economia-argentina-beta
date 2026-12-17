@@ -1,0 +1,14 @@
+{
+ "serie": "px_expo",
+ "fuente": "datosgob",
+ "id": "80.2_IIPENG_0_T_45",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=80.2_IIPENG_0_T_45&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 656,
+ "bytes": 2319,
+ "sha256": "84e5bcaeca1677bb184017e597136216c5c77f475885f752c0f53436ecfcc5d7",
+ "archivo": "20261216T030215_datosgob_80.2_IIPENG_0_T_45_p0.json"
+}

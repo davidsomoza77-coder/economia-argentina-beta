@@ -1,0 +1,14 @@
+{
+ "serie": "shopping_desest",
+ "fuente": "datosgob",
+ "id": "458.1_VENTAS_TOTADA_0_M_52_56",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=458.1_VENTAS_TOTADA_0_M_52_56&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 752,
+ "bytes": 5269,
+ "sha256": "c5930646c3f3a07b20c8794d48b6324c08444d7fa0a704fa273ede8093c70778",
+ "archivo": "20261216T030215_datosgob_458.1_VENTAS_TOTADA_0_M_52_56_p0.json"
+}

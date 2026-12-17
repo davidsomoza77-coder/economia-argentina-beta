@@ -1,0 +1,13 @@
+{
+ "serie": "remm1",
+ "fuente": "datosgob",
+ "id": "430.1_MEDIANA_IPT_1_M_0_0_31_29",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=430.1_MEDIANA_IPT_1_M_0_0_31_29&start_date=2016-06-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-13T03:44:48",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "bytes": 4125,
+ "sha256": "755f02461b136e5c148db85cc1f1d7cdcb27517fcc761ca1c01014bb3b709f83",
+ "archivo": "20261213T034448_datosgob_430.1_MEDIANA_IPT_1_M_0_0_31_29_p0.json"
+}

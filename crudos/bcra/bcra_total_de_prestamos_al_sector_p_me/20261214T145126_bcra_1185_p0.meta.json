@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_total_de_prestamos_al_sector_p_me",
+ "fuente": "bcra",
+ "id": "1185",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1185?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 272,
+ "bytes": 6746,
+ "sha256": "ad887025ce46e48c7c0ce4177d81ba23d36a6c601842bdb85665e5938affe54d",
+ "archivo": "20261214T145126_bcra_1185_p0.json"
+}

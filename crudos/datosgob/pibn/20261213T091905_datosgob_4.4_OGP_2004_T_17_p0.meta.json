@@ -1,0 +1,14 @@
+{
+ "serie": "pibn",
+ "fuente": "datosgob",
+ "id": "4.4_OGP_2004_T_17",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=4.4_OGP_2004_T_17&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-13T09:19:05",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 862,
+ "bytes": 2648,
+ "sha256": "295e0ccab7b7a0f07a5f1686c0b7c14d8d8f13c77a9f372955a129ed07f47e19",
+ "archivo": "20261213T091905_datosgob_4.4_OGP_2004_T_17_p0.json"
+}

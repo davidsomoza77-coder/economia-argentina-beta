@@ -1,0 +1,127 @@
+{
+ "_descripcion": "Revisión 08, punto 87: criterios de la operación supervisada. Una corrida es EXITOSA si todas las fuentes habilitadas respondieron, la auditoría histórica certificó todas las series procesadas sin omisiones y el despliegue se verificó. Es DEGRADADA si alguna fuente no crítica falló o quedó una serie degradada, pero se conservó la última versión válida y el despliegue se verificó. Es FALLIDA si falló una fuente crítica, la auditoría bloqueó el release, hubo pérdida de datos o el despliegue no se verificó. Una corrida degradada necesita una evaluación escrita antes de contar para la aprobación.",
+ "fuentes_criticas": [
+  "bcra",
+  "datosgob"
+ ],
+ "fuentes_habilitadas": [
+  "bcra",
+  "datosgob",
+  "argdatos",
+  "fred"
+ ],
+ "sla_frescura_meses": {
+  "_nota": "meses de atraso respecto del último mes cerrado a partir de los cuales una serie se considera demorada",
+  "M": 3,
+  "T": 6
+ },
+ "zona_horaria": "America/Argentina/Buenos_Aires",
+ "hora_programada": "09:17",
+ "archivos_codigo": [
+  "actualizar_datos.py",
+  "auditar_historia.py",
+  "observar_corrida.py",
+  "datajs.py",
+  "reconstruir.py",
+  "actualizar_cotizaciones.py"
+ ],
+ "archivos_configuracion": [
+  "operacion.json",
+  ".github/workflows/actualizar_datos.yml",
+  "requirements.lock"
+ ],
+ "_decision_rev10": "Revisión 10 (decisión del titular): no hay un mínimo de días de operación para desarrollar, aprobar ni habilitar la programación. La aprobación es técnica y se refiere al release actual: corrida no fallida, auditoría sin bloqueantes ni diferencias inexplicadas, universo reconciliado, paquete que coincide con su manifiesto y pruebas aprobadas con las huellas actuales del código. Las huellas se conservan como trazabilidad; un cambio material exige repetir las pruebas, no esperar días. La activación de la corrida programada es una decisión del responsable (variable ECOARG_PROGRAMACION_APROBADA), separada de esta evaluación.",
+ "archivos_motor": [
+  "motor/series_temporales.py",
+  "motor/cointegracion.py",
+  "motor/compat.py",
+  "motor/estimar.py",
+  "motor/exportar_series.js",
+  "motor/laboratorio.json",
+  "motor/cointegracion.json",
+  "motor/contrato.py",
+  "motor/esquemas.json",
+  "motor/estimar_vecm.py",
+  "motor/servicio.py",
+  "motor/trabajo.py",
+  "motor/flujos_soberanos.json"
+ ],
+ "archivos_interfaz": [
+  "index.html",
+  "app.js",
+  "app2.js",
+  "app3.js",
+  "app4.js",
+  "app5.js",
+  "app6.js",
+  "app7.js",
+  "app8.js",
+  "app9.js",
+  "app10.js",
+  "core.js",
+  "core2.js",
+  "core3.js",
+  "core4.js",
+  "core5.js",
+  "core6.js",
+  "contrato.js",
+  "esquemas.js",
+  "informes.js",
+  "app11.js",
+  "servicio.js",
+  "registro.js",
+  "asistente.js",
+  "app12.js",
+  "empresas.js",
+  "app13.js",
+  "app14.js",
+  "app15.js",
+  "app16.js",
+  "core7.js",
+  "app17.js"
+ ],
+ "aprobacion": {
+  "_doc": "Revisión 11, punto 116: componentes y baterías obligatorios por alcance. Cada batería tiene que estar presente, con código 0, sin fallas y con al menos el mínimo de pruebas (una batería truncada no aprueba). Las especificaciones obligatorias de ARIMA y VECM salen de motor/laboratorio.json y motor/cointegracion.json. El alcance completo agrega la navegación. No hay requisito de días.",
+  "componentes": [
+   "datos",
+   "paquete",
+   "arima",
+   "vecm",
+   "pruebas"
+  ],
+  "suites": {
+   "cálculo (JavaScript)": 301,
+   "actualizador": 69,
+   "paquete y manifiesto": 22,
+   "contrastes con SciPy": 4,
+   "motor de series temporales": 68,
+   "cointegración y VECM": 31,
+   "contratos de resultados": 65,
+   "aprobación técnica y publicación": 52,
+   "informes PDF y Excel": 21,
+   "servicio local y VECM configurable": 45,
+   "asistente y evaluación de 60 casos": 17,
+   "proveedor del asistente": 15,
+   "empresas, escenarios y contratos de dominio": 47,
+   "vintages": 11,
+   "datos de mercado al cierre": 29,
+   "cotizaciones: dólar, soberanos y acciones (JavaScript)": 23,
+   "cotizaciones: dólar, soberanos y acciones (actualizador)": 26
+  },
+  "suites_navegacion": {
+   "navegación (Chromium y WebKit)": 201,
+   "navegación (Chromium y WebKit) · WebKit": 80
+  }
+ },
+ "registros_operativos": {
+  "_doc": "Revisión 11, punto 117: registros mutables que se escriben después de sellar el artefacto. No entran en el manifiesto (se nombran sin huella) y se versionan aparte; el artefacto sellado no cambia al escribirlos.",
+  "archivos": [
+   "bitacora_corridas.jsonl",
+   "estado_actualizacion.json",
+   "atestacion.json",
+   "atestacion.md",
+   "registro_despliegues.jsonl",
+   "vintages/vintages.json"
+  ]
+ }
+}

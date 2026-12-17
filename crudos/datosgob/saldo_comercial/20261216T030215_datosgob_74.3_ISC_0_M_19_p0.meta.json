@@ -1,0 +1,14 @@
+{
+ "serie": "saldo_comercial",
+ "fuente": "datosgob",
+ "id": "74.3_ISC_0_M_19",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=74.3_ISC_0_M_19&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 648,
+ "bytes": 4605,
+ "sha256": "fbdfaebb85f02df06f978c1ee08ac7eb4ce64b840ab09dfe21e57e624fcc068d",
+ "archivo": "20261216T030215_datosgob_74.3_ISC_0_M_19_p0.json"
+}

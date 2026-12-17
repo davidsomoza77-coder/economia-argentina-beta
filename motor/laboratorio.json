@@ -1,0 +1,53 @@
+{
+ "_descripcion": "Especificaciones del laboratorio de series temporales. transformacion: niv o log. estacional: busca componentes SARIMA con período 12 (mensual) o 4 (trimestral); se activa en series sin desestacionalizar. faltantes: kalman (los faltantes interiores se tratan como no observados, sin imputar; revisión 09, punto 92).",
+ "especificaciones": [
+  {
+   "serie": "infm",
+   "transformacion": "niv",
+   "estacional": true,
+   "faltantes": "kalman"
+  },
+  {
+   "serie": "infnuc",
+   "transformacion": "niv",
+   "estacional": true,
+   "faltantes": "kalman"
+  },
+  {
+   "serie": "emae",
+   "transformacion": "log",
+   "estacional": false,
+   "faltantes": "kalman"
+  },
+  {
+   "serie": "ipi",
+   "transformacion": "log",
+   "estacional": false,
+   "faltantes": "kalman"
+  },
+  {
+   "serie": "expo",
+   "transformacion": "log",
+   "estacional": true,
+   "faltantes": "kalman"
+  },
+  {
+   "serie": "badlar",
+   "transformacion": "niv",
+   "estacional": false,
+   "faltantes": "kalman"
+  },
+  {
+   "serie": "pibr",
+   "transformacion": "log",
+   "estacional": false,
+   "faltantes": "kalman"
+  },
+  {
+   "serie": "desoc",
+   "transformacion": "niv",
+   "estacional": true,
+   "faltantes": "kalman"
+  }
+ ]
+}

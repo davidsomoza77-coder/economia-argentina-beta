@@ -1,0 +1,14 @@
+{
+ "serie": "emae_transporte_almacenamiento_y_comunicacion",
+ "fuente": "datosgob",
+ "id": "11.3_EMC_2004_M_25",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_EMC_2004_M_25&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 744,
+ "bytes": 5756,
+ "sha256": "af94edb77b9a52a92e72fa56bb7cf4cae8f715be2c32ad401fcd823b6418e80a",
+ "archivo": "20261216T030215_datosgob_11.3_EMC_2004_M_25_p0.json"
+}

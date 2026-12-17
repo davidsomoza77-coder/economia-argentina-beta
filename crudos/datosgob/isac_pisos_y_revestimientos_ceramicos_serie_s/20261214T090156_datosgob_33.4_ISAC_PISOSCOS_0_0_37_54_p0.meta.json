@@ -1,0 +1,14 @@
+{
+ "serie": "isac_pisos_y_revestimientos_ceramicos_serie_s",
+ "fuente": "datosgob",
+ "id": "33.4_ISAC_PISOSCOS_0_0_37_54",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.4_ISAC_PISOSCOS_0_0_37_54&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 742,
+ "bytes": 5756,
+ "sha256": "e6e50caba47bc885dd2016f8a6212ee1faeb936a12317905f2fd1b3939356cbf",
+ "archivo": "20261214T090156_datosgob_33.4_ISAC_PISOSCOS_0_0_37_54_p0.json"
+}

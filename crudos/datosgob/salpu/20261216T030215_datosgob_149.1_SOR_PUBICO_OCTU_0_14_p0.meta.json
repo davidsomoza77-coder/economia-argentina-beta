@@ -1,0 +1,14 @@
+{
+ "serie": "salpu",
+ "fuente": "datosgob",
+ "id": "149.1_SOR_PUBICO_OCTU_0_14",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=149.1_SOR_PUBICO_OCTU_0_14&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 763,
+ "bytes": 4048,
+ "sha256": "5d48156748eef1b5af4e7388db1eaac9f0a3eaa8afb5f10c58f13a05e3b4030c",
+ "archivo": "20261216T030215_datosgob_149.1_SOR_PUBICO_OCTU_0_14_p0.json"
+}

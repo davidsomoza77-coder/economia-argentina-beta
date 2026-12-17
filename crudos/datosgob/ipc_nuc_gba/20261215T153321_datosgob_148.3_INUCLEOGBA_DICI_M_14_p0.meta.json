@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_nuc_gba",
+ "fuente": "datosgob",
+ "id": "148.3_INUCLEOGBA_DICI_M_14",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_INUCLEOGBA_DICI_M_14&start_date=2016-12-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 732,
+ "bytes": 4390,
+ "sha256": "df7c6f6216e37df8fa670b47db958d9975740c3135827508d1a81e0ef4b7cc8c",
+ "archivo": "20261215T153321_datosgob_148.3_INUCLEOGBA_DICI_M_14_p0.json"
+}

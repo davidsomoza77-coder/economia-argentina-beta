@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_ng_ana",
+ "fuente": "datosgob",
+ "id": "148.3_INIVELANA_DICI_M_26",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_INIVELANA_DICI_M_26&start_date=2016-12-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 764,
+ "bytes": 4386,
+ "sha256": "392850b92c4b04fb77993c1990577d0ae665d54e09664b6c47fe5e55a1f037be",
+ "archivo": "20261216T030215_datosgob_148.3_INIVELANA_DICI_M_26_p0.json"
+}

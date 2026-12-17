@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_serv_gba",
+ "fuente": "datosgob",
+ "id": "147.3_ISERVICGBA_DICI_T_17",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=147.3_ISERVICGBA_DICI_T_17&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 292,
+ "bytes": 4353,
+ "sha256": "4b3e194f53db5dd4714e49a0e773a282fe86f6f78a5bf9824cb6c46954bea3e8",
+ "archivo": "20261214T151201_datosgob_147.3_ISERVICGBA_DICI_T_17_p0.json"
+}

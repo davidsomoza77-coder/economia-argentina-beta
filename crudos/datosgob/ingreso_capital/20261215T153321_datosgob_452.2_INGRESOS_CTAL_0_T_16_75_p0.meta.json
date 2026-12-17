@@ -1,0 +1,14 @@
+{
+ "serie": "ingreso_capital",
+ "fuente": "datosgob",
+ "id": "452.2_INGRESOS_CTAL_0_T_16_75",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=452.2_INGRESOS_CTAL_0_T_16_75&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 765,
+ "bytes": 4683,
+ "sha256": "a37e69835386a5b2ccf910e9edad762c3833ba62e815a71bb32127c497b4bf55",
+ "archivo": "20261215T153321_datosgob_452.2_INGRESOS_CTAL_0_T_16_75_p0.json"
+}

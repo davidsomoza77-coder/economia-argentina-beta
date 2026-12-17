@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_redescuentos_y_adelantos_por_iliquidez_o",
+ "fuente": "bcra",
+ "id": "1267",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1267?desde=2016-01-01&hasta=2026-12-15&limit=3000&offset=0",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 339,
+ "bytes": 121672,
+ "sha256": "5d59874a1e707aa9fc5510eee6a3dd598d2fe9eebd10268a31bc2958994bd938",
+ "archivo": "20261215T153321_bcra_1267_p0.json"
+}

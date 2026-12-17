@@ -1,0 +1,14 @@
+{
+ "serie": "px_expo_moa",
+ "fuente": "datosgob",
+ "id": "80.2_IIPENA_0_T_42",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=80.2_IIPENA_0_T_42&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 713,
+ "bytes": 2327,
+ "sha256": "06d3b76f11746bdb5b26ede98fea0aa259095fb5ca1b212dfa2709cdb2f4c620",
+ "archivo": "20261215T153321_datosgob_80.2_IIPENA_0_T_42_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "impo",
+ "fuente": "datosgob",
+ "id": "74.3_IIT_0_M_25",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=74.3_IIT_0_M_25&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 786,
+ "bytes": 4206,
+ "sha256": "8fa7cf4e3c53974a682e6a4bb3e0f70e78d7051149f9af1172d9d4055f22eb88",
+ "archivo": "20261214T151201_datosgob_74.3_IIT_0_M_25_p0.json"
+}

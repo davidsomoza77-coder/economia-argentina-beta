@@ -1,0 +1,14 @@
+{
+ "serie": "ipi_autopartes",
+ "fuente": "datosgob",
+ "id": "453.2_AUTOPARTESTES_0_0_10_100",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_AUTOPARTESTES_0_0_10_100&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 458,
+ "bytes": 5687,
+ "sha256": "b0e2b286c535574be6d20633c27600f1f21f9e46910f47354f896110f4610cf7",
+ "archivo": "20261214T150203_datosgob_453.2_AUTOPARTESTES_0_0_10_100_p0.json"
+}

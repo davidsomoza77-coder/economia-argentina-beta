@@ -1,0 +1,14 @@
+{
+ "serie": "depp",
+ "fuente": "datosgob",
+ "id": "90.1_DTPPRI_0_0_31",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=90.1_DTPPRI_0_0_31&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 777,
+ "bytes": 5075,
+ "sha256": "7c1004a3ff39db737560e0200bd934582471c83deef86659ba99ec794c42619b",
+ "archivo": "20261214T145126_datosgob_90.1_DTPPRI_0_0_31_p0.json"
+}

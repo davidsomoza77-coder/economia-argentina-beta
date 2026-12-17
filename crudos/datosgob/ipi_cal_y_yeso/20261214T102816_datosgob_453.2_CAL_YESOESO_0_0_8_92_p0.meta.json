@@ -1,0 +1,14 @@
+{
+ "serie": "ipi_cal_y_yeso",
+ "fuente": "datosgob",
+ "id": "453.2_CAL_YESOESO_0_0_8_92",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_CAL_YESOESO_0_0_8_92&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T10:28:16",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 789,
+ "bytes": 5756,
+ "sha256": "30d7127e6fe3d670a21bb3316a9ea7766fa941e27f82435ca58e64eae7823fa8",
+ "archivo": "20261214T102816_datosgob_453.2_CAL_YESOESO_0_0_8_92_p0.json"
+}

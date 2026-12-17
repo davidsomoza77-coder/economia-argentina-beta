@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_div_varios",
+ "fuente": "datosgob",
+ "id": "146.3_IBIENESNAL_DICI_M_36",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=146.3_IBIENESNAL_DICI_M_36&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 1785,
+ "bytes": 4384,
+ "sha256": "7bd763ce0bf2fe722ba3b70c109158f269a6b7446013fe0ab74d09eedfde21f4",
+ "archivo": "20261214T150203_datosgob_146.3_IBIENESNAL_DICI_M_36_p0.json"
+}

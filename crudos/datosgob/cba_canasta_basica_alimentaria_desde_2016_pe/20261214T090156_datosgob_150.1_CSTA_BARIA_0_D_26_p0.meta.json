@@ -1,0 +1,14 @@
+{
+ "serie": "cba_canasta_basica_alimentaria_desde_2016_pe",
+ "fuente": "datosgob",
+ "id": "150.1_CSTA_BARIA_0_D_26",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=150.1_CSTA_BARIA_0_D_26&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 736,
+ "bytes": 4516,
+ "sha256": "95c7d50cc4911af266f524eb05caff06163ad3a19d8062181b6f687349ad7cd4",
+ "archivo": "20261214T090156_datosgob_150.1_CSTA_BARIA_0_D_26_p0.json"
+}

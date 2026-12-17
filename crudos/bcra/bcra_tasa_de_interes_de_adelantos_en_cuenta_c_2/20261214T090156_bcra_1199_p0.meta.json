@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_interes_de_adelantos_en_cuenta_c_2",
+ "fuente": "bcra",
+ "id": "1199",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1199?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 284,
+ "bytes": 6109,
+ "sha256": "943ace584a61ca0b7f14fb74fd41a1d58b86f925d880b016827e44037128f2f3",
+ "archivo": "20261214T090156_bcra_1199_p0.json"
+}

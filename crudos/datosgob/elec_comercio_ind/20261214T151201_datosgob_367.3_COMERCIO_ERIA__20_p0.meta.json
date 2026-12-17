@@ -1,0 +1,14 @@
+{
+ "serie": "elec_comercio_ind",
+ "fuente": "datosgob",
+ "id": "367.3_COMERCIO_ERIA__20",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=367.3_COMERCIO_ERIA__20&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 302,
+ "bytes": 5320,
+ "sha256": "83fb0719b1232114198f137cfa9758a38deb95dd2739a6b86144058205a2933d",
+ "archivo": "20261214T151201_datosgob_367.3_COMERCIO_ERIA__20_p0.json"
+}

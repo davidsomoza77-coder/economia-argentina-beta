@@ -1,0 +1,14 @@
+{
+ "serie": "emae_subsidios_netos",
+ "fuente": "datosgob",
+ "id": "11.3_IF_2004_M_25",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_IF_2004_M_25&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T10:31:28",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 271,
+ "bytes": 5741,
+ "sha256": "7d34dcd7079c32ce456b915aae93e99474ac451b30028c1b33324458f2c40169",
+ "archivo": "20261214T103128_datosgob_11.3_IF_2004_M_25_p0.json"
+}

@@ -1,0 +1,13 @@
+{
+ "serie": "dex",
+ "fuente": "datosgob",
+ "id": "452.2_DERECHOS_EION_0_T_20_42",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=452.2_DERECHOS_EION_0_T_20_42&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-13T03:44:48",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "bytes": 4344,
+ "sha256": "95af652920668f9bd3782d405fa5e9de71dbf3d7a7c11dfbf450d01dd7eb39a2",
+ "archivo": "20261213T034448_datosgob_452.2_DERECHOS_EION_0_T_20_42_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_posicion_neta_de_pases_pasivos_activos",
+ "fuente": "bcra",
+ "id": "1261",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1261?desde=2016-01-01&hasta=2026-12-15&limit=3000&offset=0",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 529,
+ "bytes": 130723,
+ "sha256": "179e49b8b24e3f4dfe4ec1bd261936b8c5c24a842d5bc11aa720f30926535308",
+ "archivo": "20261215T153321_bcra_1261_p0.json"
+}

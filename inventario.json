@@ -1,0 +1,284 @@
+{
+ "generado": "2026-12-16T04:22:16",
+ "release_datos": "20261216T030215",
+ "id_datos": "3ada740bc92d520341a0",
+ "corrida_evidencia": "20261216T030215",
+ "series": {
+  "actualizador": 510,
+  "certificadas_ultimo_release": 510,
+  "degradadas_ultimo_release": 0,
+  "universo_reconcilia": true,
+  "por_fuente": {
+   "datosgob": 335,
+   "bcra": 149,
+   "argdatos": 4,
+   "fred": 2,
+   "bcracamb": 20
+  },
+  "vigencia_indicador": {
+   "vigente": 509,
+   "indicador discontinuado": 1
+  },
+  "data_js": 512,
+  "data_js_con_datos": 512,
+  "plataforma_con_datos": 585,
+  "derivadas_con_datos": 79,
+  "nota": "actualizador = series del catálogo que se descargan y auditan; data_js = todas las series publicadas (incluye EPH, cargas manuales y derivadas guardadas); plataforma = lo que ve el navegador, con las derivadas que calcula"
+ },
+ "auditoria": {
+  "periodos_comparados": 61129,
+  "denominadores": {
+   "esperados": 61140,
+   "comparados": 61129,
+   "omitidos": 0,
+   "retenidos": 0,
+   "excluidos": 345,
+   "sin_explicar": 0
+  }
+ },
+ "fred": {
+  "consultas": 2,
+  "ok": 2,
+  "fallas": 0,
+  "series_fallidas": []
+ },
+ "modelos": {
+  "arima": {
+   "motor": "2.1.0",
+   "datos": "3ada740bc92d520341a0",
+   "statsmodels": "0.15.0",
+   "clasificacion": "éxito",
+   "especificaciones": {
+    "infm": {
+     "estado": "vigente",
+     "huella_insumos": "e2aa0f0ad15d5d894bb04062c256fc60",
+     "huella_resultado": "0304b4d5c0cecd2778349db9927e3e03"
+    },
+    "infnuc": {
+     "estado": "vigente",
+     "huella_insumos": "086582dd7dbeb4bba0126089170b4868",
+     "huella_resultado": "d4bb420ca38a04e8c22aa034b769df73"
+    },
+    "emae": {
+     "estado": "vigente",
+     "huella_insumos": "44f81ced4acb1cc4712ac2f47714909e",
+     "huella_resultado": "43ed46f79ec92af0cd71c3ec2d431637"
+    },
+    "ipi": {
+     "estado": "vigente",
+     "huella_insumos": "bdc564cdca7bc9c7897060b7069178a5",
+     "huella_resultado": "f684966ac2af057995741cde14b9adc8"
+    },
+    "expo": {
+     "estado": "vigente",
+     "huella_insumos": "02f00197ef156455d3cd65cb81c128e5",
+     "huella_resultado": "a6888d69fb45ef9cfdc9614bdd9ba5b9"
+    },
+    "badlar": {
+     "estado": "vigente",
+     "huella_insumos": "1cd44b24c2d16f6be51031753baddf58",
+     "huella_resultado": "667f92dc6bb24c2a6edc84feba8b8551"
+    },
+    "pibr": {
+     "estado": "vigente",
+     "huella_insumos": "29ee828047cef11a71611128a32118d6",
+     "huella_resultado": "b3abb3a374d0d0e55f21cc11aac66da9"
+    },
+    "desoc": {
+     "estado": "vigente",
+     "huella_insumos": "6db7f168d6291e4ffe337d6400ebd642",
+     "huella_resultado": "615ecbccdcb9c276288ab566cc8b801b"
+    }
+   }
+  },
+  "cointegracion": {
+   "version": "1.2.0",
+   "datos": "3ada740bc92d520341a0",
+   "clasificacion": "éxito",
+   "especificaciones": {
+    "ccl_mep": {
+     "estado": "vigente",
+     "rango": 1,
+     "robusto": true,
+     "orientacion": "VECM",
+     "huella_insumos": "d4fa7fcbc349866d2c912915e14ec4dc",
+     "huella_resultado": "fa8c1ff131761318b4c8e27fb8416a9e"
+    },
+    "tasas": {
+     "estado": "vigente",
+     "rango": 0,
+     "robusto": false,
+     "orientacion": "exploratorio",
+     "huella_insumos": "80a050e037028297177463a6362971a7",
+     "huella_resultado": "30b36fd124ed1d28105e9a1ced1dd70d"
+    },
+    "ppp": {
+     "estado": "vigente",
+     "rango": 0,
+     "robusto": true,
+     "orientacion": "exploratorio",
+     "huella_insumos": "5d4dc3ebd2d11f31ef136ebba3a8fde2",
+     "huella_resultado": "d55d88eaddaa4bfb50ee75c80236195f"
+    },
+    "dinero": {
+     "estado": "vigente",
+     "rango": 0,
+     "robusto": true,
+     "orientacion": "exploratorio",
+     "huella_insumos": "e14a352d4ac887c00a5d34e0d428b566",
+     "huella_resultado": "23c3233c69ac11c3191400f0a2e183fb"
+    }
+   }
+  }
+ },
+ "pruebas": {
+  "fecha": "2026-12-16 01:06",
+  "python": "3.13.18",
+  "statsmodels": "0.15.0",
+  "suites": [
+   {
+    "suite": "cálculo (JavaScript)",
+    "pasaron": 301,
+    "fallaron": 0,
+    "codigo": 0,
+    "segundos": 12.7
+   },
+   {
+    "suite": "actualizador",
+    "pasaron": 69,
+    "fallaron": 0,
+    "codigo": 0,
+    "segundos": 20.9
+   },
+   {
+    "suite": "paquete y manifiesto",
+    "pasaron": 22,
+    "fallaron": 0,
+    "codigo": 0,
+    "segundos": 44.7
+   },
+   {
+    "suite": "contrastes con SciPy",
+    "pasaron": 4,
+    "fallaron": 0,
+    "codigo": 0,
+    "segundos": 2.2
+   },
+   {
+    "suite": "motor de series temporales",
+    "pasaron": 68,
+    "fallaron": 0,
+    "codigo": 0,
+    "segundos": 34.6
+   },
+   {
+    "suite": "cointegración y VECM",
+    "pasaron": 31,
+    "fallaron": 0,
+    "codigo": 0,
+    "segundos": 10.0
+   },
+   {
+    "suite": "contratos de resultados",
+    "pasaron": 65,
+    "fallaron": 0,
+    "codigo": 0,
+    "segundos": 21.1
+   },
+   {
+    "suite": "informes PDF y Excel",
+    "pasaron": 21,
+    "fallaron": 0,
+    "codigo": 0,
+    "segundos": 3.8
+   },
+   {
+    "suite": "servicio local y VECM configurable",
+    "pasaron": 45,
+    "fallaron": 0,
+    "codigo": 0,
+    "segundos": 43.7
+   },
+   {
+    "suite": "asistente y evaluación de 60 casos",
+    "pasaron": 17,
+    "fallaron": 0,
+    "codigo": 0,
+    "segundos": 1.3
+   },
+   {
+    "suite": "proveedor del asistente",
+    "pasaron": 15,
+    "fallaron": 0,
+    "codigo": 0,
+    "segundos": 2.1
+   },
+   {
+    "suite": "empresas, escenarios y contratos de dominio",
+    "pasaron": 47,
+    "fallaron": 0,
+    "codigo": 0,
+    "segundos": 0.9
+   },
+   {
+    "suite": "vintages",
+    "pasaron": 13,
+    "fallaron": 0,
+    "codigo": 0,
+    "segundos": 0.2
+   },
+   {
+    "suite": "datos de mercado al cierre",
+    "pasaron": 29,
+    "fallaron": 0,
+    "codigo": 0,
+    "segundos": 0.9
+   },
+   {
+    "suite": "aprobación técnica y publicación",
+    "pasaron": 52,
+    "fallaron": 0,
+    "codigo": 0,
+    "segundos": 1.0
+   },
+   {
+    "suite": "cotizaciones: dólar, soberanos y acciones (JavaScript)",
+    "pasaron": 23,
+    "fallaron": 0,
+    "codigo": 0,
+    "segundos": 0.1
+   },
+   {
+    "suite": "cotizaciones: dólar, soberanos y acciones (actualizador)",
+    "pasaron": 26,
+    "fallaron": 0,
+    "codigo": 0,
+    "segundos": 0.3
+   },
+   {
+    "suite": "navegación (Chromium y WebKit) · WebKit",
+    "pasaron": 80,
+    "fallaron": 0,
+    "codigo": 0,
+    "segundos": 366.9
+   },
+   {
+    "suite": "navegación (Chromium y WebKit)",
+    "pasaron": 201,
+    "fallaron": 0,
+    "codigo": 0,
+    "segundos": 366.9
+   }
+  ],
+  "total_pasaron": 1129,
+  "total_fallaron": 0,
+  "completo": true,
+  "huellas": {
+   "codigo": "855b1215caf79122",
+   "configuracion": "b3ac9c28b5e5319c",
+   "catalogo": "fb6dfb6c14dd0567",
+   "motor": "6872abb0c6bbf5f9",
+   "interfaz": "f34478c4aadb805c"
+  }
+ }
+}

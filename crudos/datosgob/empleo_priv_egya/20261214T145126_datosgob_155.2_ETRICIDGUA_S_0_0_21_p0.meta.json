@@ -1,0 +1,14 @@
+{
+ "serie": "empleo_priv_egya",
+ "fuente": "datosgob",
+ "id": "155.2_ETRICIDGUA_S_0_0_21",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=155.2_ETRICIDGUA_S_0_0_21&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 843,
+ "bytes": 2325,
+ "sha256": "668733216953317aafbb1717a3744a46c4f9fc1702c581ccc699e55ebed15f53",
+ "archivo": "20261214T145126_datosgob_155.2_ETRICIDGUA_S_0_0_21_p0.json"
+}

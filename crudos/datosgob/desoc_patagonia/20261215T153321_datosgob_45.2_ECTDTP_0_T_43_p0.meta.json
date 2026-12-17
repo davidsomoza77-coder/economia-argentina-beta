@@ -1,0 +1,14 @@
+{
+ "serie": "desoc_patagonia",
+ "fuente": "datosgob",
+ "id": "45.2_ECTDTP_0_T_43",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=45.2_ECTDTP_0_T_43&start_date=2016-04-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 755,
+ "bytes": 2101,
+ "sha256": "ecfa34cd901bb344f31f45875a8ac14f755ab8658ac14c98431f94105a9c6fd4",
+ "archivo": "20261215T153321_datosgob_45.2_ECTDTP_0_T_43_p0.json"
+}

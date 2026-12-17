@@ -1,0 +1,14 @@
+{
+ "serie": "asal_sc",
+ "fuente": "datosgob",
+ "id": "154.2_SA_CRUZRUZ_S_0_0_10",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=154.2_SA_CRUZRUZ_S_0_0_10&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 308,
+ "bytes": 4326,
+ "sha256": "f676ae386e28eabab84f1e73d25bee770219ddcf3419a39a0466074086ab462f",
+ "archivo": "20261214T150203_datosgob_154.2_SA_CRUZRUZ_S_0_0_10_p0.json"
+}

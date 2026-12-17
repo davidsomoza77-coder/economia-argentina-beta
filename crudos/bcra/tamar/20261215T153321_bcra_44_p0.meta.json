@@ -1,0 +1,14 @@
+{
+ "serie": "tamar",
+ "fuente": "bcra",
+ "id": "44",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/44?desde=2016-01-01&hasta=2026-12-15&limit=3000&offset=0",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 284,
+ "bytes": 24361,
+ "sha256": "e6568a337508b45c623d623cdf2ada846b08066da0d470122d0790c838898424",
+ "archivo": "20261215T153321_bcra_44_p0.json"
+}

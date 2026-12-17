@@ -1,0 +1,14 @@
+{
+ "serie": "ingreso_fgs",
+ "fuente": "datosgob",
+ "id": "452.2_FGS_COBRADERO_0_T_53_90",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=452.2_FGS_COBRADERO_0_T_53_90&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 767,
+ "bytes": 4575,
+ "sha256": "fb936915586cffbdd513b5861c74837c705d38f6997689d534d4ce288a069383",
+ "archivo": "20261214T145126_datosgob_452.2_FGS_COBRADERO_0_T_53_90_p0.json"
+}

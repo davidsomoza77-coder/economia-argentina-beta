@@ -1,0 +1,14 @@
+{
+ "serie": "recaud_contrib",
+ "fuente": "datosgob",
+ "id": "142.3_CONTR_2001_M_25",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=142.3_CONTR_2001_M_25&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 468,
+ "bytes": 5529,
+ "sha256": "e48e0d561c2e13e365c2b2f76db5175dca26425b746246e50182378c9f0efea7",
+ "archivo": "20261214T150203_datosgob_142.3_CONTR_2001_M_25_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "autoserv_desest",
+ "fuente": "datosgob",
+ "id": "456.1_VENTAS_PREADA_0_M_44_40",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=456.1_VENTAS_PREADA_0_M_44_40&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 755,
+ "bytes": 5303,
+ "sha256": "d8010e2e1ddb5cf6f5f7d121471c5a3b993709a7ccb7185bd850edb9afd45345",
+ "archivo": "20261214T145126_datosgob_456.1_VENTAS_PREADA_0_M_44_40_p0.json"
+}

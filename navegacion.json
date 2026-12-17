@@ -1,0 +1,128 @@
+{
+ "_doc": "Registro único de navegación (revisión 14, punto 164). La página debe coincidir con este archivo (lo comprueba la prueba de navegación) y el mapa de la guía se genera desde él con inventario.py, que también verifica que la guía exportada lo tenga sin cambios.",
+ "version": "30",
+ "barra": [
+  "Menú",
+  "Buscador global de series, vistas y modelos",
+  "Release de datos",
+  "Guardar análisis",
+  "Asistente"
+ ],
+ "grupos": [
+  {
+   "nombre": "Análisis profesional",
+   "secciones": [
+    {
+     "ruta": "#observatorio",
+     "nombre": "Coyuntura",
+     "vistas": [
+      "Panorama",
+      "Explorador",
+      "Actividad e ingresos",
+      "Precios y expectativas",
+      "Fiscal",
+      "Monetario y externo",
+      "Economía regional"
+     ],
+     "descripcion": "Panorama de 8 indicadores, explorador de series y vistas por tema"
+    },
+    {
+     "ruta": "#finanzas",
+     "nombre": "Mercados y finanzas",
+     "vistas": [
+      "Dólar hoy",
+      "Monitor",
+      "Renta fija",
+      "Acciones",
+      "Dólar futuro y expectativas",
+      "Estrategias y calculadoras"
+     ],
+     "descripcion": "Dólar en vivo e histórico, renta fija en pesos y en dólares, acciones, dólar futuro y expectativas, con calculadoras"
+    },
+    {
+     "ruta": "#empresas",
+     "nombre": "Empresas",
+     "vistas": [
+      "Presupuesto",
+      "Validación",
+      "Exposición",
+      "Escenarios",
+      "Resultados"
+     ],
+     "descripcion": "Presupuesto mensual bajo escenarios, en 5 pasos"
+    }
+   ]
+  },
+  {
+   "nombre": "Investigación",
+   "secciones": [
+    {
+     "ruta": "#econometria",
+     "nombre": "Econometría",
+     "vistas": [
+      "Regresión",
+      "Pronósticos",
+      "Dinámica multivariada",
+      "Evaluación de impacto",
+      "Panel",
+      "Respuesta limitada",
+      "Diseño de investigación",
+      "Modos de trabajo"
+     ],
+     "descripcion": "Métodos agrupados por objetivo"
+    },
+    {
+     "ruta": "#microdatos",
+     "nombre": "Microdatos EPH",
+     "vistas": [
+      "Mercado laboral",
+      "Ingresos y desigualdad",
+      "Pobreza",
+      "Dinámica laboral",
+      "Investigación microeconométrica",
+      "Microsimulación"
+     ],
+     "descripcion": "Encuesta Permanente de Hogares por fenómeno"
+    },
+    {
+     "ruta": "#modelos",
+     "nombre": "Modelos y simulación",
+     "vistas": [
+      "Simulación de políticas",
+      "Mercados y organización industrial",
+      "Macro de economía cerrada",
+      "Macro de economía abierta",
+      "Comercio internacional",
+      "Crecimiento",
+      "Finanzas públicas",
+      "Finanzas teóricas"
+     ],
+     "descripcion": "Simulación de políticas y biblioteca de modelos"
+    }
+   ]
+  },
+  {
+   "nombre": "Espacio de trabajo",
+   "secciones": [
+    {
+     "ruta": "#informes",
+     "nombre": "Informes",
+     "vistas": [],
+     "descripcion": "Informe de coyuntura e informes personalizados"
+    },
+    {
+     "ruta": "#proyectos",
+     "nombre": "Proyectos",
+     "vistas": [],
+     "descripcion": "Análisis guardados, presupuestos y registro de resultados"
+    },
+    {
+     "ruta": "#ayuda",
+     "nombre": "Metodología y ayuda",
+     "vistas": [],
+     "descripcion": "Organización, lectura de cifras, estado de datos, fuentes y glosario"
+    }
+   ]
+  }
+ ]
+}

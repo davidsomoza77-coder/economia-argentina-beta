@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_reg_nia",
+ "fuente": "datosgob",
+ "id": "148.3_IREGULANIA_DICI_M_23",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_IREGULANIA_DICI_M_23&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 290,
+ "bytes": 4387,
+ "sha256": "d0bfcfd1f56a53dfec84361d95b7bd4c7d2de009fcbba7ee844cd9952e5f1f32",
+ "archivo": "20261214T151201_datosgob_148.3_IREGULANIA_DICI_M_23_p0.json"
+}

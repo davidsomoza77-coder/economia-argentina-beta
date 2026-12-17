@@ -1,0 +1,14 @@
+{
+ "serie": "ipi_asfaltos",
+ "fuente": "datosgob",
+ "id": "453.2_ASFALTOSTOS_0_0_8_16",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_ASFALTOSTOS_0_0_8_16&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 845,
+ "bytes": 5669,
+ "sha256": "23bf4500b345da131eb2a98bb9a0b14c7c32d8116a8e331ec0720cab349cb185",
+ "archivo": "20261214T150203_datosgob_453.2_ASFALTOSTOS_0_0_8_16_p0.json"
+}

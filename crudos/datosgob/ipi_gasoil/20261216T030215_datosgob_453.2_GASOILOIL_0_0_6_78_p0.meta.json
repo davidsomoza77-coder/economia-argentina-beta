@@ -1,0 +1,14 @@
+{
+ "serie": "ipi_gasoil",
+ "fuente": "datosgob",
+ "id": "453.2_GASOILOIL_0_0_6_78",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_GASOILOIL_0_0_6_78&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 746,
+ "bytes": 5718,
+ "sha256": "48b82ba7b0353ea2ad5ee869b18ff1d04a7a65c19ffdf3a67b2dd7cc373b1af4",
+ "archivo": "20261216T030215_datosgob_453.2_GASOILOIL_0_0_6_78_p0.json"
+}

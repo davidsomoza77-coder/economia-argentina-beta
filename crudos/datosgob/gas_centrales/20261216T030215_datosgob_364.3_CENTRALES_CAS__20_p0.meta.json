@@ -1,0 +1,14 @@
+{
+ "serie": "gas_centrales",
+ "fuente": "datosgob",
+ "id": "364.3_CENTRALES_CAS__20",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=364.3_CENTRALES_CAS__20&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 650,
+ "bytes": 4522,
+ "sha256": "ce4654820df9a632d2e9171782056d4f49f44d4e70892f6d82d7a4b261d1c057",
+ "archivo": "20261216T030215_datosgob_364.3_CENTRALES_CAS__20_p0.json"
+}

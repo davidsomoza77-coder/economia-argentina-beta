@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_nuc_nea",
+ "fuente": "datosgob",
+ "id": "148.3_INUCLEONEA_DICI_M_14",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_INUCLEONEA_DICI_M_14&start_date=2016-12-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 776,
+ "bytes": 4396,
+ "sha256": "d2e78c88be14cddd1307d528e9362da4d4a414154bb728a9f324df5bce8a2a24",
+ "archivo": "20261216T030215_datosgob_148.3_INUCLEONEA_DICI_M_14_p0.json"
+}

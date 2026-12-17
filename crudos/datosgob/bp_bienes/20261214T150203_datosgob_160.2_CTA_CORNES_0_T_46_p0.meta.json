@@ -1,0 +1,14 @@
+{
+ "serie": "bp_bienes",
+ "fuente": "datosgob",
+ "id": "160.2_CTA_CORNES_0_T_46",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=160.2_CTA_CORNES_0_T_46&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 440,
+ "bytes": 2601,
+ "sha256": "4838cba6b977b28c4ee7acdf01b51edb47aa5f3dd8333a2ca3567eb73cab799f",
+ "archivo": "20261214T150203_datosgob_160.2_CTA_CORNES_0_T_46_p0.json"
+}

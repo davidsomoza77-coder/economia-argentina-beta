@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_documentos_a_sola_firma_otorga_usd",
+ "fuente": "bcra",
+ "id": "1359",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1359?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 513,
+ "bytes": 128699,
+ "sha256": "9f6160f9094de63cfdabef0782f5a7ea1568dc520897c463c66dfe45c7fb1663",
+ "archivo": "20261214T145126_bcra_1359_p0.json"
+}

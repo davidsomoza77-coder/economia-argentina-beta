@@ -1,0 +1,14 @@
+{
+ "serie": "super_desest",
+ "fuente": "datosgob",
+ "id": "455.1_VENTAS_PREADA_0_M_44_44",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_VENTAS_PREADA_0_M_44_44&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 751,
+ "bytes": 5251,
+ "sha256": "93181cd3ecf070ce7a1bb5c5ef9e767dda62890c85dd3b21850e1847939e1aec",
+ "archivo": "20261216T030215_datosgob_455.1_VENTAS_PREADA_0_M_44_44_p0.json"
+}

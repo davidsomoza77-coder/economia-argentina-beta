@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_reg_ana",
+ "fuente": "datosgob",
+ "id": "148.3_IREGULAANA_DICI_M_22",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_IREGULAANA_DICI_M_22&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 752,
+ "bytes": 4394,
+ "sha256": "fa7476092ad7edf35ca041d1aa5b72b603ae43662beaf8b777129fdecd877035",
+ "archivo": "20261214T145126_datosgob_148.3_IREGULAANA_DICI_M_22_p0.json"
+}

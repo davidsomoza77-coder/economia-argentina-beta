@@ -1,0 +1,14 @@
+{
+ "serie": "cba_linea_de_pobreza_desde_2016_pesos_corrie",
+ "fuente": "datosgob",
+ "id": "150.1_LA_POBREZA_0_D_13",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=150.1_LA_POBREZA_0_D_13&start_date=2016-04-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 456,
+ "bytes": 4648,
+ "sha256": "16db5b8cfe980ca0d63f0426a0f3b79f59d07da2c4dc3fa26d8391ceac7f9a49",
+ "archivo": "20261214T150203_datosgob_150.1_LA_POBREZA_0_D_13_p0.json"
+}

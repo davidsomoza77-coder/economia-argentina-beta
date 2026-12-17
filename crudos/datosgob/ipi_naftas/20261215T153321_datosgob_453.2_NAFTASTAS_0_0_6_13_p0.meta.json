@@ -1,0 +1,14 @@
+{
+ "serie": "ipi_naftas",
+ "fuente": "datosgob",
+ "id": "453.2_NAFTASTAS_0_0_6_13",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_NAFTASTAS_0_0_6_13&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 807,
+ "bytes": 5755,
+ "sha256": "e4a755c155637224a7ff6208821506cc9e403e10cad0a0476e32b1749b989a5d",
+ "archivo": "20261215T153321_datosgob_453.2_NAFTASTAS_0_0_6_13_p0.json"
+}

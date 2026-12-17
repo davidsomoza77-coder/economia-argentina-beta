@@ -1,0 +1,14 @@
+{
+ "serie": "gas_gnc",
+ "fuente": "datosgob",
+ "id": "364.3_GNCGNC__3",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=364.3_GNCGNC__3&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 682,
+ "bytes": 4216,
+ "sha256": "d4663e7243df9b7a1e5f6fa07ed64b8037ca6354a01c6bcf935e308f1b492d24",
+ "archivo": "20261216T030215_datosgob_364.3_GNCGNC__3_p0.json"
+}

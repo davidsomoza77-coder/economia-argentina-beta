@@ -1,0 +1,14 @@
+{
+ "serie": "super_ventas_supermercados_bebidas",
+ "fuente": "datosgob",
+ "id": "455.1_BEBIDASDAS_0_M_7_9",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=455.1_BEBIDASDAS_0_M_7_9&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 739,
+ "bytes": 5252,
+ "sha256": "f0b079eb7a0a4d7a98ec4f39a5a743f899ca9ae376684dd1ece02d29de31b0fe",
+ "archivo": "20261214T090156_datosgob_455.1_BEBIDASDAS_0_M_7_9_p0.json"
+}

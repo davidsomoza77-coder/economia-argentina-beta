@@ -1,0 +1,14 @@
+{
+ "serie": "emae_administracion_publica_defensa_y_segurid",
+ "fuente": "datosgob",
+ "id": "11.3_C_2004_M_60",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=11.3_C_2004_M_60&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T12:59:32",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 908,
+ "bytes": 5773,
+ "sha256": "10815143a661666a2671d7fc7135824b03b57f0608f7b8c7e83e8ad2c7a28fdf",
+ "archivo": "20261214T125932_datosgob_11.3_C_2004_M_60_p0.json"
+}

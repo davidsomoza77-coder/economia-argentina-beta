@@ -1,0 +1,14 @@
+{
+ "serie": "elec_grandes",
+ "fuente": "datosgob",
+ "id": "367.3_GRANDES_USIOS__16",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=367.3_GRANDES_USIOS__16&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 796,
+ "bytes": 5463,
+ "sha256": "a36165ffedaad02f8f6b668f408cdc0b953486510817f24734669c401e501dad",
+ "archivo": "20261214T145126_datosgob_367.3_GRANDES_USIOS__16_p0.json"
+}

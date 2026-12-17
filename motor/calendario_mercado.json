@@ -1,0 +1,22 @@
+{
+ "_doc": "Calendario de días no hábiles para rueda, liquidación y vencimientos en el mercado argentino (revisión 14, punto 159). Se versiona: un año nuevo se agrega cuando su calendario oficial está publicado. Un año con estado «provisional» tiene los feriados de la Ley 27.399 pero no los días no laborables con fines turísticos, que se fijan por resolución; los rendimientos que dependen de una fecha de ese año se publican rotulados como calculados con calendario provisional, no como certificados. Un año ausente impide publicar el rendimiento afectado.",
+ "version": "2026-12-15",
+ "regla": "Los sábados, domingos, feriados nacionales y días no laborables nacionales (incluidos el Jueves Santo y los días turísticos) se tratan como inhábiles para la rueda, la liquidación y los pagos, porque bancos, BYMA, MAE y A3 Mercados no operan esos días.",
+ "convenciones": {
+  "liquidacion_renta_fija": {"habiles": 1, "fuente": "CNV, Resolución General 1000/2024 (plazo contado normal 24 horas hábiles, T+1); BYMA, contado normal T+1 desde el 27/05/2024"},
+  "pago_en_dia_inhabil": {"regla": "dia_habil_siguiente", "fuente": "condición de emisión habitual de LECAP y BONCAP: si la fecha de pago no es día hábil, el pago se hace el día hábil siguiente"},
+  "vencimiento_futuros_dolar": {"regla": "ultimo_dia_habil_del_mes", "fuente": "A3 Mercados, contratos de dólar futuro: vencen el último día hábil del mes del contrato"}
+ },
+ "anios": {
+  "2026": {
+   "estado": "oficial",
+   "fuente": "Ley 27.399 y Resolución 164/2025 de la Jefatura de Gabinete (días no laborables con fines turísticos: 23/03, 10/07 y 07/12)",
+   "no_habiles": ["2026-01-01", "2026-02-16", "2026-02-17", "2026-03-23", "2026-03-24", "2026-04-02", "2026-04-03", "2026-05-01", "2026-05-25", "2026-06-15", "2026-07-09", "2026-07-10", "2026-08-17", "2026-10-12", "2026-11-23", "2026-12-07", "2026-12-08", "2026-12-25"]
+  },
+  "2027": {
+   "estado": "provisional",
+   "fuente": "Ley 27.399 (feriados inamovibles y trasladables según sus reglas; calendario publicado por argentina.travel el 03/12/2026). Faltan los días no laborables con fines turísticos de 2027, todavía no publicados por resolución.",
+   "no_habiles": ["2027-01-01", "2027-02-08", "2027-02-09", "2027-03-24", "2027-03-25", "2027-03-26", "2027-04-02", "2027-05-25", "2027-06-21", "2027-07-09", "2027-08-16", "2027-10-11", "2027-12-08"]
+  }
+ }
+}

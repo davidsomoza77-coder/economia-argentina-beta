@@ -1,0 +1,14 @@
+{
+ "serie": "gas_residencial",
+ "fuente": "datosgob",
+ "id": "364.3_RESIDENCIAIAL__11",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=364.3_RESIDENCIAIAL__11&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 783,
+ "bytes": 4306,
+ "sha256": "5b16159a12b0f5ebda86b06f64282a970066dc2e2f0f84773839fd185a97222a",
+ "archivo": "20261215T153321_datosgob_364.3_RESIDENCIAIAL__11_p0.json"
+}

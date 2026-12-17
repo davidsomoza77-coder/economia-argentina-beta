@@ -1,0 +1,14 @@
+{
+ "serie": "utdt",
+ "fuente": "datosgob",
+ "id": "431.1_EXPECTATIVANA_M_0_0_29_85",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=431.1_EXPECTATIVANA_M_0_0_29_85&start_date=2006-08-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T10:31:28",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 320,
+ "bytes": 6241,
+ "sha256": "910a7e263a14ff6fcd3aedebe5718dabafb36383d2647dc12a5225c45f6d1f7b",
+ "archivo": "20261214T103128_datosgob_431.1_EXPECTATIVANA_M_0_0_29_85_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "faena_vac_t",
+ "fuente": "datosgob",
+ "id": "40.3_VT_0_M_17",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=40.3_VT_0_M_17&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 730,
+ "bytes": 4797,
+ "sha256": "209442c7f8deccdce05473233838093829cfbd61257e7033e34eb10d7739597a",
+ "archivo": "20261215T153321_datosgob_40.3_VT_0_M_17_p0.json"
+}

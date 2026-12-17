@@ -1,0 +1,14 @@
+{
+ "serie": "tpm",
+ "fuente": "datosgob",
+ "id": "89.1_IR_BCRARIA_0_M_34",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=89.1_IR_BCRARIA_0_M_34&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T08:18:57",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 705,
+ "bytes": 3874,
+ "sha256": "f2f5597fed972147aa264751c55cedc02271e8980aae7490cd4a72cfb9c2a2c7",
+ "archivo": "20261214T081857_datosgob_89.1_IR_BCRARIA_0_M_34_p0.json"
+}

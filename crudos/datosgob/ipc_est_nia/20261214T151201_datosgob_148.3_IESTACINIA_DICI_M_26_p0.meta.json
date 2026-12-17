@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_est_nia",
+ "fuente": "datosgob",
+ "id": "148.3_IESTACINIA_DICI_M_26",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_IESTACINIA_DICI_M_26&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 460,
+ "bytes": 4378,
+ "sha256": "c08aac014a8e7263bc55fb0d5cc9b48c2664f1eecabd6b03762edeaa677c6236",
+ "archivo": "20261214T151201_datosgob_148.3_IESTACINIA_DICI_M_26_p0.json"
+}

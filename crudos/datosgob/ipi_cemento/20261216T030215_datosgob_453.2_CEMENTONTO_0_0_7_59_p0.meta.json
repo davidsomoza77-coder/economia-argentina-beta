@@ -1,0 +1,14 @@
+{
+ "serie": "ipi_cemento",
+ "fuente": "datosgob",
+ "id": "453.2_CEMENTONTO_0_0_7_59",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=453.2_CEMENTONTO_0_0_7_59&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 742,
+ "bytes": 5734,
+ "sha256": "032535e8be17ab6e07aabd4c1682dfe136b5f0b18f9a9bf2dbf9a7b215585c7d",
+ "archivo": "20261216T030215_datosgob_453.2_CEMENTONTO_0_0_7_59_p0.json"
+}

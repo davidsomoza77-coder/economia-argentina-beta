@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_ng_gba",
+ "fuente": "datosgob",
+ "id": "148.3_INIVELGBA_DICI_M_21",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_INIVELGBA_DICI_M_21&start_date=2016-12-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 763,
+ "bytes": 4375,
+ "sha256": "9cc2820dbab7746ca0c8c42e8eb4d52e3f506b68d8f581ce34c47cae6dc7a88a",
+ "archivo": "20261215T153321_datosgob_148.3_INIVELGBA_DICI_M_21_p0.json"
+}

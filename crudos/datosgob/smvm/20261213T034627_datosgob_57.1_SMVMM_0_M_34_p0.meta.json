@@ -1,0 +1,13 @@
+{
+ "serie": "smvm",
+ "fuente": "datosgob",
+ "id": "57.1_SMVMM_0_M_34",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=57.1_SMVMM_0_M_34&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-13T03:46:27",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "bytes": 4407,
+ "sha256": "d1909a90d69dcc2bf989e52f21f435676a84142fb04478e0d078c4486fc693f3",
+ "archivo": "20261213T034627_datosgob_57.1_SMVMM_0_M_34_p0.json"
+}

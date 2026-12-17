@@ -1,0 +1,4565 @@
+{
+ "_descripcion": "Lote 1 de expansión (revisión 08, punto 80): rama de producto, no promovida al catálogo estable.",
+ "series": {
+  "emae_pesca": {
+   "nombre": "EMAE. Pesca",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "11.3_VIPAA_2004_M_5"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "actividad",
+    "EMAE por sector"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=EMAE"
+  },
+  "emae_ensenanza": {
+   "nombre": "EMAE. Enseñanza",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "11.3_CMMR_2004_M_10"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "actividad",
+    "EMAE por sector"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=EMAE"
+  },
+  "emae_construccion": {
+   "nombre": "EMAE. Construcción",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "11.3_VMATC_2004_M_12"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "actividad",
+    "EMAE por sector"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=EMAE"
+  },
+  "emae_industria_manufacturera": {
+   "nombre": "EMAE. Industria Manufacturera",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "11.3_VMASD_2004_M_23"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "actividad",
+    "EMAE por sector"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=EMAE"
+  },
+  "emae_subsidios_netos": {
+   "nombre": "EMAE. Subsidios netos",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "11.3_IF_2004_M_25"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "actividad",
+    "EMAE por sector"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=EMAE"
+  },
+  "emae_intermediacion_financiera": {
+   "nombre": "EMAE. Intermediación financiera",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "11.3_IM_2004_M_25"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "actividad",
+    "EMAE por sector"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=EMAE"
+  },
+  "emae_inmobiliarias_empresariales_y_alquiler": {
+   "nombre": "EMAE. Inmobiliarias, empresariales y alquiler",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "11.3_SEGA_2004_M_48"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "actividad",
+    "EMAE por sector"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=EMAE"
+  },
+  "emae_servicios_comunitarios": {
+   "nombre": "EMAE. Servicios comunitarios",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "11.3_TAC_2004_M_60"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "actividad",
+    "EMAE por sector"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=EMAE"
+  },
+  "emae_servicios_sociales_salud": {
+   "nombre": "EMAE. Servicios sociales (salud)",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "11.3_HR_2004_M_24"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "actividad",
+    "EMAE por sector"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=EMAE"
+  },
+  "emae_hoteles_y_restaurantes": {
+   "nombre": "EMAE. Hoteles y restaurantes",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "11.3_P_2004_M_20"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "actividad",
+    "EMAE por sector"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=EMAE"
+  },
+  "emae_transporte_almacenamiento_y_comunicacion": {
+   "nombre": "EMAE. Transporte, almacenamiento y comunicaciones",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "11.3_EMC_2004_M_25"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "actividad",
+    "EMAE por sector"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=EMAE"
+  },
+  "emae_electricidad_gas_y_agua": {
+   "nombre": "EMAE. Electricidad, gas y agua",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "11.3_ITC_2004_M_21"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "actividad",
+    "EMAE por sector"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=EMAE"
+  },
+  "emae_agricultura_ganaderia_caza_y_silvicultur": {
+   "nombre": "EMAE. Agricultura, ganadería, caza y silvicultura",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "11.3_ISOM_2004_M_39"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "actividad",
+    "EMAE por sector"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=EMAE"
+  },
+  "emae_comercio_mayorista_y_minorista_y_reparac": {
+   "nombre": "EMAE. Comercio mayorista y minorista y reparaciones",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "11.3_AGCS_2004_M_41"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "actividad",
+    "EMAE por sector"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=EMAE"
+  },
+  "emae_administracion_publica_defensa_y_segurid": {
+   "nombre": "EMAE. Administración pública, defensa y seguridad social",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "11.3_C_2004_M_60"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "actividad",
+    "EMAE por sector"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=EMAE"
+  },
+  "emae_explotacion_de_minas_y_canteras": {
+   "nombre": "EMAE. Explotación de minas y canteras",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "11.3_ISD_2004_M_26"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "actividad",
+    "EMAE por sector"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=EMAE"
+  },
+  "ipi_autopartes": {
+   "nombre": "IPI Divisiones y Subclases Autopartes",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_AUTOPARTESTES_0_0_10_100"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_asfaltos": {
+   "nombre": "IPI Divisiones y Subclases Asfaltos",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_ASFALTOSTOS_0_0_8_16"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_fueloil": {
+   "nombre": "IPI Divisiones y Subclases Fueloil",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_FUELOILOIL_0_0_7_2"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_cigarrillos": {
+   "nombre": "IPI Divisiones y Subclases Cigarrillos",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_CIGARRILLOLOS_0_0_11_16"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_cemento": {
+   "nombre": "IPI Divisiones y Subclases Cemento",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_CEMENTONTO_0_0_7_59"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_pinturas": {
+   "nombre": "IPI Divisiones y Subclases Pinturas",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_PINTURASRAS_0_0_8_67"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_agroquimicos": {
+   "nombre": "IPI Divisiones y Subclases Agroquímicos",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_AGROQUIMICCOS_0_0_12_6"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_gasoil": {
+   "nombre": "IPI Divisiones y Subclases Gasoil",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_GASOILOIL_0_0_6_78"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_vino": {
+   "nombre": "IPI Divisiones y Subclases Vino",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_VINOINO_0_0_4_89"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_motocicletas": {
+   "nombre": "IPI Divisiones y Subclases Motocicletas",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_MOTOCICLETTAS_0_0_12_50"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_naftas": {
+   "nombre": "IPI Divisiones y Subclases Naftas",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_NAFTASTAS_0_0_6_13"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_industria_siderurgica": {
+   "nombre": "IPI Divisiones y Subclases Industria siderúrgica",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_INDUSTRIA_ICA_0_0_21_100"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_productos_farmaceuticos": {
+   "nombre": "IPI Divisiones y Subclases Productos farmacéuticos",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_PRODUCTOS_COS_0_0_23_90"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_carne_aviar": {
+   "nombre": "IPI Divisiones y Subclases Carne aviar",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_CARNE_AVIAIAR_0_0_11_85"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_maquinaria_agropecuaria": {
+   "nombre": "IPI Divisiones y Subclases Maquinaria agropecuaria",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_MAQUINARIARIA_0_0_23_78"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_maquinaria_y_equipo": {
+   "nombre": "IPI Divisiones y Subclases Maquinaria y equipo",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_MAQUINARIAIPO_0_0_17_14"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_productos_de_metal": {
+   "nombre": "IPI Divisiones y Subclases Productos de metal",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_PRODUCTOS_TAL_0_0_15_15"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_fundicion_de_metales": {
+   "nombre": "IPI Divisiones y Subclases Fundición de metales",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_FUNDICION_LES_0_0_17_29"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_otros_productos_alimenticios": {
+   "nombre": "IPI Divisiones y Subclases Otros productos alimenticios",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_OTROS_PRODIOS_0_0_28_20"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_molienda_de_oleaginosas": {
+   "nombre": "IPI Divisiones y Subclases Molienda de oleaginosas",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_MOLIENDA_OSAS_0_0_20_8"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_otros_productos_quimicos": {
+   "nombre": "IPI Divisiones y Subclases Otros productos químicos",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_OTROS_PRODCOS_0_0_24_57"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "ipi_cal_y_yeso": {
+   "nombre": "IPI Divisiones y Subclases Cal y yeso",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "453.2_CAL_YESOESO_0_0_8_92"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004 = 100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "IPI por división"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=IPI Divisiones y Subclases"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en": {
+   "nombre": "Utilización de la capacidad instalada en la industria de metales básicos como porcentaje del total de la capacidad del sector",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "31.3_UIMB_2004_M_33"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "capacidad instalada"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Utilización de la capacidad instalada"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_2": {
+   "nombre": "Utilización de la capacidad instalada en la industria de Productos textiles como porcentaje del total de la capacidad del sector",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "31.3_UPT_2004_M_23"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "capacidad instalada"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Utilización de la capacidad instalada"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_3": {
+   "nombre": "Utilización de la capacidad instalada en la industria de Productos químicos como porcentaje del total de la capacidad del sector",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "31.3_USPQ_2004_M_34"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "capacidad instalada"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Utilización de la capacidad instalada"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_4": {
+   "nombre": "Utilización de la capacidad instalada en la industria de Vehículos automotores como porcentaje del total de la capacidad del sector",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "31.3_UV_2004_M_25"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "capacidad instalada"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Utilización de la capacidad instalada"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_5": {
+   "nombre": "Utilización de la capacidad instalada en la industria como porcentaje del total",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "31.3_UNG_2004_M_18"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "capacidad instalada"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Utilización de la capacidad instalada"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_6": {
+   "nombre": "Utilización de la capacidad instalada en la industria de Edición e impresión como porcentaje del total de la capacidad del sector",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "31.3_UEI_2004_M_22"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "capacidad instalada"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Utilización de la capacidad instalada"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_7": {
+   "nombre": "Utilización de la capacidad instalada en la industria Metalmecánica exluidos los automotores como porcentaje del total de la capacidad del sector",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "31.3_UMNIA_2004_M_42"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "capacidad instalada"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Utilización de la capacidad instalada"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_8": {
+   "nombre": "Utilización de la capacidad instalada en la industria de Productos de papel y cartón como porcentaje del total de la capacidad del sector",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "31.3_UPC_2004_M_17"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "capacidad instalada"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Utilización de la capacidad instalada"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_9": {
+   "nombre": "Utilización de la capacidad instalada en la industria de Productos de caucho y plástico como porcentaje del total de la capacidad del sector",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "31.3_UCP_2004_M_20"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "capacidad instalada"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Utilización de la capacidad instalada"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_10": {
+   "nombre": "Utilización de la capacidad instalada en la industria de Productos minerales no metálicos como porcentaje del total de la capacidad del sector",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "31.3_UMNM_2004_M_27"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "capacidad instalada"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Utilización de la capacidad instalada"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_11": {
+   "nombre": "Utilización de la capacidad instalada en la industria de Productos alimenticios y bebidas como porcentaje del total de la capacidad del sector",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "31.3_UPAB_2004_M_35"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "capacidad instalada"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Utilización de la capacidad instalada"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_12": {
+   "nombre": "Utilización de la capacidad instalada en la industria de Refinación de petróleo como porcentaje del total de la capacidad del sector",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "31.3_URP_2004_M_24"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "capacidad instalada"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Utilización de la capacidad instalada"
+  },
+  "uci_utilizacion_de_la_capacidad_instalada_en_13": {
+   "nombre": "Utilización de la capacidad instalada en la industria de Productos del tabaco como porcentaje del total de la capacidad del sector",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "31.3_UPT_2004_M_21"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "industria",
+    "capacidad instalada"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Utilización de la capacidad instalada"
+  },
+  "super_ventas_supermercados_otros": {
+   "nombre": "Ventas supermercados. Otros",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "455.1_OTROSROS_0_M_5_60"
+    }
+   ],
+   "tipo": "flujo",
+   "unidad": "Miles de pesos",
+   "categoria": "Consumo",
+   "etiquetas": [
+    "consumo",
+    "supermercados"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Ventas supermercados"
+  },
+  "super_ventas_supermercados_lacteos": {
+   "nombre": "Ventas supermercados. Lácteos",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "455.1_LACTEOSEOS_0_M_7_27"
+    }
+   ],
+   "tipo": "flujo",
+   "unidad": "Miles de pesos",
+   "categoria": "Consumo",
+   "etiquetas": [
+    "consumo",
+    "supermercados"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Ventas supermercados"
+  },
+  "super_ventas_supermercados_salon_de_ventas": {
+   "nombre": "Ventas supermercados. Salón de ventas",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "455.1_SALON_VENTTAS_0_M_12_82"
+    }
+   ],
+   "tipo": "flujo",
+   "unidad": "Miles de pesos",
+   "categoria": "Consumo",
+   "etiquetas": [
+    "consumo",
+    "supermercados"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Ventas supermercados"
+  },
+  "super_ventas_supermercados_tarjetas_de_credito": {
+   "nombre": "Ventas supermercados. Tarjetas de crédito",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "455.1_TARJETAS_CITO_0_M_16_85"
+    }
+   ],
+   "tipo": "flujo",
+   "unidad": "Miles de pesos",
+   "categoria": "Consumo",
+   "etiquetas": [
+    "consumo",
+    "supermercados"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Ventas supermercados"
+  },
+  "super_ventas_supermercados_carnes": {
+   "nombre": "Ventas supermercados. Carnes",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "455.1_CARNESNES_0_M_6_38"
+    }
+   ],
+   "tipo": "flujo",
+   "unidad": "Miles de pesos",
+   "categoria": "Consumo",
+   "etiquetas": [
+    "consumo",
+    "supermercados"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Ventas supermercados"
+  },
+  "super_ventas_supermercados_canales_on_line": {
+   "nombre": "Ventas supermercados. Canales On-line",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "455.1_CANALES_ONINE_0_M_15_84"
+    }
+   ],
+   "tipo": "flujo",
+   "unidad": "Miles de pesos",
+   "categoria": "Consumo",
+   "etiquetas": [
+    "consumo",
+    "supermercados"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Ventas supermercados"
+  },
+  "super_ventas_supermercados_bebidas": {
+   "nombre": "Ventas supermercados. Bebidas",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "455.1_BEBIDASDAS_0_M_7_9"
+    }
+   ],
+   "tipo": "flujo",
+   "unidad": "Miles de pesos",
+   "categoria": "Consumo",
+   "etiquetas": [
+    "consumo",
+    "supermercados"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Ventas supermercados"
+  },
+  "super_ventas_supermercados_almacen": {
+   "nombre": "Ventas supermercados. Almacén",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "455.1_ALMACENCEN_0_M_7_95"
+    }
+   ],
+   "tipo": "flujo",
+   "unidad": "Miles de pesos",
+   "categoria": "Consumo",
+   "etiquetas": [
+    "consumo",
+    "supermercados"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Ventas supermercados"
+  },
+  "super_ventas_supermercados_ventas_totales_por_": {
+   "nombre": "Ventas supermercados. Ventas totales por grupo de artículos",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "455.1_VENTAS_TOTLOS_0_M_30_43"
+    }
+   ],
+   "tipo": "flujo",
+   "unidad": "Miles de pesos",
+   "categoria": "Consumo",
+   "etiquetas": [
+    "consumo",
+    "supermercados"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Ventas supermercados"
+  },
+  "super_ventas_supermercados_ventas_totales_por__2": {
+   "nombre": "Ventas supermercados. Ventas totales por medio de pago",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "455.1_VENTAS_TOTAGO_0_M_25_99"
+    }
+   ],
+   "tipo": "flujo",
+   "unidad": "Miles de pesos",
+   "categoria": "Consumo",
+   "etiquetas": [
+    "consumo",
+    "supermercados"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Ventas supermercados"
+  },
+  "super_ventas_supermercados_ventas_totales_por__3": {
+   "nombre": "Ventas supermercados. Ventas totales por canal de venta",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "455.1_VENTAS_TOTNTA_0_M_26_88"
+    }
+   ],
+   "tipo": "flujo",
+   "unidad": "Miles de pesos",
+   "categoria": "Consumo",
+   "etiquetas": [
+    "consumo",
+    "supermercados"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Ventas supermercados"
+  },
+  "isac_cemento_portland_serie_sin_estacionalida": {
+   "nombre": "Indicador sintético de la actividad de la construcción. Insumos. Cemento portland. Serie sin estacionalidad",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "33.4_ISAC_CEMENAND_0_0_21_24"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "construcción",
+    "insumos"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Indicador sintético de la actividad de la construcción"
+  },
+  "isac_yeso_serie_sin_estacionalidad": {
+   "nombre": "Indicador sintético de la actividad de la construcción. Insumos. Yeso. Serie sin estacionalidad",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "33.4_ISAC_YESOESO_0_0_9_99"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "construcción",
+    "insumos"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Indicador sintético de la actividad de la construcción"
+  },
+  "isac_pinturas_para_construccion_serie_sin_est": {
+   "nombre": "Indicador sintético de la actividad de la construcción. Insumos. Pinturas para construcción. Serie sin estacionalidad",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "33.4_ISAC_PINTUION_0_0_31_26"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "construcción",
+    "insumos"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Indicador sintético de la actividad de la construcción"
+  },
+  "isac_pisos_y_revestimientos_ceramicos_serie_s": {
+   "nombre": "Indicador sintético de la actividad de la construcción. Insumos. Pisos y revestimientos ceramicos. Serie sin estacionalidad",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "33.4_ISAC_PISOSCOS_0_0_37_54"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "construcción",
+    "insumos"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Indicador sintético de la actividad de la construcción"
+  },
+  "isac_ladrillos_huecos_serie_sin_estacionalida": {
+   "nombre": "Indicador sintético de la actividad de la construcción. Insumos. Ladrillos huecos. Serie sin estacionalidad",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "33.4_ISAC_LADRICOS_0_0_21_3"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "construcción",
+    "insumos"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Indicador sintético de la actividad de la construcción"
+  },
+  "isac_hormigon_elaborado_serie_sin_estacionali": {
+   "nombre": "Indicador sintético de la actividad de la construcción. Insumos. Hormigón elaborado. Serie sin estacionalidad",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "33.4_ISAC_HORMIADO_0_0_23_66"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "construcción",
+    "insumos"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Indicador sintético de la actividad de la construcción"
+  },
+  "isac_asfalto_serie_sin_estacionalidad": {
+   "nombre": "Indicador sintético de la actividad de la construcción. Insumos. Asfalto. Serie sin estacionalidad",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "33.4_ISAC_ASFALLTO_0_0_12_6"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "construcción",
+    "insumos"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Indicador sintético de la actividad de la construcción"
+  },
+  "isac_articulos_sanitarios_de_ceramica_serie_s": {
+   "nombre": "Indicador sintético de la actividad de la construcción. Insumos. Artículos sanitarios de cerámica. Serie sin estacionalidad",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "33.4_ISAC_ARTICICA_0_0_37_66"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "construcción",
+    "insumos"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Indicador sintético de la actividad de la construcción"
+  },
+  "isac_cales_serie_sin_estacionalidad": {
+   "nombre": "Indicador sintético de la actividad de la construcción. Insumos. Cales. Serie sin estacionalidad",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "33.4_ISAC_CALESLES_0_0_10_20"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "construcción",
+    "insumos"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Indicador sintético de la actividad de la construcción"
+  },
+  "isac_mosaicos_graniticos_y_calcareos_serie_si": {
+   "nombre": "Indicador sintético de la actividad de la construcción. Insumos. Mosaicos graníticos y calcáreos. Serie sin estacionalidad",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "33.4_ISAC_MOSAIEOS_0_0_36_95"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "construcción",
+    "insumos"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Indicador sintético de la actividad de la construcción"
+  },
+  "isac_hierro_redondo_y_aceros_para_la_construc": {
+   "nombre": "Indicador sintético de la actividad de la construcción. Insumos. Hierro redondo y aceros para la construcción. Serie sin estacionalidad",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "33.4_ISAC_HIERRION_0_0_49_34"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "construcción",
+    "insumos"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Indicador sintético de la actividad de la construcción"
+  },
+  "isac_placas_de_yeso_serie_sin_estacionalidad": {
+   "nombre": "Indicador sintético de la actividad de la construcción. Insumos. Placas de yeso. Serie sin estacionalidad",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "33.4_ISAC_PLACAESO_0_0_19_55"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "construcción",
+    "insumos"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Indicador sintético de la actividad de la construcción"
+  },
+  "isac_resto_serie_sin_estacionalidad": {
+   "nombre": "Indicador sintético de la actividad de la construcción. Insumos. Resto. Serie sin estacionalidad",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "33.4_ISAC_RESTOSTO_0_0_10_0"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice 2004=100",
+   "categoria": "Actividad",
+   "etiquetas": [
+    "construcción",
+    "insumos"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Indicador sintético de la actividad de la construcción"
+  },
+  "cba_canasta_basica_alimentaria_desde_2016_pe": {
+   "nombre": "Canasta básica alimentaria desde 2016. Pesos corrientes",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "150.1_CSTA_BARIA_0_D_26"
+    }
+   ],
+   "tipo": "precio",
+   "unidad": "Pesos corrientes",
+   "categoria": "Ingresos",
+   "etiquetas": [
+    "pobreza",
+    "canastas"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Canasta básica"
+  },
+  "cba_canasta_basica_total_desde_2016_pesos_co": {
+   "nombre": "Canasta básica total desde 2016. Pesos corrientes",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "150.1_CSTA_BATAL_0_D_20"
+    }
+   ],
+   "tipo": "precio",
+   "unidad": "Pesos corrientes",
+   "categoria": "Ingresos",
+   "etiquetas": [
+    "pobreza",
+    "canastas"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Canasta básica"
+  },
+  "cba_linea_de_indigencia_desde_2016_pesos_cor": {
+   "nombre": "Línea de indigencia desde 2016. Pesos corrientes",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "150.1_LA_INDICIA_0_D_16"
+    }
+   ],
+   "tipo": "precio",
+   "unidad": "Pesos corrientes",
+   "categoria": "Ingresos",
+   "etiquetas": [
+    "pobreza",
+    "canastas"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Canasta básica"
+  },
+  "cba_linea_de_pobreza_desde_2016_pesos_corrie": {
+   "nombre": "Línea de pobreza desde 2016. Pesos corrientes",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "150.1_LA_POBREZA_0_D_13"
+    }
+   ],
+   "tipo": "precio",
+   "unidad": "Pesos corrientes",
+   "categoria": "Ingresos",
+   "etiquetas": [
+    "pobreza",
+    "canastas"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Canasta básica"
+  },
+  "cba_indice_de_coeficiente_de_engel_desde_201": {
+   "nombre": "Índice de Coeficiente de Engel desde 2016",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "datosgob",
+     "id": "150.1_IRSA_COGEL_0_D_25"
+    }
+   ],
+   "tipo": "precio",
+   "unidad": "Pesos corrientes",
+   "categoria": "Ingresos",
+   "etiquetas": [
+    "pobreza",
+    "canastas"
+   ],
+   "licencia": "Licencia abierta del Portal de Datos Abiertos (CC BY 4.0)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "descubierta_en": "apis.datos.gob.ar/series/api/search q=Canasta básica"
+  },
+  "bcra_tasa_de_interes_tm20_de_bancos_privados": {
+   "nombre": "Tasa de interés TM20 de bancos privados",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "8",
+     "agregacion": "avg",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "% TNA",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Principales Variables"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Principales Variables",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_tasa_de_interes_de_prestamos_entre_entid": {
+   "nombre": "Tasa de interés de préstamos entre entidades financiera privadas (BAIBAR)",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "11",
+     "agregacion": "avg",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "% TNA",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Principales Variables"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Principales Variables",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_tasa_de_interes_por_adelantos_en_cuenta_": {
+   "nombre": "Tasa de interés por adelantos en cuenta corriente",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "13",
+     "agregacion": "avg",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "% TNA",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Principales Variables"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Principales Variables",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_circulacion_monetaria": {
+   "nombre": "Circulación monetaria",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "16",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Principales Variables"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Principales Variables",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_billetes_y_monedas_en_poder_del_publico": {
+   "nombre": "Billetes y monedas en poder del público",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "17",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Principales Variables"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Principales Variables",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_efectivo_en_entidades_financieras": {
+   "nombre": "Efectivo en entidades financieras",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "18",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Principales Variables"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Principales Variables",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_depositos_de_las_entidades_financieras_e": {
+   "nombre": "Depósitos de las entidades financieras en cuenta corriente en el BCRA",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "19",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Principales Variables"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Principales Variables",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_variacion_interanual_del_promedio_movil_": {
+   "nombre": "Variación interanual del promedio móvil de 30 días del M2 privado",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "25",
+     "agregacion": "avg",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Principales Variables"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Principales Variables",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_inflacion_mensual": {
+   "nombre": "Inflación mensual",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "27",
+     "agregacion": "avg",
+     "frecuencia_nativa": "M"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Principales Variables"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Principales Variables",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_inflacion_interanual": {
+   "nombre": "Inflación interanual",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "28",
+     "agregacion": "avg",
+     "frecuencia_nativa": "M"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Principales Variables"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Principales Variables",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_tasa_de_interes_badlar_de_bancos_privado": {
+   "nombre": "Tasa de interés BADLAR de bancos privados",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "35",
+     "agregacion": "avg",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "% TEA",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Principales Variables"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Principales Variables",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_indice_para_contratos_de_locacion_base_3": {
+   "nombre": "Índice para Contratos de Locación (base 30.6.20=1)",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "40",
+     "agregacion": "avg",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "indice",
+   "unidad": "Índice base 30.6.20=1",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Principales Variables"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Principales Variables",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_tasa_de_interes_comunicado_p_14_290_uso_": {
+   "nombre": "Tasa de interés Comunicado P 14.290 (Uso de justicia)",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "43",
+     "agregacion": "avg",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Principales Variables"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Principales Variables",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_tasa_de_interes_tamar_de_bancos_privados": {
+   "nombre": "Tasa de interés TAMAR de bancos privados",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "45",
+     "agregacion": "avg",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "% TEA",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Principales Variables"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Principales Variables",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_regimen_de_bandas_cambiarias_limite_infe": {
+   "nombre": "Régimen de bandas cambiarias. Límite inferior",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1187",
+     "agregacion": "avg",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "precio",
+   "unidad": "$ por US$",
+   "categoria": "Cambiario",
+   "etiquetas": [
+    "BCRA",
+    "Principales Variables"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Principales Variables",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_regimen_de_bandas_cambiarias_limite_supe": {
+   "nombre": "Régimen de bandas cambiarias. Límite superior",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1188",
+     "agregacion": "avg",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "precio",
+   "unidad": "$ por US$",
+   "categoria": "Cambiario",
+   "etiquetas": [
+    "BCRA",
+    "Principales Variables"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Principales Variables",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_tasa_de_intereses_moratorios_tim_ccc_art": {
+   "nombre": "Tasa de Intereses Moratorios (TIM) CCC, art. 768(c)",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1197",
+     "agregacion": "avg",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Principales Variables"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Principales Variables",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_tasa_pasiva_ley_27_802_art_55_a": {
+   "nombre": "Tasa pasiva Ley 27.802, art. 55(a)",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1198",
+     "agregacion": "avg",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Principales Variables"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Principales Variables",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_tasa_de_interes_de_adelantos_en_cuenta_c_2": {
+   "nombre": "Tasa de interés de adelantos en cuenta corriente a tasa fija",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1199",
+     "agregacion": "avg",
+     "frecuencia_nativa": "M"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "% TNA",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_efectivo_en_moneda_extranjera_en_entidad": {
+   "nombre": "Efectivo en moneda extranjera en entidades financieras",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1200",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "US$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_tasas_de_interes_de_depositos_en_cajas_d": {
+   "nombre": "Tasas de interés de depósitos en cajas de ahorro",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1203",
+     "agregacion": "avg",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "% TNA",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Tasas de interés de depósitos"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Tasas de interés de depósitos",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_tasa_de_interes_de_financiaciones_con_ta": {
+   "nombre": "Tasa de interés de financiaciones con tarjetas de crédito",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1215",
+     "agregacion": "avg",
+     "frecuencia_nativa": "M"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "% TNA",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_tasa_de_interes_de_documentos_a_sola_fir": {
+   "nombre": "Tasa de interés de documentos a sola firma a tasa fija",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1216",
+     "agregacion": "avg",
+     "frecuencia_nativa": "M"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "% TNA",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_tasa_de_interes_de_prestamos_hipotecario": {
+   "nombre": "Tasa de interés de préstamos hipotecarios a tasa fija",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1217",
+     "agregacion": "avg",
+     "frecuencia_nativa": "M"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "% TNA",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_tasa_de_interes_de_prestamos_prendarios_": {
+   "nombre": "Tasa de interés de préstamos prendarios a tasa fija",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1218",
+     "agregacion": "avg",
+     "frecuencia_nativa": "M"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "% TNA",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_tasa_de_interes_de_prestamos_personales__2": {
+   "nombre": "Tasa de interés de préstamos personales a tasa fija",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1219",
+     "agregacion": "avg",
+     "frecuencia_nativa": "M"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "% TNA",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_tasa_de_interes_de_financiaciones_con_ta_2": {
+   "nombre": "Tasa de interés de financiaciones con tarjetas de crédito con tasa distinta de cero",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1220",
+     "agregacion": "avg",
+     "frecuencia_nativa": "M"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "% TNA",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_liquidez_en_pesos_de_las_entidades_finan": {
+   "nombre": "Liquidez en pesos de las entidades financieras",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1221",
+     "agregacion": "avg",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_cheques_cancelatorios_en_moneda_extranje": {
+   "nombre": "Cheques Cancelatorios en moneda extranjera y Certificados de Depósitos para la Inversión (CEDIN)",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1222",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "US$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_legar_y_lemin": {
+   "nombre": "LEGAR y LEMIN",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1223",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_creditos_del_bcra_al_sistema_financiero": {
+   "nombre": "Créditos del BCRA al sistema financiero",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1224",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_adelantos_transitorios_del_bcra_al_gobie": {
+   "nombre": "Adelantos transitorios del BCRA al Gobierno Nacional",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1225",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_reservas_internacionales_expresadas_en_p": {
+   "nombre": "Reservas Internacionales expresadas en pesos",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1226",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_tasa_de_interes_de_depositos_a_plazo_fij_14": {
+   "nombre": "Tasa de interes de depósitos a plazo fijo UVA",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1227",
+     "agregacion": "avg",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "% TNA",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_liquidez_de_las_entidades_financieras_en": {
+   "nombre": "Liquidez de las entidades financieras en pesos y en moneda extranjera",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1228",
+     "agregacion": "avg",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "%",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_depositos_del_sector_publico": {
+   "nombre": "Depósitos del sector público",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1229",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_depositos_a_la_vista_del_sector_publico_": {
+   "nombre": "Depósitos a la vista del sector público (cuentas corrientes y cajas de ahorro)",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1230",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_depositos_a_plazo_del_sector_publico_a_p": {
+   "nombre": "Depósitos a plazo del sector público (a plazo fijo e inversiones)",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1231",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_m1_billetes_y_monedas_en_poder_del_publi": {
+   "nombre": "M1 (billetes y monedas en poder del público+cheques cancelatorios en pesos+ cuentas corrientes del s. priv. s. púb. en pesos)",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1232",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_m2_m1_cajas_de_ahorro_del_s_privado_y_de": {
+   "nombre": "M2 (M1 + cajas de ahorro del s. privado y del s. público en pesos)",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1233",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_m3_m2_depositos_a_plazo_y_otros_deposito": {
+   "nombre": "M3 (M2 + depósitos a plazo y otros depósitos del s. privado y s. público en pesos)",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1234",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_prestamos_otorgados_al_sector_privado_me": {
+   "nombre": "Préstamos otorgados al sector privado mediante adelantos y documentos",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1235",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_prestamos_personales_y_mediante_tarjetas": {
+   "nombre": "Préstamos personales y mediante tarjetas de crédito",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1236",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_prestamos_hipotecarios_y_prendarios_otor": {
+   "nombre": "Préstamos hipotecarios y prendarios otorgados al sector privado",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1237",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_otros_prestamos_otorgados_al_sector_priv_3": {
+   "nombre": "Otros préstamos otorgados al sector privado",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1238",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_m2_privado_billetes_y_monedas_en_poder_d": {
+   "nombre": "M2 Privado (billetes y monedas en poder del público+ cheques cancelatorios en pesos+cuentas corrientes y cajas de ahorros en pesos del sector privado)",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1239",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_tasa_de_interes_de_prestamos_hipotecario_2": {
+   "nombre": "Tasa de interés de préstamos hipotecarios de UVA",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1240",
+     "agregacion": "avg",
+     "frecuencia_nativa": "M"
+    }
+   ],
+   "tipo": "tasa",
+   "unidad": "% TNA",
+   "categoria": "Tasas",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_depositos_a_la_vista_del_sector_privado_": {
+   "nombre": "Depósitos a la vista del sector privado (cuentas corrientes y cajas de ahorro)",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1241",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_depositos_a_plazo_del_sector_privado_a_p": {
+   "nombre": "Depósitos a plazo del sector privado (a plazo fijo e inversiones)",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1242",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_cuentas_corrientes_en_moneda_extranjera_": {
+   "nombre": "Cuentas corrientes en moneda extranjera en el BCRA",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1243",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "US$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Informe Monetario Diario"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Informe Monetario Diario",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_oro_divisas_colocaciones_a_plazo_y_otros_2": {
+   "nombre": "Oro, divisas, colocaciones a plazo y otros activos incluidos en las reservas internacionales",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1245",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "US$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Activos y pasivos del BCRA"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Activos y pasivos del BCRA",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_pasivos_monetarios_base_monetaria_deposi": {
+   "nombre": "Pasivos monetarios (base monetaria + depósitos y otros pasivos monetarios en moneda extranjera)",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1247",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Activos y pasivos del BCRA"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Activos y pasivos del BCRA",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_cuenta_corriente_en_pesos_en_el_bcra": {
+   "nombre": "Cuenta corriente en pesos en el BCRA",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1250",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Activos y pasivos del BCRA"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Activos y pasivos del BCRA",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_cuenta_corriente_en_pesos_en_el_bcra_de_": {
+   "nombre": "Cuenta corriente en pesos en el BCRA de fondos para el pago de órdenes de pago previsional",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1251",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Activos y pasivos del BCRA"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Activos y pasivos del BCRA",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_cuenta_corriente_en_pesos_en_el_bcra_de__2": {
+   "nombre": "Cuenta corriente en pesos en el BCRA de fondos no utilizados para el pago de órdenes de pago previsional",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1252",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Activos y pasivos del BCRA"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Activos y pasivos del BCRA",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_fondo_de_liquidez_bancaria_en_pesos": {
+   "nombre": "Fondo de liquidez bancaria en pesos",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1253",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Activos y pasivos del BCRA"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Activos y pasivos del BCRA",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_depositos_y_otros_pasivos_monetarios_en_": {
+   "nombre": "Depósitos y otros pasivos monetarios en moneda extranjera en el BCRA",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1254",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Activos y pasivos del BCRA"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Activos y pasivos del BCRA",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_fondo_de_liquidez_bancaria_en_moneda_ext": {
+   "nombre": "Fondo de liquidez bancaria en moneda extranjera",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1255",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Activos y pasivos del BCRA"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Activos y pasivos del BCRA",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_cuenta_corriente_en_moneda_extranjera_en": {
+   "nombre": "Cuenta corriente en moneda extranjera en el BCRA",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1256",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Activos y pasivos del BCRA"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Activos y pasivos del BCRA",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_cedin_y_cheques_cancelatorios_en_moneda_": {
+   "nombre": "Cedin y cheques cancelatorios en moneda extranjera",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1257",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Activos y pasivos del BCRA"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Activos y pasivos del BCRA",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_lebac_nobac_y_otras_letras_emitidas_por_": {
+   "nombre": "Lebac, nobac y otras letras emitidas por el BCRA en pesos (no incluye leliq ni notaliq)",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1258",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Activos y pasivos del BCRA"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Activos y pasivos del BCRA",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_lebac_nobac_y_otras_letras_emitidas_por__2": {
+   "nombre": "Lebac, nobac y otras letras emitidas por el BCRA en moneda extranjera",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1259",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Activos y pasivos del BCRA"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Activos y pasivos del BCRA",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_leliq_y_notaliq": {
+   "nombre": "Leliq y notaliq",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1260",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Activos y pasivos del BCRA"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Activos y pasivos del BCRA",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_posicion_neta_de_pases_pasivos_activos": {
+   "nombre": "Posición neta de pases (pasivos - activos)",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1261",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Activos y pasivos del BCRA"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Activos y pasivos del BCRA",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_posicion_de_pases_pasivos": {
+   "nombre": "Posición de pases pasivos",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1262",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Activos y pasivos del BCRA"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Activos y pasivos del BCRA",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_posicion_de_pases_activos": {
+   "nombre": "Posición de pases activos",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1263",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Activos y pasivos del BCRA"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Activos y pasivos del BCRA",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_depositos_del_gobierno_en_el_bcra": {
+   "nombre": "Depósitos del gobierno en el BCRA",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1264",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Activos y pasivos del BCRA"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Activos y pasivos del BCRA",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_depositos_del_gobierno_en_el_bcra_en_pes": {
+   "nombre": "Depósitos del gobierno en el BCRA en pesos",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1265",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Activos y pasivos del BCRA"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Activos y pasivos del BCRA",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_depositos_del_gobierno_en_el_bcra_en_mon": {
+   "nombre": "Depósitos del gobierno en el BCRA en moneda extranjera",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1266",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Activos y pasivos del BCRA"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Activos y pasivos del BCRA",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  },
+  "bcra_redescuentos_y_adelantos_por_iliquidez_o": {
+   "nombre": "Redescuentos y adelantos por iliquidez otorgados al sistema financiero",
+   "f": "M",
+   "fuentes": [
+    {
+     "fuente": "bcra",
+     "id": "1267",
+     "agregacion": "end_of_period",
+     "frecuencia_nativa": "D"
+    }
+   ],
+   "tipo": "stock",
+   "unidad": "$ millones",
+   "categoria": "Monetario",
+   "etiquetas": [
+    "BCRA",
+    "Activos y pasivos del BCRA"
+   ],
+   "licencia": "BCRA, API de estadísticas (datos públicos)",
+   "empalme": {
+    "solapamiento_min": 3,
+    "tolerancia": 0.01
+   },
+   "politica_na": "na",
+   "rango": [
+    -10000000000000.0,
+    10000000000000.0
+   ],
+   "lote": "lote1",
+   "bcra_cat": "Activos y pasivos del BCRA",
+   "descubierta_en": "api.bcra.gob.ar/estadisticas/v4.0/monetarias"
+  }
+ }
+}

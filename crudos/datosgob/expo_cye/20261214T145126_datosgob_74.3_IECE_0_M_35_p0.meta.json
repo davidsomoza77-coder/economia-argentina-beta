@@ -1,0 +1,14 @@
+{
+ "serie": "expo_cye",
+ "fuente": "datosgob",
+ "id": "74.3_IECE_0_M_35",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=74.3_IECE_0_M_35&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 815,
+ "bytes": 4417,
+ "sha256": "d60a902a3a3bb71f9abfb57ca5668ca25ebde339464c41ca866b734269191822",
+ "archivo": "20261214T145126_datosgob_74.3_IECE_0_M_35_p0.json"
+}

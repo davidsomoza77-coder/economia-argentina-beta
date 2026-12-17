@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_prestamos_prendarios_para_comp",
+ "fuente": "bcra",
+ "id": "1126",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1126?desde=2016-01-01&hasta=2026-12-16&limit=3000&offset=0",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 236,
+ "bytes": 6579,
+ "sha256": "40a714c4427c74ce835377a595a02089ed2fda5594269f39243522f899a8be0f",
+ "archivo": "20261216T030215_bcra_1126_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_bien_gba",
+ "fuente": "datosgob",
+ "id": "147.3_IBIENESGBA_DICI_T_14",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=147.3_IBIENESGBA_DICI_T_14&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 313,
+ "bytes": 4356,
+ "sha256": "cd6260d115c819aeaddf8d965f7b725900e95d013856e45e334d25ae4ebea26d",
+ "archivo": "20261214T151201_datosgob_147.3_IBIENESGBA_DICI_T_14_p0.json"
+}

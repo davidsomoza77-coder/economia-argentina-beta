@@ -1,0 +1,14 @@
+{
+ "serie": "uci_utilizacion_de_la_capacidad_instalada_en_6",
+ "fuente": "datosgob",
+ "id": "31.3_UEI_2004_M_22",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=31.3_UEI_2004_M_22&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 804,
+ "bytes": 4127,
+ "sha256": "55b3aad684bf558aab34c9789e4e94d5e7a7250e8cd664baee29df2a598c3869",
+ "archivo": "20261214T145126_datosgob_31.3_UEI_2004_M_22_p0.json"
+}

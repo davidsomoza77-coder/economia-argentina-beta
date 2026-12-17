@@ -1,0 +1,14 @@
+{
+ "serie": "issp_electricidad",
+ "fuente": "datosgob",
+ "id": "302.3_ELEC_GAS_AGWH_0_S_35",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=302.3_ELEC_GAS_AGWH_0_S_35&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 733,
+ "bytes": 4650,
+ "sha256": "ac80893fd4bce95c9736d9003a413db76006dfbd2658f49f6bd5d99f893d2bb3",
+ "archivo": "20261215T153321_datosgob_302.3_ELEC_GAS_AGWH_0_S_35_p0.json"
+}

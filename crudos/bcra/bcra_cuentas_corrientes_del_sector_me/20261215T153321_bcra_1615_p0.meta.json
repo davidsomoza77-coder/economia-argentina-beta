@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_cuentas_corrientes_del_sector_me",
+ "fuente": "bcra",
+ "id": "1615",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1615?desde=2016-01-01&hasta=2026-12-15&limit=3000&offset=0",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 222,
+ "bytes": 6307,
+ "sha256": "a1057d0c16a1da69fd63edf651fd994d5d26adfea526c9797ef6290ca1782189",
+ "archivo": "20261215T153321_bcra_1615_p0.json"
+}

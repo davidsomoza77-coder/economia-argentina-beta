@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_prestamos_hipotecarios_para_co",
+ "fuente": "bcra",
+ "id": "1121",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1121?desde=2016-01-01&hasta=2026-12-16&limit=3000&offset=0",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 233,
+ "bytes": 6479,
+ "sha256": "affc46e3bb5faf5dd750ec9048f1431fdbb4c53ce7ba385eb7966596517a3283",
+ "archivo": "20261216T030215_bcra_1121_p0.json"
+}

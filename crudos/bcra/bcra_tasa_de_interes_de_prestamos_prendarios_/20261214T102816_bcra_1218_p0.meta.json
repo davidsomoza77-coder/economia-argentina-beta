@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_interes_de_prestamos_prendarios_",
+ "fuente": "bcra",
+ "id": "1218",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1218?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T10:28:16",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 320,
+ "bytes": 6147,
+ "sha256": "73f6e1f6e6cf98f927a06f95a0ea5a6de251ca4fefec44636df534e20167fc6b",
+ "archivo": "20261214T102816_bcra_1218_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "cba_indice_de_coeficiente_de_engel_desde_201",
+ "fuente": "datosgob",
+ "id": "150.1_IRSA_COGEL_0_D_25",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=150.1_IRSA_COGEL_0_D_25&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T09:01:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 768,
+ "bytes": 4230,
+ "sha256": "ff9f276d599c38375ef98d3e93c9d3b1e0d19a1a05e854ce79dd98ebc8f09492",
+ "archivo": "20261214T090156_datosgob_150.1_IRSA_COGEL_0_D_25_p0.json"
+}

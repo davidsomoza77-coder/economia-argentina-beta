@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_div_salud",
+ "fuente": "datosgob",
+ "id": "146.3_ISALUDNAL_DICI_M_18",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=146.3_ISALUDNAL_DICI_M_18&start_date=2016-12-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-16T03:02:15",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 761,
+ "bytes": 4365,
+ "sha256": "1063a079ac52778933d7e55a0a188b60262042cc9443174fc5978587510fe0a8",
+ "archivo": "20261216T030215_datosgob_146.3_ISALUDNAL_DICI_M_18_p0.json"
+}

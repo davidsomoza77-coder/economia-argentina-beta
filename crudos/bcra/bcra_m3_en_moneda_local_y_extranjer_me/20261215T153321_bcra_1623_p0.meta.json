@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_m3_en_moneda_local_y_extranjer_me",
+ "fuente": "bcra",
+ "id": "1623",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1623?desde=2016-01-01&hasta=2026-12-15&limit=3000&offset=0",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 225,
+ "bytes": 7238,
+ "sha256": "24a38a86a7e18967abe5db8d15d31cffe02cc676d2be5e13720fbbaebda07325",
+ "archivo": "20261215T153321_bcra_1623_p0.json"
+}

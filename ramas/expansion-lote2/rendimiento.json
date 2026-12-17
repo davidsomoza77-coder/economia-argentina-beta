@@ -1,0 +1,23 @@
+{
+ "fecha": "2026-12-14 15:20",
+ "catalogo_actual": {
+  "carga_s": 0.57,
+  "heap_mb": 19.7,
+  "series_data_js": 512,
+  "series_plataforma": 585,
+  "armado_series_ms": 23.6,
+  "busqueda_s": 0.04,
+  "errores": [],
+  "bytes_data_js": 680031
+ },
+ "registros_duplicados": {
+  "carga_s": 0.66,
+  "heap_mb": 28.7,
+  "series_data_js": 1024,
+  "series_plataforma": 1095,
+  "armado_series_ms": 61.8,
+  "busqueda_s": 0.04,
+  "errores": [],
+  "bytes_data_js": 1366011
+ }
+}

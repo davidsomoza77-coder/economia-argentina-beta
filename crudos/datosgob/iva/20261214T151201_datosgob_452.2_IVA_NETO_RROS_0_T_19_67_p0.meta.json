@@ -1,0 +1,14 @@
+{
+ "serie": "iva",
+ "fuente": "datosgob",
+ "id": "452.2_IVA_NETO_RROS_0_T_19_67",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=452.2_IVA_NETO_RROS_0_T_19_67&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 496,
+ "bytes": 4426,
+ "sha256": "50d2de302007f48594dd6c286f29f6487876526bf12afa3ea2d129385d98ee1f",
+ "archivo": "20261214T151201_datosgob_452.2_IVA_NETO_RROS_0_T_19_67_p0.json"
+}

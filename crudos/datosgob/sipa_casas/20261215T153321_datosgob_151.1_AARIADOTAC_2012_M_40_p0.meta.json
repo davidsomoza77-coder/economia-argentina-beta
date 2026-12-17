@@ -1,0 +1,14 @@
+{
+ "serie": "sipa_casas",
+ "fuente": "datosgob",
+ "id": "151.1_AARIADOTAC_2012_M_40",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=151.1_AARIADOTAC_2012_M_40&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 701,
+ "bytes": 4528,
+ "sha256": "1e8e77bca290f717b97925edb5270d6186c44774b1daa89a377e92fbe1517f61",
+ "archivo": "20261215T153321_datosgob_151.1_AARIADOTAC_2012_M_40_p0.json"
+}

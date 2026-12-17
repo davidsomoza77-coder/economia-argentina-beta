@@ -1,0 +1,13 @@
+{
+ "serie": "isac",
+ "fuente": "datosgob",
+ "id": "33.2_ISAC_SIN_EDAD_0_M_23_56",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=33.2_ISAC_SIN_EDAD_0_M_23_56&start_date=2017-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-13T03:44:48",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "bytes": 5260,
+ "sha256": "560b7a3a2cb954480ae77ba4c639fea35620e6ef3976f7ca98d5e1a9357970e6",
+ "archivo": "20261213T034448_datosgob_33.2_ISAC_SIN_EDAD_0_M_23_56_p0.json"
+}

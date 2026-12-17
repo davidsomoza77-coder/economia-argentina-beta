@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_circulacion_monetaria",
+ "fuente": "bcra",
+ "id": "16",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/16?desde=2016-01-01&hasta=2026-12-14&limit=3000&offset=0",
+ "consulta": "2026-12-14T10:31:28",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 548,
+ "bytes": 135326,
+ "sha256": "402ca260b26b5b0519f1d61e3a4cc7cbe5fd39e6acd37648b24455dbbc5e3441",
+ "archivo": "20261214T103128_bcra_16_p0.json"
+}

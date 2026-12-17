@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_interes_de_financiaciones_con_ta_2",
+ "fuente": "bcra",
+ "id": "1220",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1220?desde=2016-01-01&hasta=2026-12-15&limit=3000&offset=0",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 226,
+ "bytes": 6155,
+ "sha256": "5403c6719a96e25684715bf16e05058cb3c7070b0ca1056d5fbd3b06937e76a2",
+ "archivo": "20261215T153321_bcra_1220_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_bien_nia",
+ "fuente": "datosgob",
+ "id": "147.3_IBIENESNIA_DICI_T_20",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=147.3_IBIENESNIA_DICI_T_20&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:02:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 474,
+ "bytes": 4351,
+ "sha256": "56be06bc88ccdc4d2ffe8f5af1f821d0a448fb52a25940640a79a96d35334c0d",
+ "archivo": "20261214T150203_datosgob_147.3_IBIENESNIA_DICI_T_20_p0.json"
+}

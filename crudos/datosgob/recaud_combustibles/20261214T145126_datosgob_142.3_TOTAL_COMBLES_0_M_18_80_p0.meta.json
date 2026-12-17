@@ -1,0 +1,14 @@
+{
+ "serie": "recaud_combustibles",
+ "fuente": "datosgob",
+ "id": "142.3_TOTAL_COMBLES_0_M_18_80",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=142.3_TOTAL_COMBLES_0_M_18_80&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T14:51:26",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 775,
+ "bytes": 5446,
+ "sha256": "4f34d2eccbfa4aad25fcda831d8f32bdc5793a54f3565e3c7261843c96929139",
+ "archivo": "20261214T145126_datosgob_142.3_TOTAL_COMBLES_0_M_18_80_p0.json"
+}

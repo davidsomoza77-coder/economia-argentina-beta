@@ -1,0 +1,14 @@
+{
+ "serie": "ipc_est_gba",
+ "fuente": "datosgob",
+ "id": "148.3_IESTACIGBA_DICI_M_20",
+ "url": "https://apis.datos.gob.ar/series/api/series/?ids=148.3_IESTACIGBA_DICI_M_20&start_date=2016-01-01&limit=1000&start=0&format=json&metadata=simple",
+ "consulta": "2026-12-14T15:12:01",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 436,
+ "bytes": 4377,
+ "sha256": "172913106fd419509a694d8f9ef3be0e4a5ef88a7808f5e8539b22d82e5ddd50",
+ "archivo": "20261214T151201_datosgob_148.3_IESTACIGBA_DICI_M_20_p0.json"
+}

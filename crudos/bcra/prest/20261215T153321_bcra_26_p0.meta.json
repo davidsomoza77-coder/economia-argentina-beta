@@ -1,0 +1,14 @@
+{
+ "serie": "prest",
+ "fuente": "bcra",
+ "id": "26",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/26?desde=2016-01-01&hasta=2026-12-15&limit=3000&offset=0",
+ "consulta": "2026-12-15T15:33:21",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 640,
+ "bytes": 136701,
+ "sha256": "9a673aefc901905b1a0d882aae6a7f1f960c88b06aeba684781f8d1490ff4418",
+ "archivo": "20261215T153321_bcra_26_p0.json"
+}
