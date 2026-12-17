@@ -40,10 +40,23 @@ jobs:
           python web/tools-beta/preparar_sitio.py construir --web web --motor motor --dest sitio --alcance etapa00
           python web/tools-beta/preparar_sitio.py construir --web web --motor motor --dest recuperado --alcance etapa00
           python - <<'PY'
-          import pathlib,hashlib
-          def hashes(p):return {str(f.relative_to(p)):hashlib.sha256(f.read_bytes()).hexdigest() for f in p.rglob('*') if f.is_file() and f.name!='estado_publico.js'}
-          assert hashes(pathlib.Path('sitio'))==hashes(pathlib.Path('recuperado'))
-          print('RECUPERACION: artefactos reproducibles, salvo marca temporal de estado_publico.js')
+          import pathlib,hashlib,re,json
+          def hashes(p):
+              out={}
+              for f in p.rglob('*'):
+                  if not f.is_file(): continue
+                  v=f.read_bytes()
+                  if f.name=='estado_publico.js':
+                      x=json.loads(v.decode().split('window.ECO_ESTADO = ',1)[1].strip().rstrip(';'))
+                      x.pop('generado',None)
+                      v=json.dumps(x,sort_keys=True).encode()
+                  elif f.name=='index.html':
+                      v=re.sub(rb'(estado_publico\.js\?v=)[a-f0-9]+',rb'\g<1>MARCA_TEMPORAL',v)
+                  out[str(f.relative_to(p))]=hashlib.sha256(v).hexdigest()
+              return out
+          a,b=hashes(pathlib.Path('sitio')),hashes(pathlib.Path('recuperado'))
+          assert a==b,sorted(k for k in set(a)|set(b) if a.get(k)!=b.get(k))
+          print('RECUPERACION: artefactos reproducibles, normalizando exclusivamente fecha de generación y su huella en HTML')
           PY
           printf '\n// corrupción simulada\n' >> recuperado/data.js
           if python web/tools-beta/preparar_sitio.py verificar --web web --motor recuperado; then echo "Error: no detectó corrupción"; exit 1; fi
