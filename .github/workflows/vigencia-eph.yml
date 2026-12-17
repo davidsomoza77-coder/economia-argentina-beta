@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, beta-vigencia-calidad-85]
-    paths: ['tools-beta/vigencia_eph.py','tools-beta/promover_eph_candidato.py','tests-beta/vigencia_eph.py','tests-beta/replay_eph.py','.github/workflows/vigencia-eph.yml']
+    paths: ['tools-beta/vigencia_eph.py','tools-beta/promover_eph_candidato.py','tests-beta/vigencia_eph.py','tests-beta/replay_eph.py','tools-beta/canastas_eph.py','tests-beta/canastas_eph.py','.github/workflows/vigencia-eph.yml']
 permissions:
   contents: read
 concurrency:
@@ -29,7 +29,9 @@ jobs:
         with:
           python-version: '3.13'
       - name: Pruebas de detección y cuarentena
-        run: python web/tests-beta/vigencia_eph.py
+        run: |
+          python web/tests-beta/vigencia_eph.py
+          python web/tests-beta/canastas_eph.py
       - name: Consultar índice oficial y contrastar
         run: python web/tools-beta/vigencia_eph.py --reference motor/eph_series.js --out "$RUNNER_TEMP/eph-vigencia"
       - name: Instalar dependencias de agregación
