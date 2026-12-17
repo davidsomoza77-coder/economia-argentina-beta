@@ -27,7 +27,7 @@ Faltantes: por defecto quedan como faltantes (null). Solo se imputa si el catál
 y el valor imputado se guarda aparte (no reemplaza al faltante) para que los modelos no lo usen sin decidirlo.
 Código de salida: 0 si todo se publicó o no cambió; 2 si alguna serie falló o se rechazó (para que el programador avise).
 """
-import calendar, datetime as dt, glob, hashlib, json, math, os, re, shutil, sys, time, urllib.error, urllib.request
+import calendar, datetime as dt, glob, hashlib, json, math, os, re, shutil, sys, time, urllib.error, urllib.request, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -100,7 +100,10 @@ def descargar(url, simular=None, timeout=60, intentos=4):
                 b = open(os.path.join(simular, v), "rb").read()
                 est, body, retry = (int(b[5:8]), b"", None) if b.startswith(b"HTTP ") else (0, b"", None) if b.startswith(b"TIMEOUT") else (200, b, None)
         else:
-            req = urllib.request.Request(url, headers={"User-Agent": "ECONOMIA-Argentina/actualizador", "Accept": "application/json, text/csv"})
+            headers = {"User-Agent": "ECONOMIA-Argentina/actualizador", "Accept": "application/json, text/csv"}
+            if urllib.parse.urlsplit(url).hostname == "www.indec.gob.ar":
+                headers = {"User-Agent": "ECONOMIA-Argentina-Beta/1.0", "Accept": "*/*"}
+            req = urllib.request.Request(url, headers=headers)
             retry = None
             try:
                 with urllib.request.urlopen(req, timeout=timeout) as r:
