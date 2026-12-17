@@ -67,12 +67,12 @@ document.addEventListener("click", e => { if (!e.target.closest(".gq")) $("gqRes
 
 /* ---------- Proyectos: espacio de trabajo (UX-47) ---------- */
 function espacio() {
-  const L = A.pjTrabajos?A.pjTrabajos():(()=>{try{return JSON.parse(localStorage.getItem("ecoarg.proyectos.v1")||"[]")}catch(e){return []}})();
+  const L = A.pjTrabajos?A.pjTrabajos():(()=>{try{return JSON.parse(localStorage.getItem("ecoarg-beta.proyectos.v1")||"[]")}catch(e){return []}})();
   const MOD = { "#observatorio": "Coyuntura", "#finanzas": "Mercados y finanzas", "#econometria": "Econometría", "#microdatos": "Microdatos EPH", "#modelos": "Modelos y simulación", "#empresas": "Empresas" };
   $("wsPj").innerHTML = L.length ? L.map((p, i) => `<li><span><b>${esc(p.nombre)}</b> <span class="small mute">${esc(MOD[p.hash] || p.hash || "")} · ${esc(String(p.fecha).slice(0, 16).replace("T", " "))}</span></span><button class="btn alt" data-ws="${i}">Abrir</button></li>`).join("") : '<li class="mute small">Todavía no guardaste análisis.</li>';
   const emp = A.empresasGuardadas ? A.empresasGuardadas() : [];
   $("wsEmp").innerHTML = emp.length ? emp.map(x => `<li><span><b>${esc(x.nombre)}</b> <span class="small mute">${esc(x.meses[0])} a ${esc(x.meses[x.meses.length - 1])}</span></span><button class="btn alt" type="button" data-wsemp="${esc(x.id)}">Abrir presupuesto</button></li>`).join("") : '<li class="mute small">No hay presupuestos guardados.</li>';
-  const inf = (() => { try { return JSON.parse(localStorage.getItem("ecoarg.informe.v1") || "null"); } catch (e) { return null; } })();
+  const inf = (() => { try { return JSON.parse(localStorage.getItem("ecoarg-beta.informe.v1") || "null"); } catch (e) { return null; } })();
   $("wsInf").textContent = inf && (inf.secciones || inf.indicadores) ? "Hay un informe personalizado guardado: «" + (inf.titulo || "sin título") + "»." : "No hay informes personalizados guardados.";
 }
 $("wsPj").addEventListener("click", e => {
