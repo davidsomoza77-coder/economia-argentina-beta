@@ -1,5 +1,6 @@
 /* Calendario nativo universal: conversiones explícitas, sin imputación implícita. */
 (function(root){"use strict";
+const estructura=root.ECO_ESTRUCTURA||(typeof module==="object"&&module.exports?require("./estructura_datos.js"):null);
 const frec=x=>({"R/P1D":"D","R/P1M":"M","R/P3M":"T","R/P6M":"S","R/P1Y":"A"}[String(x).toUpperCase()]||null);
 function fecha(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))throw Error("Fecha inválida");const d=new Date(s+"T00:00:00Z");if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==s)throw Error("Fecha inválida: "+s);return d;}
 function prev(s,f,anual){
@@ -9,7 +10,7 @@ function prev(s,f,anual){
  const lag=anual?12:({M:1,T:3,S:6,A:12}[f]);
  d.setUTCDate(1);d.setUTCMonth(m-lag);return d.toISOString().slice(0,10);
 }
-function preparar(s){const f=frec(s.meta.frecuencia);if(!f)throw Error("Frecuencia desconocida: "+s.meta.frecuencia);const seen=new Set();let prior="";
+function preparar(s){if(s?.meta?.estructura&&s.meta.estructura!=="serie_temporal"&&s.meta.estructura?.tipo!=="serie_temporal")throw Error("Se requieren series temporales, no microdatos ni paneles");const f=frec(s.meta.frecuencia);if(!f)throw Error("Frecuencia desconocida: "+s.meta.frecuencia);const seen=new Set();let prior="";
  const obs=s.observaciones.map(([d,v])=>{const x=fecha(d),m=x.getUTCMonth();if(seen.has(d)||d<=prior)throw Error("Fechas duplicadas o desordenadas");if(f!=="D"&&(x.getUTCDate()!==1||(f==="T"&&m%3!==0)||(f==="S"&&m%6!==0)||(f==="A"&&m!==0)))throw Error("Fecha no alineada al calendario de "+f);if(v!==null&&!Number.isFinite(v))throw Error("Valor inválido");seen.add(d);prior=d;return [d,v]});
  return {f,obs};
 }
@@ -124,11 +125,12 @@ function muestra(columnas,op={}){
  if(op.continua===true&&time.some((t,i)=>i>0&&t!==time[i-1]+1))throw Error("La muestra contiene huecos calendario; elegir un tramo continuo.");
  const variables=spec.map(c=>({rol:c.rol,id:c.s.meta.id,vintage:c.s.meta.vintage||null,armonizacion:c.s.meta.armonizacion||null,conversion:c.s.meta.conversion||null,transformacion:c.tr,rezago:c.lag}));
  const riesgo=estimadas?{version:1,aceptacion_explicita:true,inferencia:inferenciaCondicional?"convencional_condicional_no_validada":"omitida",advertencia,filas_ajuste:dates.length,variables:spec.flatMap(c=>c.s.meta.conversion?.naturaleza==="estimado"?[{rol:c.rol,id:c.s.meta.id,titulo:c.s.meta.titulo||c.s.meta.id,frecuencia_origen:c.s.meta.conversion.desde,frecuencia_ajuste:c.s.meta.frecuencia,regla:c.s.meta.conversion.regla,observaciones_origen_disponibles:c.s.meta.conversion.observaciones_origen}]:[])}:null;
- return {contrato:"ecoarg-muestra-temporal-v1",frecuencia:f,fechas:dates,time,filas:rows,columnas:spec.map((_,i)=>rows.map(r=>r[i])),variables,diagnostico:{candidatas:candidates.length,completas:dates.length,descartadas:candidates.length-dates.length,huecos:time.slice(1).reduce((n,t,i)=>n+t-time[i]-1,0),politica:"casos completos; rezagos por calendario; sin imputación"},exploratorio:estimadas,riesgo_metodologico:riesgo};
+ return {contrato:"ecoarg-muestra-temporal-v1",estructura:estructura.temporal(dates,f),frecuencia:f,fechas:dates,time,filas:rows,columnas:spec.map((_,i)=>rows.map(r=>r[i])),variables,diagnostico:{candidatas:candidates.length,completas:dates.length,descartadas:candidates.length-dates.length,huecos:time.slice(1).reduce((n,t,i)=>n+t-time[i]-1,0),politica:"casos completos; rezagos por calendario; sin imputación"},exploratorio:estimadas,riesgo_metodologico:riesgo};
 }
 function estimar(E,series,transformaciones=[],op={}){
  if(series.length<2||series.length>7)throw Error("Elegir una dependiente y entre 1 y 6 regresores");
  const m=muestra(series.map((serie,i)=>({serie,rol:i===0?"Y":"X"+i,transformacion:transformaciones[i]})),op);
+ estructura.validar(m.estructura,"MCO");
  const y=m.columnas[0],X=m.filas.map(r=>[1,...r.slice(1)]);
  if(y.length<series.length+5)throw Error("Muy pocas observaciones completas");
  const se=op.se||"hac";if(!["clasico","hc1","hac"].includes(se))throw Error("Tipo de error estándar no admitido");
@@ -136,7 +138,7 @@ function estimar(E,series,transformaciones=[],op={}){
  const risk=m.riesgo_metodologico,conditional=risk?.inferencia==="convencional_condicional_no_validada";
  const warn=risk?[...(fit.warn||[]),risk.advertencia,conditional?"Inferencia convencional condicional: validez no establecida.":"Errores estándar, t y p omitidos por defecto."]:null;
  const resultado=!risk?fit:conditional?{...fit,warn}:{b:fit.b,r2:fit.r2,warn};
- return {frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,diagnostico_muestra:m.diagnostico,resultado,exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:risk?(conditional?"Ajuste de datos construidos con inferencia convencional condicional no validada.":"Ajuste exploratorio de datos construidos; sin inferencia convencional."):"Asociación estadística; no identifica causalidad."};
+ return {frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,estructura:m.estructura,diagnostico_muestra:m.diagnostico,resultado,exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:risk?(conditional?"Ajuste de datos construidos con inferencia convencional condicional no validada.":"Ajuste exploratorio de datos construidos; sin inferencia convencional."):"Asociación estadística; no identifica causalidad."};
 }
 function estimarIV(E,spec,op={}){
  const ex=spec.exogenas||[],en=spec.endogenas||[],ins=spec.instrumentos||[];
@@ -145,21 +147,23 @@ function estimarIV(E,spec,op={}){
  if(new Set(arr.map(key)).size!==arr.length)throw Error("Variables repetidas en la especificación IV");
  const roles=["Y",...ex.map((_,i)=>"EX"+(i+1)),...en.map((_,i)=>"EN"+(i+1)),...ins.map((_,i)=>"Z"+(i+1))];
  const m=muestra(arr.map((c,i)=>({...c,rol:roles[i]})),op),n=m.filas.length,k=1+ex.length+en.length,l=1+ex.length+ins.length;
+ estructura.validar(m.estructura,"2SLS");
  if(n<Math.max(k,l)+5)throw Error("Muy pocas observaciones completas para 2SLS");
  const y=m.columnas[0],X=m.filas.map(r=>[1,...r.slice(1,k)]),Z=m.filas.map(r=>[1,...r.slice(1,1+ex.length),...r.slice(k)]);
  const fit=E.tsls(y,X,Z);if(!fit||!Array.isArray(fit.b)||fit.b.length!==k||!fit.b.every(Number.isFinite))throw Error(E.olsErr||"2SLS no identificado o numéricamente inválido");
  const risk=m.riesgo_metodologico,conditional=risk?.inferencia==="convencional_condicional_no_validada";
  const result={b:fit.b};if(!risk||conditional){result.se=fit.se;result.p=fit.p;}
- return {metodo:"2SLS",frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,diagnostico_muestra:m.diagnostico,resultado:result,exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"La identificación causal requiere relevancia y exogeneidad de los instrumentos; la covarianza HC1 no corrige autocorrelación temporal. Diagnósticos de instrumentos débiles pendientes."};
+ return {metodo:"2SLS",frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,estructura:m.estructura,diagnostico_muestra:m.diagnostico,resultado:result,exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"La identificación causal requiere relevancia y exogeneidad de los instrumentos; la covarianza HC1 no corrige autocorrelación temporal. Diagnósticos de instrumentos débiles pendientes."};
 }
 function estimarVAR(E,series,tr=[],op={}){
  const p=Number(op.p??1),K=series.length;
  if(K<2||K>6||!Number.isInteger(p)||p<1||p>12)throw Error("VAR: elegir 2 a 6 series y 1 a 12 rezagos");
  const m=muestra(series.map((serie,i)=>({serie,rol:"V"+(i+1),transformacion:tr[i]})),{...op,continua:true});
+ estructura.validar(m.estructura,"VAR");
  if(m.filas.length-p<=1+K*p+4)throw Error("Muy pocas observaciones para el orden VAR");
  const fit=E.varFit(m.filas,p);if(!fit||!fit.B?.every(row=>row.every(Number.isFinite)))throw Error(E.olsErr||"VAR no estimable");
  const risk=m.riesgo_metodologico;if(risk){risk.filas_ajuste=fit.n; risk.inferencia="omitida";}
- return {metodo:"VAR",frecuencia:m.frecuencia,fechas:m.fechas.slice(p),variables:m.variables,contrato_muestra:m.contrato,diagnostico_muestra:m.diagnostico,resultado:{B:fit.B,p,K,n:fit.n,rho:fit.rho,stable:fit.stable,estado:fit.estado,cond:fit.cond},exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"VAR reducido; comprobar estacionariedad, estabilidad y orden de rezagos. No identifica shocks estructurales."};
+ return {metodo:"VAR",frecuencia:m.frecuencia,fechas:m.fechas.slice(p),variables:m.variables,contrato_muestra:m.contrato,estructura:m.estructura,diagnostico_muestra:m.diagnostico,resultado:{B:fit.B,p,K,n:fit.n,rho:fit.rho,stable:fit.stable,estado:fit.estado,cond:fit.cond},exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"VAR reducido; comprobar estacionariedad, estabilidad y orden de rezagos. No identifica shocks estructurales."};
 }
 function estimarARDL(E,series,tr=[],op={}){
  const p=Number(op.p??1),q=Number(op.q??1);
@@ -167,30 +171,32 @@ function estimarARDL(E,series,tr=[],op={}){
  const specs=[{serie:series[0],rol:"Y",transformacion:tr[0]}];
  for(let l=1;l<=p;l++)specs.push({serie:series[0],rol:"Y.L"+l,transformacion:tr[0],rezago:l});
  for(let j=1;j<series.length;j++)for(let l=0;l<=q;l++)specs.push({serie:series[j],rol:"X"+j+".L"+l,transformacion:tr[j],rezago:l});
- const m=muestra(specs,op);if(m.filas.length<specs.length+5)throw Error("Muy pocas observaciones para ARDL");
+ const m=muestra(specs,op);estructura.validar(m.estructura,"ARDL");if(m.filas.length<specs.length+5)throw Error("Muy pocas observaciones para ARDL");
  const se=op.se||"hac";if(!["clasico","hc1","hac"].includes(se))throw Error("Covarianza no admitida");
  const fit=E.ols(m.columnas[0],m.filas.map(r=>[1,...r.slice(1)]),{se,time:m.time});if(!fit)throw Error(E.olsErr||"ARDL no estimable");
  const risk=m.riesgo_metodologico,conditional=risk?.inferencia==="convencional_condicional_no_validada";
- return {metodo:"ARDL",frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,diagnostico_muestra:m.diagnostico,resultado:risk&&!conditional?{b:fit.b,r2:fit.r2}:fit,orden:{p,q},exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"ARDL en niveles transformados; no implica cointegración. Prueba de límites y multiplicadores de largo plazo no incluidos."};
+ return {metodo:"ARDL",frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,estructura:m.estructura,diagnostico_muestra:m.diagnostico,resultado:risk&&!conditional?{b:fit.b,r2:fit.r2}:fit,orden:{p,q},exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"ARDL en niveles transformados; no implica cointegración. Prueba de límites y multiplicadores de largo plazo no incluidos."};
 }
 function estimarFGLS(E,series,tr=[],op={}){
  if(series.length<2||series.length>7)throw Error("FGLS: elegir Y y 1 a 6 regresores");
  const m=muestra(series.map((serie,i)=>({serie,rol:i===0?"Y":"X"+i,transformacion:tr[i]})),op);
+ estructura.validar(m.estructura,"FGLS");
  if(m.filas.length<series.length+5)throw Error("Muy pocas observaciones completas para FGLS");
  const fit=E.fgls(m.columnas[0],m.filas.map(r=>[1,...r.slice(1)]));
  if(!fit||!fit.b?.every(Number.isFinite))throw Error(E.olsErr||"FGLS no estimable");
  const risk=m.riesgo_metodologico,conditional=risk?.inferencia==="convencional_condicional_no_validada";
- return {metodo:"FGLS",frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,diagnostico_muestra:m.diagnostico,resultado:risk&&!conditional?{b:fit.b,r2:fit.r2}:fit,exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"FGLS factible para heterocedasticidad log-lineal, con HC1 ponderada; no corrige autocorrelación ni endogeneidad."};
+ return {metodo:"FGLS",frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,estructura:m.estructura,diagnostico_muestra:m.diagnostico,resultado:risk&&!conditional?{b:fit.b,r2:fit.r2}:fit,exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"FGLS factible para heterocedasticidad log-lineal, con HC1 ponderada; no corrige autocorrelación ni endogeneidad."};
 }
 function solicitudPython(metodo,series,tr=[],op={}){
  if(!["ARIMA","VECM"].includes(metodo))throw Error("Método Python no admitido");
  if(metodo==="ARIMA"?series.length!==1:series.length<2||series.length>6)throw Error("Cantidad de series incompatible con el método");
  const m=muestra(series.map((serie,i)=>({serie,rol:"V"+(i+1),transformacion:tr[i]})),{...op,continua:true});
+ estructura.validar(m.estructura,metodo);
  if(m.filas.length<30)throw Error("Se requieren al menos 30 períodos completos y continuos");
  const integer=(v,min,max)=>{if(!Number.isInteger(v)||v<min||v>max)throw Error("Orden fuera de límites");return v};
  const parametros=metodo==="ARIMA"?{p:integer(op.p??1,0,12),d:integer(op.d??0,0,2),q:integer(op.q??0,0,12)}:{k_ar_diff:integer(op.k_ar_diff??1,0,12),rank:integer(op.rank??1,1,series.length-1),deterministic:"ci"};
  const frecuencia=({M:"R/P1M",T:"R/P3M",S:"R/P6M",A:"R/P1Y"})[m.frecuencia];if(!frecuencia)throw Error("Frecuencia no admitida por el ejecutor Python");
- return {version:1,metodo,parametros,frecuencia,fechas:m.fechas,variables:m.variables,filas:m.filas,contrato_muestra:m.contrato,diagnostico_muestra:m.diagnostico,riesgo_metodologico:m.riesgo_metodologico};
+ return {version:1,metodo,parametros,frecuencia,fechas:m.fechas,variables:m.variables,filas:m.filas,contrato_muestra:m.contrato,estructura:m.estructura,diagnostico_muestra:m.diagnostico,riesgo_metodologico:m.riesgo_metodologico};
 }
 function macroEPH(serie,trimestres,regla="nativa"){
  if(!Array.isArray(trimestres)||trimestres.length<3||new Set(trimestres).size!==trimestres.length||trimestres.some(k=>!/^\d{4}T[1-4]$/.test(k)))throw Error("EPH: elegir al menos tres cortes trimestrales");
