@@ -95,3 +95,18 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
  assert.equal(estimarARDL(E,[y,est],[],{p:2,q:2,exploratorio:true}).resultado.p,undefined);
  console.log("Adaptadores dinámicos: VAR continuo, ARDL rezagos reales y consentimiento OK");
 }
+
+{
+ const assert=require("node:assert/strict"),{estimarFGLS,solicitudPython}=require("../motor_nativo.js");
+ const mk=(id,fn)=>({meta:{id,frecuencia:"R/P1M",vintage:"v1"},observaciones:Array.from({length:48},(_,i)=>[(2020+Math.floor(i/12))+"-"+String(i%12+1).padStart(2,"0")+"-01",fn(i)])});
+ const y=mk("Y",i=>10+i+Math.sin(i)),x=mk("X",i=>5+i*.2+Math.cos(i));
+ const E={fgls:(y,X)=>{assert.equal(y.length,48);assert.equal(X[0].length,2);return {b:[1,2],se:[.1,.2],p:[.1,.01]}}};
+ const fit=estimarFGLS(E,[y,x]);assert.equal(fit.metodo,"FGLS");
+ const a=solicitudPython("ARIMA",[y],[],{p:2,d:1,q:0});assert.equal(a.filas.length,48);assert.equal(a.parametros.d,1);assert.equal(a.variables[0].vintage,"v1");
+ const v=solicitudPython("VECM",[y,x],[],{rank:1});assert.equal(v.filas[0].length,2);assert.throws(()=>solicitudPython("VECM",[y,x],[],{rank:2}),/Orden/);
+ const est={...x,meta:{...x.meta,conversion:{naturaleza:"estimado",desde:"R/P1Y",observaciones_origen:4}}};
+ assert.throws(()=>estimarFGLS(E,[y,est]),/aceptá expresamente/);
+ assert.equal(estimarFGLS(E,[y,est],[],{exploratorio:true}).resultado.p,undefined);
+ assert.throws(()=>solicitudPython("VECM",[y,est]),/aceptá expresamente/);
+ console.log("FGLS y solicitudes Python: contrato, trazabilidad y consentimiento OK");
+}
