@@ -28,6 +28,33 @@ jobs:
                   rows=json.loads((p/'bloques'/f"{x['bloque']}.json").read_text())[x['id']]
                   print("METADATOS_EXCEPCION",json.dumps({'meta':x,'fechas':[r[0] for r in rows]},ensure_ascii=False))
           PY
+      - name: Contrastar series fiscales con otras representaciones de la misma fuente
+        run: |
+          python - <<'PY'
+          import json,pathlib,collections,math
+          p=pathlib.Path('motor/series-masivas')
+          cat=json.loads((p/'catalogo.json').read_text())
+          ids={'452.2_DERECHOS_EION_0_T_20_60','452.2_JUBILACIONVAS_0_T_36_28'}
+          def values(x):
+              return dict(json.loads((p/'bloques'/f"{x['bloque']}.json").read_text())[x['id']])
+          def contrast(a,b):
+              pairs=[(a[k],b[k]) for k in a.keys()&b.keys() if isinstance(a[k],(int,float)) and isinstance(b[k],(int,float))]
+              return {'comunes':len(pairs),'coincidencias':sum(math.isclose(x,y,rel_tol=1e-7,abs_tol=1e-5) for x,y in pairs),'max_rel':max((abs(x-y)/max(1,abs(x),abs(y)) for x,y in pairs),default=None)}
+          for x in cat:
+              if x['id'] not in ids:continue
+              v=values(x)
+              q=[y for y in cat if y['id']!=x['id'] and y['titulo']==x['titulo'] and y['fuente']==x['fuente']]
+              out=[]
+              for y in q:
+                  z=values(y);row={'id':y['id'],'frecuencia':y['frecuencia'],'distribucion':y.get('distribucion_titulo'),'descripcion':y.get('descripcion'),'unidad':y.get('unidad'),'muestra':list(z.items())[-8:],'directa':contrast(v,z)}
+                  if y['frecuencia']=='R/P1M':
+                      bucket=collections.defaultdict(list)
+                      for d,w in z.items():
+                          if w is not None:bucket[d[:4]+'-'+str(1+3*((int(d[5:7])-1)//3)).zfill(2)+'-01'].append(w)
+                      row['suma_trimestral']=contrast(v,{k:sum(vals) for k,vals in bucket.items() if len(vals)==3})
+                  out.append(row)
+              print('FISCAL_CONTRASTE',json.dumps({'id':x['id'],'valores':list(v.items())[-12:],'alternativas':out},ensure_ascii=False))
+          PY
       - name: Descargar evidencia de auditoría finalizada
         env:
           GH_TOKEN: ${{ github.token }}
