@@ -4,5 +4,11 @@
     "release": "20261217T044129",
     "estado": "IPC, EMAE e IPI verificados contra INDEC; alcance parcial",
     "run": "49977275635"
+  },
+  "riesgo": {
+    "fecha": "2026-12-17T04:50:57.886859+00:00",
+    "release": "20261217T044928",
+    "estado": "corrida validada; no implica nuevos períodos",
+    "run": "49978522786"
   }
 }
