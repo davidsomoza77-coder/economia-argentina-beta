@@ -43,6 +43,9 @@ jobs:
       - name: Reproducir último trimestre certificado
         if: always() && !cancelled()
         run: python web/tests-beta/replay_eph.py --motor motor --out "$RUNNER_TEMP/eph-vigencia/replay"
+      - name: Descargar y contrastar doce canastas oficiales
+        if: always() && !cancelled()
+        run: python web/tools-beta/canastas_eph.py --out "$RUNNER_TEMP/eph-vigencia/canastas-oficiales.json"
       - name: Conservar evidencia y candidatos sin publicar
         if: always()
         uses: actions/upload-artifact@v4
