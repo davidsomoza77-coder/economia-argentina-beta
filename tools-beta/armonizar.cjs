@@ -666,6 +666,83 @@ Object.assign(policies,{
     "nota": "Identificador oficial y concepto compatibles; extensión histórica con contraste numérico, sin sustituir originales. No certifica ausencia de cambios metodológicos históricos."
   }
 });
+Object.assign(policies,{
+  "desoc_patagonia": {
+    "id": "45.2_ECTDTP_0_T_43",
+    "titulo": "eph_continua_tasa_desempleo_total_patagonia",
+    "descripcion": "Tasa de desempleo total patagonia. En porcentaje.",
+    "distribucion": "Tasa de desempleo. Valores trimestrales",
+    "unidad": "Porcentaje",
+    "original": "%",
+    "fuente": "Instituto Nacional de Estadística y Censos (INDEC)",
+    "frecuencia": "T",
+    "escala": 100,
+    "min": 32,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Factor 100 documentado en catálogo original y confirmado en 41 observaciones de solapamiento; valores canónicos en puntos porcentuales. EPH continua: no certifica comparabilidad entre cambios de cobertura o metodología; conservar discontinuidades y faltantes."
+  },
+  "desoc_nea": {
+    "id": "45.2_ECTDTNE_0_T_42",
+    "titulo": "eph_continua_tasa_desempleo_total_nordeste",
+    "descripcion": "Tasa de desempleo total región nordeste. En porcentaje.",
+    "distribucion": "Tasa de desempleo. Valores trimestrales",
+    "unidad": "Porcentaje",
+    "original": "%",
+    "fuente": "Instituto Nacional de Estadística y Censos (INDEC)",
+    "frecuencia": "T",
+    "escala": 100,
+    "min": 32,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Factor 100 documentado en catálogo original y confirmado en 41 observaciones de solapamiento; valores canónicos en puntos porcentuales. EPH continua: no certifica comparabilidad entre cambios de cobertura o metodología; conservar discontinuidades y faltantes."
+  },
+  "desoc_cuyo": {
+    "id": "45.2_ECTDTCU_0_T_38",
+    "titulo": "eph_continua_tasa_desempleo_total_cuyo",
+    "descripcion": "Tasa de desempleo total Cuyo. En porcentaje.",
+    "distribucion": "Tasa de desempleo. Valores trimestrales",
+    "unidad": "Porcentaje",
+    "original": "%",
+    "fuente": "Instituto Nacional de Estadística y Censos (INDEC)",
+    "frecuencia": "T",
+    "escala": 100,
+    "min": 32,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Factor 100 documentado en catálogo original y confirmado en 41 observaciones de solapamiento; valores canónicos en puntos porcentuales. EPH continua: no certifica comparabilidad entre cambios de cobertura o metodología; conservar discontinuidades y faltantes."
+  },
+  "desoc_mendoza": {
+    "id": "45.2_ECTDTGM_0_T_46",
+    "titulo": "eph_continua_tasa_desempleo_total_gran_mendoza",
+    "descripcion": "Tasa de desempleo total Gran Mendoza. En porcentaje.",
+    "distribucion": "Tasa de desempleo. Valores trimestrales",
+    "unidad": "Porcentaje",
+    "original": "%",
+    "fuente": "Instituto Nacional de Estadística y Censos (INDEC)",
+    "frecuencia": "T",
+    "escala": 100,
+    "min": 32,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Factor 100 documentado en catálogo original y confirmado en 41 observaciones de solapamiento; valores canónicos en puntos porcentuales. EPH continua: no certifica comparabilidad entre cambios de cobertura o metodología; conservar discontinuidades y faltantes."
+  },
+  "desoc": {
+    "id": "42.3_EPH_PUNTUATAL_0_M_30",
+    "titulo": "eph_continua_desocupacion_total",
+    "descripcion": "Tasa de desocupación total. En porcentaje.",
+    "distribucion": "Principales variables ocupacionales. EPH continua. Valores trimestrales.",
+    "unidad": "Porcentaje",
+    "original": "%",
+    "fuente": "Instituto Nacional de Estadística y Censos (INDEC)",
+    "frecuencia": "T",
+    "escala": 100,
+    "min": 32,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Factor 100 documentado en catálogo original y confirmado en 41 observaciones de solapamiento; valores canónicos en puntos porcentuales. EPH continua: no certifica comparabilidad entre cambios de cobertura o metodología; conservar discontinuidades y faltantes."
+  }
+});
 function legacyRows(s){
  if(!s||!["M","T"].includes(s.f)||!/^\d{4}-(0[1-9]|1[0-2])$/.test(s.start)||!Array.isArray(s.v))throw Error("formato legacy");
  const [y,m]=s.start.split("-").map(Number), step=s.f==="T"?3:1, start=y*12+(s.f==="T"?Math.floor((m-1)/3)*3:m-1);
@@ -695,7 +772,7 @@ function mergePilot(old,bulk,partial,allowTail){
 }
 
 function eligible(p,c,m,alias,stats){
- return !!p&&c.f===(p.frecuencia||"M")&&m.frecuencia===({M:"R/P1M",T:"R/P3M"})[c.f]&&m.calidad?.calendario_valido===true&&p.id===m.id&&p.titulo===m.titulo&&p.unidad===m.unidad&&p.original===c.unidad&&p.fuente===m.fuente&&(!p.descripcion||p.descripcion===m.descripcion)&&(!p.distribucion||p.distribucion===m.distribucion_titulo)&&alias.escala===1&&c.fuentes?.some(x=>x.fuente==="datosgob"&&x.id===m.id&&(x.escala??1)===alias.escala)&&stats.comunes>=p.min&&stats.max_rel!==null&&stats.max_rel<=p.rel;
+ return !!p&&c.f===(p.frecuencia||"M")&&m.frecuencia===({M:"R/P1M",T:"R/P3M"})[c.f]&&m.calidad?.calendario_valido===true&&p.id===m.id&&p.titulo===m.titulo&&p.unidad===m.unidad&&p.original===c.unidad&&p.fuente===m.fuente&&(!p.descripcion||p.descripcion===m.descripcion)&&(!p.distribucion||p.distribucion===m.distribucion_titulo)&&alias.escala===(p.escala??1)&&Number.isFinite(alias.escala)&&alias.escala>0&&c.fuentes?.some(x=>x.fuente==="datosgob"&&x.id===m.id&&(x.escala??1)===alias.escala)&&stats.comunes>=p.min&&stats.max_rel!==null&&stats.max_rel<=p.rel;
 }
 
 function selfTest(){
@@ -710,6 +787,9 @@ function selfTest(){
  eq(eligible(p,c,m,{escala:1},s),true);eq(eligible(p,c,m,{escala:100},s),false);eq(eligible(p,c,{...m,unidad:"Otra"},{escala:1},s),false);eq(eligible(p,c,m,{escala:1},{...s,max_rel:.1}),false);eq(eligible(p,c,m,{escala:1},{...s,comunes:3}),false);
  const pq=policies.qx_expo,cq={f:"T",unidad:pq.original,fuentes:[{fuente:"datosgob",id:pq.id}]},mq={id:pq.id,titulo:pq.titulo,unidad:pq.unidad,fuente:pq.fuente,descripcion:pq.descripcion,distribucion_titulo:pq.distribucion,frecuencia:"R/P3M",calidad:{calendario_valido:true}};
  eq(eligible(pq,cq,mq,{escala:1},{comunes:42,max_rel:0}),true);eq(eligible(pq,cq,{...mq,frecuencia:"R/P1M"},{escala:1},{comunes:42,max_rel:0}),false);
+ const pe=policies.desoc,ce={f:"T",unidad:pe.original,fuentes:[{fuente:"datosgob",id:pe.id,escala:100}]},me={id:pe.id,titulo:pe.titulo,unidad:pe.unidad,fuente:pe.fuente,descripcion:pe.descripcion,distribucion_titulo:pe.distribucion,frecuencia:"R/P3M",calidad:{calendario_valido:true}};
+ eq(eligible(pe,ce,me,{escala:100},{comunes:41,max_rel:0}),true);eq(eligible(pe,ce,me,{escala:1},{comunes:41,max_rel:0}),false);
+ eq(nativeRows([["2024-01-01",.075]],"T",100),[["2024-01-01",7.5]]);
  let failed=false;try{nativeRows([["2024-02-01",1]],"T",1)}catch{failed=true}eq(failed,true);
 }
 const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
@@ -746,8 +826,8 @@ function run(motor,site){
   const z=mergePilot(old,bulk,partial,policies[k].allowTail);
   const provenance=z.provenance.map(([d,origin])=>{if(origin==="masivo")return [d,"datosgob:"+a.id];const month=c.f==="T"?d.slice(0,5)+String(Number(d.slice(5,7))+2).padStart(2,"0"):d.slice(0,7),src=(meta[k]?.origen||[]).find(x=>month>=x.desde&&month<=x.hasta);return [d,src?.fuente||"original:"+k]});
   const valid=z.observations.filter(x=>x[1]!==null),vintage=sha(JSON.stringify([legacyManifest.id,legacyHashes,manifest.id,k,policies[k],z.observations,provenance]));
-  canonical[a.id]={meta:{id:a.id,clave_original:k,titulo:c.nombre,unidad:c.unidad,frecuencia:m.frecuencia,inicio:valid[0][0],fin:valid.at(-1)[0],n:valid.length,vintage,canonico:true,armonizacion:{original:legacyManifest.id,masivo:manifest.id,politica:"piloto-v1",clave:k,nota:policies[k].nota||null}},observaciones:z.observations,procedencia:provenance};
-  r.estado="piloto_habilitado";r.n_canonica=valid.length;r.nota_politica=policies[k].nota||null;
+  canonical[a.id]={meta:{id:a.id,clave_original:k,titulo:c.nombre,unidad:c.unidad,frecuencia:m.frecuencia,inicio:valid[0][0],fin:valid.at(-1)[0],n:valid.length,vintage,canonico:true,armonizacion:{original:legacyManifest.id,masivo:manifest.id,politica:"piloto-v1",clave:k,escala_masivo_a_canonico:a.escala,unidad_masiva:m.unidad,nota:policies[k].nota||null}},observaciones:z.observations,procedencia:provenance};
+  r.estado="piloto_habilitado";r.escala_aplicada=a.escala;r.n_canonica=valid.length;r.nota_politica=policies[k].nota||null;
  }
  const counts={},diagnosticos={};for(const r of detail){counts[r.estado]=(counts[r.estado]||0)+1;if(r.diagnostico)diagnosticos[r.diagnostico]=(diagnosticos[r.diagnostico]||0)+1;}
  const report={version:1,original:legacyManifest.id,huellas_originales:legacyHashes,masivo:manifest.id,universo_original:Object.keys(conf).length,universo_masivo:manifest.series,alias_registrados:Object.keys(aliases).length,conteos:counts,diagnosticos,detalle:detail,canonicas:canonical,nota:"Coincidencia numérica no certifica equivalencia metodológica. Sólo políticas piloto explícitas; originales preservados, no se rellenan huecos internos ni períodos parciales."};
