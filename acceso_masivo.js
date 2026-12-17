@@ -31,11 +31,43 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
     })().catch(e=>{armoniaPromise=null;throw e});return armoniaPromise;
   }
   async function canonica(id){const r=await armonizacion();return r?.canonicas[id]??null;}
+  const registroKey="ecoarg.series.derivadas.v1";
+  function validarDerivada(z){
+    if(!z?.meta||!Array.isArray(z.observaciones)||z.observaciones.length>10000||z.meta.derivacion?.tipo!=="estadistico_muestral_trimestral"||z.meta.estructura!=="serie_temporal"||z.meta.frecuencia!=="R/P3M"||typeof z.meta.titulo!=="string"||typeof z.meta.unidad!=="string")throw Error("Serie derivada incompatible");
+    root.ECO_NATIVO.preparar(z);
+    const valid=z.observaciones.filter(r=>r[1]!==null);
+    if(!valid.length||z.meta.n!==valid.length||z.meta.inicio!==valid[0][0]||z.meta.fin!==valid.at(-1)[0])throw Error("Cobertura derivada inconsistente");
+    return z;
+  }
+  function derivadas(){
+    const raw=root.localStorage?.getItem(registroKey);if(!raw)return [];
+    const list=JSON.parse(raw);if(!Array.isArray(list)||list.length>100)throw Error("Registro local incompatible");
+    return list.map(z=>{validarDerivada(z);if(!/^derivada:[a-f0-9]{64}$/.test(z.meta.id))throw Error("Identificador derivado inválido");return z;});
+  }
+  async function registrarDerivada(z){
+    validarDerivada(z);
+    const snapshot=JSON.parse(JSON.stringify(z)),bytes=new TextEncoder().encode(JSON.stringify(snapshot));
+    const hash=Array.from(new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256",bytes))).map(b=>b.toString(16).padStart(2,"0")).join("");
+    snapshot.meta={...snapshot.meta,id:"derivada:"+hash,registro:{version:1,id_origen:z.meta.id,huella_snapshot:hash}};
+    const list=derivadas();if(list.some(s=>s.meta.id===snapshot.meta.id))return snapshot;
+    if(list.length>=100)throw Error("Registro lleno: eliminá una serie guardada antes de añadir otra");
+    if(!root.localStorage)throw Error("Almacenamiento local no disponible");
+    root.localStorage.setItem(registroKey,JSON.stringify([...list,snapshot]));return snapshot;
+  }
+  function eliminarDerivada(id){const list=derivadas(),next=list.filter(z=>z.meta.id!==id);if(next.length===list.length)throw Error("Serie guardada inexistente");root.localStorage.setItem(registroKey,JSON.stringify(next));}
+  function ephCatalogo(){
+    if(!root.ECO_NATIVO?.serieEPH||!root.EPH_SERIES)return [];
+    const N=root.ECO_NATIVO,out=[];
+    for(const k of Object.keys(N.EPH_INDICADORES))for(const rg of Object.keys(N.EPH_REGIONES)){
+      try{out.push(N.serieEPH(root.EPH_SERIES,k,rg,root.ECO_MANIF?.id||null));}catch(e){/* Only candidates with data enter the catalog. */}
+    }return out;
+  }
   async function buscarUniversal(q="",opt={}){
     const all=await catalog(),report=await armonizacion(),canonical=report?.canonicas||{},byKey=new Map(Object.values(canonical).map(z=>[z.meta.clave_original,z.meta.id]));
     const keys=root.ECO_CAT?.series||{},raw=root.ECO_DATA||{},items=[];
     for(const m of all){const z=canonical[m.id],meta=z?.meta||m,legacyKey=meta.clave_original;items.push({id:m.id,titulo:meta.titulo,unidad:meta.unidad,frecuencia:meta.frecuencia,n:meta.n,inicio:meta.inicio,fin:meta.fin,origen:z?"armonizada":"masiva",clave_original:legacyKey||null,_texto:norm([m._texto,meta.titulo,legacyKey,keys[legacyKey]?.nombre,(keys[legacyKey]?.etiquetas||[]).join(" ")].join(" "))});}
     for(const [k,c] of Object.entries(keys)){const s=raw[k];if(byKey.has(k)||!s?.v?.some(Number.isFinite)||!["M","T"].includes(c.f)||s.f!==c.f||!c.unidad)continue;items.push({id:"original:"+k,titulo:c.nombre||s.nombre||k,unidad:c.unidad,frecuencia:c.f==="T"?"R/P3M":"R/P1M",origen:"original",clave_original:k,n:s.v.filter(Number.isFinite).length,_texto:norm([k,c.nombre,s.id,c.unidad,c.categoria,(c.etiquetas||[]).join(" ")].join(" "))});}
+    for(const z of [...ephCatalogo(),...derivadas()]){const m=z.meta;items.push({id:m.id,titulo:m.titulo,unidad:m.unidad,frecuencia:m.frecuencia,n:m.n,inicio:m.inicio,fin:m.fin,origen:m.registro?"derivada":"eph",clave_original:null,_texto:norm([m.id,m.titulo,m.unidad,m.fuente,JSON.stringify(m.derivacion?.especificacion||{})].join(" "))});}
     const terms=norm(q).trim().split(/\s+/).filter(Boolean),query=norm(q).trim(),rank=x=>[norm(x.id),norm(x.clave_original)].includes(query)&&query?0:norm(x.titulo)===query?1:norm(x.titulo).startsWith(query)?2:3;
     const filtered=items.filter(x=>(!opt.frecuencia||x.frecuencia===opt.frecuencia)&&(!opt.origen||x.origen===opt.origen)&&terms.every(t=>x._texto.includes(t)));
     filtered.sort((a,b)=>rank(a)-rank(b)||a.titulo.localeCompare(b.titulo,"es")||a.id.localeCompare(b.id));
@@ -43,10 +75,12 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
     return {total:filtered.length,universo:items.length,armonizadas:Object.keys(canonical).length,items:filtered.slice(offset,offset+limit).map(({_texto,...x})=>x)};
   }
   async function serieUniversal(id){
+    if(id.startsWith("derivada:")){const z=derivadas().find(z=>z.meta.id===id);if(!z)throw Error("Serie derivada no guardada en este navegador");return z;}
+    if(id.startsWith("eph:")){const [prefix,k,rg,...rest]=id.split(":");if(rest.length||!root.ECO_NATIVO?.serieEPH||!root.EPH_SERIES)throw Error("Serie EPH no disponible");return root.ECO_NATIVO.serieEPH(root.EPH_SERIES,k,rg,root.ECO_MANIF?.id||null);}
     if(id.startsWith("original:")){const k=id.slice(9);if(!root.ECO_NATIVO?.desdeOriginal)throw Error("Adaptador original no disponible");return root.ECO_NATIVO.desdeOriginal(k,root.ECO_DATA?.[k],root.ECO_CAT?.series?.[k],root.ECO_META?.series?.[k],root.ECO_MANIF?.id);}
     return await canonica(id)||await serie(id);
   }
-  return {buscar,serie,legacy,manifest,calidad,coincidencias,revisiones,armonizacion,canonica,buscarUniversal,serieUniversal};
+  return {buscar,serie,legacy,manifest,calidad,coincidencias,revisiones,armonizacion,canonica,buscarUniversal,serieUniversal,registrarDerivada,derivadas,eliminarDerivada};
 }
 if(typeof module==="object"&&module.exports)module.exports={crear};else root.ECO_MASIVO={crear};
 })(typeof window!=="undefined"?window:globalThis);
