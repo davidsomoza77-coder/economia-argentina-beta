@@ -45,5 +45,13 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
    assert.equal(await page.locator("#masivoMcoSalida tbody tr").count(),2);console.log("MCO anual real desde catálogo a interfaz Econometría: OK");
   }
  }
+ if(fs.existsSync(path.join(root,"armonizacion.json"))){
+   const report=JSON.parse(fs.readFileSync(path.join(root,"armonizacion.json"),"utf8"));
+   assert.equal(report.detalle.length,report.universo_original);assert.equal(Object.values(report.conteos).reduce((a,b)=>a+b,0),report.universo_original);
+   const pilots=Object.values(report.canonicas);const fetched=await page.evaluate(async()=>{const z=await APP.masivo.api.armonizacion();return {n:z.detalle.length,p:Object.keys(z.canonicas).length}});assert.equal(fetched.n,report.universo_original);assert.equal(fetched.p,pilots.length);
+   if(pilots.length){const p=pilots[0];await page.evaluate(id=>APP.masivo.abrir(id),p.meta.id);await page.getByText("Armonización con catálogo original",{exact:true}).click();await page.getByRole("button",{name:"Graficar serie armonizada",exact:true}).click();await page.waitForFunction(()=>document.querySelector("#masivoNativoTitulo").textContent.includes("piloto armonizado"));await page.getByRole("button",{name:"Volver al gráfico de fuente",exact:true}).click();}
+   if(pilots.length>=2){const [y,x]=pilots;const n=await page.evaluate(async ids=>{const s=await Promise.all(ids.map(id=>APP.masivo.api.canonica(id)));const f=ECO_NATIVO.estimar(ECO,s,["niv","niv"],{se:"hc1"});if(!f.variables.every(x=>x.armonizacion?.politica==="piloto-v1"))throw Error("Sin procedencia");return f.fechas.length},[y.meta.id,x.meta.id]);assert.ok(n>=24);}
+   console.log("Auditoría real de "+report.alias_registrados+" correspondencias y "+pilots.length+" pilotos canónicos: OK");
+ }
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -35,7 +35,7 @@ function estimar(E,series,transformaciones=[],op={}){
  if(y.length<series.length+5)throw Error("Muy pocas observaciones completas");
  const se=op.se||"hac";if(!["clasico","hc1","hac"].includes(se))throw Error("Tipo de error estándar no admitido");
  const fit=E.ols(y,X,{se,time:dates.map(d=>periodo(d,f))});if(!fit)throw Error(E.olsErr||"No se pudo estimar");
- return {frecuencia:f,fechas:dates,variables:series.map((s,i)=>({id:s.meta.id,vintage:s.meta.vintage||null,transformacion:transformaciones[i]||"niv"})),resultado:fit,interpretacion:"Asociación estadística; no identifica causalidad."};
+ return {frecuencia:f,fechas:dates,variables:series.map((s,i)=>({id:s.meta.id,vintage:s.meta.vintage||null,armonizacion:s.meta.armonizacion||null,transformacion:transformaciones[i]||"niv"})),resultado:fit,interpretacion:"Asociación estadística; no identifica causalidad."};
 }
 const api={frec,preparar,transformar,alinear,malla,estimar};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
 })(typeof window!=="undefined"?window:globalThis);

@@ -55,6 +55,7 @@ jobs:
           elif [ "$EVENTO" = schedule ]; then
             case "$HORARIO" in '35 10 * * *') a=masivo;; '40 21 * * 1-5') a=mercado;; '10 22 * * 1-5'|'05 14 * * 1-5') a=riesgo;; *) a=macro;; esac
           elif [ "$EVENTO" = workflow_dispatch ]; then a="${INPUT:-completo}"
+          elif [[ "$MENSAJE" == *"[solo-publicar]"* ]]; then a=solo-publicar
           elif [[ "$MENSAJE" == *"[masivo]"* ]]; then a=masivo
           elif [[ "$MENSAJE" == *"[ipc-pib]"* ]]; then a=ipc-pib
           else a=riesgo; fi
@@ -182,6 +183,11 @@ jobs:
           ALCANCE: ${{ steps.alcance.outputs.valor }}
         run: |
           python web/tools-beta/preparar_sitio.py construir --web web --motor motor --dest sitio --alcance "$ALCANCE"
+          node web/tools-beta/armonizar.cjs --test
+          if [ -f sitio/series-masivas/manifiesto.json ]; then
+            node web/tools-beta/armonizar.cjs motor sitio | tee "$RUNNER_TEMP/evidencia-beta/armonizacion.log"
+            cp sitio/armonizacion.json "$RUNNER_TEMP/evidencia-beta/armonizacion.json"
+          fi
           for f in sitio/*.js; do node --check "$f"; done
       - name: Navegacion real sobre el candidato antes de guardar o publicar
         run: |

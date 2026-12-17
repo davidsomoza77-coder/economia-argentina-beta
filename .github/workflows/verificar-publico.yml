@@ -76,6 +76,11 @@ jobs:
                       q=json.loads(raw);assert q['auditadas']==bulk['series'];print('CALIDAD PUBLICA',q['auditadas'],q['vigencia'])
                   if p=='revisiones.json':
                       q=json.loads(raw);assert q['series_actuales']==bulk['series'];assert q['series_con_cambios']==len(q['detalle']);assert q['series_comunes']+len(q['series_nuevas'])==q['series_actuales'];assert q['series_comunes']+len(q['series_ausentes'])==q['series_anteriores'];print('REVISIONES PUBLICAS',q['series_con_cambios'],q['conteos'])
+          if (root/'armonizacion.json').is_file():
+              expected_a=(root/'armonizacion.json').read_bytes()
+              with urllib.request.urlopen(url+'armonizacion.json?v='+hashlib.sha256(expected_a).hexdigest()[:20],timeout=45) as res: served_a=res.read()
+              assert hashlib.sha256(expected_a).digest()==hashlib.sha256(served_a).digest(),'Armonización pública distinta'
+              q=json.loads(served_a);assert len(q['detalle'])==q['universo_original'];assert sum(q['conteos'].values())==q['universo_original'];print('ARMONIZACION PUBLICA',q['alias_registrados'],q['conteos'])
           print('URL publica: identidad y archivos de datos verificados.')
           PY
       - uses: actions/setup-node@v4

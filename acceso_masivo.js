@@ -20,7 +20,18 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
   }
   let rev;
   async function revisiones(){const m=await manifest();if(!m.archivos["revisiones.json"])return null;rev??=await json("revisiones.json");return rev;}
-  return {buscar,serie,legacy,manifest,calidad,coincidencias,revisiones};
+  let armoniaPromise;
+  async function armonizacion(){
+    const info=root.ECO_ESTADO?.armonizacion;if(!info)return null;
+    if(!armoniaPromise)armoniaPromise=(async()=>{const m=await manifest();if(info.masivo!==m.id)throw Error("Versión masiva de armonización no coincide");
+      const r=await fetcher("armonizacion.json?v="+info.sha256.slice(0,20));if(!r.ok)throw Error("Armonización no disponible");
+      const raw=await r.arrayBuffer();if(raw.byteLength!==info.bytes)throw Error("Tamaño de armonización inválido");
+      const h=Array.from(new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256",raw))).map(b=>b.toString(16).padStart(2,"0")).join("");
+      if(h!==info.sha256)throw Error("Huella de armonización inválida");const z=JSON.parse(new TextDecoder().decode(raw));if(z.original!==info.original||z.masivo!==m.id)throw Error("Identidad de armonización inválida");return z;
+    })().catch(e=>{armoniaPromise=null;throw e});return armoniaPromise;
+  }
+  async function canonica(id){const r=await armonizacion();return r?.canonicas[id]??null;}
+  return {buscar,serie,legacy,manifest,calidad,coincidencias,revisiones,armonizacion,canonica};
 }
 if(typeof module==="object"&&module.exports)module.exports={crear};else root.ECO_MASIVO={crear};
 })(typeof window!=="undefined"?window:globalThis);
