@@ -743,6 +743,47 @@ Object.assign(policies,{
     "nota": "Factor 100 documentado en catálogo original y confirmado en 41 observaciones de solapamiento; valores canónicos en puntos porcentuales. EPH continua: no certifica comparabilidad entre cambios de cobertura o metodología; conservar discontinuidades y faltantes."
   }
 });
+Object.assign(policies,{
+  "rprim": {
+    "id": "452.3_RESULTADO_RIO_0_M_18_54",
+    "titulo": "resultado_primario",
+    "descripcion": "IMIG. Resultado primario",
+    "distribucion": "Informe Mensual de Ingresos y Gastos. Sector Público Nacional No Financiero.  Valores mensuales 2015-2018",
+    "unidad": "Millones de pesos",
+    "original": "$ millones",
+    "fuente": "Secretaría de Hacienda, Ministerio de Economía",
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": true,
+    "nota": "Identidad oficial, unidad y concepto compatibles; conservar original en solapamiento, permitir cola oficial nueva tras revalidar. No certifica ausencia de cambios metodológicos históricos."
+  },
+  "rfin": {
+    "id": "452.3_RESULTADO_ERO_0_M_20_25",
+    "titulo": "resultado_financiero",
+    "descripcion": "IMIG. Resultado financiero",
+    "distribucion": "Informe Mensual de Ingresos y Gastos. Sector Público Nacional No Financiero.  Valores mensuales 2015-2018",
+    "unidad": "Millones de pesos",
+    "original": "$ millones",
+    "fuente": "Secretaría de Hacienda, Ministerio de Economía",
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": true,
+    "nota": "Identidad oficial, unidad y concepto compatibles; conservar original en solapamiento, permitir cola oficial nueva tras revalidar. No certifica ausencia de cambios metodológicos históricos."
+  },
+  "ipib": {
+    "id": "449.1_NIVEL_GENERAL_0_0_13_97",
+    "titulo": "nivel_general",
+    "descripcion": "IPIB Nivel general",
+    "distribucion": "Índice de Precios Internos Básicos al por Mayor. Dic-2015 = 100",
+    "unidad": "Índice Dic-2015=100",
+    "original": "índice dic-2015=100",
+    "fuente": "Instituto Nacional de Estadística y Censos (INDEC)",
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": true,
+    "nota": "Identidad oficial, unidad y concepto compatibles; conservar original en solapamiento, permitir cola oficial nueva tras revalidar. No certifica ausencia de cambios metodológicos históricos."
+  }
+});
 function legacyRows(s){
  if(!s||!["M","T"].includes(s.f)||!/^\d{4}-(0[1-9]|1[0-2])$/.test(s.start)||!Array.isArray(s.v))throw Error("formato legacy");
  const [y,m]=s.start.split("-").map(Number), step=s.f==="T"?3:1, start=y*12+(s.f==="T"?Math.floor((m-1)/3)*3:m-1);
@@ -785,6 +826,10 @@ function selfTest(){
  eq(mergePilot(old,bulk,null,false).observations,[["2024-01-01",1],...old]);
  const p=policies.tc,c={f:"M",unidad:p.original,fuentes:[{fuente:"datosgob",id:p.id}]},m={id:p.id,titulo:p.titulo,unidad:p.unidad,fuente:p.fuente,frecuencia:"R/P1M",calidad:{calendario_valido:true}},s={comunes:24,max_rel:0};
  eq(eligible(p,c,m,{escala:1},s),true);eq(eligible(p,c,m,{escala:100},s),false);eq(eligible(p,c,{...m,unidad:"Otra"},{escala:1},s),false);eq(eligible(p,c,m,{escala:1},{...s,max_rel:.1}),false);eq(eligible(p,c,m,{escala:1},{...s,comunes:3}),false);
+ // Revalidar cada vintage y conservar originales, sin completar huecos o parciales.
+ const newBulk=[...bulk,["2024-07-01",7]];
+ eq(mergePilot(old,newBulk,"2024-05",true).observations,[["2024-01-01",1],...old,["2024-06-01",6],["2024-07-01",7]]);
+ eq(eligible(p,c,m,{escala:1},{comunes:24,max_rel:.02}),false);
  const pq=policies.qx_expo,cq={f:"T",unidad:pq.original,fuentes:[{fuente:"datosgob",id:pq.id}]},mq={id:pq.id,titulo:pq.titulo,unidad:pq.unidad,fuente:pq.fuente,descripcion:pq.descripcion,distribucion_titulo:pq.distribucion,frecuencia:"R/P3M",calidad:{calendario_valido:true}};
  eq(eligible(pq,cq,mq,{escala:1},{comunes:42,max_rel:0}),true);eq(eligible(pq,cq,{...mq,frecuencia:"R/P1M"},{escala:1},{comunes:42,max_rel:0}),false);
  const pe=policies.desoc,ce={f:"T",unidad:pe.original,fuentes:[{fuente:"datosgob",id:pe.id,escala:100}]},me={id:pe.id,titulo:pe.titulo,unidad:pe.unidad,fuente:pe.fuente,descripcion:pe.descripcion,distribucion_titulo:pe.distribucion,frecuencia:"R/P3M",calidad:{calendario_valido:true}};
@@ -833,6 +878,7 @@ function run(motor,site){
  const report={version:1,original:legacyManifest.id,huellas_originales:legacyHashes,masivo:manifest.id,universo_original:Object.keys(conf).length,universo_masivo:manifest.series,alias_registrados:Object.keys(aliases).length,conteos:counts,diagnosticos,detalle:detail,canonicas:canonical,nota:"Coincidencia numérica no certifica equivalencia metodológica. Sólo políticas piloto explícitas; originales preservados, no se rellenan huecos internos ni períodos parciales."};
  const candidates=detail.filter(r=>r.estado==="coincidencia_numerica"||r.estado==="diferencias").map(r=>({clave:r.clave,nombre:r.nombre,id:r.id,estado:r.estado,unidad_original:r.unidad_original,unidad_masiva:r.unidad_masiva,frecuencia_original:r.frecuencia_original,frecuencia_masiva:r.frecuencia_masiva,escala:r.escala,fuente:r.fuente,comunes:r.estadisticas.comunes,max_rel:r.estadisticas.max_rel,...r.evidencia})).sort((a,b)=>(a.estado==="diferencias")-(b.estado==="diferencias")||a.max_rel-b.max_rel||b.extra_anteriores-a.extra_anteriores||b.comunes-a.comunes);
  report.candidatos_revision=candidates;
+ console.log("REVISION_COMPLETA_ARMONIZACION",JSON.stringify(candidates.map(r=>({clave:r.clave,id:r.id,nombre:r.nombre,titulo_masivo:r.titulo_masivo,descripcion_masiva:r.descripcion_masiva,distribucion_masiva:r.distribucion_masiva,unidad_original:r.unidad_original,unidad_masiva:r.unidad_masiva,frecuencia_original:r.frecuencia_original,frecuencia_masiva:r.frecuencia_masiva,escala:r.escala,fuente:r.fuente,comunes:r.comunes,max_rel:r.max_rel,extra_anteriores:r.extra_anteriores,extra_posteriores:r.extra_posteriores,calendario_valido:r.calendario_valido,estado:r.estado}))));
  console.log("CANDIDATOS_ARMONIZACION",JSON.stringify(candidates.filter(r=>r.estado==="coincidencia_numerica"&&r.extra_anteriores>0).sort((a,b)=>b.extra_anteriores-a.extra_anteriores).slice(0,30)));
  const bytes=Buffer.from(JSON.stringify(report));fs.writeFileSync(path.join(site,"armonizacion.json"),bytes);
  const sp=path.join(site,"estado_publico.js"),state=readJS(sp,"ECO_ESTADO");state.armonizacion={version:1,sha256:sha(bytes),bytes:bytes.length,original:report.original,masivo:report.masivo,alias:report.alias_registrados,conteos:counts,pilotos:Object.keys(canonical).length};
