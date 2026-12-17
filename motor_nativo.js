@@ -10,15 +10,15 @@ function prev(s,f,anual){
  const lag=anual?12:({M:1,T:3,S:6,A:12}[f]);
  d.setUTCDate(1);d.setUTCMonth(m-lag);return d.toISOString().slice(0,10);
 }
-function preparar(s){if(s?.meta?.estructura&&s.meta.estructura!=="serie_temporal"&&s.meta.estructura?.tipo!=="serie_temporal")throw Error("Se requieren series temporales, no microdatos ni paneles");const f=frec(s.meta.frecuencia);if(!f)throw Error("Frecuencia desconocida: "+s.meta.frecuencia);const seen=new Set();let prior="";
- const obs=s.observaciones.map(([d,v])=>{const x=fecha(d),m=x.getUTCMonth();if(seen.has(d)||d<=prior)throw Error("Fechas duplicadas o desordenadas");if(f!=="D"&&(x.getUTCDate()!==1||(f==="T"&&m%3!==0)||(f==="S"&&m%6!==0)||(f==="A"&&m!==0)))throw Error("Fecha no alineada al calendario de "+f);if(v!==null&&!Number.isFinite(v))throw Error("Valor inválido");seen.add(d);prior=d;return [d,v]});
- return {f,obs};
+function preparar(s){if(s?.meta?.estructura&&s.meta.estructura!=="serie_temporal"&&s.meta.estructura?.tipo!=="serie_temporal")throw Error("Se requieren series temporales, no microdatos ni paneles");const f=frec(s.meta.frecuencia);if(!f)throw Error("Frecuencia desconocida: "+s.meta.frecuencia);const seen=new Set();let prior="",fase=null;
+ const obs=s.observaciones.map(([d,v])=>{const x=fecha(d),m=x.getUTCMonth();if(seen.has(d)||d<=prior)throw Error("Fechas duplicadas o desordenadas");if(f!=="D"){if(x.getUTCDate()!==1||(f==="T"&&m%3!==0))throw Error("Fecha no alineada al calendario de "+f);const phase=f==="S"?m%6:f==="A"?m:0;if(fase===null)fase=phase;else if(fase!==phase)throw Error("Fase de calendario variable en "+f);}if(v!==null&&!Number.isFinite(v))throw Error("Valor inválido");seen.add(d);prior=d;return [d,v]});
+ return {f,obs,fase:fase??0};
 }
 function transformar(s,tr="niv"){const {f,obs}=preparar(s),by=new Map(obs),base=obs.find(([,v])=>v!==null)?.[1];
  if(!["niv","vp","vi","dif","log","b100"].includes(tr))throw Error("Transformación desconocida");
  return obs.map(([d,v])=>{let z=null;if(v!==null){if(tr==="niv")z=v;else if(tr==="log")z=v>0?Math.log(v):null;else if(tr==="b100")z=base>0?v/base*100:null;else {const a=by.get(prev(d,f,tr==="vi"));if(a!=null)z=tr==="dif"?v-a:a!==0?(v/a-1)*100:null;}}return [d,Number.isFinite(z)?z:null];});
 }
-function alinear(series,transformaciones=[]){if(!series.length)return {fechas:[],columnas:[]};const f=preparar(series[0]).f;if(series.some(s=>preparar(s).f!==f))throw Error("Frecuencias distintas: declarar una agregación antes de combinar");const maps=series.map((s,i)=>new Map(transformar(s,transformaciones[i]||"niv")));const fechas=[...maps[0].keys()].filter(d=>maps.every(m=>m.get(d)!=null));return {f,fechas,columnas:maps.map(m=>fechas.map(d=>m.get(d)))};}
+function alinear(series,transformaciones=[]){if(!series.length)return {fechas:[],columnas:[]};const {f,fase}=preparar(series[0]);if(series.some(s=>preparar(s).f!==f))throw Error("Frecuencias distintas: declarar una agregación antes de combinar");if(series.some(s=>preparar(s).fase!==fase))throw Error("Fases de calendario distintas: no se alinean fechas de referencia diferentes.");const maps=series.map((s,i)=>new Map(transformar(s,transformaciones[i]||"niv")));const fechas=[...maps[0].keys()].filter(d=>maps.every(m=>m.get(d)!=null));return {f,fechas,columnas:maps.map(m=>fechas.map(d=>m.get(d)))};}
 function malla(s,tr="niv"){
  const {f,obs}=preparar(s);if(!obs.length)return [];
  const values=new Map(transformar(s,tr)),end=obs.at(-1)[0],d=fecha(obs[0][0]),out=[];
@@ -29,12 +29,42 @@ function malla(s,tr="niv"){
  throw Error("Historia excede límite de períodos para graficar");
 }
 function periodo(d,f){const x=fecha(d),m=x.getUTCFullYear()*12+x.getUTCMonth();return f==="D"?Math.floor(+x/86400000):Math.floor(m/({M:1,T:3,S:6,A:12}[f]));}
+/* Daily aggregation: only civil complete days or explicitly observed values.
+   First/last buckets are accepted only if their civil days are fully covered; otherwise
+   observed-only rules require surrounding observations to bracket the entire bucket. */
+function agregarDiaria(s,dest,regla,obs,target){
+ const step={M:1,T:3,S:6,A:12}[target];if(!step)throw Error("Destino diario incompatible");
+ const observed=["media_observada","cierre_observado"].includes(regla),civil=["suma","media","cierre","compuesta_pct"].includes(regla);
+ if(!observed&&!civil)throw Error("Diaria: elegí calendario civil completo o media/cierre de observaciones disponibles.");
+ if(!obs.length)throw Error("Serie diaria vacía");
+ const month=d=>{const x=fecha(d);return x.getUTCFullYear()*12+x.getUTCMonth()},label=t=>String(Math.floor(t/12)).padStart(4,"0")+"-"+String(t%12+1).padStart(2,"0")+"-01";
+ const start=Math.floor(month(obs[0][0])/step)*step,end=Math.floor(month(obs.at(-1)[0])/step)*step,groups=new Map();
+ for(const [d,v] of obs){const t=Math.floor(month(d)/step)*step;if(!groups.has(t))groups.set(t,[]);groups.get(t).push([d,v]);}
+ const rows=[],origin=[],coverage=[];
+ for(let t=start;t<=end;t+=step){
+  const d=label(t),next=label(t+step),last=new Date(+fecha(next)-86400000).toISOString().slice(0,10),days=(+fecha(next)-+fecha(d))/86400000,g=groups.get(t)||[],valid=g.filter(x=>Number.isFinite(x[1]));
+  const complete=g.length===days&&valid.length===days&&g[0]?.[0]===d&&g.at(-1)?.[0]===last;
+  const bracketed=obs[0][0]<=d&&obs.at(-1)[0]>=last;
+  let v=null;const vals=valid.map(x=>x[1]);if(complete||(observed&&bracketed&&valid.length===g.length&&valid.length>=(regla==="media_observada"?2:1))){
+   if(regla==="suma")v=vals.reduce((a,b)=>a+b,0);
+   else if(regla==="media"||regla==="media_observada")v=vals.reduce((a,b)=>a+b,0)/vals.length;
+   else if(regla==="cierre"||regla==="cierre_observado")v=vals.at(-1);
+   else {if(vals.some(x=>x< -100))throw Error("Variación inferior a -100%");v=100*(vals.reduce((a,b)=>a*(1+b/100),1)-1);}
+   if(!Number.isFinite(v))throw Error("Agregación diaria no finita");
+  }
+  rows.push([d,v]);origin.push([d,g.map(x=>x[0])]);coverage.push({periodo:d,dias_civiles:days,observaciones:valid.length,calendario_civil_completo:complete,ultima_observacion:valid.at(-1)?.[0]??null,periodo_acotado:bracketed});
+ }
+ const valid=rows.filter(x=>x[1]!==null),conversion={version:2,desde:s.meta.frecuencia,hasta:dest,regla,naturaleza:"agregado",observaciones_origen:obs.filter(x=>x[1]!==null).length,calendario:observed?"observaciones_disponibles":"civil_completo",cobertura_no_verificada:observed&&coverage.some((c,i)=>rows[i][1]!==null&&!c.calendario_civil_completo),politica_faltantes:"sin rellenar; períodos de borde no completos ni acotados se excluyen; nulos explícitos invalidan el grupo",supuesto:observed?"Media o último valor observado; no certifica cobertura hábil ni cierre exacto.":"Exige todos los días civiles del período.",vintage_origen:s.meta.vintage||null};
+ return {meta:{...s.meta,frecuencia:dest,inicio:valid[0]?.[0]??null,fin:valid.at(-1)?.[0]??null,n:valid.length,calidad:null,conversion},observaciones:rows,periodos_origen:origin,cobertura_diaria:coverage};
+}
 function convertir(s,dest,regla){
- const {f,obs}=preparar(s),target=frec(dest),steps={M:1,T:3,S:6,A:12};
+ const {f,obs,fase}=preparar(s),target=frec(dest),steps={M:1,T:3,S:6,A:12};
  if(!target)throw Error("Frecuencia destino desconocida");
  if(f===target)return s;
- if(!steps[f]||!steps[target])throw Error("Conversión diaria pendiente de calendario hábil o calendario civil explícito.");
  if(s.meta.conversion)throw Error("Convertir desde la serie de origen, no desde una conversión anterior.");
+ if(f==="D")return agregarDiaria(s,dest,regla,obs,target);
+ if(!steps[f]||!steps[target])throw Error("No se desagrega a diaria sin calendario y metodología específicos.");
+ if(fase!==0)throw Error("Calendario no civil: no convertir sin conocer el período económico de referencia.");
  const from=steps[f],to=steps[target],aggregate=to>from;
  if(Math.max(from,to)%Math.min(from,to)!==0)throw Error("Calendarios no anidados");
  const allowed=aggregate?["suma","media","cierre","compuesta_pct"]:["reparto_uniforme","nivel_constante"];
@@ -74,9 +104,9 @@ function convertir(s,dest,regla){
  return {meta:{...s.meta,frecuencia:dest,inicio:valid[0]?.[0]??null,fin:valid.at(-1)?.[0]??null,n:valid.length,calidad:null,conversion},observaciones:rows,periodos_origen:origin};
 }
 function desagregar(s,dest,aux,op={}){
- const {f,obs}=preparar(s),auxs=Array.isArray(aux)?aux:[aux],chow=op.method==="chow_lin",target=frec(dest),steps={M:1,T:3,A:12};
+ const {f,obs,fase}=preparar(s),auxs=Array.isArray(aux)?aux:[aux],chow=op.method==="chow_lin",target=frec(dest),steps={M:1,T:3,A:12};
  if(!auxs.length||auxs.length>(chow?5:1)||new Set(auxs.map(x=>x.meta.id)).size!==auxs.length)throw Error("Cantidad de auxiliares inválida o repetidos");
- const aa=auxs.map(preparar);
+ const aa=auxs.map(preparar);if(fase!==0||aa.some(a=>a.fase!==0))throw Error("Desagregación: calendario no civil sin período económico de referencia.");
  if(s.meta.conversion||auxs.some(x=>x.meta.conversion)||!steps[f]||!steps[target]||steps[f]<=steps[target]||aa.some(x=>x.f!==target))throw Error("Usar series de origen y un indicador auxiliar en la frecuencia destino");
  if(!obs.length||obs.some(x=>!Number.isFinite(x[1])))throw Error("La serie oficial debe ser completa");
  if(auxs.some(x=>s.meta.id===x.meta.id))throw Error("El indicador debe ser una serie distinta");
@@ -106,25 +136,26 @@ function desdeOriginal(key,raw,catalogo,meta,vintage){
 /* Contrato común: cada columna declara fuente, transformación, rol y rezago calendario. */
 function muestra(columnas,op={}){
  if(!Array.isArray(columnas)||!columnas.length||columnas.length>40)throw Error("Especificación de columnas inválida");
- const f=preparar(columnas[0].serie).f;
+ const {f,fase}=preparar(columnas[0].serie);
  if(op.desde)fecha(op.desde);if(op.hasta)fecha(op.hasta);if(op.desde&&op.hasta&&op.desde>op.hasta)throw Error("Intervalo invertido");
  const roles=new Set(),spec=columnas.map((c,i)=>{
   const s=c.serie,lag=c.rezago??0,rol=c.rol||"V"+i,tr=c.transformacion||"niv";
-  if(preparar(s).f!==f)throw Error("Frecuencias distintas: declarar conversión antes de combinar");
+  const calendario=preparar(s);if(calendario.f!==f)throw Error("Frecuencias distintas: declarar conversión antes de combinar");if(calendario.fase!==fase)throw Error("Fases de calendario distintas: no se alinean fechas de referencia diferentes.");
   if(!Number.isInteger(lag)||lag<0||lag>120)throw Error("Rezago calendario inválido");
   if(roles.has(rol))throw Error("Rol duplicado");roles.add(rol);
   return {s,lag,rol,tr,by:new Map(transformar(s,tr).map(([d,v])=>[periodo(d,f),v]))};
  });
- const estimadas=spec.some(c=>c.s.meta.conversion?.naturaleza==="estimado");
- if(estimadas&&op.exploratorio!==true)throw Error("Datos desagregados estimados: aceptá expresamente la advertencia metodológica antes de estimar.");
+ const incierta=c=>c.s.meta.conversion?.naturaleza==="estimado"||c.s.meta.conversion?.cobertura_no_verificada===true;
+ const estimadas=spec.some(incierta),diarias=spec.some(c=>c.s.meta.conversion?.cobertura_no_verificada===true);
+ if(estimadas&&op.exploratorio!==true)throw Error("Datos desagregados estimados o agregaciones de cobertura no verificada: aceptá expresamente la advertencia metodológica antes de estimar.");
  const inferenciaCondicional=estimadas&&op.inferenciaConvencional===true;
- const advertencia="La desagregación no crea información independiente. Puede inducir autocorrelación, relaciones mecánicas, sesgo e inferencia inválida. HC1 y HAC no garantizan corregir estos problemas.";
+ const advertencia="La desagregación no crea información independiente. Puede inducir autocorrelación, relaciones mecánicas, sesgo e inferencia inválida. HC1 y HAC no garantizan corregir estos problemas."+(diarias?" La agregación diaria de valores disponibles no certifica cobertura hábil ni cierre exacto; puede sesgar las comparaciones.":"");
  const candidates=spec[0].s.observaciones.map(([d])=>d).filter(d=>(!op.desde||d>=op.desde)&&(!op.hasta||d<=op.hasta));
  const dates=[],time=[],rows=[];
  for(const d of candidates){const t=periodo(d,f),row=spec.map(c=>c.by.get(t-c.lag));if(row.every(Number.isFinite)){dates.push(d);time.push(t);rows.push(row);}}
  if(op.continua===true&&time.some((t,i)=>i>0&&t!==time[i-1]+1))throw Error("La muestra contiene huecos calendario; elegir un tramo continuo.");
  const variables=spec.map(c=>({rol:c.rol,id:c.s.meta.id,vintage:c.s.meta.vintage||null,armonizacion:c.s.meta.armonizacion||null,conversion:c.s.meta.conversion||null,derivacion:c.s.meta.derivacion||null,deflactacion:c.s.meta.deflactacion||null,transformacion:c.tr,rezago:c.lag}));
- const riesgo=estimadas?{version:1,aceptacion_explicita:true,inferencia:inferenciaCondicional?"convencional_condicional_no_validada":"omitida",advertencia,filas_ajuste:dates.length,variables:spec.flatMap(c=>c.s.meta.conversion?.naturaleza==="estimado"?[{rol:c.rol,id:c.s.meta.id,titulo:c.s.meta.titulo||c.s.meta.id,frecuencia_origen:c.s.meta.conversion.desde,frecuencia_ajuste:c.s.meta.frecuencia,regla:c.s.meta.conversion.regla,observaciones_origen_disponibles:c.s.meta.conversion.observaciones_origen}]:[])}:null;
+ const riesgo=estimadas?{version:1,aceptacion_explicita:true,inferencia:inferenciaCondicional?"convencional_condicional_no_validada":"omitida",advertencia,filas_ajuste:dates.length,variables:spec.flatMap(c=>incierta(c)?[{rol:c.rol,id:c.s.meta.id,titulo:c.s.meta.titulo||c.s.meta.id,frecuencia_origen:c.s.meta.conversion.desde,frecuencia_ajuste:c.s.meta.frecuencia,regla:c.s.meta.conversion.regla,observaciones_origen_disponibles:c.s.meta.conversion.observaciones_origen}]:[])}:null;
  return {contrato:"ecoarg-muestra-temporal-v1",estructura:estructura.temporal(dates,f),frecuencia:f,fechas:dates,time,filas:rows,columnas:spec.map((_,i)=>rows.map(r=>r[i])),variables,diagnostico:{candidatas:candidates.length,completas:dates.length,descartadas:candidates.length-dates.length,huecos:time.slice(1).reduce((n,t,i)=>n+t-time[i]-1,0),politica:"casos completos; rezagos por calendario; sin imputación"},exploratorio:estimadas,riesgo_metodologico:riesgo};
 }
 function estimar(E,series,transformaciones=[],op={}){
@@ -201,7 +232,7 @@ function solicitudPython(metodo,series,tr=[],op={}){
 function macroEPH(serie,trimestres,regla="nativa"){
  if(!Array.isArray(trimestres)||trimestres.length<3||new Set(trimestres).size!==trimestres.length||trimestres.some(k=>!/^\d{4}T[1-4]$/.test(k)))throw Error("EPH: elegir al menos tres cortes trimestrales");
  const f=preparar(serie).f;
- if(serie.meta.conversion?.naturaleza==="estimado")throw Error("EPH: no se admiten indicadores macro desagregados estimados");
+ if(serie.meta.conversion?.naturaleza==="estimado"||serie.meta.conversion?.cobertura_no_verificada)throw Error("EPH: no se admiten indicadores macro desagregados estimados ni agregados de cobertura no verificada");
  if(!["M","T"].includes(f))throw Error("EPH: solo series mensuales o trimestrales; no se imputan valores de otras frecuencias");
  if(f==="T"&&regla!=="nativa"||f==="M"&&!["suma","media","cierre","compuesta_pct"].includes(regla))throw Error("EPH: declarar una regla trimestral compatible");
  const q=f==="T"?serie:convertir(serie,"R/P3M",regla),by=new Map(q.observaciones),valores={};
