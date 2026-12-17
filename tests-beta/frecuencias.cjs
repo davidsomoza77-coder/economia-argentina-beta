@@ -198,3 +198,12 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
  assert.throws(()=>N.serieEPHPersonalizada(bases,{...op,percentil:100}),/inválidos/);
  console.log("EPH personalizada: media, mediana, P90, ponderación, filtros y faltantes OK");
 }
+
+{
+ const assert=require("node:assert/strict"),N=require("../motor_nativo.js");
+ const raw={f:"T",start:"2024-03",v:[1,2,3,4],pp:"2024-12"},cat={f:"T",unidad:"índice",nombre:"Trimestral"};
+ const s=N.desdeOriginal("prueba",raw,cat,null,"v1");
+ assert.deepEqual(s.observaciones,[["2024-01-01",1],["2024-04-01",2],["2024-07-01",3]]);
+ assert.equal(s.meta.n,3);
+ console.log("Original trimestral: excluye período parcial declarado al cierre del trimestre OK");
+}
