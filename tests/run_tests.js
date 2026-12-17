@@ -135,7 +135,9 @@ t("12", "Engle-Granger: paseos independientes no cointegran y una relación coin
 
 /* ---------- N01 y N02 · PIB y cocientes fiscales ---------- */
 t("N01", "el PIB trimestral no se replica en los 3 meses", () => SR.S.pib.v[at("2025-11")] === null && SR.S.pib.v[at("2025-12")] != null && SR.S.pibra.v[at("2025-10")] === null);
-t("N01", "3T2026 estimado con meses comparables e informado", () => { const z = Object.values(E.PIB_INFO)[0]; return z.q === "3T2026" && z.emae.length === 2 && z.ipc.length === 3 && z.partial && isFinite(z.sens); });
+// La cobertura y el nowcast cambian con cada release: verificar contra observaciones, no contra la foto anterior.
+const comparablesPIB = (serie, fin) => { const d=ctx.ECO_DATA[serie], ini=E.mi(d.start); return [fin-2,fin-1,fin].filter(t=>d.v[t-ini]!=null&&d.v[t-ini-12]!=null); };
+t("N01", "PIB estimado: cobertura de meses comparables y sensibilidad coherentes con los insumos", () => { const infos=Object.entries(E.PIB_INFO); const q0=E.mi(ctx.ECO_DATA.pibn.start); return infos.every(([q,z])=>{const fin=q0+3*Number(q)+2, a=comparablesPIB("emae",fin), b=comparablesPIB("ipc",fin);return z.q===E.labQ(fin)&&z.emae.join()===a.map(E.lab).join()&&z.ipc.join()===b.map(E.lab).join()&&z.partial===(a.length<3||b.length<3)&&Number.isFinite(z.sens)&&(a.length<3||Math.abs(z.sens)<1e-9);}); });
 t("N02", "2024: resultado primario 1,7807% y financiero 0,3020% del PIB", () => near(SR.S.rprimp.v[at("2024-12")], 1.7807, 1e-4) && near(SR.S.rfinp.v[at("2024-12")], 0.3020, 1e-3) || [SR.S.rprimp.v[at("2024-12")], SR.S.rfinp.v[at("2024-12")]]);
 t("N02", "2019: primario −0,4412% y financiero −3,8009%", () => near(SR.S.rprimp.v[at("2019-12")], -0.4412, 1e-3) && near(SR.S.rfinp.v[at("2019-12")], -3.8009, 1e-4));
 t("N02", "cocientes solo al cierre de trimestre", () => SR.S.rprimp.v[at("2024-11")] === null);
@@ -637,11 +639,14 @@ ta("127", "resumen ejecutivo: cada cifra y cada fecha de los hechos está en sus
 });
 
 /* ---------- Revisión 13: calidad por ventana (128) y lectura económica del resumen (132) ---------- */
-ta("128", "PIB real 3T2026: −1,44% estimado en la vista, el PDF y el Excel; las series observadas conservan su rótulo", async () => {
-  const c = CTXI(), m = await E.armarInforme(E.ESPEC_COYUNTURA, c), F = filasDe(m), r = F.find(x => x.clave === "pibra"), e = F.find(x => x.clave === "emae");
-  const pdf = Buffer.from(E.pdfInforme(m)).toString("latin1"), xl = Buffer.from(E.xlsxInforme(m)).toString("utf8");
-  return r.periodo === "2026-09" && E.fmtInforme(r.valor, "%") === "-1,44" && r.estado === "estimado" && r.origen === "calculado" && r.calidad.includes("estimado") && e.estado === "observado" &&
-    /\(-1,44\) Tj[\s\S]{0,400}\(estimado\) Tj/.test(pdf) && /PIB real, variación interanual del trimestre[\s\S]{0,1600}estimado/.test(xl) || JSON.stringify([r.periodo, r.valor, r.estado, e.estado]);
+ta("128", "PIB real estimado: valor recalculado con EMAE vigente y rotulado idéntico en vista, PDF y Excel", async () => {
+  const c=CTXI(),m=await E.armarInforme(E.ESPEC_COYUNTURA,c),F=filasDe(m),r=F.find(x=>x.clave==="pibra"),e=F.find(x=>x.clave==="emae");
+  const t=E.mi(r.periodo),d=ctx.ECO_DATA.emae,i0=E.mi(d.start),meses=comparablesPIB("emae",t);
+  const sum=(lag)=>meses.reduce((s,k)=>s+d.v[k-i0-lag],0);
+  const esperado=(sum(0)/sum(12)-1)*100;
+  const pdf=Buffer.from(E.pdfInforme(m)).toString("latin1"),xl=Buffer.from(E.xlsxInforme(m)).toString("utf8");
+  const cifra=E.fmtInforme(r.valor,"%");
+  return meses.length>0&&near(r.valor,esperado,1e-8)&&r.estado==="estimado"&&r.origen==="calculado"&&r.calidad.includes("estimado")&&e.estado==="observado"&&pdf.includes("("+cifra+") Tj")&&pdf.includes("(estimado) Tj")&&/PIB real, variación interanual del trimestre[\s\S]{0,1600}estimado/.test(xl)||JSON.stringify([r.periodo,r.valor,esperado,r.estado,e.estado]);
 });
 ta("128", "la calidad se propaga por la ventana: estimado solo en el denominador (t−4), imputación en t−12 y combinación de condiciones", async () => {
   const c = CTXI(), k = c.SR.idx.indexOf(E.mi("2025-09")), est = c.SR.idx.map((_, i) => i === k - 12 || i === k - 13 || i === k - 14);
@@ -672,7 +677,7 @@ ta("132", "un par declarado con movimientos opuestos fuertes sí se marca, con s
   const c = CTXI(), S = c.SR.S, k = S.infnuc.v.length - 1 - [...S.infnuc.v].reverse().findIndex(v => v != null);
   S.infnuc = Object.assign({}, S.infnuc, { v: S.infnuc.v.slice() }); S.infm = Object.assign({}, S.infm, { v: S.infm.v.slice() });
   S.infnuc.v[k] = S.infnuc.v[k - 1] - 3; S.infm.v[k] = S.infm.v[k - 1] + 3;
-  const sp = INF([{ id: "p", titulo: "Precios", indicadores: [{ serie: "infm" }, { serie: "infnuc" }] }]);
+  const sp = INF([{ id: "p", titulo: "Precios", indicadores: [{ serie: "infm" }, { serie: "infnuc" }] }], {periodo:{desde:"2017-01",hasta:`${Math.floor(c.SR.idx[k]/12)}-${String(c.SR.idx[k]%12+1).padStart(2,"0")}`}});
   const m = await E.armarInforme(sp, c), t = m.resumen[0].tension;
   const c2 = CTXI(), S2 = c2.SR.S; S2.infnuc = Object.assign({}, S2.infnuc, { v: S2.infnuc.v.map((v, i) => i > k - 6 ? null : v) }); S2.infm = Object.assign({}, S2.infm, { v: S2.infm.v.slice() }); S2.infm.v[k] = S2.infm.v[k - 1] + 3;
   const m2 = await E.armarInforme(sp, c2);
