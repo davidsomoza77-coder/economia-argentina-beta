@@ -1,0 +1,31 @@
+name: Motor masivo - escala 20k y fuente real
+on:
+  push:
+    branches: [motor-series-masivas]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  escala:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python tests/test_importacion_masiva.py
+  fuente-real:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python motor/importacion_masiva.py --out bulk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagnostico-masivo
+          path: bulk/reporte.json
+          if-no-files-found: warn
+          retention-days: 30
