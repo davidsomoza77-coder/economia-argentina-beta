@@ -17,9 +17,7 @@ def check(nombre, cond, detalle=""):
     print(("  ok    " if cond else "  FALLA ") + nombre + ("" if cond else f"  → {str(detalle)[:400]}"))
 
 
-def entorno(cat_extra=None, cat_mod=None):
-    d = tempfile.mkdtemp(prefix="ecoarg_act_")
-    pub = os.path.join(d, "pub"); os.makedirs(pub)
+def restaurar_fixture(pub):
     shutil.copy(os.path.join(HERE, "data.js"), os.path.join(pub, "data.js"))
     # Las pruebas simulan una publicación de noviembre de 2026 a partir de octubre.
     # Fijar la ventana de la fixture, no la historia de producción: el avance real
@@ -37,6 +35,12 @@ def entorno(cat_extra=None, cat_mod=None):
     with open(fixture, "w", encoding="utf-8") as fh:
         fh.write(texto)
 
+
+
+def entorno(cat_extra=None, cat_mod=None):
+    d = tempfile.mkdtemp(prefix="ecoarg_act_")
+    pub = os.path.join(d, "pub"); os.makedirs(pub)
+    restaurar_fixture(pub)
     cat = json.load(open(os.path.join(HERE, "catalogo_series.json"), encoding="utf-8"))
     if cat_extra:
         cat["series"].update(cat_extra)
@@ -396,13 +400,13 @@ d, pub, ad = entorno()
 pv = pubserie(ad, pub, "ipcnuc")
 s = sim(d, "srec", dgob(ad, "ipcnuc", pv["v"] + [2.1], pv["start"]))
 ad.correr(simular=s, solo={"ipcnuc"}); nuevo = pubserie(ad, pub, "ipcnuc")
-shutil.copy(os.path.join(HERE, "data.js"), os.path.join(pub, "data.js"))
+restaurar_fixture(pub)
 os.environ["ECOARG_AHORA"] = "2026-12-12T11:00:00"
 r = ad.correr(offline=True, solo={"ipcnuc"})
 check("desde los crudos guardados se reconstruye la misma serie", pubserie(ad, pub, "ipcnuc") == nuevo, r)
 cr = [f for f in os.listdir(os.path.join(d, "crudos", "datosgob", "ipcnuc")) if f.endswith(".json") and not f.endswith(".meta.json")][0]
 open(os.path.join(d, "crudos", "datosgob", "ipcnuc", cr), "ab").write(b" ")
-shutil.copy(os.path.join(HERE, "data.js"), os.path.join(pub, "data.js"))
+restaurar_fixture(pub)
 os.environ["ECOARG_AHORA"] = "2026-12-12T12:00:00"
 r = ad.correr(offline=True, solo={"ipcnuc"})
 check("un crudo modificado se detecta por su huella y no se publica", r["fallidas"] == ["ipcnuc"] and pubserie(ad, pub, "ipcnuc") == pv, r)
