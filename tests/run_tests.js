@@ -303,7 +303,7 @@ const cnt = a => a.filter(x => x != null && Number.isFinite(x)).length;
 t("71", "desocupación: f=T, cierre de trimestre y las 38 observaciones sobreviven a la trimestralización", () => { const s = SR.S.desoc, q = E.aTrimestral("desoc", SR, ctx.ECO_CAT); const pos = SR.idx.map((t, i) => (s.v[i] != null ? t % 12 : null)).filter(x => x != null); return s.f === "T" && cnt(s.v) === 38 && cnt(q.v) === 38 && pos.every(m => m % 3 === 2) || JSON.stringify([s.f, cnt(s.v), cnt(q.v), [...new Set(pos)]]); });
 t("71", "desocupación: 4T2025, 1T2026 y 2T2026 quedan en diciembre, marzo y junio, con el valor publicado", () => { const s = SR.S.desoc, D = ctx.ECO_DATA.desoc, i0 = E.mi(D.start); const ok = ["2025-12", "2026-03", "2026-06"].every(m => { const t = E.mi(m), i = SR.idx.indexOf(t); return i >= 0 && s.v[i] === D.v[(t - 2 - i0) / 3]; }); return ok && E.labQ(E.mi("2025-12")) === "4T2025" || "fechas"; });
 t("71", "ninguna serie trimestral queda marcada solo con q:true ni fechada fuera del cierre", () => { const bad = Object.entries(SR.S).filter(([k, s]) => (s.q || /trimestral/i.test(s.n)) && s.f !== "T" && !/variación|interanual/i.test(s.n)).map(([k]) => k); const off = Object.entries(SR.S).filter(([k, s]) => s.f === "T" && s.v.some((x, i) => x != null && SR.idx[i] % 3 !== 2)).map(([k]) => k); return !bad.length && !off.length || JSON.stringify([bad, off]); });
-t("72", "motor único: la variación del PIB trimestral da 37 resultados por la ruta vieja (E.tf) y la nueva", () => { const a = E.tf(SR.S.pibr.v, "dm", null, "T"), b = E.transformar(SR.S.pibr.v, "vp", "T"); return cnt(a) === 37 && cnt(b) === 37 && a.every((x, i) => x === b[i]) || [cnt(a), cnt(b)].join(" "); });
+t("72", "motor único: la variación del PIB trimestral coincide con los pares observados consecutivos y ambas rutas", () => { const v=SR.S.pibr.v, a = E.tf(v, "dm", null, "T"), b = E.transformar(v, "vp", "T"), ref=v.map((x,i)=>i>=3&&x!=null&&v[i-3]!=null&&v[i-3]!==0?(x/v[i-3]-1)*100:null); return cnt(ref)>30 && cnt(a)===cnt(ref)&&cnt(b)===cnt(ref)&&ref.every((x,i)=>x==null?a[i]==null&&b[i]==null:near(a[i],x,1e-10)&&near(b[i],x,1e-10)) || JSON.stringify([cnt(a),cnt(b),cnt(ref)]); });
 t("72", "motor único: E.tf toma la frecuencia de la serie cuando no se indica (observatorio y regresión)", () => { const a = E.tfSerie(SR.S.pibr, "da"), b = E.transformar(SR.S.pibr.v, "vi", "T"); return cnt(a) > 30 && a.every((x, i) => x === b[i]) || "distintas"; });
 t("72", "motor único: sumas y promedios móviles cuentan períodos de la frecuencia y respetan huecos", () => { const m = Array.from({ length: 24 }, (_, i) => i + 1); m[13] = null; const s = E.transformar(m, "sm12", "M"), p = E.transformar(m, "pm3", "M"); const T = Array(24).fill(null); [2, 5, 8, 11, 14, 17].forEach((k, j) => { T[k] = 10 * (j + 1); }); const st = E.transformar(T, "sm12", "T"), pt = E.transformar(T, "pm12", "T"); return s[11] === 78 && s[12] === 90 && s[13] == null && s[24 - 1] == null && near(p[2], 2) && st[11] === 100 && st[14] === 140 && near(pt[17], 45) && st[8] == null || JSON.stringify([s.slice(10, 15), st.filter(x => x != null), pt.filter(x => x != null)]); });
 t("72", "motor único: las transformaciones viejas siguen dando lo mismo con series mensuales completas", () => { const v = SR.S.ipc.v; return ["niv", "log", "dm", "da", "dif", "sm12", "pm3", "pm12"].every(m => { const a = E.tf(v, m), b = E.tfVieja(v, m); return a.every((x, i) => (x == null && b[i] == null) || Math.abs(x - b[i]) < 1e-12); }) || "cambió una transformación mensual"; });
@@ -635,18 +635,25 @@ ta("127", "resumen ejecutivo: cada cifra y cada fecha de los hechos está en sus
   const tens = m.resumen.filter(b => b.tension).map(b => b.tension.respaldo.map(x => porCol.get(x.indicador)));
   const tOk = tens.every(([a, b]) => (a.valor - a.anterior) * (b.valor - b.anterior) < 0);
   const al = m.resumen.flatMap(b => b.alertas);
-  return !mal.length && tOk && al.some(a => a.tipo === "sin dato" && /no_existe_xyz/.test(a.texto)) && al.some(a => /dato estimado/.test(a.tipo)) || JSON.stringify([mal.slice(0, 6), tOk, al.map(a => a.tipo)]);
+  return !mal.length && tOk && al.some(a => a.tipo === "sin dato" && /no_existe_xyz/.test(a.texto)) && al.some(a => /dato estimado/.test(a.tipo)) === F.some(r => !r.falta && (r.calidad || []).includes("estimado")) || JSON.stringify([mal.slice(0, 6), tOk, al.map(a => a.tipo)]);
 });
 
 /* ---------- Revisión 13: calidad por ventana (128) y lectura económica del resumen (132) ---------- */
-ta("128", "PIB real estimado: valor recalculado con EMAE vigente y rotulado idéntico en vista, PDF y Excel", async () => {
-  const c=CTXI(),m=await E.armarInforme(E.ESPEC_COYUNTURA,c),F=filasDe(m),r=F.find(x=>x.clave==="pibra"),e=F.find(x=>x.clave==="emae");
-  const t=E.mi(r.periodo),d=ctx.ECO_DATA.emae,i0=E.mi(d.start),meses=comparablesPIB("emae",t);
-  const sum=(lag)=>meses.reduce((s,k)=>s+d.v[k-i0-lag],0);
-  const esperado=(sum(0)/sum(12)-1)*100;
-  const pdf=Buffer.from(E.pdfInforme(m)).toString("latin1"),xl=Buffer.from(E.xlsxInforme(m)).toString("utf8");
-  const cifra=E.fmtInforme(r.valor,"%");
-  return meses.length>0&&near(r.valor,esperado,1e-8)&&r.estado==="estimado"&&r.origen==="calculado"&&r.calidad.includes("estimado")&&e.estado==="observado"&&pdf.includes("("+cifra+") Tj")&&pdf.includes("(estimado) Tj")&&/PIB real, variación interanual del trimestre[\s\S]{0,1600}estimado/.test(xl)||JSON.stringify([r.periodo,r.valor,esperado,r.estado,e.estado]);
+ta("128", "PIB oficial y escenario sin publicación: cálculo y calidad coherentes en vista, PDF y Excel", async () => {
+  const c=CTXI(), m=await E.armarInforme(E.ESPEC_COYUNTURA,c), r=filasDe(m).find(x=>x.clave==="pibra");
+  const t=E.mi(r.periodo), d0=ctx.ECO_DATA.pibr, q=(t-2-E.mi(d0.start))/3;
+  const oficial=Number.isInteger(q)&&q>=4&&q<d0.v.length&&d0.v[q]!=null&&d0.v[q-4]!=null;
+  if(oficial && !(near(r.valor,100*(d0.v[q]/d0.v[q-4]-1),1e-8)&&r.estado==="calculado"&&!(r.calidad||[]).includes("estimado")))return JSON.stringify(["oficial",r.periodo,r.valor,r.estado]);
+  const D=JSON.parse(JSON.stringify(ctx.ECO_DATA));
+  for(const k of ["pibn","pibr"]){const s=D[k],fin=E.mi("2026-04"),n=(fin-E.mi(s.start))/3+1;s.v=s.v.slice(0,n);}
+  try {
+    const SRx=E.buildSeries(D,ctx.ECO_CAT), cx=Object.assign({},c,{SR:SRx,DATA:D,PIB_EST:E.PIB_EST});
+    const mx=await E.armarInforme(E.ESPEC_COYUNTURA,cx),F=filasDe(mx),z=F.find(x=>x.clave==="pibra"),e=F.find(x=>x.clave==="emae");
+    const t=E.mi(z.periodo),d=D.emae,i0=E.mi(d.start),meses=comparablesPIB("emae",t);
+    const sum=(lag)=>meses.reduce((s,k)=>s+d.v[k-i0-lag],0), esperado=(sum(0)/sum(12)-1)*100;
+    const pdf=Buffer.from(E.pdfInforme(mx)).toString("latin1"),xl=Buffer.from(E.xlsxInforme(mx)).toString("utf8"),cifra=E.fmtInforme(z.valor,"%");
+    return meses.length>0&&near(z.valor,esperado,1e-8)&&z.estado==="estimado"&&z.origen==="calculado"&&z.calidad.includes("estimado")&&e.estado==="observado"&&pdf.includes("("+cifra+") Tj")&&pdf.includes("(estimado) Tj")&&/PIB real, variación interanual del trimestre[\s\S]{0,1600}estimado/.test(xl)||JSON.stringify([z.periodo,z.valor,esperado,z.estado,e.estado]);
+  } finally { E.buildSeries(ctx.ECO_DATA,ctx.ECO_CAT); }
 });
 ta("128", "la calidad se propaga por la ventana: estimado solo en el denominador (t−4), imputación en t−12 y combinación de condiciones", async () => {
   const c = CTXI(), k = c.SR.idx.indexOf(E.mi("2025-09")), est = c.SR.idx.map((_, i) => i === k - 12 || i === k - 13 || i === k - 14);
