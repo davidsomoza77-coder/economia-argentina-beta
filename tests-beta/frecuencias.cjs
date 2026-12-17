@@ -139,7 +139,7 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
 
 {
  const assert=require("node:assert/strict");
- const q=["2025T1","2025T2","2025T3","2025T4"],bases={},v=[1,3,2,4],z=[3,1,4,2];
+ const q=["2025T1","2025T2","2025T3","2025T4"],bases={},v=[1,3,2,4],z=[4,2,3,1];
  for(let t=0;t<4;t++){const b={ed:[],sx:[],rg:[],es:[],y:[],w:[],wi:[],ag:[]};for(let i=0;i<60;i++){const age=20+i%35;b.ed.push(age);b.sx.push(1+i%2);b.rg.push(1);b.es.push(1);b.y.push(100+3*age+20*v[t]+7*z[t]+Math.sin(i));b.w.push(1+i%3);b.wi.push(1+i%3);b.ag.push(1+i%5);}bases[q[t]]=b;}
  const mk=(id,vals)=>({contrato:"ecoarg-macro-eph-v1",id,titulo:id,regla:"nativa",valores:Object.fromEntries(q.map((k,i)=>[k,vals[i]]))});
  const a=mk("a",v),b=mk("b",z),spec={metodo:"mco",y:"ingreso",x:["edad"],q,sexo:0,region:0,edadMin:18,edadMax:65,peso:"auto",se:"hc1",deflactor:"nominal",macroUniversales:[a,b]};
@@ -150,4 +150,13 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
  assert.match(ECO.microEstimar({...spec,q:q.slice(0,3)},bases,{},{}).error,/trimestres/);
  assert.match(ECO.microEstimar({...spec,macroUniversales:[a,a]},bases,{},{}).error,/distintas/);
  console.log("EPH multimacro: coeficientes ponderados, colinealidad temporal y límites OK");
+}
+
+{
+ const assert=require("node:assert/strict"),E=require("../estructura_datos.js");
+ const a=E.temporal(["2025-01-01","2025-02-01"],"M");assert.equal(a.tipo,"serie_temporal");assert.ok(E.validar(a,"VAR"));assert.throws(()=>E.validar(a,"PANEL_FE"),/incompatible/);
+ const b=E.eph(["2025T1","2025T2","2025T3"],120000,1);assert.equal(b.contexto_macro.realizaciones_temporales,3);assert.equal(b.personas_unicas,null);assert.equal(b.inferencia,"omitida");assert.throws(()=>E.validar(b,"PANEL_FE"),/incompatible/);assert.throws(()=>E.validar(b,"VAR"),/incompatible/);
+ const rows=[{id:"a",periodo:"1"},{id:"a",periodo:"2"},{id:"b",periodo:"1"},{id:"b",periodo:"2"}];
+ assert.throws(()=>E.panel(rows),/documentada/);const p=E.panel(rows,{identidadVerificada:true,fuenteIdentidad:"fixture"});assert.ok(p.balanceado);assert.ok(E.validar(p,"PANEL_FE"));assert.throws(()=>E.panel([...rows,rows[0]],{identidadVerificada:true,fuenteIdentidad:"fixture"}),/duplicada/);
+ console.log("Estructuras: temporal, EPH, identidad longitudinal y compatibilidad OK");
 }
