@@ -1,0 +1,42 @@
+name: Vigencia de microdatos EPH
+on:
+  schedule:
+    - cron: '25 13 * * 1-5'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools-beta/vigencia_eph.py','tests-beta/vigencia_eph.py','.github/workflows/vigencia-eph.yml']
+permissions:
+  contents: read
+concurrency:
+  group: vigencia-eph
+  cancel-in-progress: false
+jobs:
+  vigencia:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: web
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: rev26-desarrollo
+          path: motor
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Pruebas de detección y cuarentena
+        run: python web/tests-beta/vigencia_eph.py
+      - name: Consultar índice oficial y contrastar
+        run: python web/tools-beta/vigencia_eph.py --reference motor/eph_series.js --out "$RUNNER_TEMP/eph-vigencia"
+      - name: Conservar evidencia y candidatos sin publicar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eph-vigencia-${{ github.run_id }}
+          path: ${{ runner.temp }}/eph-vigencia
+          retention-days: 30
+          if-no-files-found: warn
