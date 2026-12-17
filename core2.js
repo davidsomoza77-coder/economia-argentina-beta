@@ -298,7 +298,7 @@
     if (!a) { cross = false; const Z2 = X.map(row => { const z = row.slice(); for (let j = 1; j < k; j++) z.push(row[j] * row[j]); return z; }); const kp = Z2[0].map((_, j) => j === 0 || Z2.some(z => z[j] !== Z2[0][j])); a = C.ols(r.e.map(v => v * v), Z2.map(z => z.filter((_, j) => kp[j])), { se: "clasico" }); if (!a) return null; }
     const LM = r.n * a.r2, df = a.k - 1; return { LM, df, p: C.pChi2(LM, df), cross };
   };
-  C.fgls = function (y, X) { const o = C.ols(y, X, { se: "clasico" }); if (!o) return null; const g = C.ols(o.e.map(v => Math.log(v * v + 1e-12)), X, { se: "clasico" }); const h = X.map(r => Math.exp(dot(r, g.b))); return C.ols(y, X, { w: h.map(v => 1 / v), se: "hc1" }); };
+  C.fgls = function (y, X) { const o = C.ols(y, X, { se: "clasico" }); if (!o) return null; const g = C.ols(o.e.map(v => Math.log(v * v + 1e-12)), X, { se: "clasico" }); if (!g) return null; const h = X.map(r => Math.exp(dot(r, g.b))); if (h.some(v => !Number.isFinite(v) || v <= 0 || !Number.isFinite(1 / v))) { C.olsErr = "Varianza estimada fuera de rango numérico."; return null; } return C.ols(y, X, { w: h.map(v => 1 / v), se: "hc1" }); };
 
   /* ---------- Paridad de tasas y carry trade ---------- */
   C.carry = function (rateTNA, dep, rstar) { // dep: variación % del tipo de cambio del mes siguiente
