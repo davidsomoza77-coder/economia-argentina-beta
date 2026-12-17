@@ -110,3 +110,29 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
  assert.throws(()=>solicitudPython("VECM",[y,est]),/aceptá expresamente/);
  console.log("FGLS y solicitudes Python: contrato, trazabilidad y consentimiento OK");
 }
+
+{
+ const assert=require("node:assert/strict"),{macroEPH}=require("../motor_nativo.js");
+ const s={meta:{id:"macro",titulo:"Macro prueba",frecuencia:"R/P1M",unidad:"pesos",vintage:"v1"},observaciones:Array.from({length:12},(_,i)=>["2025-"+String(i+1).padStart(2,"0")+"-01",i+1])};
+ const q=["2025T1","2025T2","2025T3"];
+ const a=macroEPH(s,q,"media");assert.deepEqual(a.valores,{"2025T1":2,"2025T2":5,"2025T3":8});assert.equal(a.vintage,"v1");
+ assert.deepEqual(macroEPH(s,q,"suma").valores,{"2025T1":6,"2025T2":15,"2025T3":24});
+ assert.throws(()=>macroEPH(s,q,"nativa"),/regla/);
+ assert.throws(()=>macroEPH({...s,observaciones:s.observaciones.filter((_,i)=>i!==4)},q,"media"),/completo/);
+ assert.throws(()=>macroEPH({...s,meta:{...s.meta,conversion:{naturaleza:"estimado"}}},q,"media"),/estimados/);
+ assert.throws(()=>macroEPH(s,q.slice(0,2),"media"),/tres cortes/);
+ console.log("Macro EPH universal: agregación, cobertura, vintage y rechazo de imputación OK");
+}
+
+{
+ const assert=require("node:assert/strict"),{macroEPH}=require("../motor_nativo.js");
+ global.window=global;require("../core.js");require("../core2.js");require("../micro_laboratorio.js");
+ const q=["2025T1","2025T2","2025T3"],bases={};
+ for(let t=0;t<3;t++){const b={ed:[],sx:[],rg:[],es:[],y:[],w:[],wi:[],ag:[]};for(let i=0;i<60;i++){const age=20+i%35;b.ed.push(age);b.sx.push(1+i%2);b.rg.push(1);b.es.push(1);b.y.push(100+3*age+20*t+Math.sin(i));b.w.push(1+i%3);b.wi.push(1+i%3);b.ag.push(1+i%5);}bases[q[t]]=b;}
+ const serie={meta:{id:"m",titulo:"Macro prueba",frecuencia:"R/P3M",vintage:"v1"},observaciones:[["2025-01-01",1],["2025-04-01",2],["2025-07-01",3]]};
+ const macroUniversal=macroEPH(serie,q,"nativa"),spec={metodo:"mco",y:"ingreso",x:["edad"],q,sexo:0,region:0,edadMin:18,edadMax:65,peso:"auto",se:"hc1",deflactor:"nominal",macroUniversal};
+ const fit=ECO.microEstimar(spec,bases,{},{});assert.ok(!fit.error,fit.error);assert.equal(fit.n,180);assert.equal(fit.inferencia,false);assert.deepEqual(fit.trimestres.map(t=>t.macro),[1,2,3]);assert.ok(Math.abs(fit.coeficientes[2].b-20)<1e-6);
+ assert.match(ECO.microEstimar({...spec,efTrimestre:true},bases,{},{}).error,/colineal/);
+ assert.match(ECO.microEstimar({...spec,macroUniversal:{...macroUniversal,valores:{"2025T1":1}}},bases,{},{}).error,/completo/);
+ console.log("EPH micro-macro: ajuste ponderado, trazabilidad, colinealidad y sin inferencia espuria OK");
+}
