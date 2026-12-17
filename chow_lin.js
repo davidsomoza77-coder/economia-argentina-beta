@@ -28,8 +28,8 @@ function chowLin({benchmarks,indicators,ratio,aggregation="sum",rho=null,allowNe
  let best;
  if(rho!==null)best=fit(rho);
  else{
-  for(let j=0;j<=48;j++){const z=fit(-.96+j*.04);if(!best||z.score<best.score)best=z;}
-  for(let step of [.01,.002,.0004]){const center=best.r;for(let j=-4;j<=4;j++){const r=center+j*step;if(Math.abs(r)>=.99)continue;const z=fit(r);if(z.score<best.score)best=z;}}
+  for(let j=0;j<=100;j++){const z=fit(-.989+1.978*j/100);if(!best||z.score<best.score)best=z;}
+  for(let step of [.004,.0008,.00016,.000032]){const center=best.r;for(let j=-5;j<=5;j++){const r=Math.max(-.989,Math.min(.989,center+j*step));const z=fit(r);if(z.score<best.score)best=z;}}
   if(best.rss<1e-24)throw Error("Ajuste casi exacto: rho no identificable; especificar rho fijo");
  }
  const values=X.map((row,i)=>(dot(row,best.beta)+dot(best.B[i],best.ir))*ys);
