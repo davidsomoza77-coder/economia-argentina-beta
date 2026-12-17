@@ -10,5 +10,27 @@
     "release": "20261217T145030",
     "estado": "corrida validada; no implica nuevos períodos",
     "run": "50080308741"
+  },
+  "masivo": {
+    "fecha": "2026-12-17T19:22:02.935390+00:00",
+    "run": "50136691010",
+    "catalogo_id": "d7c4d11f9cc83414bc51ee5f583cccedccb3a0ecb4100037b36cab2914dd922c",
+    "series": 19537,
+    "catalogos_consultados": [
+      "agroindustria",
+      "bcra",
+      "energia",
+      "siep",
+      "sspm",
+      "transporte",
+      "turismo"
+    ],
+    "vigencia_orientativa": {
+      "historica": 12738,
+      "reciente": 6454,
+      "no_evaluable": 345
+    },
+    "fecha_perfil": "2026-12-17",
+    "estado": "fuentes descargadas y catálogo reconstruido; no implica nuevos períodos ni vigencia oficial de cada serie"
   }
 }
