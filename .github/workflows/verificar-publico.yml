@@ -1,0 +1,68 @@
+name: Verificar sitio beta publico
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verificar-publico.yml']
+  workflow_run:
+    workflows: ['Actualizar y publicar beta']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  comprobar:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'workflow_run'
+        with:
+          name: github-pages
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: paquete
+      - name: Extraer candidato exacto si existe
+        run: |
+          if [ -f paquete/artifact.tar ]; then mkdir -p esperado; tar -xf paquete/artifact.tar -C esperado; fi
+      - name: Contrastar respuesta HTTP de la pagina con los datos publicados
+        run: |
+          python - <<'PY'
+          import urllib.request,json,hashlib,re,pathlib,time
+          root=pathlib.Path('esperado') if pathlib.Path('esperado/datos_meta.js').exists() else pathlib.Path('.')
+          url='https://davidsomoza77-coder.github.io/economia-argentina-beta/'
+          def js(b,var):
+              return json.loads(re.search(rb'window\.'+var.encode()+rb'\s*=\s*(\{[\s\S]*\});?\s*$',b).group(1))
+          expected=js((root/'manifiesto_datos.js').read_bytes(),'ECO_MANIF')
+          print('IDENTIDAD ESPERADA',expected['id'])
+          for intento in range(3):
+              errores=[]
+              for p in ['index.html','manifiesto_datos.js','datos_meta.js','data.js','nativas/embi.js']:
+                  target=url+('' if p=='index.html' else p)
+                  req=urllib.request.Request(target+'?verificar='+str(time.time_ns()),headers={'Cache-Control':'no-cache','User-Agent':'ECONOMIA-Argentina-Beta/1.0'})
+                  try:
+                      with urllib.request.urlopen(req,timeout=35) as res:
+                          b=res.read(); print(p,res.status,'sha256',hashlib.sha256(b).hexdigest(),'etag',res.headers.get('ETag'),'age',res.headers.get('Age'),flush=True)
+                      if p=='manifiesto_datos.js':
+                          m=js(b,'ECO_MANIF');print('IDENTIDAD SERVIDA',m['id'])
+                          if m['id']!=expected['id']:errores.append(p)
+                      elif p=='datos_meta.js':
+                          m=js(b,'ECO_META')
+                          print('PERIODOS SERVIDOS',json.dumps({k:m['series'][k]['ultimo_periodo'] for k in ('ipc','emae','ipi','embi')}))
+                          if hashlib.sha256(b).hexdigest()!=expected['archivos'][p]:errores.append(p)
+                      elif p=='index.html':
+                          if b'ECONOM' not in b:errores.append(p)
+                          print('SCRIPT DATA',re.findall(rb'<script[^>]+src="[^"]*data\.js[^"]*"',b))
+                      elif hashlib.sha256(b).hexdigest()!=expected['archivos'].get(p,hashlib.sha256((root/p).read_bytes()).hexdigest()):errores.append(p)
+                  except Exception as e: errores.append(p);print('ERROR HTTP',p,str(e))
+              if not errores:break
+              print('DIVERGENCIAS',errores)
+              if intento<2:time.sleep(10)
+          if errores:raise SystemExit('La URL publica no coincide con el candidato')
+          print('URL publica: identidad y archivos de datos verificados.')
+          PY
