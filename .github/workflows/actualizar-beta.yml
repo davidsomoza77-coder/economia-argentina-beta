@@ -178,11 +178,18 @@ jobs:
               if os.environ['ALCANCE'] in (k,'completo') or (k=='macro' and os.environ['ALCANCE'] in ('diagnostico','ipc-pib')): x[k]=marca
           p.write_text(json.dumps(x,ensure_ascii=False,indent=2))
           PY
+      - name: Restaurar compactos EPH certificados
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/eph-cache
+          key: eph-historica-v1-${{ hashFiles('web/tools-beta/eph_historica_aprobada.json') }}
       - name: Construir candidato, sin fuentes ni pruebas públicas
         env:
           ALCANCE: ${{ steps.alcance.outputs.valor }}
         run: |
           python web/tools-beta/preparar_sitio.py construir --web web --motor motor --dest sitio --alcance "$ALCANCE"
+          python web/tools-beta/preparar_eph_historica.py --manifest web/tools-beta/eph_historica_aprobada.json --cache "$RUNNER_TEMP/eph-cache" --dest sitio/eph-historica
+          cp sitio/eph-historica/manifiesto.json "$RUNNER_TEMP/evidencia-beta/eph-historica.json"
           node web/tests-beta/frecuencias.cjs
           node web/denton.js
           python web/tests-beta/denton_reference.py
