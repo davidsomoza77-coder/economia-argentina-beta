@@ -34,8 +34,9 @@ def fetch_official():
         mapping={r:"444.1_CANASTA_"+prefix+name+"_0_0_26_47" for r,name in regions.items()}
         payload["series"][kind]={};payload["ids"][kind]=mapping
         for r,sid in mapping.items():
-            url="https://apis.datos.gob.ar/series/api/series?"+urllib.parse.urlencode({"ids":sid,"start_date":"2016-04-01","limit":1000})
-            with urllib.request.urlopen(url,timeout=45) as response:
+            url="https://apis.datos.gob.ar/series/api/series/?"+urllib.parse.urlencode({"ids":sid,"start_date":"2016-04-01","limit":1000})
+            request=urllib.request.Request(url,headers={"User-Agent":"ECONOMIA-Argentina/actualizador","Accept":"application/json"})
+            with urllib.request.urlopen(request,timeout=45) as response:
                 result=json.load(response)
             rows=result["data"]; obs={}
             if not rows:raise ValueError("Serie oficial vacía: "+sid)

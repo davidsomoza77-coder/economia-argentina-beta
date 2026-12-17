@@ -107,7 +107,20 @@ def stage(motor, quarantine, dest):
         for q in new["q"]:
             f=poverty_out/"microdatos"/f"hog_{q}.js"
             (dest/"microdatos"/f.name).write_bytes(f.read_bytes())
-        evidence={"estado":"candidato_agregado_no_publicado","base":latest,"nuevos":new["q"],"pendientes":["manifiestos","certificacion integral"]}
+        # Candidate manifest: retain every unchanged certified hash.
+        if (motor/"manifiesto_datos.js").is_file():
+            manifest=read_js(motor/"manifiesto_datos.js","ECO_MANIF")
+            hashes=manifest["archivos"]
+            for name,digest in hashes.items():
+                p=(motor/name).resolve()
+                if not p.is_relative_to(motor.resolve()) or hashlib.sha256(p.read_bytes()).hexdigest()!=digest:
+                    raise ValueError("Base certificada divergente: "+name)
+            for p in dest.rglob("*"):
+                if p.is_file() and p.suffix==".js":
+                    hashes[p.relative_to(dest).as_posix()]=hashlib.sha256(p.read_bytes()).hexdigest()
+            manifest["id"]=hashlib.sha256(json.dumps(hashes,sort_keys=True).encode()).hexdigest()[:20]
+            write_js(dest/"manifiesto_datos.js","ECO_MANIF",manifest)
+        evidence={"estado":"candidato_agregado_no_publicado","base":latest,"nuevos":new["q"],"pendientes":["certificacion integral","promocion a produccion"]}
         (dest/"promocion.json").write_text(json.dumps(evidence,ensure_ascii=False,indent=2),encoding="utf8")
     return True
 
