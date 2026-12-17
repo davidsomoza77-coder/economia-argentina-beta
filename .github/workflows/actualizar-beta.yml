@@ -218,6 +218,7 @@ jobs:
           python web/tests-beta/chow_lin_reference.py
           python web/tests-beta/iv_reference.py
           python web/tests-beta/fgls_reference.py
+          python web/tests-beta/var_ardl_reference.py
           python web/tests-beta/panel_reference.py
           python web/tests-beta/re_did_reference.py
           python web/tests-beta/did_cortes_reference.py
