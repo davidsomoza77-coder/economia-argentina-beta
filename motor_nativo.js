@@ -74,13 +74,19 @@ function convertir(s,dest,regla){
 }
 function estimar(E,series,transformaciones=[],op={}){
  if(series.length<2||series.length>7)throw Error("Elegir una dependiente y entre 1 y 6 regresores");
- const estimadas=series.some(s=>s.meta.conversion?.naturaleza==="estimado");if(estimadas&&!op.exploratorio)throw Error("Datos desagregados estimados: habilitá análisis exploratorio sin inferencia convencional.");
+ const estimadas=series.some(s=>s.meta.conversion?.naturaleza==="estimado");
+ if(estimadas&&op.exploratorio!==true)throw Error("Datos desagregados estimados: aceptá expresamente la advertencia metodológica antes de estimar.");
+ const inferenciaCondicional=estimadas&&op.inferenciaConvencional===true;
+ const advertencia="La desagregación no crea información independiente. Puede inducir autocorrelación, relaciones mecánicas, sesgo e inferencia inválida. HC1 y HAC no garantizan corregir estos problemas.";
  const {f,fechas,columnas}=alinear(series,transformaciones),keep=fechas.map((d,i)=>i).filter(i=>(!op.desde||fechas[i]>=op.desde)&&(!op.hasta||fechas[i]<=op.hasta));
  const y=keep.map(i=>columnas[0][i]),X=keep.map(i=>[1,...columnas.slice(1).map(c=>c[i])]),dates=keep.map(i=>fechas[i]);
  if(y.length<series.length+5)throw Error("Muy pocas observaciones completas");
  const se=op.se||"hac";if(!["clasico","hc1","hac"].includes(se))throw Error("Tipo de error estándar no admitido");
  const fit=E.ols(y,X,{se,time:dates.map(d=>periodo(d,f))});if(!fit)throw Error(E.olsErr||"No se pudo estimar");
- return {frecuencia:f,fechas:dates,variables:series.map((s,i)=>({id:s.meta.id,vintage:s.meta.vintage||null,armonizacion:s.meta.armonizacion||null,conversion:s.meta.conversion||null,transformacion:transformaciones[i]||"niv"})),resultado:estimadas?{b:fit.b,r2:fit.r2,warn:["Datos estimados: errores estándar, t y p no se informan; no representan observaciones independientes."]}:fit,exploratorio:estimadas,interpretacion:estimadas?"Ajuste exploratorio de datos construidos; sin inferencia convencional.":"Asociación estadística; no identifica causalidad."};
+ const riesgo=estimadas?{version:1,aceptacion_explicita:true,inferencia:inferenciaCondicional?"convencional_condicional_no_validada":"omitida",advertencia,filas_ajuste:dates.length,variables:series.flatMap((s,i)=>s.meta.conversion?.naturaleza==="estimado"?[{rol:i===0?"Y":"X"+i,id:s.meta.id,titulo:s.meta.titulo||s.meta.id,frecuencia_origen:s.meta.conversion.desde,frecuencia_ajuste:s.meta.frecuencia,regla:s.meta.conversion.regla,observaciones_origen_disponibles:s.meta.conversion.observaciones_origen}]:[])}:null;
+ const warn=estimadas?[...(fit.warn||[]),advertencia,inferenciaCondicional?"Inferencia convencional condicional: errores estándar, t y p calculados tratando las filas construidas como datos; su validez no está establecida.":"Errores estándar, t y p omitidos por defecto."]:null;
+ const resultado=!estimadas?fit:inferenciaCondicional?{...fit,warn}:{b:fit.b,r2:fit.r2,warn};
+ return {frecuencia:f,fechas:dates,variables:series.map((s,i)=>({id:s.meta.id,vintage:s.meta.vintage||null,armonizacion:s.meta.armonizacion||null,conversion:s.meta.conversion||null,transformacion:transformaciones[i]||"niv"})),resultado,exploratorio:estimadas,riesgo_metodologico:riesgo,interpretacion:estimadas?(inferenciaCondicional?"Ajuste de datos construidos con inferencia convencional condicional no validada.":"Ajuste exploratorio de datos construidos; sin inferencia convencional."):"Asociación estadística; no identifica causalidad."};
 }
 const api={frec,preparar,transformar,alinear,malla,convertir,estimar};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
 })(typeof window!=="undefined"?window:globalThis);

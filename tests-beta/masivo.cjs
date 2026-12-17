@@ -44,6 +44,15 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
    await page.getByRole("button",{name:"Abrir MCO nativo",exact:true}).click();await page.locator("#masivoMcoSe").selectOption("hc1");await page.getByRole("button",{name:"Estimar MCO nativo",exact:true}).click();
    await page.waitForFunction(()=>APP.masivo.modelo.fit?.frecuencia==="A");
    assert.equal(await page.locator("#masivoMcoSalida tbody tr").count(),2);console.log("MCO anual real desde catálogo a interfaz Econometría: OK");
+   await page.evaluate(id=>APP.masivo.abrir(id),pair[0]);await page.getByText("Cambiar periodicidad",{exact:true}).click();await page.locator("#masivoConvertF").selectOption("R/P3M");await page.locator("#masivoConvertRegla").selectOption("reparto_uniforme");await page.getByRole("button",{name:"Usar conversión como Y",exact:true}).click();
+   await page.evaluate(id=>APP.masivo.abrir(id),pair[1]);await page.getByText("Cambiar periodicidad",{exact:true}).click();await page.locator("#masivoConvertF").selectOption("R/P3M");await page.locator("#masivoConvertRegla").selectOption("reparto_uniforme");
+   // El regresor anual sigue registrado: quitarlo antes de seleccionar su representación trimestral.
+   await page.getByRole("button",{name:"Abrir MCO nativo",exact:true}).click();await page.getByRole("button",{name:"Quitar X1",exact:true}).click();
+   await page.evaluate(id=>APP.masivo.abrir(id),pair[1]);await page.getByText("Cambiar periodicidad",{exact:true}).click();await page.locator("#masivoConvertF").selectOption("R/P3M");await page.locator("#masivoConvertRegla").selectOption("reparto_uniforme");await page.getByRole("button",{name:"Añadir conversión como X",exact:true}).click();await page.getByRole("button",{name:"Abrir MCO nativo",exact:true}).click();
+   await page.getByRole("button",{name:"Estimar MCO nativo",exact:true}).click();await page.waitForFunction(()=>document.querySelector("#masivoMcoEstado").textContent.includes("aceptá expresamente"));assert.equal(await page.locator("#masivoMcoInferencia").isDisabled(),true);
+   await page.locator("#masivoMcoExploratorio").check();await page.getByRole("button",{name:"Estimar MCO nativo",exact:true}).click();await page.waitForFunction(()=>APP.masivo.modelo.fit?.riesgo_metodologico?.inferencia==="omitida");
+   await page.locator("#masivoMcoInferencia").check();await page.getByRole("button",{name:"Estimar MCO nativo",exact:true}).click();await page.waitForFunction(()=>APP.masivo.modelo.fit?.riesgo_metodologico?.inferencia==="convencional_condicional_no_validada");assert.ok(await page.getByText("p condicional",{exact:true}).count());
+   await page.locator("#masivoMcoSe").selectOption("hac");assert.equal(await page.locator("#masivoMcoExploratorio").isChecked(),false);console.log("Consentimiento explícito y advertencia de inferencia condicional: OK");
   }
  }
  if(fs.existsSync(path.join(root,"armonizacion.json"))){

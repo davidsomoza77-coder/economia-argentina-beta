@@ -10,6 +10,8 @@ function fixture(convertir,estimar){
  if(Math.abs(convertir(raw,"R/P3M","compuesta_pct").observaciones[0][1]-71.6)>1e-10)throw Error("capitalización");
  for(const f of [()=>convertir(m,"R/P3M","suma"),()=>convertir(s,"R/P1D","reparto_uniforme"),()=>convertir(raw,"R/P3M","reparto_uniforme"),()=>estimar({},[m,m],[],{})]){let blocked=false;try{f()}catch{blocked=true}eq(blocked,true)}
  const x={...m,meta:{...m.meta,id:"c"}};const stub={ols:()=>({b:[1,2],r2:.5,se:[1,1],p:[.01,.01],t:[2,2]})};
- const fit=estimar(stub,[m,x],[],{exploratorio:true});eq(fit.resultado.b,[1,2]);eq(fit.resultado.p,undefined);eq(fit.exploratorio,true);
+ const fit=estimar(stub,[m,x],[],{exploratorio:true});eq(fit.resultado.b,[1,2]);eq(fit.resultado.p,undefined);eq(fit.exploratorio,true);eq(fit.riesgo_metodologico.inferencia,"omitida");
+ const conditional=estimar(stub,[m,x],[],{exploratorio:true,inferenciaConvencional:true});eq(conditional.resultado.p,[.01,.01]);eq(conditional.riesgo_metodologico.inferencia,"convencional_condicional_no_validada");eq(conditional.riesgo_metodologico.variables.length,2);eq(conditional.riesgo_metodologico.variables[0].observaciones_origen_disponibles,2);
+ let blocked=false;try{estimar(stub,[m,x],[],{inferenciaConvencional:true})}catch{blocked=true}eq(blocked,true);
 }
 fixture(convertir,estimar);console.log("Conversion temporal: conservación, faltantes, capitalización, trazabilidad e inferencia OK");
