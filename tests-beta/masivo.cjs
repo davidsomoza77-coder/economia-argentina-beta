@@ -157,5 +157,23 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  assert.equal(await page.evaluate(()=>APP.masivo.modelo.fit.variables[2].rol),"Z1");
  console.log("2SLS universal en navegador: roles, transformación, consentimiento y resultado OK");
  // The previous fixture intentionally uses constructed Y; this checks routing, not causal validity.
+
+ // Dynamic methods reuse the same selected and transformed series.
+ await page.locator("#masivoMetodo").selectOption("var");
+ await page.locator("#masivoOrdenP").fill("1");
+ await page.getByRole("button",{name:"Estimar VAR nativo",exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector("#masivoMcoEstado").textContent.includes("aceptá expresamente"));
+ await page.locator("#masivoMcoExploratorio").check();
+ await page.getByRole("button",{name:"Estimar VAR nativo",exact:true}).click();
+ await page.waitForFunction(()=>APP.masivo.modelo.fit?.metodo==="VAR");
+ assert.equal(await page.evaluate(()=>APP.masivo.modelo.fit.resultado.K),3);
+ await page.locator("#masivoMetodo").selectOption("ardl");
+ await page.locator("#masivoOrdenP").fill("1");
+ await page.locator("#masivoOrdenQ").fill("1");
+ await page.locator("#masivoMcoExploratorio").check();
+ await page.getByRole("button",{name:"Estimar ARDL nativo",exact:true}).click();
+ await page.waitForFunction(()=>APP.masivo.modelo.fit?.metodo==="ARDL");
+ assert.equal(await page.evaluate(()=>APP.masivo.modelo.fit.resultado.b.length),6);
+ console.log("VAR y ARDL universales en navegador: selección, orden, calendario y consentimiento OK");
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
