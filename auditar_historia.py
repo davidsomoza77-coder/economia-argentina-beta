@@ -118,6 +118,10 @@ def obs_de_crudos(crudos, rid, clave, src):
         elif src["fuente"] == "fred":
             obs += [(x["date"], None if x["value"] in (".", "") else float(x["value"])) for x in j.get("observations", [])]
     s = pd.Series({pd.Timestamp(d): (None if v is None else float(v) * src.get("escala", 1)) for d, v in obs}, dtype="float64").sort_index().dropna()
+    if src.get("transformacion") == "variacion_mensual":
+        if not s.empty and any(d != 1 for d in s.index.to_period("M").asi8[1:] - s.index.to_period("M").asi8[:-1]):
+            raise ValueError("INDEC IPC: meses no consecutivos")
+        s = (s.pct_change(fill_method=None) * 100).dropna()
     return s
 
 

@@ -7,7 +7,7 @@ assert(k>=12);
 const near=(a,b,tol=1e-8)=>{assert(Number.isFinite(a)&&Math.abs(a-b)<=tol, `${a} != ${b}`);};
 for(const [key,expected] of [["infm",1.5],["infa",31.9]])near(SR.S[key].v[k],expected,0.05001);
 for(const [key,annual,expected] of [["infnuc","infnuca",1.4],["infreg","infrega",2.6],["infest","infesta",-0.4]]){
-  near(SR.S[key].v[k],expected);
+  near(SR.S[key].v[k],expected,0.05001);
   const a=SR.S[key].v.slice(k-11,k+1);assert(a.every(Number.isFinite));
   near(SR.S[annual].v[k],100*Math.expm1(a.reduce((s,v)=>s+Math.log1p(v/100),0)));
 }

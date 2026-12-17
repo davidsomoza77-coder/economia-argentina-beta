@@ -1431,7 +1431,8 @@
           "frecuencia_nativa": "M",
           "codigo": "Núcleo",
           "region": "Nacional",
-          "columna": "v_m_IPC"
+          "columna": "Indice_IPC",
+          "transformacion": "variacion_mensual"
         }
       ],
       "rango": [
@@ -1468,7 +1469,8 @@
           "frecuencia_nativa": "M",
           "codigo": "Regulados",
           "region": "Nacional",
-          "columna": "v_m_IPC"
+          "columna": "Indice_IPC",
+          "transformacion": "variacion_mensual"
         }
       ],
       "rango": [
@@ -1505,7 +1507,8 @@
           "frecuencia_nativa": "M",
           "codigo": "Estacional",
           "region": "Nacional",
-          "columna": "v_m_IPC"
+          "columna": "Indice_IPC",
+          "transformacion": "variacion_mensual"
         }
       ],
       "rango": [

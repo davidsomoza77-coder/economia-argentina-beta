@@ -218,6 +218,14 @@ def leer_pagina(src, body):
                         if pd.notna(v): pares.append((f"{y:04d}-{m:02d}-01",float(v)))
             if len(pares)<36 or any(not math.isfinite(v) or (v<=0 if not (id_=="ipc" and src.get("columna")=="v_m_IPC") else v<=-100) for _,v in pares):
                 raise FalloFuente("INDEC: historia insuficiente o valores inválidos")
+            if id_ == "ipc" and src.get("transformacion") == "variacion_mensual":
+                niveles = sorted(pares)
+                tasas = []
+                for (anterior, a), (fecha, b) in zip(niveles, niveles[1:]):
+                    if mi(fecha[:7]) - mi(anterior[:7]) != 1:
+                        raise FalloFuente("INDEC IPC: falta mes para calcular variación")
+                    tasas.append((fecha, 100 * (b / a - 1)))
+                pares = tasas
             return pares, None, {"frecuencia":"month"}
         if k == "datosgob":
             j = json.loads(body)

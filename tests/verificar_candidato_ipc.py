@@ -15,6 +15,9 @@ for k,c in cat.items():
     src=next(f for f in c["fuentes"] if f["fuente"]=="indec")
     ref=next(f for f in rows if f["Codigo"]==src.get("codigo","0") and f["Region"]==src.get("region","Nacional") and f["Periodo"]=="202611")
     esperado=float(ref[src.get("columna","Indice_IPC")].replace(",","."))
+    if src.get("transformacion")=="variacion_mensual":
+        prev=next(f for f in rows if f["Codigo"]==src.get("codigo","0") and f["Region"]==src.get("region","Nacional") and f["Periodo"]=="202610")
+        esperado=100*(esperado/float(prev["Indice_IPC"].replace(",","."))-1)
     serie,_=leer_publicado(k,str(ROOT/"data.js"))
     y,m=map(int,serie["start"].split("-")[:2])
     pos=2026*12+11-(y*12+m)
