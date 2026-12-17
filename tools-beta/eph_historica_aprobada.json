@@ -1,8 +1,32 @@
 {
   "version": 1,
   "fuente": "INDEC",
-  "auditoria": 50126423801,
+  "auditoria": 50127601620,
   "archivos": {
+    "2016T2": {
+      "url": "https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_usu_2doTrim_2016_txt.zip",
+      "sha256_zip": "3fba3f33fa1e59fe98d638a05bfbc1f4b91bdc6c985609cc01c499ec327ec3b6",
+      "sha256_compacto": "1ba20da9fa074aedc5023fe5da523398768585eefe2b0d944320c207571adde9",
+      "n": 47041
+    },
+    "2016T3": {
+      "url": "https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_usu_3erTrim_2016_txt.zip",
+      "sha256_zip": "bed8d2285508a1c29fcd13defb3cdeecd52324a4bb17a18e337d00f37bc54b0a",
+      "sha256_compacto": "1f3fbade5d6d8fbd6c405e3f614ff41559b4e4edf61e4d3fa2f25f5cccb298db",
+      "n": 46917
+    },
+    "2016T4": {
+      "url": "https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_usu_4toTrim_2016_txt.zip",
+      "sha256_zip": "9a721a91b01a42bfb6a8bb623f0f41653486f21be577d747d92eb4f0658c715e",
+      "sha256_compacto": "2715053ab15d5c77b25e42b5281dbb4fd0893579840ce2173eeb1450496958e6",
+      "n": 45789
+    },
+    "2017T1": {
+      "url": "https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_usu_1er_Trim_2017_txt.zip",
+      "sha256_zip": "03a73372aa0d3372f560501c6b77cd18df481e51cfaddd252eda51b3e0a8172b",
+      "sha256_compacto": "4666f8d059676a592a547c7805697be018f87a9873518bec70a163a4172d358a",
+      "n": 46326
+    },
     "2017T2": {
       "url": "https://www.indec.gob.ar/ftp/cuadros/menusuperior/eph/EPH_usu_2_Trim_2017_txt.zip",
       "sha256_zip": "0b844fb14c06ed328999d57cf0c273061d6402771fbd7419b2c8659ce8b3b31b",
