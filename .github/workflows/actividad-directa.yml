@@ -1,0 +1,37 @@
+name: D01-03 - conectores directos de actividad
+on:
+  push:
+    branches: [etapa01-actividad]
+permissions:
+  contents: read
+jobs:
+  contraste:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas==2.2.3 numpy==2.3.5 xlrd==2.0.2
+      - run: python desarrollo/diagnostico_actividad.py
+      - run: python tests/test_actividad_directa.py
+      - run: |
+          set -euo pipefail
+          solo=$(python -c 'import json; print(",".join(k for k,v in json.load(open("catalogo_series.json"))["series"].items() if any(s.get("id") in ("emae","ipi","isac") and "hoja" in s for s in v["fuentes"])))')
+          python actualizar_datos.py --solo "$solo"
+          python actualizar_datos.py --verificar
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actividad-candidato
+          path: |
+            evidencia-actividad/
+            cuarentena/
+            registro_actualizaciones.jsonl
+            alertas.json
+            data.js
+            datos_meta.js
+          retention-days: 30

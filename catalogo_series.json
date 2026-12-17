@@ -87,7 +87,13 @@
         {
           "fuente": "indec",
           "id": "emae",
-          "frecuencia_nativa": "M"
+          "frecuencia_nativa": "M",
+          "hoja": "Tabla",
+          "anio_col": 0,
+          "mes_col": 1,
+          "columna": 4,
+          "fila_cabecera": 2,
+          "cabecera": "desestacionalizada"
         }
       ],
       "rango": [
@@ -435,7 +441,13 @@
         {
           "fuente": "indec",
           "id": "ipi",
-          "frecuencia_nativa": "M"
+          "frecuencia_nativa": "M",
+          "hoja": "Cuadro 1",
+          "anio_col": 1,
+          "mes_col": 2,
+          "columna": 7,
+          "fila_cabecera": 3,
+          "cabecera": "desestacionalizada"
         }
       ],
       "rango": [
@@ -1671,6 +1683,17 @@
         {
           "fuente": "datosgob",
           "id": "33.2_ISAC_SIN_EDAD_0_M_23_56"
+        },
+        {
+          "fuente": "indec",
+          "id": "isac",
+          "frecuencia_nativa": "M",
+          "hoja": "Cuadro 1",
+          "anio_col": 0,
+          "mes_col": 1,
+          "columna": 6,
+          "fila_cabecera": 2,
+          "cabecera": "desestacionalizada"
         }
       ],
       "rango": [
@@ -3968,6 +3991,17 @@
         {
           "fuente": "datosgob",
           "id": "33.4_ISAC_CEMENAND_0_0_21_24"
+        },
+        {
+          "fuente": "indec",
+          "id": "isac",
+          "frecuencia_nativa": "M",
+          "hoja": "Cuadro 3.1",
+          "anio_col": 0,
+          "mes_col": 1,
+          "columna": 5,
+          "fila_cabecera": 2,
+          "cabecera": "Cemento portland"
         }
       ],
       "tipo": "indice",
@@ -3999,6 +4033,17 @@
         {
           "fuente": "datosgob",
           "id": "33.4_ISAC_YESOESO_0_0_9_99"
+        },
+        {
+          "fuente": "indec",
+          "id": "isac",
+          "frecuencia_nativa": "M",
+          "hoja": "Cuadro 3.1",
+          "anio_col": 0,
+          "mes_col": 1,
+          "columna": 13,
+          "fila_cabecera": 2,
+          "cabecera": "Yeso"
         }
       ],
       "tipo": "indice",
@@ -4030,6 +4075,17 @@
         {
           "fuente": "datosgob",
           "id": "33.4_ISAC_PINTUION_0_0_31_26"
+        },
+        {
+          "fuente": "indec",
+          "id": "isac",
+          "frecuencia_nativa": "M",
+          "hoja": "Cuadro 3.1",
+          "anio_col": 0,
+          "mes_col": 1,
+          "columna": 10,
+          "fila_cabecera": 2,
+          "cabecera": "Pinturas para construcción"
         }
       ],
       "tipo": "indice",
@@ -4061,6 +4117,17 @@
         {
           "fuente": "datosgob",
           "id": "33.4_ISAC_PISOSCOS_0_0_37_54"
+        },
+        {
+          "fuente": "indec",
+          "id": "isac",
+          "frecuencia_nativa": "M",
+          "hoja": "Cuadro 3.1",
+          "anio_col": 0,
+          "mes_col": 1,
+          "columna": 11,
+          "fila_cabecera": 2,
+          "cabecera": "Pisos y revestimientos cerámicos"
         }
       ],
       "tipo": "indice",
@@ -4092,6 +4159,17 @@
         {
           "fuente": "datosgob",
           "id": "33.4_ISAC_LADRICOS_0_0_21_3"
+        },
+        {
+          "fuente": "indec",
+          "id": "isac",
+          "frecuencia_nativa": "M",
+          "hoja": "Cuadro 3.1",
+          "anio_col": 0,
+          "mes_col": 1,
+          "columna": 8,
+          "fila_cabecera": 2,
+          "cabecera": "Ladrillos huecos"
         }
       ],
       "tipo": "indice",
@@ -4123,6 +4201,17 @@
         {
           "fuente": "datosgob",
           "id": "33.4_ISAC_HORMIADO_0_0_23_66"
+        },
+        {
+          "fuente": "indec",
+          "id": "isac",
+          "frecuencia_nativa": "M",
+          "hoja": "Cuadro 3.1",
+          "anio_col": 0,
+          "mes_col": 1,
+          "columna": 7,
+          "fila_cabecera": 2,
+          "cabecera": "Hormigón elaborado"
         }
       ],
       "tipo": "indice",
@@ -4154,6 +4243,17 @@
         {
           "fuente": "datosgob",
           "id": "33.4_ISAC_ASFALLTO_0_0_12_6"
+        },
+        {
+          "fuente": "indec",
+          "id": "isac",
+          "frecuencia_nativa": "M",
+          "hoja": "Cuadro 3.1",
+          "anio_col": 0,
+          "mes_col": 1,
+          "columna": 3,
+          "fila_cabecera": 2,
+          "cabecera": "Asfalto"
         }
       ],
       "tipo": "indice",
@@ -4185,6 +4285,17 @@
         {
           "fuente": "datosgob",
           "id": "33.4_ISAC_ARTICICA_0_0_37_66"
+        },
+        {
+          "fuente": "indec",
+          "id": "isac",
+          "frecuencia_nativa": "M",
+          "hoja": "Cuadro 3.1",
+          "anio_col": 0,
+          "mes_col": 1,
+          "columna": 2,
+          "fila_cabecera": 2,
+          "cabecera": "Artículos sanitarios de cerámica"
         }
       ],
       "tipo": "indice",
@@ -4216,6 +4327,17 @@
         {
           "fuente": "datosgob",
           "id": "33.4_ISAC_CALESLES_0_0_10_20"
+        },
+        {
+          "fuente": "indec",
+          "id": "isac",
+          "frecuencia_nativa": "M",
+          "hoja": "Cuadro 3.1",
+          "anio_col": 0,
+          "mes_col": 1,
+          "columna": 4,
+          "fila_cabecera": 2,
+          "cabecera": "Cales"
         }
       ],
       "tipo": "indice",
@@ -4247,6 +4369,17 @@
         {
           "fuente": "datosgob",
           "id": "33.4_ISAC_MOSAIEOS_0_0_36_95"
+        },
+        {
+          "fuente": "indec",
+          "id": "isac",
+          "frecuencia_nativa": "M",
+          "hoja": "Cuadro 3.1",
+          "anio_col": 0,
+          "mes_col": 1,
+          "columna": 9,
+          "fila_cabecera": 2,
+          "cabecera": "Mosaicos graníticos y calcáreos"
         }
       ],
       "tipo": "indice",
@@ -4278,6 +4411,17 @@
         {
           "fuente": "datosgob",
           "id": "33.4_ISAC_HIERRION_0_0_49_34"
+        },
+        {
+          "fuente": "indec",
+          "id": "isac",
+          "frecuencia_nativa": "M",
+          "hoja": "Cuadro 3.1",
+          "anio_col": 0,
+          "mes_col": 1,
+          "columna": 6,
+          "fila_cabecera": 2,
+          "cabecera": "Hierro redondo y aceros para la construcción"
         }
       ],
       "tipo": "indice",
@@ -4309,6 +4453,17 @@
         {
           "fuente": "datosgob",
           "id": "33.4_ISAC_PLACAESO_0_0_19_55"
+        },
+        {
+          "fuente": "indec",
+          "id": "isac",
+          "frecuencia_nativa": "M",
+          "hoja": "Cuadro 3.1",
+          "anio_col": 0,
+          "mes_col": 1,
+          "columna": 12,
+          "fila_cabecera": 2,
+          "cabecera": "Placas de yeso"
         }
       ],
       "tipo": "indice",
@@ -4340,6 +4495,17 @@
         {
           "fuente": "datosgob",
           "id": "33.4_ISAC_RESTOSTO_0_0_10_0"
+        },
+        {
+          "fuente": "indec",
+          "id": "isac",
+          "frecuencia_nativa": "M",
+          "hoja": "Cuadro 3.1",
+          "anio_col": 0,
+          "mes_col": 1,
+          "columna": 14,
+          "fila_cabecera": 2,
+          "cabecera": "Resto (1)"
         }
       ],
       "tipo": "indice",
@@ -18763,6 +18929,192 @@
         "fuente": "BCRA, estadísticas cambiarias v1.0"
       },
       "nota_regla": "Si la fuente informa para un mismo día cotizaciones distintas de la moneda (pasó el 22/11/2016 y el 6/9/2017), ese día se descarta y queda registrado en alertas.json; el promedio mensual se calcula con los días restantes."
+    },
+    "emae_original": {
+      "nombre": "EMAE — serie original (2004=100)",
+      "f": "M",
+      "fuentes": [
+        {
+          "fuente": "indec",
+          "id": "emae",
+          "frecuencia_nativa": "M",
+          "hoja": "Tabla",
+          "anio_col": 0,
+          "mes_col": 1,
+          "columna": 2,
+          "fila_cabecera": 2,
+          "cabecera": "original"
+        }
+      ],
+      "rango": [
+        0,
+        10000
+      ],
+      "tipo": "indice",
+      "unidad": "índice 2004=100",
+      "categoria": "Actividad",
+      "etiquetas": [
+        "emae",
+        "original"
+      ],
+      "politica_na": "na",
+      "fuente_texto": "INDEC",
+      "desde": "2004-01"
+    },
+    "emae_tendencia": {
+      "nombre": "EMAE — serie tendencia-ciclo (2004=100)",
+      "f": "M",
+      "fuentes": [
+        {
+          "fuente": "indec",
+          "id": "emae",
+          "frecuencia_nativa": "M",
+          "hoja": "Tabla",
+          "anio_col": 0,
+          "mes_col": 1,
+          "columna": 6,
+          "fila_cabecera": 2,
+          "cabecera": "tendencia-ciclo"
+        }
+      ],
+      "rango": [
+        0,
+        10000
+      ],
+      "tipo": "indice",
+      "unidad": "índice 2004=100",
+      "categoria": "Actividad",
+      "etiquetas": [
+        "emae",
+        "tendencia-ciclo"
+      ],
+      "politica_na": "na",
+      "fuente_texto": "INDEC",
+      "desde": "2004-01"
+    },
+    "ipi_original": {
+      "nombre": "IPI — serie original (2004=100)",
+      "f": "M",
+      "fuentes": [
+        {
+          "fuente": "indec",
+          "id": "ipi",
+          "frecuencia_nativa": "M",
+          "hoja": "Cuadro 1",
+          "anio_col": 1,
+          "mes_col": 2,
+          "columna": 3,
+          "fila_cabecera": 3,
+          "cabecera": "original"
+        }
+      ],
+      "rango": [
+        0,
+        10000
+      ],
+      "tipo": "indice",
+      "unidad": "índice 2004=100",
+      "categoria": "Actividad",
+      "etiquetas": [
+        "ipi",
+        "original"
+      ],
+      "politica_na": "na",
+      "fuente_texto": "INDEC",
+      "desde": "2016-01"
+    },
+    "ipi_tendencia": {
+      "nombre": "IPI — serie tendencia-ciclo (2004=100)",
+      "f": "M",
+      "fuentes": [
+        {
+          "fuente": "indec",
+          "id": "ipi",
+          "frecuencia_nativa": "M",
+          "hoja": "Cuadro 1",
+          "anio_col": 1,
+          "mes_col": 2,
+          "columna": 10,
+          "fila_cabecera": 3,
+          "cabecera": "tendencia-ciclo"
+        }
+      ],
+      "rango": [
+        0,
+        10000
+      ],
+      "tipo": "indice",
+      "unidad": "índice 2004=100",
+      "categoria": "Actividad",
+      "etiquetas": [
+        "ipi",
+        "tendencia-ciclo"
+      ],
+      "politica_na": "na",
+      "fuente_texto": "INDEC",
+      "desde": "2016-01"
+    },
+    "isac_original": {
+      "nombre": "ISAC — serie original (2004=100)",
+      "f": "M",
+      "fuentes": [
+        {
+          "fuente": "indec",
+          "id": "isac",
+          "frecuencia_nativa": "M",
+          "hoja": "Cuadro 1",
+          "anio_col": 0,
+          "mes_col": 1,
+          "columna": 2,
+          "fila_cabecera": 2,
+          "cabecera": "original"
+        }
+      ],
+      "rango": [
+        0,
+        10000
+      ],
+      "tipo": "indice",
+      "unidad": "índice 2004=100",
+      "categoria": "Actividad",
+      "etiquetas": [
+        "isac",
+        "original"
+      ],
+      "politica_na": "na",
+      "fuente_texto": "INDEC",
+      "desde": "2012-01"
+    },
+    "isac_tendencia": {
+      "nombre": "ISAC — serie tendencia-ciclo (2004=100)",
+      "f": "M",
+      "fuentes": [
+        {
+          "fuente": "indec",
+          "id": "isac",
+          "frecuencia_nativa": "M",
+          "hoja": "Cuadro 1",
+          "anio_col": 0,
+          "mes_col": 1,
+          "columna": 9,
+          "fila_cabecera": 2,
+          "cabecera": "tendencia-ciclo"
+        }
+      ],
+      "rango": [
+        0,
+        10000
+      ],
+      "tipo": "indice",
+      "unidad": "índice 2004=100",
+      "categoria": "Actividad",
+      "etiquetas": [
+        "isac",
+        "tendencia-ciclo"
+      ],
+      "politica_na": "na",
+      "fuente_texto": "INDEC",
+      "desde": "2012-01"
     }
   }
 }

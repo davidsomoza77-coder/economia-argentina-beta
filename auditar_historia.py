@@ -58,7 +58,20 @@ def obs_de_crudos(crudos, rid, clave, src):
         if meta.get("estado_http") not in (None, 200):
             continue  # respuestas de error (se reintentó): no son datos
         if src["fuente"] == "indec":
-            if src["id"] in ("pibn","pibr"):
+            if src["id"] in ("emae","ipi","isac") and "hoja" in src:
+                import xlrd
+                t=xlrd.open_workbook(f).sheet_by_name(src["hoja"])
+                months="enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+                year=None
+                for i in range(t.nrows):
+                    y=str(t.cell_value(i,src["anio_col"])).strip()[:4]
+                    if y.isdigit():year=int(y)
+                    m=str(t.cell_value(i,src["mes_col"])).strip().lower().split()
+                    m=m[0].strip("()*0123456789.") if m else ""
+                    val=t.cell_value(i,src["columna"])
+                    if year and m in months and isinstance(val,(int,float)):
+                        obs.append((f"{year:04d}-{months.index(m)+1:02d}-01",float(val)))
+            elif src["id"] in ("pibn","pibr"):
                 import xlrd
                 t=xlrd.open_workbook(f).sheet_by_name("cuadro 8" if src["id"]=="pibn" else "cuadro 1")
                 fila=next(i for i in range(t.nrows) if str(t.cell_value(i,0)).strip()=="B1b")

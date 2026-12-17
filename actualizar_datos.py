@@ -140,7 +140,7 @@ def url_de(src, desde, off=0):
     if k == "indec":
         if src["id"] in ("pibn", "pibr"):
             return "https://www.indec.gob.ar/ftp/cuadros/economia/" + src["archivo"]
-        archivos = {"ipc": "serie_ipc_divisiones.csv", "emae": "sh_emae_mensual_base2004.xls",
+        archivos = {"isac": "sh_isac_" + os.environ.get("ECOARG_HOY", dt.date.today().isoformat())[:4] + ".xls", "ipc": "serie_ipc_divisiones.csv", "emae": "sh_emae_mensual_base2004.xls",
                     "ipi": "sh_ipi_manufacturero_" + os.environ.get("ECOARG_HOY", dt.date.today().isoformat())[:4] + ".xls"}
         return "https://www.indec.gob.ar/ftp/cuadros/economia/" + archivos[src["id"]]
     if k == "datosgob":
@@ -179,6 +179,25 @@ def leer_pagina(src, body):
             import io
             import pandas as pd
             id_ = src["id"]
+            if id_ in ("emae","ipi","isac") and "hoja" in src:
+                df=pd.read_excel(io.BytesIO(body),sheet_name=src["hoja"],header=None,engine="xlrd")
+                col=src["columna"]
+                if src["cabecera"].casefold() not in str(df.iloc[src["fila_cabecera"],col]).casefold():
+                    raise FalloFuente("INDEC actividad: encabezado no reconocido")
+                meses={m:i+1 for i,m in enumerate("enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split())}
+                pares=[]; y=None
+                for _,row in df.iterrows():
+                    yy=re.match(r"^\s*(20\d{2})(?!\d)",str(row.iloc[src["anio_col"]]))
+                    if yy:y=int(yy.group(1))
+                    mm=re.match(r"^\s*([a-záéíóú]+)",str(row.iloc[src["mes_col"]]).lower())
+                    m=meses.get(mm.group(1)) if mm else None
+                    v=row.iloc[col]
+                    if y and m and pd.notna(v):
+                        if str(v).strip() in ("///","...","-"):continue
+                        pares.append((f"{y:04d}-{m:02d}-01",float(v)))
+                if len(pares)<36 or len(dict(pares))!=len(pares) or any(not math.isfinite(v) or v<=0 for _,v in pares):
+                    raise FalloFuente("INDEC actividad: historia o valores inválidos")
+                return pares,None,{"frecuencia":"month"}
             if id_ in ("pibn", "pibr"):
                 hoja = "cuadro 8" if id_ == "pibn" else "cuadro 1"
                 df = pd.read_excel(io.BytesIO(body), sheet_name=hoja, header=None, engine="xlrd")
@@ -361,7 +380,7 @@ def bajar(clave, src, desde, simular, ahora):
     while True:
         url = url_de(src, desde, off)
         t0 = time.time()
-        compartido = src["fuente"] == "indec" and src["id"] == "ipc" and not simular
+        compartido = src["fuente"] == "indec" and src["id"] in ("ipc","emae","ipi","isac","pibn","pibr") and not simular
         if compartido and url in _CACHE_IPC_CORRIDA:
             est, body, nint = _CACHE_IPC_CORRIDA[url]
         else:
