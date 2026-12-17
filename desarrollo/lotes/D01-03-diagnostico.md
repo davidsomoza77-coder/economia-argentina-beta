@@ -1,0 +1,2 @@
+# D01-03 — Actividad
+Inventario existente: EMAE 17, IPI 23, ISAC 14 (54 en total, excluyendo IPIB). Se distinguirán series originales, desestacionalizadas, tendencia-ciclo y tasas derivadas. Conservar claves históricas con etiquetas explícitas; agregar series originales sin cambiar silenciosamente significado de modelos guardados. Diagnóstico de fuentes primero, contraste de niveles y variaciones después. No publicar con discrepancias.
