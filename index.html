@@ -216,6 +216,11 @@ ul.dots{margin:8px 0 0;padding-left:20px}ul.dots li{margin:4px 0}
         <div id="xpPag" class="xppag"></div>
       </aside>
       <div class="xpm">
+        <div class="card" id="masivoNativo" hidden>
+          <h3 id="masivoNativoTitulo">Serie en frecuencia nativa</h3>
+          <div class="exbar"><label>Transformación<select id="masivoNativoTr"><option value="niv">Nivel publicado</option><option value="vp">Variación % contra período anterior</option><option value="vi">Variación % interanual</option><option value="dif">Diferencia contra período anterior</option><option value="log">Logaritmo</option><option value="b100">Base 100 (primer valor)</option></select></label><label>Ventana<select id="masivoNativoRango"><option value="0">Toda la historia</option><option value="120">Últimos 120 períodos</option><option value="36">Últimos 36 períodos</option></select></label></div>
+          <p class="note" id="masivoNativoInfo"></p><div class="cv"><canvas id="masivoNativoCanvas"></canvas></div>
+        </div>
         <div class="card">
           <div class="prevbar" style="flex-wrap:wrap"><h3 style="margin:0">Análisis</h3>
             <span class="xpacc"><button class="btn alt" id="xpCsv">CSV</button><button class="btn alt" id="xpXls">Excel</button><button class="btn alt" id="xpPng">PNG</button><button class="btn alt" id="xpEco">A Econometría</button><button class="btn alt" id="xpInf">Crear informe</button><button class="btn alt" id="xpGuardar">Guardar análisis</button></span></div>
@@ -1448,6 +1453,7 @@ ul.dots{margin:8px 0 0;padding-left:20px}ul.dots li{margin:4px 0}
 <script src="app20.js"></script>
 <script src="acceso_masivo.js"></script>
 <script src="masivo_puente.js"></script>
+<script src="motor_nativo.js"></script>
 <script src="masivo_ui.js"></script>
 </body>
 </html>

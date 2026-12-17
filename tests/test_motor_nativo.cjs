@@ -1,0 +1,10 @@
+const assert=require("node:assert/strict"),N=require("../motor_nativo.js");
+const s=(f,o)=>({meta:{frecuencia:f},observaciones:o});
+const a=s("R/P1Y",[["2020-01-01",100],["2021-01-01",110],["2023-01-01",130]]);
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-10);
+near(N.transformar(a,"vi")[1][1],10);assert.equal(N.transformar(a,"vi")[2][1],null);
+const semi=s("R/P6M",[["2025-01-01",100],["2025-07-01",120],["2026-01-01",130]]);near(N.transformar(semi,"vi")[2][1],30);near(N.transformar(semi,"vp")[1][1],20);
+const daily=s("R/P1D",[["2024-02-28",7],["2024-02-29",8],["2024-03-02",9],["2025-02-28",10]]);assert.equal(N.transformar(daily,"dif")[1][1],1);assert.equal(N.transformar(daily,"dif")[2][1],null);
+assert.deepEqual(N.alinear([a,s("R/P1Y",[["2021-01-01",5],["2023-01-01",null]])]).fechas,["2021-01-01"]);assert.throws(()=>N.alinear([a,semi]),/Frecuencias distintas/);
+assert.throws(()=>N.preparar(s("R/P3M",[["2026-02-01",1]])),/no alineada/);assert.throws(()=>N.preparar(s("R/P1D",[["2026-02-30",1]])),/Fecha inválida/);
+console.log("Calendario nativo: cinco frecuencias, rezagos exactos, huecos, alineación y rechazo de agregación implícita: OK");

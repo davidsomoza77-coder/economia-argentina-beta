@@ -43,7 +43,7 @@ const abrirSerie = k => {
   setTimeout(() => { const c = document.querySelector(`#xpTab [data-fi="${CSS.escape(k)}"]`); if (c) c.click(); }, 50);
 };
 A.abrirSerie = abrirSerie;
-let res = [], sel = -1;
+let res = [], sel = -1, consultaMasiva=0;
 const pintarRes = () => {
   const q = norm($("gq").value).split(/\s+/).filter(Boolean);
   if (!q.length) { $("gqRes").hidden = true; return; }
@@ -54,6 +54,17 @@ const pintarRes = () => {
     + (s.length ? '<div class="gt">Series</div>' + s.map((r, i) => `<button role="option" data-i="${v.length + i}">${esc(r.nombre)}<small>${esc(r.unidad || "")} · ${esc(r.categoria)}</small></button>`).join("") : "")
     + (!v.length && !s.length ? '<p class="small mute" style="margin:8px 10px">Sin resultados.</p>' : "");
   $("gqRes").hidden = false; marcar();
+  // El índice remoto se consulta sólo cuando el usuario busca; las respuestas viejas no pisan la búsqueda nueva.
+  const consulta=$("gq").value;
+  if(consulta.trim().length>=3 && A.masivo){
+    const gen=++consultaMasiva;
+    A.masivo.api.buscar(consulta,{limit:8}).then(r=>{
+      if(gen!==consultaMasiva||$("gq").value!==consulta||$("gqRes").hidden||!r.items.length)return;
+      const title=document.createElement("div");title.className="gt";title.textContent="Catálogo ampliado";$("gqRes").append(title);
+      for(const m of r.items){const i=res.length;res.push(()=>A.masivo.abrir(m.id));const b=document.createElement("button");b.setAttribute("role","option");b.dataset.i=i;b.textContent=m.titulo||m.id;const d=document.createElement("small");d.textContent=[m.unidad,m.frecuencia,m.catalogo].filter(Boolean).join(" · ");b.append(d);$("gqRes").append(b);}
+      if(sel<0)sel=0;marcar();
+    }).catch(()=>{});
+  }
 };
 const marcar = () => $("gqRes").querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.i === sel));
 const ir = i => { if (res[i]) { $("gqRes").hidden = true; $("gq").value = ""; res[i](); } };
@@ -137,10 +148,11 @@ function pintarEstado() {
   const mods = EST ? Object.entries(EST.modelos || {}).map(([k, v]) => `${k.toUpperCase()} ${esc(v.motor || "")} (${esc(v.clasificacion || "sin clasificar")})`).join(" · ") : "ARIMA y VECM precalculados con el release";
   const motor = window.ECO && window.ECO.motorLocal && window.ECO.motorLocal.conectado ? sello("Servicio local conectado", "ok") : sello("Servicio local no conectado", "supuesto");
   const inc = EST && EST.incidente;
-  $("ayEstado").innerHTML = `<p class="small">${EST ? "Estado generado al publicar el " + esc(fechaHora(EST.generado)) + " UTC. " : "Esta copia no trae el registro de publicación (solo existe en el sitio publicado): se muestra lo que la página tiene cargado. "}Los datos se actualizan por corridas programadas; la página no consulta las fuentes en vivo.</p>
+  $("ayEstado").innerHTML = `<p class="small">${EST ? "Estado generado al publicar el " + esc(fechaHora(EST.generado)) + " UTC. " : "Esta copia no trae el registro de publicación (solo existe en el sitio publicado): se muestra lo que la página tiene cargado. "}Las series se publican por corridas del actualizador; el dólar en vivo se consulta por separado. Una consulta exitosa no significa que haya un nuevo período publicado.</p>
+  ${EST?.actualizacion_beta ? `<p class="small">${sello("Estado de actualización beta", "supuesto")} ${["macro","mercado"].map(k=>{const v=EST.actualizacion_beta[k];return esc(k+": "+(v?.fecha?fechaHora(v.fecha)+" UTC · "+v.estado:"sin corrida integral verificada"));}).join(" · ")}. <a href="https://github.com/davidsomoza77-coder/economia-argentina-beta/actions" target="_blank" rel="noopener noreferrer">Ver ejecuciones del actualizador</a>. Los microdatos EPH y las curvas de carga manual requieren procesos separados.</p>` : ""}
   ${EST ? `<p class="small">${coincide ? sello("El estado corresponde a los datos cargados", "ok") : sello("El estado no corresponde a los datos cargados", "aviso")} datos ${esc(M.id || "")}${coincide ? "" : " frente a " + esc(EST.datos || "")}.</p>` : ""}
   <div class="scroll"><table class="stack" id="ayEstTab"><thead><tr><th style="text-align:left">Componente</th><th style="text-align:left">Fuente</th><th style="text-align:left">Estado</th><th>Último válido</th><th style="text-align:left">Detalle</th></tr></thead><tbody>
-    <tr><td>Macroeconomía</td><td>datos.gob.ar, BCRA, ArgentinaDatos, FRED</td><td>${EST && EST.macro.series ? sello(EST.macro.series.degradadas_ultimo_release ? "Con series degradadas" : "Release certificado", EST.macro.series.degradadas_ultimo_release ? "supuesto" : "ok") : sello("Release " + (META.release || ""), "ok")}</td><td>${esc(META.release || (EST && EST.release) || "")}</td><td style="text-align:left">${EST && EST.macro.series ? EST.macro.series.certificadas_ultimo_release + " de " + EST.macro.series.actualizador + " series certificadas; " + EST.macro.series.degradadas_ultimo_release + " degradadas. Cada indicador tiene su propio período en la tabla de estado de datos." : "Cada indicador tiene su propio período en la tabla de estado de datos."}</td></tr>
+    <tr><td>Macroeconomía</td><td>datos.gob.ar, BCRA, ArgentinaDatos, FRED</td><td>${EST && EST.macro.series ? sello(EST.macro.series.degradadas_ultimo_release ? "Con series degradadas" : "Release con registro histórico", EST.macro.series.degradadas_ultimo_release ? "supuesto" : "supuesto") : sello("Release " + (META.release || ""), "ok")}</td><td>${esc(META.release || (EST && EST.release) || "")}</td><td style="text-align:left">${EST && EST.macro.series ? EST.macro.series.certificadas_ultimo_release + " de " + EST.macro.series.actualizador + " series certificadas; " + EST.macro.series.degradadas_ultimo_release + " degradadas. Cada indicador tiene su propio período en la tabla de estado de datos." : "Cada indicador tiene su propio período en la tabla de estado de datos."}</td></tr>
     ${parte("Mercado · tasa fija", "tasa_fija", "data912 (BYMA)")}
     ${parte("Mercado · futuros", "futuros", "A3 Mercados")}
     ${parte("Mercado · spot", "spot", "BCRA (A3500)")}
@@ -153,9 +165,9 @@ function pintarEstado() {
     <tr><td>Econometría</td><td>motores de la plataforma</td><td>${motor}</td><td>${esc(META.release || "")}</td><td style="text-align:left">${mods}. Las estimaciones propias en Python requieren el servicio local.</td></tr>
     <tr><td>Microdatos EPH</td><td>INDEC</td><td>${sello("Publicado", "ok")}</td><td>${esc(EPHQ.length ? EPHQ[EPHQ.length - 1] : "2T2026")}</td><td style="text-align:left">${EPHQ.length ? "Bases individuales " + esc(EPHQ[0]) + " a " + esc(EPHQ[EPHQ.length - 1]) + " (" + EPHQ.length + " trimestres); " : ""}31 aglomerados urbanos, que no equivalen a la población nacional.</td></tr>
     <tr><td>Publicación</td><td>GitHub Pages</td><td>${EST ? sello(EST.publicacion.codigo_despliegue === 0 ? "Último despliegue registrado: exitoso" : EST.publicacion.codigo_despliegue == null ? "Sin evidencia de despliegue" : "Último despliegue con falla", EST.publicacion.codigo_despliegue === 0 ? "ok" : "aviso") : sello("Sin registro en esta copia", "supuesto")}</td><td>${EST ? esc(fechaHora(EST.publicacion.despliegue)) : "–"}</td><td style="text-align:left">${EST ? "Candidato: " + esc(EST.publicacion.candidato || EST.publicacion.paquete || "sin identificar") + "; último paquete desplegado: " + esc(EST.publicacion.paquete_desplegado || "sin evidencia") + "; verificación posterior registrada: " + esc(typeof EST.publicacion.verificacion_posterior === "string" ? EST.publicacion.verificacion_posterior : "no disponible") + "; la integridad del paquete no implica que cada mercado tenga una rueda reciente." : ""}</td></tr>
-    <tr><td>Incidentes</td><td>registro de corridas</td><td>${inc ? sello(inc.estado, inc.estado === "fallo" ? "aviso" : "supuesto") : sello(EST ? "Sin incidentes registrados" : "Sin registro", EST ? "ok" : "supuesto")}</td><td>${inc ? esc(fechaHora(inc.fecha)) : "–"}</td><td style="text-align:left">${inc ? esc(Object.entries(inc.causas || {}).map(([k, v]) => k + ": " + v).join("; ")) + ". Se conservó el último resultado válido." : ""}</td></tr>
+    <tr><td>Incidentes</td><td>registro de corridas</td><td>${inc ? sello(inc.estado, inc.estado === "fallo" ? "aviso" : "supuesto") : sello("Sin registro de incidentes disponible", "supuesto")}</td><td>${inc ? esc(fechaHora(inc.fecha)) : "–"}</td><td style="text-align:left">${inc ? esc(Object.entries(inc.causas || {}).map(([k, v]) => k + ": " + v).join("; ")) + ". Se conservó el último resultado válido." : ""}</td></tr>
   </tbody></table></div>
-  <p class="small mute">${EST && EST.pruebas.total ? "Pruebas archivadas del " + esc(EST.pruebas.fecha) + ": " + EST.pruebas.total + " aprobadas y " + EST.pruebas.fallas + " fallidas. Son las del release, no una ejecución en este navegador." : ""}</p>`;
+  <p class="small mute">${EST?.pruebas?.alcance ? "Pruebas: "+esc(EST.pruebas.alcance)+". Sin certificación integral. "+(EST.pruebas.suites_no_ejecutadas!=null?esc("Suites omitidas: "+EST.pruebas.suites_no_ejecutadas+"; interrumpidas: "+EST.pruebas.suites_interrumpidas+"; bloqueadas: "+EST.pruebas.suites_bloqueadas)+".":"") : ""}</p>`;
 }
 A.pintarEstadoPublico = pintarEstado;
 A.MODS.ayuda = () => pintarEstado();
