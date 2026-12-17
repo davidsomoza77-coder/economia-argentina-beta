@@ -240,5 +240,26 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  assert.deepEqual(await page.evaluate(()=>APP.microResultado.trimestres.map(t=>t.macro)),[1,2,3]);
  assert.equal(await page.evaluate(()=>APP.microResultado.spec.macroUniversal.vintage),"fixture-v1");
  console.log("EPH universal en navegador: búsqueda, vinculación trimestral, ponderación e inferencia omitida OK");
+
+ // Extend the synthetic micro-macro fixture to four cuts and a second independent series.
+ await page.evaluate(()=>{
+  const q=APP.MQ.slice(0,4),api=APP.masivo.api,search=api.buscarUniversal,load=api.serieUniversal;
+  const make=(id,vals)=>({meta:{id,titulo:id,frecuencia:"R/P3M",vintage:"v2"},observaciones:q.map((k,i)=>[k.slice(0,4)+"-"+String(1+3*(Number(k.at(-1))-1)).padStart(2,"0")+"-01",vals[i]])});
+  const pool=[make("multi-a",[1,3,2,4]),make("multi-b",[2,1,4,3])];
+  api.buscarUniversal=async(q,o)=>q==="fixture-multi"?{items:pool.map(s=>s.meta),total:2,universo:2,armonizadas:0}:search(q,o);
+  api.serieUniversal=async id=>pool.find(s=>s.meta.id===id)||load(id);
+  window.EPH_Q[q[3]]=window.EPH_Q[q[0]];
+ });
+ await page.locator("#miHasta").selectOption(await page.evaluate(()=>APP.MQ[3]));
+ await page.locator("#miMacroUClear").click();
+ await page.locator("#miMacroUQ").fill("fixture-multi");
+ await page.locator("#miMacroUSearch").click();
+ await page.locator("#miMacroUResults button").nth(0).click();
+ await page.locator("#miMacroUResults button").nth(1).click();
+ page.once("dialog",d=>d.accept());await page.locator("#miRun").click();
+ await page.waitForFunction(()=>APP.microResultado?.spec.macroUniversales?.length===2);
+ assert.equal(await page.evaluate(()=>APP.microResultado.inferencia),false);
+ assert.deepEqual(await page.evaluate(()=>APP.microResultado.trimestres[0].macros),[1,2]);
+ console.log("EPH multimacro en navegador: selección múltiple y muestra trimestral OK");
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
