@@ -32,7 +32,7 @@ def run(req):
     if len(req["variables"]) != k:
         raise ValueError("Metadatos incompatibles")
     risk=req.get("riesgo_metodologico")
-    estimated=any((v.get("conversion") or {}).get("naturaleza")=="estimado" for v in req["variables"])
+    estimated=any((v.get("conversion") or {}).get("naturaleza")=="estimado" or (v.get("conversion") or {}).get("cobertura_no_verificada") is True for v in req["variables"])
     if estimated and not (risk and risk.get("aceptacion_explicita") is True):
         raise ValueError("Falta consentimiento explícito")
     infer=not estimated or risk.get("inferencia")=="convencional_condicional_no_validada"
