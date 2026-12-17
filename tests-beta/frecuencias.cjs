@@ -50,3 +50,32 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
  const fit=estimar({ols:()=>({b:[1,2],r2:.5,p:[.1,.2]})},[z,auxs[0]],[],{exploratorio:true});assert.equal(fit.resultado.p,undefined);assert.equal(fit.variables[0].conversion.indicadores.length,2);
  console.log("Chow-Lin nativo: calendario multivariado, restricciones, trazabilidad y consentimiento OK");
 }
+
+{
+ const assert=require("node:assert/strict"),{muestra,estimarIV}=require("../motor_nativo.js");
+ const serie=(id,vals,conversion)=>({meta:{id,frecuencia:"R/P1M",vintage:"fixture-"+id,...(conversion?{conversion}: {})},observaciones:vals.map((v,i)=>["2020-"+String(i+1).padStart(2,"0")+"-01",v])});
+ const y=serie("y",Array.from({length:12},(_,i)=>3+i*2));
+ const x=serie("x",[1,null,3,4,5,6,7,8,9,10,11,12]);
+ const z=serie("z",[3,7,2,6,9,5,4,8,12,11,15,13]);
+ const m=muestra([{serie:y,rol:"Y"},{serie:x,rol:"X",rezago:1}]);
+ assert.equal(m.contrato,"ecoarg-muestra-temporal-v1");
+ assert.equal(m.fechas.includes("2020-03-01"),false);
+ assert.equal(m.columnas[1][m.fechas.indexOf("2020-04-01")],3);
+ assert.equal(m.diagnostico.descartadas,2);
+ assert.equal(m.diagnostico.huecos,1);
+ assert.throws(()=>muestra([{serie:y},{serie:x,rezago:1}],{continua:true}),/huecos/);
+ assert.throws(()=>muestra([{serie:y},{serie:x,rezago:-1}]),/Rezago/);
+ assert.throws(()=>muestra([{serie:y},{serie:{...x,meta:{...x.meta,frecuencia:"R/P3M"}}}]),/Frecuencias|calendario/);
+ const spec={y:{serie:y},endogenas:[{serie:x}],instrumentos:[{serie:z}]};
+ let called=false;
+ const E={tsls:(yy,X,Z)=>{called=true;assert.equal(yy.length,11);assert.deepEqual(X[0],[1,1]);assert.deepEqual(Z[0],[1,3]);assert.deepEqual(X[1],[1,3]);assert.deepEqual(Z[1],[1,2]);return {b:[1,2],se:[.1,.2],p:[.1,.01]}}};
+ const fit=estimarIV(E,spec);assert.ok(called);assert.equal(fit.metodo,"2SLS");assert.equal(fit.variables[2].rol,"Z1");assert.equal(fit.variables[2].vintage,"fixture-z");
+ assert.throws(()=>estimarIV(E,{...spec,instrumentos:[]}),/identificada/);
+ assert.throws(()=>estimarIV(E,{...spec,instrumentos:[{serie:x}]}),/repetidas/);
+ const estimated={...z,meta:{...z.meta,conversion:{naturaleza:"estimado",desde:"R/P1Y",regla:"reparto_uniforme",observaciones_origen:1}}};
+ const es={...spec,instrumentos:[{serie:estimated}]};
+ assert.throws(()=>estimarIV(E,es),/aceptá expresamente/);
+ const ef=estimarIV(E,es,{exploratorio:true});assert.equal(ef.resultado.se,undefined);assert.equal(ef.resultado.p,undefined);assert.equal(ef.riesgo_metodologico.variables[0].rol,"Z1");
+ assert.deepEqual(estimarIV(E,es,{exploratorio:true,inferenciaConvencional:true}).resultado.p,[.1,.01]);
+ console.log("Contrato universal: rezagos calendario, faltantes, roles IV, trazabilidad y consentimiento OK");
+}
