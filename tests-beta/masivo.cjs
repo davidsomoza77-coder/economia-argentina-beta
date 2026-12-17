@@ -314,5 +314,20 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  assert.equal(await page.evaluate(()=>APP.masivo.modelo.y.s.meta.id),saved.id);
  await page.evaluate(id=>APP.masivo.api.eliminarDerivada(id),saved.id);
  console.log("EPH personalizada y registro local: cálculo, búsqueda, recuperación y selección OK");
+ // Reload actual recent bases after the synthetic fixture, then include all audited historical cuts.
+ await page.evaluate(()=>{for(const k of APP.MQ)delete window.EPH_Q[k];});
+ await page.locator("#masivoEphHistoria").selectOption("historica");
+ await page.getByRole("button",{name:"Calcular indicador personalizado",exact:true}).click();
+ const expected=await page.evaluate(async()=>{const m=await fetch("eph-historica/manifiesto.json").then(r=>r.json());return {n:new Set([...Object.keys(m.archivos),...APP.MQ]).size,total:EPH_SERIES.q.length,id:m.id};});
+ assert.ok(expected.n>=37);
+ await page.waitForFunction(n=>document.querySelector("#masivoEphEstado").textContent.includes(n+" trimestres válidos"),expected.n,{timeout:90000});
+ await page.getByRole("button",{name:"Usar EPH como Y",exact:true}).click();
+ const full=await page.evaluate(()=>APP.masivo.modelo.y.s);
+ assert.equal(full.observaciones.length,expected.total);assert.equal(full.meta.n,expected.n);
+ assert.equal(full.meta.derivacion.historia.manifest,expected.id);
+ assert.equal(full.observaciones.filter(x=>x[1]===null).length,expected.total-expected.n);
+ assert.ok(full.observaciones.find(x=>x[0]==="2017-04-01")[1]>0);
+ console.log("EPH histórica individual en navegador: "+expected.n+" cortes reales, faltantes explícitos, huellas y cálculo ponderado OK");
+
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
