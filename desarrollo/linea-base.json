@@ -46,10 +46,34 @@
     "etiquetas_no_detectadas": 218
   },
   "pendientes": [
-    "Verificar URL real contra candidato fijado",
-    "Ensayar reconstrucción y rechazo de corrupción",
-    "Clasificar cambios del artefacto de auditoría",
-    "Contrastar fuentes primarias y licencias",
-    "Completar inventario de pruebas, métodos y series nativas"
-  ]
+    "Contrastar valores y definiciones con fuentes primarias y licencias",
+    "Completar inventario científico y pruebas de métodos",
+    "Verificar todas las nativas: existencia confirmada, contenido y cobertura por certificar",
+    "Ensayar rollback de despliegue real en entorno de prueba; recuperación local aprobada",
+    "Verificar URL completa de futuros candidatos"
+  ],
+  "verificacion_etapa00": {
+    "run": 49988969428,
+    "conclusion": "success",
+    "candidato_archivos": 222,
+    "recuperacion_local": true,
+    "corrupcion_rechazada": true,
+    "marca_temporal_normalizada": true,
+    "url_publica": {
+      "manifest": "e3f853063e25677d9b30",
+      "archivos_contrastados": 6,
+      "coincidencias": 6
+    },
+    "auditoria_510": {
+      "avances_periodo": 0,
+      "parciales_distintos": 134,
+      "nativas_declaradas": 135,
+      "archivos_nativos": 135
+    },
+    "ipc": {
+      "series": 60,
+      "noviembre": 1,
+      "octubre": 59
+    }
+  }
 }
