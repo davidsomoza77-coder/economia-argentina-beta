@@ -192,7 +192,7 @@ function estimarVAR(E,series,tr=[],op={}){
  const m=muestra(series.map((serie,i)=>({serie,rol:"V"+(i+1),transformacion:tr[i]})),{...op,continua:true});
  estructura.validar(m.estructura,"VAR");
  if(m.filas.length-p<=1+K*p+4)throw Error("Muy pocas observaciones para el orden VAR");
- const fit=E.varFit(m.filas,p);if(!fit||!fit.B?.every(row=>row.every(Number.isFinite)))throw Error(E.olsErr||"VAR no estimable");
+ if(m.columnas.some(v=>new Set(v.slice(0,-p)).size<2||new Set(v.slice(p)).size<2))throw Error("VAR: al menos una variable es constante en la ventana continua efectiva de rezagos o respuestas.");const fit=E.varFit(m.filas,p);if(!fit||!fit.B?.every(row=>row.every(Number.isFinite)))throw Error(E.olsErr||"VAR no estimable");
  const risk=m.riesgo_metodologico;if(risk){risk.filas_ajuste=fit.n; risk.inferencia="omitida";}
  return {metodo:"VAR",frecuencia:m.frecuencia,fechas:m.fechas.slice(p),variables:m.variables,contrato_muestra:m.contrato,estructura:m.estructura,diagnostico_muestra:m.diagnostico,resultado:{B:fit.B,p,K,n:fit.n,rho:fit.rho,stable:fit.stable,estado:fit.estado,cond:fit.cond},exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"VAR reducido; comprobar estacionariedad, estabilidad y orden de rezagos. No identifica shocks estructurales."};
 }
@@ -204,7 +204,7 @@ function estimarARDL(E,series,tr=[],op={}){
  for(let j=1;j<series.length;j++)for(let l=0;l<=q;l++)specs.push({serie:series[j],rol:"X"+j+".L"+l,transformacion:tr[j],rezago:l});
  const m=muestra(specs,op);estructura.validar(m.estructura,"ARDL");if(m.filas.length<specs.length+5)throw Error("Muy pocas observaciones para ARDL");
  const se=op.se||"hac";if(!["clasico","hc1","hac"].includes(se))throw Error("Covarianza no admitida");
- const fit=E.ols(m.columnas[0],m.filas.map(r=>[1,...r.slice(1)]),{se,time:m.time});if(!fit)throw Error(E.olsErr||"ARDL no estimable");
+ if(new Set(m.columnas[0]).size<2)throw Error("ARDL: la dependiente es constante después de alinear los rezagos.");const fit=E.ols(m.columnas[0],m.filas.map(r=>[1,...r.slice(1)]),{se,time:m.time});if(!fit||!fit.b.every(Number.isFinite)||!Number.isFinite(fit.r2))throw Error(E.olsErr||"ARDL no estimable: resultado no finito");
  const risk=m.riesgo_metodologico,conditional=risk?.inferencia==="convencional_condicional_no_validada";
  return {metodo:"ARDL",frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,estructura:m.estructura,diagnostico_muestra:m.diagnostico,resultado:risk&&!conditional?{b:fit.b,r2:fit.r2}:fit,orden:{p,q},exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"ARDL en niveles transformados; no implica cointegración. Prueba de límites y multiplicadores de largo plazo no incluidos."};
 }
