@@ -219,3 +219,21 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
  assert.throws(()=>P.estimar(ECO,rows.map(r=>({...r,x:[Number(r.periodo)]})),op),/absorbido/);
  console.log("Panel FE: identidad, duplicados, balance, absorción y pocos clusters OK");
 }
+
+{
+ const assert=require("node:assert/strict"),N=require("../motor_nativo.js");
+ const series=(id,f,observaciones)=>({meta:{id,frecuencia:f,unidad:"índice"},observaciones});
+ const a=series("may","R/P6M",[["2020-05-01",1],["2020-11-01",2],["2021-05-01",3],["2022-05-01",5]]);
+ const b=series("jan","R/P6M",[["2020-01-01",10],["2020-07-01",20],["2021-01-01",30],["2022-01-01",50]]);
+ assert.equal(N.preparar(a).fase,4);assert.deepEqual(N.transformar(a,"dif").map(x=>x[1]),[null,1,1,null]);assert.equal(N.malla(a).find(x=>x[0]==="2021-11-01")[1],null);
+ assert.throws(()=>N.muestra([{serie:a},{serie:b}]),/Fases/);assert.throws(()=>N.alinear([a,b]),/Fases/);assert.throws(()=>N.convertir(a,"R/P1Y","media"),/no civil/);
+ assert.throws(()=>N.preparar(series("bad","R/P6M",[["2020-05-01",1],["2020-12-01",2]])),/Fase/);
+ assert.deepEqual(N.muestra([{serie:a,rol:"Y"},{serie:a,rol:"X",rezago:1}]).fechas,["2020-11-01","2021-05-01"]);
+ const annual=series("annual","R/P1Y",[["2020-11-01",2],["2021-11-01",3]]);assert.equal(N.preparar(annual).fase,10);assert.throws(()=>N.convertir(annual,"R/P3M","nivel_constante"),/no civil/);
+ const obs=Array.from({length:91},(_,i)=>[new Date(Date.UTC(2024,0,1+i)).toISOString().slice(0,10),i+1]),daily=series("d","R/P1D",obs);
+ const civil=N.convertir(daily,"R/P1M","media");assert.deepEqual(civil.observaciones,[["2024-01-01",16],["2024-02-01",46],["2024-03-01",76]]);assert.equal(civil.meta.conversion.cobertura_no_verificada,false);assert.equal(civil.cobertura_diaria[1].dias_civiles,29);assert.equal(N.convertir(daily,"R/P3M","suma").observaciones[0][1],4186);
+ const sparse=series("s","R/P1D",obs.filter(([d])=>![0,6].includes(new Date(d+"T00:00:00Z").getUTCDay())));assert.ok(N.convertir(sparse,"R/P1M","media").observaciones.every(r=>r[1]===null));
+ const z=N.convertir(sparse,"R/P1M","media_observada");assert.equal(z.meta.conversion.cobertura_no_verificada,true);assert.equal(z.observaciones[2][1],null);assert.ok(z.observaciones[1][1]>0);assert.throws(()=>N.muestra([{serie:z}]),/aceptá expresamente/);assert.equal(N.muestra([{serie:z}],{exploratorio:true}).riesgo_metodologico.inferencia,"omitida");
+ const q=N.convertir(sparse,"R/P1M","cierre_observado");assert.equal(q.observaciones[1][1],60);assert.equal(q.cobertura_diaria[1].ultima_observacion,"2024-02-29");assert.throws(()=>N.convertir(sparse,"R/P1M","reparto_uniforme"),/Diaria/);
+ console.log("Calendarios de fase fija y agregación diaria: fechas, cobertura, bisiesto, bordes, no imputación y consentimiento OK");
+}
