@@ -379,5 +379,17 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  await page.waitForFunction(()=>APP.didCortes.resultado?.metodo==="DID_CORTES",{},{timeout:60000});
  const dc=await page.evaluate(()=>APP.didCortes.resultado);assert.equal(dc.estructura.tipo,"cortes_repetidos");assert.equal(dc.se,null);assert.ok(dc.celdas.every(c=>c.n>=30));assert.ok(Number.isFinite(dc.att));assert.ok(dc.fuentes["2018T2"].sha256&&dc.fuentes["2019T2"].sha256);
  console.log("DiD cortes EPH navegador: 2 cortes históricos reales, ponderación, geografía y sin inferencia individual OK");
+
+ await page.evaluate(()=>APP.irEconometria("stg"));
+ await page.locator("#deDatos").waitFor({state:"visible"});
+ const esData=["unidad\tperiodo\tadopcion\tY",...Array.from({length:12},(_,i)=>Array.from({length:6},(_,t)=>{const g=i<4?2:i<8?4:null;return [i,t,g===null?"NA":g,i+t+(g!==null&&t>=g?2*(t-g+1):0)].join("\t");}).join("\n"))].join("\n");
+ await page.locator("#deDatos").fill(esData);await page.locator("#dePeriodos").fill("0,1,2,3,4,5");await page.locator("#deFuente").fill("Fixture longitudinal");await page.locator("#deIdentidad").check();await page.locator("#deConfirm").check();
+ await page.getByRole("button",{name:"Estimar DiD escalonado universal",exact:true}).click();
+ await page.waitForFunction(()=>APP.didEscalonado.resultado?.metodo==="DID_ESCALONADO");
+ const es=await page.evaluate(()=>APP.didEscalonado.resultado);assert.equal(es.estructura.identidad_longitudinal,true);assert.equal(es.se,null);
+ assert.equal(es.eventos.find(e=>e.evento===0).att,2);assert.equal(es.eventos.find(e=>e.evento===1).att,4);assert.equal(es.eventos.find(e=>e.evento===-2).att,0);
+ assert.equal(es.celdas.find(c=>c.cohorte==="2"&&c.periodo==="4").n_control,4);
+ assert.ok(await page.locator("#deSalida svg").isVisible());
+ console.log("DiD escalonado navegador: cohortes, soporte, efectos dinámicos y gráfico OK");
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
