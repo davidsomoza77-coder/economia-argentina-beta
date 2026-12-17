@@ -1,0 +1,78 @@
+name: Rev26 - infraestructura y fuentes
+on:
+  push:
+    branches: [rev26-consolidacion]
+    paths: ['.github/workflows/rev26-infra.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  incorporar-motor:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: beta
+      - uses: actions/checkout@v4
+        with:
+          repository: davidsomoza77-coder/economia-argentina
+          ref: 2e934e7c6f5941e723e1c7dc8e22398fd166083e
+          path: base
+          persist-credentials: false
+      - name: Importar fuentes de desarrollo sin sobrescribir la beta
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C beta remote get-url origin)" = "https://github.com/davidsomoza77-coder/economia-argentina-beta"
+          cmp beta/manifiesto_datos.js base/manifiesto_datos.js
+          if git -C beta ls-remote --exit-code --heads origin rev26-desarrollo >/dev/null; then
+            echo 'La rama de desarrollo ya existe; no se sobrescribe.'
+            exit 0
+          fi
+          rsync -a --ignore-existing --exclude='.git' --exclude='.github' --exclude='__pycache__' --exclude='.env*' base/ beta/
+          cd beta
+          git switch -c rev26-desarrollo
+          printf '%s\n' '# Rev26: base de desarrollo' 'Motor y fuentes de la v30 importados desde un commit fijo, sin modificar el original.' 'Actualizadores de mercado y pruebas de revisiones posteriores requieren reconciliación antes de publicación.' 'Esta rama no se sirve por GitHub Pages.' > INFRAESTRUCTURA_BETA.md
+          git add -A
+          git config user.name 'economia-argentina-beta'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Rev26: incorporar base de desarrollo, crudos y releases de solo lectura'
+          git push origin HEAD:refs/heads/rev26-desarrollo
+  diagnostico-fuentes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: davidsomoza77-coder/economia-argentina
+          ref: 2e934e7c6f5941e723e1c7dc8e22398fd166083e
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dependencias del entorno de contraste
+        run: python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 statsmodels==0.14.6 openpyxl==3.1.5
+      - name: Probar IPC, EMAE e IPI reales en copia descartable
+        run: |
+          set -o pipefail
+          mkdir -p evidencia-beta
+          python actualizar_datos.py --solo ipc,emae,ipi 2>&1 | tee evidencia-beta/actualizacion.log
+          python actualizar_datos.py --verificar 2>&1 | tee evidencia-beta/verificacion.log
+      - name: Guardar evidencia sin publicar datos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostico-fuentes-beta
+          path: |
+            evidencia-beta
+            alertas.json
+            registro_actualizaciones.jsonl
+            releases/ACTUAL
+            datos_meta.js
+          retention-days: 14

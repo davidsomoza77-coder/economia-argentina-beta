@@ -4,7 +4,7 @@
 // mismo modelo, así las cifras coinciden. La especificación (ReportSpec) se guarda en este navegador y se puede descargar.
 {
 const A = window.APP, { E, $, nf, esc, chart, ds } = A;
-const LS = "ecoarg.informe.v1";  // misma clave: una especificación v1 guardada se convierte a v2 al cargarla
+const LS = "ecoarg-beta.informe.v1";  // misma clave: una especificación v1 guardada se convierte a v2 al cargarla
 const lsGet = () => { try { return JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) { return null; } };
 const lsSet = v => { try { localStorage.setItem(LS, JSON.stringify(v)); } catch (e) { /* sin almacenamiento: queda en memoria */ } };
 const bajar = (nombre, datos, tipo) => { const url = URL.createObjectURL(new Blob([datos], { type: tipo })), a = document.createElement("a"); a.href = url; a.download = nombre; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 500); };

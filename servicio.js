@@ -5,7 +5,7 @@
    comandos (motor/estimar.py y motor/estimar_vecm.py). */
 (function (C) {
   "use strict";
-  const LS = "ecoarg.motor_local";
+  const LS = "ecoarg-beta.motor_local";
   const leer = () => { try { return JSON.parse(sessionStorage.getItem(LS) || "null") || {}; } catch (e) { return {}; } };
   const guardar = o => { try { sessionStorage.setItem(LS, JSON.stringify(o)); } catch (e) { /* sin almacenamiento */ } };
   const DIRECCION = /^http:\/\/(127\.0\.0\.1|localhost):\d{2,5}$/;

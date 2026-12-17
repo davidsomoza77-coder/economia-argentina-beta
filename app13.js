@@ -3,7 +3,7 @@
 // Todo se calcula en este navegador; los presupuestos se guardan solo en el almacenamiento local y nunca se envían.
 {
 const A = window.APP, { E, $, nf, esc, chart, ds } = A;
-const LS = "ecoarg.empresas.v2", LS1 = "ecoarg.empresa.v1";
+const LS = "ecoarg-beta.empresas.v2", LS1 = "ecoarg-beta.empresa.v1";
 const lsGet = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
 // Revisión 15 (177): la escritura informa por qué falló (cuota llena o almacenamiento denegado) y nada se da por guardado sin persistir
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return { ok: true }; } catch (e) { return { ok: false, error: /quota/i.test(String(e && (e.name + e.message))) ? "el almacenamiento de este navegador está lleno" : "el navegador no deja guardar (" + ((e && e.name) || "sin permiso") + ")" }; } };
@@ -12,7 +12,7 @@ const bajar = (nombre, datos, tipo) => { const url = URL.createObjectURL(new Blo
 const msg = (t, warn) => { const el = $("emMsg"); el.hidden = !t; el.className = "msg" + (warn ? " aviso" : " ok"); el.textContent = t || ""; };
 const num = (v, d) => v == null || !Number.isFinite(v) ? "No disponible" : nf(v, d == null ? 1 : d);
 // Revisión 15 (171): el editor usa el mismo intérprete estricto que los importadores, con el formato que declara el usuario.
-let fmtNum = (() => { try { return localStorage.getItem("ecoarg.formatoNumeros") === "punto" ? "punto" : "es-AR"; } catch (e) { return "es-AR"; } })();
+let fmtNum = (() => { try { return localStorage.getItem("ecoarg-beta.formatoNumeros") === "punto" ? "punto" : "es-AR"; } catch (e) { return "es-AR"; } })();
 const huellaDe = o => { const t = JSON.stringify(o); let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); };
 
 /* ---------- presupuestos guardados (lista local) ---------- */
@@ -55,7 +55,7 @@ const RESP = "ecoarg.respaldo";
 function respaldo() {
   const leer = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
   return { formato: RESP, version: 1, fecha: new Date().toISOString(), datos: (window.ECO_MANIF || {}).id || null, release: (window.ECO_META || {}).release || null,
-    presupuestos: lista, proyectos: leer("ecoarg.proyectos.v1") || [], formulas: leer("ecoarg.formulas.v1") || [] };
+    presupuestos: lista, proyectos: leer("ecoarg-beta.proyectos.v1") || [], formulas: leer("ecoarg-beta.formulas.v1") || [] };
 }
 A.empresasRespaldo = respaldo;
 function importarRespaldo(o) {
@@ -66,7 +66,7 @@ function importarRespaldo(o) {
   for (const x of o.presupuestos) { const dup = nueva.find(y => JSON.stringify(y.st) === JSON.stringify(x.st)); if (dup) continue; const c = JSON.parse(JSON.stringify(x)); if (ids.has(c.id)) { c.id = "p" + Date.now().toString(36) + n; ren++; } ids.add(c.id); nueva.push(c); n++; }
   const r = lsSet(LS, nueva); if (!r.ok) throw new Error(r.error + "; no se importó nada");
   lista = nueva;
-  const extra = []; try { if (Array.isArray(o.proyectos) && o.proyectos.length) { const P = JSON.parse(localStorage.getItem("ecoarg.proyectos.v1") || "[]"); const nuevos = o.proyectos.filter(p => !P.some(q => JSON.stringify(q) === JSON.stringify(p))); if (nuevos.length && lsSet("ecoarg.proyectos.v1", P.concat(nuevos)).ok) extra.push(nuevos.length + " proyectos"); } } catch (e) { /* proyectos dañados: se informan abajo */ }
+  const extra = []; try { if (Array.isArray(o.proyectos) && o.proyectos.length) { const P = JSON.parse(localStorage.getItem("ecoarg-beta.proyectos.v1") || "[]"); const nuevos = o.proyectos.filter(p => !P.some(q => JSON.stringify(q) === JSON.stringify(p))); if (nuevos.length && lsSet("ecoarg-beta.proyectos.v1", P.concat(nuevos)).ok) extra.push(nuevos.length + " proyectos"); } } catch (e) { /* proyectos dañados: se informan abajo */ }
   if (Array.isArray(o.formulas) && o.formulas.length && A.fxImportar) { try { const f = A.fxImportar(o.formulas); if (f.nuevas) extra.push(f.nuevas + " fórmulas"); } catch (e) { extra.push("fórmulas no importadas (" + e.message + ")"); } }
   return { presupuestos: n, renombrados: ren, extra, datos: o.datos };
 }
@@ -139,7 +139,7 @@ $("emEd").addEventListener("click", e => { const b = e.target.closest("[data-del
 $("emAdd").addEventListener("click", () => { const P = st.presupuesto; let n = P.cuentas.length + 1; while (P.cuentas.some(c => c.id === "cuenta_" + n)) n++; P.cuentas.push({ id: "cuenta_" + n, nombre: "Cuenta " + n, tipo: "gasto", valores: Array(P.meses.length).fill(0), exposicion_fx: 0, indexacion: 0, rezago_ajuste: 0, cobro_pago: { contado: 1, rezago: 0 } }); pintarEditor(); cambio(); });
 for (const [id, k] of [["emNom", "nombre"], ["emUnid", "unidad"], ["emCaja", "caja_inicial"]]) $(id).addEventListener("change", e => { if (k === "caja_inicial") { const t = e.target.value.trim(), v = t === "" ? 0 : Number(t); if (!Number.isFinite(v)) { msg("La caja inicial tiene que ser un número.", true); return; } st.presupuesto[k] = v; } else st.presupuesto[k] = e.target.value.trim(); cambio(); });
 $("emFmt").value = fmtNum;
-$("emFmt").addEventListener("change", e => { fmtNum = e.target.value === "punto" ? "punto" : "es-AR"; try { localStorage.setItem("ecoarg.formatoNumeros", fmtNum); } catch (x) { /* sin almacenamiento */ } if (st) pintarEditor(); });
+$("emFmt").addEventListener("change", e => { fmtNum = e.target.value === "punto" ? "punto" : "es-AR"; try { localStorage.setItem("ecoarg-beta.formatoNumeros", fmtNum); } catch (x) { /* sin almacenamiento */ } if (st) pintarEditor(); });
 
 /* ---------- validación (paso 2) y exposición (paso 3) ---------- */
 function pintarValidacion() {

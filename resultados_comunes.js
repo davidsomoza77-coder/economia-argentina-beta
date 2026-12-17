@@ -32,11 +32,16 @@ C.validarComun=r=>{
  if(!Array.isArray(r.bloques)||!r.bloques.length||!r.bloques.every(b=>b&&typeof b.nombre==='string'&&Number.isInteger(b.n)&&b.n>0&&Array.isArray(b.coeficientes)&&b.coeficientes.length&&b.coeficientes.every(c=>c&&typeof c.nombre==='string'&&Number.isFinite(c.b)&&['ee','t','p','efectoMarginal'].every(k=>c[k]===null||Number.isFinite(c[k]))&&(c.ee===null||c.ee>=0)&&(c.p===null||c.p>=0&&c.p<=1))))e.push('Bloques o coeficientes inválidos');
  if(!Array.isArray(r.avisos)||!r.avisos.every(a=>typeof a==='string')||!hash(r.huella_insumos)||typeof r.version_motor!=='string'||typeof r.privado!=='boolean'||typeof r.datos!=='string'||!['observado','simulado','privado'].includes(r.naturaleza))e.push('Procedencia, privacidad o advertencias inválidas');
  if((r.naturaleza==='privado')!==r.privado)e.push('Naturaleza y privacidad incoherentes');
+ // Rev26: comprobaciones semánticas conservadoras, sin equiparar paneles a series individuales.
+ if(r.especificacion&&typeof r.especificacion==='object'&&Object.keys(r.especificacion).length===0)e.push('Especificación vacía');
+ const m=r.muestra;
+ if(m&&m.desde&&m.hasta&&['M','T','A'].includes(m.frecuencia)&&/^(mco|mco\/mcp series|ar|arima|sarima|var|vecm)$/i.test(r.metodo)&&!m.multiuniverso){const mes=s=>Number(s.slice(0,4))*12+Number(s.slice(5,7))-1;const paso={M:1,T:3,A:12}[m.frecuencia];if(m.n>Math.floor((mes(m.hasta)-mes(m.desde))/paso)+1)e.push('Muestra excede períodos disponibles');}
  const unique=xs=>new Set(xs).size===xs.length;
  if(Array.isArray(r.bloques)){
    if(!unique(r.bloques.map(b=>b?.nombre)))e.push('Bloques duplicados');
    for(const b of r.bloques){if(!b||!Array.isArray(b.coeficientes))continue;
      if(!b.nombre?.trim()||b.coeficientes.some(c=>typeof c?.nombre!=='string'||!c.nombre.trim())||!unique(b.coeficientes.map(c=>c?.nombre)))e.push('Nombres de parámetros vacíos o duplicados');
+     if(b.metricas&&Number.isFinite(b.metricas.r2)&&b.metricas.r2>1)e.push('R² superior a uno');
      if(b.n>r.muestra?.n && !(r.muestra?.multiuniverso===true&&typeof b.universo==='string'&&b.universo.trim()))e.push('Muestra de bloque excede la muestra declarada');
    }
  }
@@ -44,7 +49,7 @@ C.validarComun=r=>{
    if(!Array.isArray(r.pronostico)||!r.pronostico.length)e.push('Pronóstico inválido');
    else {let anterior=r.muestra?.hasta||'';for(const f of r.pronostico){
      if(!f||!fecha(f.periodo)||!f.periodo||f.periodo<=anterior||!Number.isFinite(f.b)){e.push('Fecha o valor de pronóstico inválido');continue;}anterior=f.periodo;
-     for(const nivel of ['80','95']){const lo=f['inf'+nivel],hi=f['sup'+nivel];if(lo==null&&hi==null)continue;if(!Number.isFinite(lo)||!Number.isFinite(hi)||lo>hi)e.push('Intervalo de pronóstico inválido');}
+     for(const nivel of ['80','95']){const lo=f['inf'+nivel],hi=f['sup'+nivel];if(lo==null&&hi==null)continue;if(!Number.isFinite(lo)||!Number.isFinite(hi)||lo>hi||f.b<lo||f.b>hi)e.push('Intervalo de pronóstico inválido');}
    }}
  }
  const arbol=(x)=>x===null||typeof x==='string'||typeof x==='boolean'||typeof x==='number'&&Number.isFinite(x)||typeof x==='object'&&x!==null&&Object.values(x).every(arbol);

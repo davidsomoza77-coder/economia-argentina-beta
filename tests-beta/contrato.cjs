@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const ctx={console,TextEncoder,crypto:require('node:crypto').webcrypto};ctx.window=ctx;ctx.ECO={canon:JSON.stringify};vm.createContext(ctx);vm.runInContext(fs.readFileSync('resultados_comunes.js','utf8'),ctx);
+const E=ctx.ECO, base={contrato:'ecoarg-resultado-comun-v1',metodo:'MCO/MCP series',nombre:'Prueba',especificacion:{y:'y',x:['x']},muestra:{n:18,desde:'2025-01',hasta:'2026-06',frecuencia:'M'},bloques:[{nombre:'MCO',n:18,coeficientes:[{nombre:'x',b:1,ee:0.1,t:10,p:0.01,efectoMarginal:null}],metricas:{r2:0.8},avisos:[]}],avisos:[],diagnosticos:null,pronostico:null,datos:'test',huella_insumos:'a'.repeat(64),version_motor:'test',privado:false,naturaleza:'observado'};
+const check=(name,mut,valid)=>{const x=JSON.parse(JSON.stringify(base));mut(x);const errors=E.validarComun(x);assert.equal(errors.length===0,valid,name+': '+errors);console.log('ok '+name)};
+check('serie mensual coherente',()=>{},true);
+check('muestra imposible',x=>{x.muestra.n=x.bloques[0].n=10000},false);
+check('especificacion vacia',x=>x.especificacion={},false);
+check('R2 imposible',x=>x.bloques[0].metricas.r2=3,false);
+check('R2 negativo permitido',x=>x.bloques[0].metricas.r2=-0.2,true);
+check('intervalo excluye pronostico',x=>x.pronostico=[{periodo:'2026-07',b:3,inf95:1,sup95:2}],false);
+check('intervalo valido',x=>x.pronostico=[{periodo:'2026-07',b:1.5,inf95:1,sup95:2}],true);
+check('panel con varias observaciones por periodo',x=>{x.metodo='Panel';x.muestra.n=x.bloques[0].n=10000},true);
+console.log('8 pasaron, 0 fallaron');

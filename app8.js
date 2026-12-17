@@ -11,7 +11,7 @@ const download = (name, text, type) => { const url = URL.createObjectURL(new Blo
 A.catalogo = A.catalogo || (() => { const subs = []; let version = 0; return { suscribir: fn => subs.push(fn), notificar: (tipo, clave) => { version++; subs.forEach(fn => { try { fn(tipo, clave, version); } catch (e) { /* un suscriptor con error no frena a los demás */ } }); }, version: () => version }; })();
 /* ================= Fórmulas propias (motor común de core6.js: frecuencia, unidad, linaje y dominio) ================= */
 const CATP = () => window.ECO_CAT;
-const FXK = "ecoarg.formulas.v1";
+const FXK = "ecoarg-beta.formulas.v1";
 // Registra (o actualiza) una serie en todos los selectores (Observatorio y Econometría) sin rehacer la página.
 function registrar(k, grupo = "Mis fórmulas") {
   const o = `<option value="${k}">${esc(S[k].n)}</option>`;
@@ -43,7 +43,7 @@ function desregistrar(k) {
 A.fxDependientes = k => {
   const L = lsGet(FXK, []), usa = d => E.formula.tokens(d.expr).filter(z => z.t === "id").map(z => z.v), out = new Set(), pend = [k];
   while (pend.length) { const x = pend.pop(); L.forEach(d => { if (!out.has(d.key) && d.key !== k && usa(d).includes(x)) { out.add(d.key); pend.push(d.key); } }); }
-  let proyectos = []; try { proyectos = (JSON.parse(localStorage.getItem("ecoarg.proyectos.v1") || "[]") || []).filter(p => JSON.stringify(p).includes('"' + k + '"')).map(p => p.nombre || p.id); } catch (e) { /* sin almacenamiento */ }
+  let proyectos = []; try { proyectos = (JSON.parse(localStorage.getItem("ecoarg-beta.proyectos.v1") || "[]") || []).filter(p => JSON.stringify(p).includes('"' + k + '"')).map(p => p.nombre || p.id); } catch (e) { /* sin almacenamiento */ }
   return { formulas: [...out], proyectos };
 };
 // baja segura: no se borra una fórmula de la que dependen otras (no quedan resultados huérfanos); los proyectos que la usan se avisan
@@ -79,7 +79,7 @@ lsGet(FXK, []).forEach(f => { try { crearFormula(f, false); } catch (e) { /* una
 
 /* ================= Explorador ================= */
 const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const FAVK = "ecoarg.favoritas.v1";
+const FAVK = "ecoarg-beta.favoritas.v1";
 let fav = new Set(lsGet(FAVK, [])), sel = [], ficha = null, rango = 0;
 // Revisión 14 (UX-29 y UX-30): transformación y eje por serie; «Aplicar a todas» solo es un atajo
 const trSel = {}, ejeSel = {};

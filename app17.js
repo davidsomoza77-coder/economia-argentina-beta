@@ -8,7 +8,7 @@ const MK = () => window.ECO_MERC || {};
 const sg = (v, d = 1) => v == null || !isFinite(v) ? "–" : (v > 0 ? "+" : "") + nf(v, d);
 const fdt = f => f ? String(f).slice(0, 10).split("-").reverse().join("/") : "–";
 const CASAS = E.COT_CASAS, CL = CASAS.map(c => c.k);
-const VIVO_URL = "https://dolarapi.com/v1/dolares", CLAVE = "ecoarg_dolar_vivo_v1", VIGENCIA = 5 * 60e3, MIN_REFRESCO = 60e3;
+const VIVO_URL = "https://dolarapi.com/v1/dolares", CLAVE = "ecoarg-beta_dolar_vivo_v1", VIGENCIA = 5 * 60e3, MIN_REFRESCO = 60e3;
 
 /* ---------- consulta en vivo con caché corta y respaldo ---------- */
 const V = { datos: null, hora: null, origen: null, error: null, consultando: false, oyentes: [] };
@@ -240,7 +240,7 @@ $("acCsv").addEventListener("click", () => {
 $("acPng").addEventListener("click", () => A.pngGrafico("acC1", AC.sel + (AC.usd ? " en dólares CCL" : " en pesos"), $("acHistNota").textContent, AC.sel + ".png"));
 // la franja del Panorama y la consulta en vivo arrancan al abrir la página (una sola consulta; luego, a pedido). La consulta
 // automática se puede desactivar: queda la foto de la última actualización hasta que se toque «Actualizar»
-const AUTO = "ecoarg_dolar_vivo_auto", auto = () => { try { return localStorage.getItem(AUTO) !== "no"; } catch (e) { return true; } };
+const AUTO = "ecoarg-beta_dolar_vivo_auto", auto = () => { try { return localStorage.getItem(AUTO) !== "no"; } catch (e) { return true; } };
 $("dvAuto").checked = auto();
 $("dvAuto").addEventListener("change", e => { try { localStorage.setItem(AUTO, e.target.checked ? "si" : "no"); } catch (x) { /* sin almacenamiento */ } if (e.target.checked) V.cargar(false); });
 pintarFranja(); if (auto()) V.cargar(false);

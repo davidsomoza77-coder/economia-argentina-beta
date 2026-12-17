@@ -24,7 +24,7 @@ A.reproBtn = function (afterId, file, specFn) {
 // Esquema versionado. Se guardan la vista, las subpestañas y todos los controles de la vista (también los que se crean
 // dinámicamente, como las listas de regresores), más un resumen de los resultados para verificar la restauración.
 // No se guardan los datos del usuario: de un CSV se registran solo el nombre y una huella para pedir que se vuelva a cargar.
-const KEY = "ecoarg.proyectos.v1", SCHEMA = 2;
+const KEY = "ecoarg-beta.proyectos.v1", SCHEMA = 2;
 const lsGet = () => { try { const x=JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(x)?x:null; } catch (e) { return null; } };
 const lsSet = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch (e) { return false; } };
 // Revisión 15 (177): una lista de proyectos dañada no se pisa al guardar: se aparta una copia para poder recuperarla
