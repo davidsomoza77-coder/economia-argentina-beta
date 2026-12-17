@@ -33,6 +33,26 @@ function indice() {
   assert.deepEqual(buscar(E,"","EPH"),guias.filter(g=>g.categoria==="EPH"));
   console.log("Biblioteca · "+guias.length+" guías, alcance de filtros, fuentes y búsqueda compartida verificados.");
 }
+function umbralesEPH() {
+  // Prueba sintética de la regla explicada en la guía. Veinte pesos 1 y diez
+  // pesos 4 dan n = 30 y n efectivo = 60² / 180 = 20, justo en ambos límites.
+  const {serieEPHPersonalizada}=require("../motor_nativo.js");
+  function corte(pesos) {
+    const n=pesos.length, vector=v=>Array(n).fill(v);
+    return {ed:vector(35),sx:vector(2),rg:vector(1),es:vector(1),co:vector(3),fo:vector(1),
+      y:Array.from({length:n},(_,i)=>i+1),wi:pesos};
+  }
+  const pesos=w=>[...Array(20).fill(1),...Array(10).fill(w)];
+  const datos={"2024T1":corte(pesos(4)), "2024T2":corte(Array(29).fill(1)), "2024T3":corte(pesos(5))};
+  const s=serieEPHPersonalizada(datos,{estadistico:"mediana"},"fixture");
+  const ficha=guias.find(g=>g.destino==="ingresos"), meta=s.meta.derivacion;
+  assert.ok(ficha.limite.includes(String(meta.min_n)) && ficha.limite.includes(String(meta.min_kish)));
+  assert.ok(ficha.paso.includes(meta.ponderador));
+  assert.equal(meta.diagnosticos[0].n_kish,20);
+  assert.ok(meta.diagnosticos[2].n_kish<20);
+  assert.deepEqual(s.observaciones.map(o=>o[1]),[23,null,null]);
+  console.log("Biblioteca · mediana ponderada y umbrales de casos y tamaño efectivo EPH OK.");
+}
 function servir(req,res) {
   try {
     const url = new URL(req.url,"http://localhost");
@@ -127,4 +147,5 @@ async function navegador() {
   }
 }
 indice();
+umbralesEPH();
 if(!process.argv.includes("--unit")) navegador().catch(e=>{console.error(e);process.exitCode=1;});

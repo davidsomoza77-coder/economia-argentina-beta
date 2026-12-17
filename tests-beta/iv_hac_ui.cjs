@@ -38,7 +38,13 @@ const { chromium } = require("playwright");
     await select.selectOption("clasico");
     await method.selectOption("iv");
     assert.equal(await select.inputValue(), "hc1");
-    assert.ok(await select.locator('[value="clasico"]').isDisabled());
+    // Playwright redirige isDisabled() de una opción al select. Comprobar
+    // la opción nativa y el acceso por teclado sin desactivar todo el menú.
+    const classical = select.locator('option[value="clasico"]');
+    assert.equal(await select.isEnabled(), true);
+    assert.deepEqual(await classical.evaluate(o=>[o.disabled, o.matches(":disabled")]), [true,true]);
+    await select.press("End");
+    assert.equal(await select.inputValue(), "hc1");
     assert.ok(await input.isHidden());
     await page.locator("#masivoUniversalPicker > summary").click();
     const results = page.locator("#masivoUniversalResultados");
@@ -73,6 +79,7 @@ const { chromium } = require("playwright");
     assert.ok(d.resultado.t.every(Number.isFinite));
     await method.selectOption("mco");
     assert.equal(await select.inputValue(), "clasico");
+    assert.deepEqual(await classical.evaluate(o=>[o.disabled, o.matches(":disabled")]), [false,false]);
     assert.ok(await input.isHidden());
     assert.deepEqual(errors, []);
     console.log("2SLS en Chromium móvil · HC1, HAC automático y manual, huecos, Wald, validación y descarga JSON OK");

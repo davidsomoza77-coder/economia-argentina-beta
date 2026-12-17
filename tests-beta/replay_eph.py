@@ -1,10 +1,32 @@
 """Replay the last certified EPH quarter as if it were newly released."""
-import argparse, json, shutil, tempfile, sys
+import argparse, hashlib, html, json, shutil, tempfile, sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools-beta"))
-from promover_eph_candidato import read_js,write_js,stage
-from vigencia_eph import audit,INDEX
+from promover_eph_candidato import read_js,write_js,stage,verified_base,verify_candidate,AGGREGATES,MANIFEST
+from preparar_sitio import verificar
+from vigencia_eph import audit,discover,INDEX
 from recuperar_eph import download
+
+def index_through(raw, cutoff):
+    """Replay only information available at the cutoff. Detection still uses the full index."""
+    links = discover(raw.decode("utf8", errors="replace"))
+    if cutoff not in links:
+        raise ValueError("No se encontró el trimestre de reproducción")
+    return "".join(f'<a href="{html.escape(url)}">TXT</a>' for q,url in links.items() if q <= cutoff).encode()
+
+def prepare_base(motor, base, q):
+    source = verified_base(motor)
+    (base/"microdatos").mkdir()
+    removed = {f"microdatos/{kind}_{q}.js" for kind in ("eph", "hog")}
+    for f in set(source["archivos"]) - removed - AGGREGATES:
+        shutil.copyfile(motor/f, base/f)
+    # Build the previous quarter's reference independently from the candidate.
+    names = set(source["archivos"]) - removed
+    hashes = {f:hashlib.sha256((base/f).read_bytes()).hexdigest() for f in sorted(names)}
+    ident = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()[:20]
+    write_js(base/MANIFEST, "ECO_MANIF", {"id":ident, "archivos":hashes})
+    assert verificar(base) == ident
+    return source
 
 def replay(motor,out):
     out.mkdir(parents=True,exist_ok=True)
@@ -15,7 +37,8 @@ def replay(motor,out):
     q=series["q"][-1]; prev=series["q"][-2]
     assert des["qs"]==series["q"]
     with tempfile.TemporaryDirectory() as td:
-        base=Path(td); quarantine=base/"quarantine";quarantine.mkdir()
+        root=Path(td); base=root/"motor";base.mkdir()
+        quarantine=root/"quarantine";quarantine.mkdir()
         for f in ("procesar_eph.py","eph_panel.py","datos_extra.py"):shutil.copy2(motor/f,base/f)
         ref={"q":series["q"][:-1],"nat":series["nat"][:-1]}
         write_js(base/"eph_series.js","EPH_SERIES",ref)
@@ -33,13 +56,17 @@ def replay(motor,out):
         p["meta"]["ref"]=prev
         if q[-1] in "24":p["sem"].pop(q[:4]+"S"+("1" if q[-1]=="2" else "2"),None)
         write_js(base/"eph_pobreza.js","EPH_POB",p)
-        report=audit(download(INDEX).decode("utf8",errors="replace"),ref,quarantine)
+        source=prepare_base(motor,base,q)
+        def fetch(url):
+            raw=download(url)
+            return index_through(raw,q) if url==INDEX else raw
+        report=audit(fetch(INDEX).decode("utf8"),ref,quarantine,fetch=fetch)
         (out/"deteccion.json").write_text(json.dumps(report,indent=2),encoding="utf8")
         assert report["estado"]=="candidatos_pendientes_revision", report
         assert [x["trimestre"] for x in report["nuevos"]]==[q], "Replay requires exactly one candidate"
         (quarantine/"vigencia.json").write_text(json.dumps(report),encoding="utf8")
-        dest=base/"candidate"
-        assert stage(base,quarantine,dest)
+        dest=root/"candidate"
+        assert stage(base,quarantine,dest,fetch=fetch)
         checks={}
         for f,name,expected in [("eph_series.js","EPH_SERIES",series),("eph_aglo.js","EPH_AGLO",aglo),("eph_trans.js","EPH_TRANS",trans),("eph_desoc.js","EPH_DESOC",des)]:
             actual=read_js(dest/f,name)
@@ -57,7 +84,18 @@ def replay(motor,out):
         checks["pobreza"]=pp==pob
         def hog(p):return json.loads(p.read_text().split("]=",1)[1].strip().rstrip(";"))
         checks["hogares"]=hog(dest/"microdatos"/f"hog_{q}.js")==hog(motor/"microdatos"/f"hog_{q}.js")
-        result={"trimestre":q,"controles":checks,"aprobado":all(checks.values())}
+        manifest=verify_candidate(base,quarantine,dest)
+        untouched=set(source["archivos"])-AGGREGATES-{f"microdatos/{k}_{q}.js" for k in ("eph","hog")}
+        checks["huellas_preservadas"]=(set(manifest["archivos"])==set(source["archivos"]) and
+            all(manifest["archivos"][f]==source["archivos"][f] for f in untouched))
+        # Materialize in the isolated replay directory and run the real deployment verifier.
+        for f in dest.rglob("*.js"):
+            shutil.copyfile(f,base/f.relative_to(dest))
+        checks["manifiesto_integrado"]=verificar(base)==manifest["id"]
+        shutil.copyfile(dest/"promocion.json",out/"promocion.json")
+        shutil.copyfile(dest/MANIFEST,out/MANIFEST)
+        result={"trimestre":q,"controles":checks,"aprobado":all(checks.values()),
+                "archivos":len(manifest["archivos"]),"preservados":len(untouched)}
         (out/"replay.json").write_text(json.dumps(result,indent=2),encoding="utf8")
         print("EPH_REPLAY",json.dumps(result),flush=True)
         assert result["aprobado"],result

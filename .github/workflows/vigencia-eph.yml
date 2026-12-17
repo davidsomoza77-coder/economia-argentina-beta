@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, beta-vigencia-calidad-85, 'beta-certificacion-*']
-    paths: ['tools-beta/vigencia_eph.py','tools-beta/promover_eph_candidato.py','tests-beta/vigencia_eph.py','tests-beta/replay_eph.py','tools-beta/canastas_eph.py','tools-beta/procesar_pobreza_actualizable.py','tests-beta/canastas_eph.py','.github/workflows/vigencia-eph.yml']
+    paths: ['tools-beta/vigencia_eph.py','tools-beta/promover_eph_candidato.py','tools-beta/recuperar_eph.py','tests-beta/vigencia_eph.py','tests-beta/replay_eph.py','tests-beta/manifiesto_eph.py','tests-beta/eph_sintetica.py','tests-beta/recuperar_eph.py','tools-beta/canastas_eph.py','tools-beta/procesar_pobreza_actualizable.py','tests-beta/canastas_eph.py','.github/workflows/vigencia-eph.yml']
 permissions:
   contents: read
 concurrency:
@@ -32,6 +32,8 @@ jobs:
         run: |
           python web/tests-beta/vigencia_eph.py
           python web/tests-beta/canastas_eph.py
+          python web/tests-beta/recuperar_eph.py
+          python web/tests-beta/manifiesto_eph.py --motor motor
       - name: Consultar índice oficial y contrastar
         run: python web/tools-beta/vigencia_eph.py --reference motor/eph_series.js --out "$RUNNER_TEMP/eph-vigencia"
       - name: Contrastar canastas oficiales con toda la referencia histórica
@@ -41,14 +43,26 @@ jobs:
       - name: Instalar dependencias de agregación
         if: always() && !cancelled()
         run: python -m pip install numpy==2.3.5 pandas==2.2.3
+      - name: Reproducir la llegada de dos trimestres con ZIP sintéticos
+        if: always() && !cancelled()
+        run: python web/tests-beta/eph_sintetica.py --motor motor
       - name: Regenerar agregados en cuarentena
         if: always() && !cancelled() && steps.canastas.outcome == 'success'
         env:
           EPH_CANASTAS_ARCHIVO: ${{ runner.temp }}/eph-vigencia/canastas-oficiales.json
           EPH_CANASTAS_SHA256: ${{ steps.canastas.outputs.sha256 }}
-        run: python web/tools-beta/promover_eph_candidato.py --motor motor --quarantine "$RUNNER_TEMP/eph-vigencia" --dest "$RUNNER_TEMP/eph-vigencia/agregados"
+        run: |
+          set -euo pipefail
+          args=(--motor motor --quarantine "$RUNNER_TEMP/eph-vigencia" --dest "$RUNNER_TEMP/eph-vigencia/agregados")
+          python web/tools-beta/promover_eph_candidato.py "${args[@]}"
+          if [ -d "$RUNNER_TEMP/eph-vigencia/agregados" ]; then
+            python web/tools-beta/promover_eph_candidato.py "${args[@]}" --verificar
+          fi
       - name: Reproducir último trimestre certificado
         if: always() && !cancelled()
+        env:
+          EPH_CANASTAS_ARCHIVO: ${{ steps.canastas.outcome == 'success' && format('{0}/eph-vigencia/canastas-oficiales.json', runner.temp) || '' }}
+          EPH_CANASTAS_SHA256: ${{ steps.canastas.outputs.sha256 }}
         run: python web/tests-beta/replay_eph.py --motor motor --out "$RUNNER_TEMP/eph-vigencia/replay"
       - name: Conservar evidencia y candidatos sin publicar
         if: always()
