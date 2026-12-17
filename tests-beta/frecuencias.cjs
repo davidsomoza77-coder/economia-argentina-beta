@@ -131,7 +131,7 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
  for(let t=0;t<3;t++){const b={ed:[],sx:[],rg:[],es:[],y:[],w:[],wi:[],ag:[]};for(let i=0;i<60;i++){const age=20+i%35;b.ed.push(age);b.sx.push(1+i%2);b.rg.push(1);b.es.push(1);b.y.push(100+3*age+20*t+Math.sin(i));b.w.push(1+i%3);b.wi.push(1+i%3);b.ag.push(1+i%5);}bases[q[t]]=b;}
  const serie={meta:{id:"m",titulo:"Macro prueba",frecuencia:"R/P3M",vintage:"v1"},observaciones:[["2025-01-01",1],["2025-04-01",2],["2025-07-01",3]]};
  const macroUniversal=macroEPH(serie,q,"nativa"),spec={metodo:"mco",y:"ingreso",x:["edad"],q,sexo:0,region:0,edadMin:18,edadMax:65,peso:"auto",se:"hc1",deflactor:"nominal",macroUniversal};
- const fit=ECO.microEstimar(spec,bases,{},{});assert.ok(!fit.error,fit.error);assert.equal(fit.n,180);assert.equal(fit.inferencia,false);assert.deepEqual(fit.trimestres.map(t=>t.macro),[1,2,3]);assert.ok(Math.abs(fit.coeficientes[2].b-20)<1e-6);
+ const fit=ECO.microEstimar(spec,bases,{},{});assert.ok(!fit.error,fit.error);assert.equal(fit.n,180);assert.equal(fit.inferencia,false);assert.equal(fit.estructura.tipo,"cortes_repetidos");assert.equal(fit.estructura.contexto_macro.realizaciones_temporales,3);assert.deepEqual(fit.trimestres.map(t=>t.macro),[1,2,3]);assert.ok(Math.abs(fit.coeficientes[2].b-20)<1e-6);
  assert.match(ECO.microEstimar({...spec,efTrimestre:true},bases,{},{}).error,/colineal/);
  assert.match(ECO.microEstimar({...spec,macroUniversal:{...macroUniversal,valores:{"2025T1":1}}},bases,{},{}).error,/completo/);
  console.log("EPH micro-macro: ajuste ponderado, trazabilidad, colinealidad y sin inferencia espuria OK");
@@ -159,4 +159,11 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
  const rows=[{id:"a",periodo:"1"},{id:"a",periodo:"2"},{id:"b",periodo:"1"},{id:"b",periodo:"2"}];
  assert.throws(()=>E.panel(rows),/documentada/);const p=E.panel(rows,{identidadVerificada:true,fuenteIdentidad:"fixture"});assert.ok(p.balanceado);assert.ok(E.validar(p,"PANEL_FE"));assert.throws(()=>E.panel([...rows,rows[0]],{identidadVerificada:true,fuenteIdentidad:"fixture"}),/duplicada/);
  console.log("Estructuras: temporal, EPH, identidad longitudinal y compatibilidad OK");
+}
+
+{
+ const assert=require("node:assert/strict"),{muestra}=require("../motor_nativo.js");
+ const s={meta:{id:"s",frecuencia:"R/P1M"},observaciones:[["2025-01-01",1],["2025-02-01",2]]};
+ assert.equal(muestra([{serie:s}]).estructura.tipo,"serie_temporal");
+ assert.throws(()=>muestra([{serie:{...s,meta:{...s.meta,estructura:"cortes_repetidos"}}}]),/microdatos/);
 }
