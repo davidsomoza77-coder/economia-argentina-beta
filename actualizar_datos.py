@@ -195,9 +195,12 @@ def leer_pagina(src, body):
                     raise FalloFuente("INDEC: columna desestacionalizada no reconocida")
                 y = None; pares = []
                 for _, row in df.iterrows():
-                    if pd.notna(row.iloc[yc]) and str(row.iloc[yc]).strip().rstrip(".0").isdigit():
-                        y = int(float(row.iloc[yc]))
-                    m = meses.get(str(row.iloc[mc]).strip().lower())
+                    # INDEC incluye marcas de provisionalidad junto al año y al mes.
+                    anio = re.match(r"^\s*(20\d{2})(?!\d)", str(row.iloc[yc]))
+                    if anio:
+                        y = int(anio.group(1))
+                    mes = re.match(r"^\s*([a-záéíóú]+)", str(row.iloc[mc]).lower())
+                    m = meses.get(mes.group(1)) if mes else None
                     if y and 2000<=y<=2100 and m:
                         v = row.iloc[vc]
                         if pd.notna(v): pares.append((f"{y:04d}-{m:02d}-01",float(v)))
