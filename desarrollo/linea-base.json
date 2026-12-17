@@ -1,0 +1,55 @@
+{
+  "fecha": "2026-12-17",
+  "alcance": "Etapa 00; no certifica producto",
+  "repo": "davidsomoza77-coder/economia-argentina-beta",
+  "web": {
+    "ref": "main",
+    "sha": "889fc92f85d3514842b9c1306ddc506eb5b2feca",
+    "manifest": "d7c7c44aec55a7a80986"
+  },
+  "motor": {
+    "ref": "rev26-desarrollo",
+    "sha": "e6c03c88a484ecbaa0744dc843070c877c15d0ca",
+    "manifest": "e3f853063e25677d9b30",
+    "release": "20261217T045809"
+  },
+  "original": {
+    "repo": "davidsomoza77-coder/economia-argentina",
+    "sha": "2e934e7c6f5941e723e1c7dc8e22398fd166083e",
+    "modo": "solo lectura"
+  },
+  "auditoria": {
+    "ref": "auditoria-integral-20261217",
+    "sha": "f223a5bd28a529af1aaff0e9b1adbfb3cd72c774",
+    "run": 49980494721,
+    "release_prueba": "20261217T050337",
+    "publicadas_en_copia": 134,
+    "sin_cambios": 376,
+    "rechazadas": 0,
+    "fallidas": 0,
+    "artefacto": 17082983591,
+    "publicado": false
+  },
+  "evidencias": {
+    "paridad_embi": 49979620377,
+    "regresiones_previas": {
+      "matematica": 301,
+      "actualizador": 69,
+      "mercado": 29
+    },
+    "vistas": 80,
+    "anchos": [
+      390,
+      1440
+    ],
+    "canvas": 126,
+    "etiquetas_no_detectadas": 218
+  },
+  "pendientes": [
+    "Verificar URL real contra candidato fijado",
+    "Ensayar reconstrucción y rechazo de corrupción",
+    "Clasificar cambios del artefacto de auditoría",
+    "Contrastar fuentes primarias y licencias",
+    "Completar inventario de pruebas, métodos y series nativas"
+  ]
+}
