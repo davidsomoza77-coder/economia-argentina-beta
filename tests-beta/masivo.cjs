@@ -225,7 +225,7 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
   api.buscarUniversal=async(q,o)=>q==="fixture-micro-macro"?{items:[series.meta],total:1,universo:1,armonizadas:0}:search(q,o);
   api.serieUniversal=async id=>id===series.meta.id?series:load(id);
   window.EPH_Q=window.EPH_Q||{};
-  for(let t=0;t<3;t++){const b={ed:[],sx:[],rg:[],es:[],y:[],w:[],wi:[],ag:[]};for(let i=0;i<60;i++){const age=20+i%35;b.ed.push(age);b.sx.push(1+i%2);b.rg.push(1);b.es.push(1);b.y.push(100+3*age+20*t+Math.sin(i));b.w.push(1+i%3);b.wi.push(1+i%3);b.ag.push(1+i%5);}window.EPH_Q[q[t]]=b;}
+  for(let t=0;t<3;t++){const b={ed:[],sx:[],rg:[],es:[],y:[],w:[],wi:[],ag:[],co:[],fo:[],h:[],ne:[]};for(let i=0;i<60;i++){const age=20+i%35;b.ed.push(age);b.sx.push(1+i%2);b.rg.push(1);b.es.push(1);b.y.push(100+3*age+20*t+Math.sin(i));b.w.push(1+i%3);b.wi.push(1+i%3);b.ag.push(1+i%5);b.co.push(3);b.fo.push(1);b.h.push(40);b.ne.push(4);}window.EPH_Q[q[t]]=b;}
  });
  await page.evaluate(()=>{location.hash="#microdatos";});
  await page.locator("#mdSub").waitFor({state:"visible"});
@@ -391,5 +391,18 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  assert.equal(es.celdas.find(c=>c.cohorte==="2"&&c.periodo==="4").n_control,4);
  assert.ok(await page.locator("#deSalida svg").isVisible());
  console.log("DiD escalonado navegador: cohortes, soporte, efectos dinámicos y gráfico OK");
+ // Actual historical single-cut and 41-cut pooled estimation with a small geographical population.
+ await page.evaluate(()=>{location.hash="#microdatos";});
+ await page.locator("#mdSub").waitFor({state:"visible"});
+ const oldMicro=await page.evaluate(async()=>{await APP.microRestaurar({metodo:"mco",y:"ingreso",x:["edad"],q:["2016T2"],sexo:0,region:43,edadMin:18,edadMax:65,peso:"auto",se:"hc1",deflactor:"nominal"});return APP.microResultado;});
+ assert.ok(oldMicro&&oldMicro.n>100&&oldMicro.fuentesEPH["2016T2"].sha256);
+ const allMicro=await page.evaluate(async()=>{await APP.microRestaurar({metodo:"mco",y:"logIngreso",x:["edad","educacion"],q:EPH_SERIES.q,sexo:2,region:44,edadMin:30,edadMax:45,peso:"auto",se:"hc1",deflactor:"nominal"});return APP.microResultado;});
+ assert.ok(allMicro&&allMicro.n>1000);assert.equal(allMicro.spec.q.length,41);assert.equal(allMicro.inferencia,false);assert.equal(Object.keys(allMicro.fuentesEPH).length,41);assert.ok(allMicro.fuentesEPH["2016T2"].sha256&&allMicro.fuentesEPH["2024T1"].sha256);
+ console.log("Laboratorio individual histórico real: corte 2016T2 y estimación conjunta de 41 cortes OK");
+ const utilization=await page.evaluate(async()=>{const s=await APP.masivo.api.serieUniversal("original:ipc");return ECO_UTILIZABILIDAD.profile(s);});
+ assert.equal(utilization.metodos.MCO_Y.estado,"prueba aprobada");assert.equal(Object.keys(utilization.transformaciones).length,6);
+ const fiscal=await page.evaluate(async()=>{const s=await APP.masivo.api.serieUniversal("452.2_DERECHOS_EION_0_T_20_60");let rejected=false;try{ECO_NATIVO.muestra([{serie:s}]);}catch(e){rejected=/advertencia/.test(e.message);}const m=ECO_NATIVO.muestra([{serie:s}],{exploratorio:true});return {f:s.meta.frecuencia,declarada:s.meta.frecuencia_declarada,n:m.filas.length,rejected,inferencia:m.riesgo_metodologico.inferencia};});
+ assert.deepEqual(fiscal,{f:"R/P3M",declarada:"R/P1Y",n:42,rejected:true,inferencia:"omitida"});
+ console.log("Ficha econométrica y frecuencia fiscal discrepante: diagnóstico, trazabilidad y consentimiento OK");
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
