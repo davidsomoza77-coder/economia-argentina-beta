@@ -18,11 +18,22 @@ async function buscar(){const n=++seq;status.textContent="Consultando catálogo�
  const next=button("Siguiente",()=>{page++;buscar()});next.disabled=(page+1)*limit>=r.total;
  const p=document.createElement("span");p.textContent=" "+(page+1)+" / "+Math.max(1,Math.ceil(r.total/limit))+" ";pag.append(prev,p,next);
 }catch(e){if(n===seq){status.textContent="Catálogo ampliado no disponible: "+e.message;results.replaceChildren();pag.replaceChildren();}}}
+function fichaUtilidad(s,host){
+ const d=document.createElement("details"),summary=document.createElement("summary"),body=document.createElement("div");summary.textContent="Utilizabilidad econométrica · diagnóstico por serie";d.append(summary,body);host.append(d);
+ d.addEventListener("toggle",()=>{if(!d.open||body.dataset.loaded)return;body.dataset.loaded="1";try{
+ const p=window.ECO_UTILIZABILIDAD.profile(s);line(body,"Calendario",p.frecuencia+(p.fase?" · fase propia "+p.fase:" · alineado"));line(body,"Versión",p.vintage||"Sin versión declarada");
+ const table=(headers,rows)=>{const wrap=document.createElement("div"),t=document.createElement("table");wrap.style.overflowX="auto";t.className="stack";const h=t.createTHead().insertRow();for(const v of headers){const th=document.createElement("th");th.textContent=v;h.append(th);}const b=t.createTBody();for(const row of rows){const tr=b.insertRow();for(const v of row)tr.insertCell().textContent=String(v??"—");}wrap.append(t);body.append(wrap);};
+ table(["Transformación","N","Valores distintos","Tramo continuo","Constante"],Object.entries(p.transformaciones).map(([k,v])=>[k,v.n,v.distintos,v.racha,v.constante?"Sí":v.casi_constante?"Casi":"No"]));
+ table(["Método","Resultado","Transformación","N","Motivo"],Object.entries(p.metodos).map(([k,v])=>[k,v.estado,v.tr,v.n,v.motivo]));
+ line(body,"Alcance","Pruebas con regresores sintéticos sobre observaciones reales; no certifican estacionariedad, identificación causal, cointegración ni pertinencia de la especificación. ARIMA/VECM: preparación de solicitud, no ejecución de Python.");
+ for(const a of p.advertencias)line(body,"Advertencia",a);body.append(button("Exportar diagnóstico JSON",()=>descargarJSON(p,"utilizabilidad_"+s.meta.id.replace(/[^a-z0-9_-]/gi,"_")+".json")));
+ }catch(e){line(body,"Diagnóstico rechazado",e.message);}});return d;
+}
 async function detalle(id){const n=++selSeq;ficha.replaceChildren();line(ficha,"Serie","Cargando…");try{const s=await api.serie(id);if(n!==selSeq)return;selected=s;frequencySource=s;ficha.replaceChildren();
  const h=document.createElement("h4");h.textContent=s.meta.titulo||id;ficha.append(h);
  line(ficha,"ID oficial",id);if(s.meta.dataset_titulo)line(ficha,"Conjunto de datos",s.meta.dataset_titulo);if(s.meta.distribucion_titulo)line(ficha,"Distribución",s.meta.distribucion_titulo);if(s.meta.responsable)line(ficha,"Responsable",s.meta.responsable);line(ficha,"Fuente",["datos.gob.ar",s.meta.fuente,s.meta.catalogo,s.meta.dataset].filter(Boolean).join(" · "));
  const sourceLink=document.createElement("a");sourceLink.href="https://apis.datos.gob.ar/series/api/series/?ids="+encodeURIComponent(id)+"&metadata=full";sourceLink.target="_blank";sourceLink.rel="noopener noreferrer";sourceLink.textContent="Consultar serie en la API oficial";ficha.append(sourceLink);line(ficha,"Versión del catálogo",s.meta.vintage);line(ficha,"Unidad",s.meta.unidad);line(ficha,"Frecuencia",s.meta.frecuencia);line(ficha,"Cobertura",s.meta.inicio+" a "+s.meta.fin+" · "+s.meta.n+" observaciones");
- if(s.meta.descripcion)line(ficha,"Descripción",s.meta.descripcion);
+ if(s.meta.descripcion)line(ficha,"Descripción",s.meta.descripcion);fichaUtilidad(s,ficha);
  if(window.ECO_ESTADO?.armonizacion){
   const d=document.createElement("details");d.className="meto";const sum=document.createElement("summary");sum.textContent="Armonización con catálogo original";d.append(sum);
   const body=document.createElement("div");d.append(body);ficha.append(d);
@@ -227,7 +238,7 @@ if(host){const ejecutar=button("Estimar MCO nativo",ejecutarModelo);$("masivoMet
 let universalSeq=0,universalPage=0,universalTimer;
 async function pintarUniversal(reset=false){if(reset)universalPage=0;const seq=++universalSeq,host=$("masivoUniversalResultados"),state=$("masivoUniversalEstado"),pag=$("masivoUniversalPag");if(!host)return;state.textContent="Consultando universo integrado…";try{
  const r=await api.buscarUniversal($("masivoUniversalQ").value,{frecuencia:$("masivoUniversalF").value,offset:universalPage*15,limit:15});if(seq!==universalSeq)return;host.replaceChildren();pag.replaceChildren();state.textContent=r.total.toLocaleString("es-AR")+" resultados de "+r.universo.toLocaleString("es-AR")+" representaciones seleccionables; "+r.armonizadas+" empalmes habilitados. Las correspondencias no verificadas se mantienen separadas.";
- for(const m of r.items){const row=document.createElement("div");row.className="exbar";line(row,m.titulo,[m.origen,m.frecuencia,m.unidad,m.fin||m.clave_original].filter(Boolean).join(" · "));for(const role of ["y","x"])row.append(button(role==="y"?"Usar como Y":"Añadir como X",async()=>{try{const s=await api.serieUniversal(m.id);elegirModelo(role,s,state)}catch(e){state.textContent=e.message;}}));host.append(row);}
+ for(const m of r.items){const row=document.createElement("div");row.className="exbar";line(row,m.titulo,[m.origen,m.frecuencia,m.unidad,m.fin||m.clave_original].filter(Boolean).join(" · "));for(const role of ["y","x"])row.append(button(role==="y"?"Usar como Y":"Añadir como X",async()=>{try{const s=await api.serieUniversal(m.id);elegirModelo(role,s,state)}catch(e){state.textContent=e.message;}}));row.append(button("Diagnóstico de serie",async()=>{try{const s=await api.serieUniversal(m.id);if(!row.isConnected)return;const prev=row.querySelector("details");if(prev)prev.remove();fichaUtilidad(s,row).open=true;}catch(e){state.textContent=e.message;}}));host.append(row);}
  const prev=button("Anterior",()=>{universalPage--;pintarUniversal()});prev.disabled=universalPage===0;const next=button("Siguiente",()=>{universalPage++;pintarUniversal()});next.disabled=(universalPage+1)*15>=r.total;pag.append(prev,document.createTextNode(" "+(universalPage+1)+" / "+Math.max(1,Math.ceil(r.total/15))+" "),next);
  }catch(e){if(seq===universalSeq){host.replaceChildren();pag.replaceChildren();state.textContent=e.message;}}}
 $("masivoUniversalQ")?.addEventListener("input",()=>{clearTimeout(universalTimer);universalSeq++;universalTimer=setTimeout(()=>pintarUniversal(true),180)});
