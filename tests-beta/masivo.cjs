@@ -175,5 +175,47 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  await page.waitForFunction(()=>APP.masivo.modelo.fit?.metodo==="ARDL");
  assert.equal(await page.evaluate(()=>APP.masivo.modelo.fit.resultado.b.length),6);
  console.log("VAR y ARDL universales en navegador: selección, orden, calendario y consentimiento OK");
+
+ // FGLS on the common selected sample, with explicit consent.
+ await page.locator("#masivoMetodo").selectOption("fgls");
+ await page.getByRole("button",{name:"Estimar FGLS nativo",exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector("#masivoMcoEstado").textContent.includes("aceptá expresamente"));
+ await page.locator("#masivoMcoExploratorio").check();
+ await page.getByRole("button",{name:"Estimar FGLS nativo",exact:true}).click();
+ await page.waitForFunction(()=>APP.masivo.modelo.fit?.metodo==="FGLS");
+ assert.equal(await page.evaluate(()=>APP.masivo.modelo.fit.resultado.se),undefined);
+ // Use native quarterly series for a real external Python round trip.
+ await page.getByRole("button",{name:"Limpiar",exact:true}).click();
+ await page.locator("#masivoUniversalResultados").getByRole("button",{name:"Usar como Y",exact:true}).first().click();
+ await page.waitForFunction(()=>APP.masivo.modelo.y?.s.meta.id==="cl-x0");
+ const py=path.resolve(__dirname,"../tools-beta/estimar_universal.py");
+ async function roundtrip(method){
+  await page.getByRole("button",{name:"Estimar "+method+" (preparar solicitud) nativo",exact:true}).click();
+  await page.waitForFunction(m=>APP.masivo.modelo.solicitud?.metodo===m,method);
+  const solicitud=await page.evaluate(()=>APP.masivo.modelo.solicitud);
+  const tmp=fs.mkdtempSync(path.join(require("node:os").tmpdir(),"ecoarg-py-"));
+  try{
+   const input=path.join(tmp,"input.json"),output=path.join(tmp,"output.json");
+   fs.writeFileSync(input,JSON.stringify(solicitud));
+   require("node:child_process").execFileSync("python",[py,input,output],{timeout:60000});
+   await page.locator("#masivoPythonResultado").setInputFiles(output);
+   await page.waitForFunction(m=>APP.masivo.modelo.fit?.metodo===m,method);
+   assert.equal(await page.evaluate(()=>APP.masivo.modelo.fit.resultado.pronostico_12.length),12);
+   const wrong=JSON.parse(fs.readFileSync(output,"utf8"));wrong.solicitud.variables[0].id="incorrecto";
+   fs.writeFileSync(output,JSON.stringify(wrong));
+   await page.locator("#masivoPythonResultado").setInputFiles(output);
+   await page.waitForFunction(()=>document.querySelector("#masivoMcoEstado").textContent.includes("incompatible"));
+  }finally{fs.rmSync(tmp,{recursive:true,force:true})}
+ }
+ await page.locator("#masivoMetodo").selectOption("arima");
+ await page.locator("#masivoOrdenP").fill("0");
+ await page.locator("#masivoOrdenQ").fill("0");
+ await roundtrip("ARIMA");
+ await page.locator("#masivoUniversalResultados").getByRole("button",{name:"Añadir como X",exact:true}).nth(1).click();
+ await page.waitForFunction(()=>APP.masivo.modelo.x.length===1);
+ await page.locator("#masivoMetodo").selectOption("vecm");
+ await page.locator("#masivoOrdenP").fill("0");
+ await roundtrip("VECM");
+ console.log("FGLS y Python en navegador: cálculo, intercambio real, pronósticos y rechazo de resultados incompatibles OK");
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
