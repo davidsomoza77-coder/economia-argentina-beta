@@ -289,6 +289,9 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  assert.ok(await page.evaluate(()=>APP.masivo.modelo.fit.fechas.length>=30));
  assert.equal(await page.evaluate(()=>APP.masivo.modelo.fit.variables[0].deflactacion.base),"2026T2");
  console.log("EPH agregada histórica en navegador: 41 trimestres, IPC real y MCO trimestral OK");
+ const mixedEPH=await page.evaluate(async()=>{const N=ECO_NATIVO,s=N.serieEPH(EPH_SERIES,"y_f","total",ECO_MANIF?.id),ipc=await APP.masivo.originalNativo("ipc",false),q=N.convertir(ipc,"R/P3M","media"),r=N.estimar(ECO,[s,q],["vp","vp"],{se:"hac"});return {n:r.fechas.length,f:r.frecuencia,b:r.resultado.b,ids:r.variables.map(v=>v.id)};});
+ assert.ok(mixedEPH.n>=30);assert.equal(mixedEPH.f,"T");assert.ok(mixedEPH.b.every(Number.isFinite));assert.deepEqual(mixedEPH.ids[0],"eph:y_f:total");
+ console.log("EPH + IPC oficial: variación de ingreso nominal y del IPC promedio trimestral, MCO HAC OK");
 
  // Historical EPH is discoverable without registering any duplicate.
  const hist=await page.evaluate(async()=>{const api=APP.masivo.api,r=await api.buscarUniversal("eph:y_f:total",{origen:"eph"}),s=await api.serieUniversal("eph:y_f:total");return {n:s.meta.n,id:r.items[0]?.id}});
