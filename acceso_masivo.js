@@ -31,7 +31,22 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
     })().catch(e=>{armoniaPromise=null;throw e});return armoniaPromise;
   }
   async function canonica(id){const r=await armonizacion();return r?.canonicas[id]??null;}
-  return {buscar,serie,legacy,manifest,calidad,coincidencias,revisiones,armonizacion,canonica};
+  async function buscarUniversal(q="",opt={}){
+    const all=await catalog(),report=await armonizacion(),canonical=report?.canonicas||{},byKey=new Map(Object.values(canonical).map(z=>[z.meta.clave_original,z.meta.id]));
+    const keys=root.ECO_CAT?.series||{},raw=root.ECO_DATA||{},items=[];
+    for(const m of all){const z=canonical[m.id],meta=z?.meta||m,legacyKey=meta.clave_original;items.push({id:m.id,titulo:meta.titulo,unidad:meta.unidad,frecuencia:meta.frecuencia,n:meta.n,inicio:meta.inicio,fin:meta.fin,origen:z?"armonizada":"masiva",clave_original:legacyKey||null,_texto:norm([m._texto,meta.titulo,legacyKey,keys[legacyKey]?.nombre,(keys[legacyKey]?.etiquetas||[]).join(" ")].join(" "))});}
+    for(const [k,c] of Object.entries(keys)){const s=raw[k];if(byKey.has(k)||!s?.v?.some(Number.isFinite)||!["M","T"].includes(c.f)||s.f!==c.f||!c.unidad)continue;items.push({id:"original:"+k,titulo:c.nombre||s.nombre||k,unidad:c.unidad,frecuencia:c.f==="T"?"R/P3M":"R/P1M",origen:"original",clave_original:k,n:s.v.filter(Number.isFinite).length,_texto:norm([k,c.nombre,s.id,c.unidad,c.categoria,(c.etiquetas||[]).join(" ")].join(" "))});}
+    const terms=norm(q).trim().split(/\s+/).filter(Boolean),query=norm(q).trim(),rank=x=>[norm(x.id),norm(x.clave_original)].includes(query)&&query?0:norm(x.titulo)===query?1:norm(x.titulo).startsWith(query)?2:3;
+    const filtered=items.filter(x=>(!opt.frecuencia||x.frecuencia===opt.frecuencia)&&(!opt.origen||x.origen===opt.origen)&&terms.every(t=>x._texto.includes(t)));
+    filtered.sort((a,b)=>rank(a)-rank(b)||a.titulo.localeCompare(b.titulo,"es")||a.id.localeCompare(b.id));
+    const offset=Math.max(0,opt.offset||0),limit=Math.min(200,Math.max(1,opt.limit||20));
+    return {total:filtered.length,universo:items.length,armonizadas:Object.keys(canonical).length,items:filtered.slice(offset,offset+limit).map(({_texto,...x})=>x)};
+  }
+  async function serieUniversal(id){
+    if(id.startsWith("original:")){const k=id.slice(9);if(!root.ECO_NATIVO?.desdeOriginal)throw Error("Adaptador original no disponible");return root.ECO_NATIVO.desdeOriginal(k,root.ECO_DATA?.[k],root.ECO_CAT?.series?.[k],root.ECO_META?.series?.[k],root.ECO_MANIF?.id);}
+    return await canonica(id)||await serie(id);
+  }
+  return {buscar,serie,legacy,manifest,calidad,coincidencias,revisiones,armonizacion,canonica,buscarUniversal,serieUniversal};
 }
 if(typeof module==="object"&&module.exports)module.exports={crear};else root.ECO_MASIVO={crear};
 })(typeof window!=="undefined"?window:globalThis);

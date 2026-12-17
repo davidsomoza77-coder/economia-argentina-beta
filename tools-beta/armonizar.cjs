@@ -33,6 +33,112 @@ const policies={
     "allowTail": false
   }
 };
+Object.assign(policies,{
+  "recaud": {
+    "id": "172.3_TL_RECAION_M_0_0_17",
+    "titulo": "total_recaudacion",
+    "descripcion": "Total recaudación. Anuales",
+    "distribucion": "Principales subgrupos de recaudación tributaria. Millones de pesos. Datos mensuales",
+    "unidad": "Millones de pesos",
+    "original": "$ millones",
+    "fuente": "Secretaría de Hacienda, Ministerio de Economía",
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Descripción dice anuales; identificador, distribución y calendario mensuales coinciden con el original. Mantener alerta de metadatos."
+  },
+  "recaud_iva": {
+    "id": "142.3_IVA_2001_M_3",
+    "titulo": "iva",
+    "descripcion": "Iva de los Recursos tributarios totales y por tributo. Mensual (Base 2001)",
+    "distribucion": "Recursos tributarios totales y por tributo. Valores mensuales.",
+    "unidad": "Millones de pesos",
+    "original": "$ millones",
+    "fuente": "Secretaría de Hacienda, Ministerio de Economía",
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Mismo identificador oficial, distribución mensual y unidad; contraste histórico de solapamiento."
+  },
+  "recaud_ganancias": {
+    "id": "142.3_GANAN_2001_M_9",
+    "titulo": "ganancias",
+    "descripcion": "Ganancias de los Recursos tributarios totales y por tributo. Mensual (Base 2001)",
+    "distribucion": "Recursos tributarios totales y por tributo. Valores mensuales.",
+    "unidad": "Millones de pesos",
+    "original": "$ millones",
+    "fuente": "Secretaría de Hacienda, Ministerio de Economía",
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Mismo identificador oficial, distribución mensual y unidad; contraste histórico de solapamiento."
+  },
+  "recaud_cheque": {
+    "id": "142.3_CREDI_2001_M_24",
+    "titulo": "creditos_debitos_cta_cte",
+    "descripcion": "Creditos debitos cta cte de los Recursos tributarios totales y por tributo. Mensual (Base 2001)",
+    "distribucion": "Recursos tributarios totales y por tributo. Valores mensuales.",
+    "unidad": "Millones de pesos",
+    "original": "$ millones",
+    "fuente": "Secretaría de Hacienda, Ministerio de Economía",
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Mismo identificador oficial, distribución mensual y unidad; contraste histórico de solapamiento."
+  },
+  "recaud_dex": {
+    "id": "142.3_DEREC_2001_M_20",
+    "titulo": "derechos_exportacion",
+    "descripcion": "Derechos exportacion de los Recursos tributarios totales y por tributo. Mensual (Base 2001)",
+    "distribucion": "Recursos tributarios totales y por tributo. Valores mensuales.",
+    "unidad": "Millones de pesos",
+    "original": "$ millones",
+    "fuente": "Secretaría de Hacienda, Ministerio de Economía",
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Mismo identificador oficial, distribución mensual y unidad; contraste histórico de solapamiento."
+  },
+  "recaud_bbpp": {
+    "id": "142.3_BIENE_2001_M_17",
+    "titulo": "bienes_personales",
+    "descripcion": "Bienes personales de los Recursos tributarios totales y por tributo. Mensual (Base 2001)",
+    "distribucion": "Recursos tributarios totales y por tributo. Valores mensuales.",
+    "unidad": "Millones de pesos",
+    "original": "$ millones",
+    "fuente": "Secretaría de Hacienda, Ministerio de Economía",
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Mismo identificador oficial, distribución mensual y unidad; contraste histórico de solapamiento."
+  },
+  "recaud_aportes": {
+    "id": "142.3_APORT_2001_M_18",
+    "titulo": "aportes_personales",
+    "descripcion": "Aportes personales de los Recursos tributarios totales y por tributo. Mensual (Base 2001)",
+    "distribucion": "Recursos tributarios totales y por tributo. Valores mensuales.",
+    "unidad": "Millones de pesos",
+    "original": "$ millones",
+    "fuente": "Secretaría de Hacienda, Ministerio de Economía",
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Mismo identificador oficial, distribución mensual y unidad; contraste histórico de solapamiento."
+  },
+  "recaud_contrib": {
+    "id": "142.3_CONTR_2001_M_25",
+    "titulo": "contribuciones_patronales",
+    "descripcion": "Contribuciones patronales de los Recursos tributarios totales y por tributo. Mensual (Base 2001)",
+    "distribucion": "Recursos tributarios totales y por tributo. Valores mensuales.",
+    "unidad": "Millones de pesos",
+    "original": "$ millones",
+    "fuente": "Secretaría de Hacienda, Ministerio de Economía",
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Mismo identificador oficial, distribución mensual y unidad; contraste histórico de solapamiento."
+  }
+});
 function legacyRows(s){
  if(!s||!["M","T"].includes(s.f)||!/^\d{4}-(0[1-9]|1[0-2])$/.test(s.start)||!Array.isArray(s.v))throw Error("formato legacy");
  const [y,m]=s.start.split("-").map(Number), step=s.f==="T"?3:1, start=y*12+(s.f==="T"?Math.floor((m-1)/3)*3:m-1);
@@ -62,7 +168,7 @@ function mergePilot(old,bulk,partial,allowTail){
 }
 
 function eligible(p,c,m,alias,stats){
- return !!p&&c.f==="M"&&m.frecuencia==="R/P1M"&&m.calidad?.calendario_valido===true&&p.id===m.id&&p.titulo===m.titulo&&p.unidad===m.unidad&&p.original===c.unidad&&p.fuente===m.fuente&&alias.escala===1&&c.fuentes?.some(x=>x.fuente==="datosgob"&&x.id===m.id&&(x.escala??1)===alias.escala)&&stats.comunes>=p.min&&stats.max_rel!==null&&stats.max_rel<=p.rel;
+ return !!p&&c.f==="M"&&m.frecuencia==="R/P1M"&&m.calidad?.calendario_valido===true&&p.id===m.id&&p.titulo===m.titulo&&p.unidad===m.unidad&&p.original===c.unidad&&p.fuente===m.fuente&&(!p.descripcion||p.descripcion===m.descripcion)&&(!p.distribucion||p.distribucion===m.distribucion_titulo)&&alias.escala===1&&c.fuentes?.some(x=>x.fuente==="datosgob"&&x.id===m.id&&(x.escala??1)===alias.escala)&&stats.comunes>=p.min&&stats.max_rel!==null&&stats.max_rel<=p.rel;
 }
 
 function selfTest(){
@@ -102,20 +208,21 @@ function run(motor,site){
   const partial=meta[k]?.parcial?.periodo||legacy[k].pp||null;
   if(partial)old=old.filter(([d])=>d.slice(0,7)!==partial.slice(0,7));
   r.estadisticas=contrast(old,bulk);r.estado=!r.estadisticas.comunes?"sin_solapamiento":r.estadisticas.max_rel<=1e-6?"coincidencia_numerica":"diferencias";
+  if(r.estado==="diferencias"){const e=r.estadisticas;r.diagnostico=e.max_rel<=0.001?"diferencia_max_hasta_0_1_pct":e.max_rel<=0.01?"diferencia_max_hasta_1_pct":e.max_rel<=0.1?"diferencia_max_hasta_10_pct":"diferencia_max_mayor_10_pct";r.nota_diagnostico="Magnitud normalizada, no causa ni evidencia de revisión estadística.";}
   if(!eligible(policies[k],c,m,a,r.estadisticas))continue;
   if(canonical[a.id])throw Error("Dos políticas para mismo ID");
   const z=mergePilot(old,bulk,partial,policies[k].allowTail);
   const provenance=z.provenance.map(([d,origin])=>{if(origin==="masivo")return [d,"datosgob:"+a.id];const month=d.slice(0,7),src=(meta[k]?.origen||[]).find(x=>month>=x.desde&&month<=x.hasta);return [d,src?.fuente||"original:"+k]});
   const valid=z.observations.filter(x=>x[1]!==null),vintage=sha(JSON.stringify([legacyManifest.id,legacyHashes,manifest.id,k,policies[k],z.observations,provenance]));
-  canonical[a.id]={meta:{id:a.id,clave_original:k,titulo:c.nombre,unidad:c.unidad,frecuencia:m.frecuencia,inicio:valid[0][0],fin:valid.at(-1)[0],n:valid.length,vintage,canonico:true,armonizacion:{original:legacyManifest.id,masivo:manifest.id,politica:"piloto-v1",clave:k}},observaciones:z.observations,procedencia:provenance};
-  r.estado="piloto_habilitado";r.n_canonica=valid.length;
+  canonical[a.id]={meta:{id:a.id,clave_original:k,titulo:c.nombre,unidad:c.unidad,frecuencia:m.frecuencia,inicio:valid[0][0],fin:valid.at(-1)[0],n:valid.length,vintage,canonico:true,armonizacion:{original:legacyManifest.id,masivo:manifest.id,politica:"piloto-v1",clave:k,nota:policies[k].nota||null}},observaciones:z.observations,procedencia:provenance};
+  r.estado="piloto_habilitado";r.n_canonica=valid.length;r.nota_politica=policies[k].nota||null;
  }
- const counts={};for(const r of detail)counts[r.estado]=(counts[r.estado]||0)+1;
- const report={version:1,original:legacyManifest.id,huellas_originales:legacyHashes,masivo:manifest.id,universo_original:Object.keys(conf).length,universo_masivo:manifest.series,alias_registrados:Object.keys(aliases).length,conteos:counts,detalle:detail,canonicas:canonical,nota:"Coincidencia numérica no certifica equivalencia metodológica. Sólo políticas piloto explícitas; originales preservados, no se rellenan huecos internos ni períodos parciales."};
+ const counts={},diagnosticos={};for(const r of detail){counts[r.estado]=(counts[r.estado]||0)+1;if(r.diagnostico)diagnosticos[r.diagnostico]=(diagnosticos[r.diagnostico]||0)+1;}
+ const report={version:1,original:legacyManifest.id,huellas_originales:legacyHashes,masivo:manifest.id,universo_original:Object.keys(conf).length,universo_masivo:manifest.series,alias_registrados:Object.keys(aliases).length,conteos:counts,diagnosticos,detalle:detail,canonicas:canonical,nota:"Coincidencia numérica no certifica equivalencia metodológica. Sólo políticas piloto explícitas; originales preservados, no se rellenan huecos internos ni períodos parciales."};
  const bytes=Buffer.from(JSON.stringify(report));fs.writeFileSync(path.join(site,"armonizacion.json"),bytes);
  const sp=path.join(site,"estado_publico.js"),state=readJS(sp,"ECO_ESTADO");state.armonizacion={version:1,sha256:sha(bytes),bytes:bytes.length,original:report.original,masivo:report.masivo,alias:report.alias_registrados,conteos:counts,pilotos:Object.keys(canonical).length};
  fs.writeFileSync(sp,"window.ECO_ESTADO = "+JSON.stringify(state)+";\n");
- console.log("ARMONIZACION",JSON.stringify({alias:report.alias_registrados,conteos:counts,pilotos:Object.values(canonical).map(s=>({id:s.meta.id,n:s.meta.n,inicio:s.meta.inicio,fin:s.meta.fin}))}));
+ console.log("ARMONIZACION",JSON.stringify({alias:report.alias_registrados,conteos:counts,diagnosticos,pilotos:Object.values(canonical).map(s=>({id:s.meta.id,n:s.meta.n,inicio:s.meta.inicio,fin:s.meta.fin}))}));
 }
 if(require.main===module){selfTest();console.log("Fixtures armonización OK");if(process.argv[2]!=="--test"){if(process.argv.length!==4)throw Error("Uso: node armonizar.cjs motor sitio");run(process.argv[2],process.argv[3])}}
 module.exports={legacyRows,nativeRows,contrast,mergePilot,eligible,run};
