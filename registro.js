@@ -69,7 +69,7 @@
   }
   function indexedDB_() {
     let db = null;
-    const abrir = () => db || (db = new Promise((ok, mal) => { const q = indexedDB.open("ecoarg", 1); q.onupgradeneeded = () => { const d = q.result; ["registros", "proyectos"].forEach(n => { if (!d.objectStoreNames.contains(n)) d.createObjectStore(n, { keyPath: "id" }); }); }; q.onsuccess = () => ok(q.result); q.onerror = () => mal(q.error); }));
+    const abrir = () => db || (db = new Promise((ok, mal) => { const q = indexedDB.open("ecoarg-beta", 1); q.onupgradeneeded = () => { const d = q.result; ["registros", "proyectos"].forEach(n => { if (!d.objectStoreNames.contains(n)) d.createObjectStore(n, { keyPath: "id" }); }); }; q.onsuccess = () => ok(q.result); q.onerror = () => mal(q.error); }));
     const op = (t, modo, f) => abrir().then(d => new Promise((ok, mal) => { const tx = d.transaction(t, modo), s = tx.objectStore(t), q = f(s); tx.oncomplete = () => ok(q && q.result); tx.onerror = () => mal(tx.error); tx.onabort = () => mal(tx.error || Error("transacción abortada")); }));
     const lote=(regs,p)=>abrir().then(d=>new Promise((ok,mal)=>{const tx=d.transaction(["registros","proyectos"],"readwrite");tx.oncomplete=()=>ok();tx.onabort=()=>mal(tx.error||Error("importación abortada"));try{for(const r of regs)tx.objectStore("registros").add(r);tx.objectStore("proyectos").add(p);}catch(e){tx.abort();mal(e);}}));
     return { tipo: "indexeddb", lote, poner: (t, v) => op(t, "readwrite", s => s.put(v)), leer: (t, id) => op(t, "readonly", s => s.get(id)).then(v => v || null), todos: t => op(t, "readonly", s => s.getAll()), borrar: (t, id) => op(t, "readwrite", s => s.delete(id)) };
