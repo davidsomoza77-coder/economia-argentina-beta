@@ -1,0 +1,27 @@
+{
+  "fecha": "2026-12-17T04:41:46.356311+00:00",
+  "series": {
+    "ipc": {
+      "fuente": "https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_divisiones.csv",
+      "periodo_oficial": "2026-11",
+      "incorporado": "2026-11",
+      "vigente": true,
+      "error": null
+    },
+    "emae": {
+      "fuente": "https://www.indec.gob.ar/ftp/cuadros/economia/sh_emae_mensual_base2004.xls",
+      "periodo_oficial": "2026-09",
+      "incorporado": "2026-09",
+      "vigente": true,
+      "error": null
+    },
+    "ipi": {
+      "fuente": "https://www.indec.gob.ar/ftp/cuadros/economia/sh_ipi_manufacturero_2026.xls",
+      "periodo_oficial": "2026-10",
+      "incorporado": "2026-10",
+      "vigente": true,
+      "error": null
+    }
+  },
+  "vigente": true
+}

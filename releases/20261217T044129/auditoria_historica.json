@@ -1,0 +1,144 @@
+{
+ "corrida": "20261217T044129",
+ "corte": "2026-12-17",
+ "series": 3,
+ "bloqueantes": [],
+ "detalle": {
+  "ipc": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 119,
+    "comparados": 119,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [
+    {
+     "fuente": "indec:ipc",
+     "periodos_superpuestos": 118,
+     "max_dif_relativa": 8.232191923880028e-08
+    }
+   ],
+   "excepciones": [],
+   "periodos_publicados": 119,
+   "periodos_recalculados": 119,
+   "clases": {
+    "coincide": 119
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:148.3_INIVELNAL_DICI_M_26",
+    "indec:ipc"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-11"
+  },
+  "emae": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 117,
+    "comparados": 117,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [
+    {
+     "fuente": "indec:emae",
+     "periodos_superpuestos": 116,
+     "max_dif_relativa": 0.0044238766349146905
+    }
+   ],
+   "excepciones": [],
+   "periodos_publicados": 117,
+   "periodos_recalculados": 117,
+   "clases": {
+    "coincide": 117
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:143.3_NO_PR_2004_A_31",
+    "indec:emae"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-09"
+  },
+  "ipi": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 118,
+    "comparados": 118,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [
+    {
+     "fuente": "indec:ipi",
+     "periodos_superpuestos": 117,
+     "max_dif_relativa": 0.002196050707987545
+    }
+   ],
+   "excepciones": [],
+   "periodos_publicados": 118,
+   "periodos_recalculados": 118,
+   "clases": {
+    "coincide": 118
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "datosgob:453.1_SERIE_DESEADA_0_0_24_58",
+    "indec:ipi"
+   ],
+   "desde_fuente": "2017-01",
+   "hasta_fuente": "2026-10"
+  }
+ },
+ "universo": {
+  "esperadas": 3,
+  "certificadas": 3,
+  "degradadas": 0,
+  "rechazadas": 0,
+  "ausentes": 0,
+  "fuera_del_catalogo": 0,
+  "bloqueadas": 0,
+  "retiradas": [],
+  "reconcilia": true,
+  "listas": {
+   "degradadas": [],
+   "rechazadas": [],
+   "ausentes": [],
+   "fuera_del_catalogo": [],
+   "bloqueadas": []
+  },
+  "origen": "plan de la corrida"
+ },
+ "certificadas": [
+  "emae",
+  "ipc",
+  "ipi"
+ ],
+ "degradadas": [],
+ "denominadores": {
+  "esperados": 354,
+  "comparados": 354,
+  "omitidos": 0,
+  "retenidos": 0,
+  "excluidos": 0,
+  "sin_explicar": 0
+ },
+ "periodos_comparados": 354
+}
