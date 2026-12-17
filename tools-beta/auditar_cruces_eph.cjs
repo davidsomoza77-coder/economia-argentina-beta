@@ -15,22 +15,23 @@ const eph=[];for(const k of Object.keys(N.EPH_INDICADORES))for(const rg of Objec
 const refs=eph.filter(s=>["eph:des:total","eph:y_oc:total"].includes(s.meta.id));
 assert.equal(refs.length,2);
 const count=(o,k)=>o[k]=(o[k]||0)+1;
-const summary={version:1,fecha:new Date().toISOString(),datos:ECO_MANIF.id,masivo:mf.id,armonizacion:ECO_ESTADO.armonizacion.sha256,total:0,estados:{},por_frecuencia:{},por_origen:{},deflactacion:{},regla:"Prueba mecánica contra tasa de desempleo e ingreso medio nominal EPH; mensual a trimestral media estricta, EPH a semestre/año media estricta. No representa recomendación de agregación económica ni estimación causal; no se desagregan series."};
+const summary={version:1,fecha:new Date().toISOString(),datos:ECO_MANIF.id,masivo:mf.id,armonizacion:ECO_ESTADO.armonizacion.sha256,total:0,estados:{},por_frecuencia:{},por_origen:{},deflactacion:{},regla:"Prueba mecánica contra tasa de desempleo e ingreso medio nominal EPH; mensual a trimestral media estricta, EPH a semestre/año media estricta. Diarias: media civil completa o media observada con consentimiento e inferencia omitida. Fases no civiles excluidas de cruces. No representa recomendación de agregación económica ni estimación causal; no se desagregan series."};
 const stream=fs.createWriteStream(path.join(out,"cruces_eph.jsonl"),{encoding:"utf8"});
 const write=r=>new Promise((resolve,reject)=>stream.write(JSON.stringify(r)+"\n",e=>e?reject(e):resolve()));
 function numeric(f){return f.resultado?.b?.every(finite)&&f.resultado?.se?.every(finite)&&finite(f.resultado.r2);}
 function pair(s,ref){
  if(s.meta.id===ref.meta.id)return {estado:"misma_serie"};
  let a=s,b=ref;
+ if(a.meta.frecuencia==="R/P1D"){const civil=N.convertir(a,"R/P3M","media");a=civil.meta.n>=7?civil:N.convertir(a,"R/P3M","media_observada");}
  if(a.meta.frecuencia==="R/P1M")a=N.convertir(a,"R/P3M","media");
  if(["R/P6M","R/P1Y"].includes(a.meta.frecuencia))b=N.convertir(b,a.meta.frecuencia,"media");
- const m=N.muestra([{serie:b,rol:"Y"},{serie:a,rol:"X"}]),n=m.filas.length;
+ const exploratory=!!a.meta.conversion?.cobertura_no_verificada;const m=N.muestra([{serie:b,rol:"Y"},{serie:a,rol:"X"}],{exploratorio:exploratory}),n=m.filas.length;
  const base={n,frecuencia:a.meta.frecuencia,desde:m.fechas[0]||null,hasta:m.fechas.at(-1)||null};
  if(n<7)return {...base,estado:"solapamiento_insuficiente"};
  if(m.columnas.some(v=>new Set(v).size<2))return {...base,estado:"constante_en_solapamiento"};
  const failures=[];
  for(const tr of ["niv","dif","vp"]){
-  try{const f=N.estimar(E,[b,a],[tr,tr],{se:"hc1"}),g=N.estimar(E,[a,b],[tr,tr],{se:"hc1"});if(!numeric(f)||!numeric(g))throw Error("Resultado no finito");return {...base,estado:"mco_ambos_roles",transformacion:tr,n_ajuste:f.fechas.length,desde_ajuste:f.fechas[0],hasta_ajuste:f.fechas.at(-1)};}
+  try{const f=N.estimar(E,[b,a],[tr,tr],{se:"hc1",exploratorio:exploratory}),g=N.estimar(E,[a,b],[tr,tr],{se:"hc1",exploratorio:exploratory});if(exploratory?![f,g].every(x=>x.resultado.b.every(finite)&&finite(x.resultado.r2)&&x.riesgo_metodologico?.inferencia==="omitida"):!numeric(f)||!numeric(g))throw Error("Resultado no finito");return {...base,estado:exploratory?"mco_exploratorio_cobertura_diaria":"mco_ambos_roles",transformacion:tr,n_ajuste:f.fechas.length,desde_ajuste:f.fechas[0],hasta_ajuste:f.fechas.at(-1)};}
   catch(e){failures.push({tr,error:err(e)});}
  }
  return {...base,estado:"fallo_numerico_o_especificacion",intentos:failures};
@@ -41,10 +42,10 @@ async function main(){
  for(const m of items){
   const r={id:m.id,origen:m.origen,frecuencia:m.frecuencia,cruces:{}};
   try{
-   const s=await api.serieUniversal(m.id);N.preparar(s);
-   if(s.meta.frecuencia==="R/P1D")r.estado="diaria_sin_conversion_observada";
+   const s=await api.serieUniversal(m.id);const calendar=N.preparar(s);
+   if(calendar.fase!==0)r.estado="fase_no_civil_sin_conversion";
    else{for(const b of refs){try{r.cruces[b.meta.id]=pair(s,b);}catch(e){r.cruces[b.meta.id]={estado:"error",error:err(e)};}}
-    const a=Object.values(r.cruces);r.estado=a.some(v=>v.estado==="mco_ambos_roles")?"mco_ambos_roles":a.some(v=>v.estado==="fallo_numerico_o_especificacion")?"fallo_numerico_o_especificacion":a.some(v=>v.estado==="error")?"error_cruce":a.some(v=>v.estado==="constante_en_solapamiento")?"constante_en_solapamiento":"solapamiento_insuficiente";}
+    const a=Object.values(r.cruces);r.estado=a.some(v=>v.estado==="mco_ambos_roles")?"mco_ambos_roles":a.some(v=>v.estado==="mco_exploratorio_cobertura_diaria")?"mco_exploratorio_cobertura_diaria":a.some(v=>v.estado==="fallo_numerico_o_especificacion")?"fallo_numerico_o_especificacion":a.some(v=>v.estado==="error")?"error_cruce":a.some(v=>v.estado==="constante_en_solapamiento")?"constante_en_solapamiento":"solapamiento_insuficiente";}
   }catch(e){r.estado="error_carga_o_calendario";r.error=err(e);}
   summary.total++;count(summary.estados,r.estado);count(summary.por_frecuencia[r.frecuencia]??={},r.estado);count(summary.por_origen[r.origen]??={},r.estado);
   await write(r);if(summary.total%4000===0)console.log("CRUCE_EPH_PROGRESO",summary.total);
