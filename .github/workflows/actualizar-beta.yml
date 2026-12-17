@@ -148,7 +148,11 @@ jobs:
           node tests/test_puente_masivo.cjs
           node tests/test_motor_nativo.cjs
           python tests/test_calidad_masiva.py
+          python tests/test_revisiones_masivas.py
+          anterior=0
+          if [ -f series-masivas/manifiesto.json ]; then anterior=1; fi
           python -m motor.construir_masivo --work "$RUNNER_TEMP/bulk" --dest series-masivas | tee "$RUNNER_TEMP/evidencia-beta/masivo.log"
+          if [ "$anterior" = 1 ]; then test -f series-masivas/revisiones.json; fi
           cp "$RUNNER_TEMP/bulk/reporte.json" "$RUNNER_TEMP/evidencia-beta/masivo-reporte.json"
       - name: Regresiones y verificación
         working-directory: motor

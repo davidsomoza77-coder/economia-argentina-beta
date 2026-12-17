@@ -11,7 +11,16 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
   async function serie(id){const all=await catalog(),m=all.find(x=>x.id===id);if(!m)throw Error("Serie no disponible: "+id);if(!/^[a-f0-9]{2}$/.test(m.bloque))throw Error("Bloque inválido");if(!cache.has(m.bloque)){const v=await json("bloques/"+m.bloque+".json");cache.set(m.bloque,v);if(cache.size>8)cache.delete(cache.keys().next().value);}const data=cache.get(m.bloque)[id];if(!Array.isArray(data)||data.filter(x=>x[1]!=null).length!==m.n)throw Error("Serie incompleta");const {_texto,...meta}=m;return {meta:{...meta,vintage:(await manifest()).id},observaciones:data.map(x=>x.slice())};}
   async function legacy(clave){aliases??=await json("alias.json");const a=aliases[clave];if(!a)return null;return {...await serie(a.id),escalaLegacy:a.escala};}
   async function calidad(){return json('calidad.json');}
-  return {buscar,serie,legacy,manifest,calidad};
+  async function coincidencias(id,tipo,offset=0,limit=25){
+    if(!["coincidencia_valores","coincidencia_titulo"].includes(tipo))throw Error("Tipo de coincidencia inválido");
+    const all=await catalog(),m=all.find(x=>x.id===id),g=m?.calidad?.[tipo]?.grupo;
+    if(!g)return {total:0,items:[]};
+    const matches=all.filter(x=>x.id!==id&&x.calidad?.[tipo]?.grupo===g);
+    return {total:matches.length,items:matches.slice(Math.max(0,offset),Math.max(0,offset)+Math.min(100,Math.max(1,limit))).map(({_texto,...x})=>x)};
+  }
+  let rev;
+  async function revisiones(){const m=await manifest();if(!m.archivos["revisiones.json"])return null;rev??=await json("revisiones.json");return rev;}
+  return {buscar,serie,legacy,manifest,calidad,coincidencias,revisiones};
 }
 if(typeof module==="object"&&module.exports)module.exports={crear};else root.ECO_MASIVO={crear};
 })(typeof window!=="undefined"?window:globalThis);
