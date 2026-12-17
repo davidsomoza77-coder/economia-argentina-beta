@@ -57,6 +57,30 @@ def obs_de_crudos(crudos, rid, clave, src):
         meta = json.load(open(mf, encoding="utf-8")) if os.path.exists(mf) else {}
         if meta.get("estado_http") not in (None, 200):
             continue  # respuestas de error (se reintentó): no son datos
+        if src["fuente"] == "indec":
+            if src["id"] == "ipc":
+                import csv
+                raw = open(f,"rb").read()
+                try: txt = raw.decode("utf-8-sig")
+                except UnicodeDecodeError: txt = raw.decode("cp1252")
+                dialect = csv.Sniffer().sniff(txt[:8192], delimiters=";,\t")
+                for row in csv.DictReader(txt.splitlines(), dialect=dialect):
+                    if row["Codigo"].strip()=="0" and row["Region"].strip().lower()=="nacional":
+                        d=row["Periodo"]; obs.append((d[:4]+"-"+d[4:6]+"-01",float(row["Indice_IPC"].replace(",","."))))
+            else:
+                import xlrd
+                libro=xlrd.open_workbook(f)
+                hoja,yc,mc,vc=("Tabla",0,1,4) if src["id"]=="emae" else ("Cuadro 1",1,2,7)
+                t=libro.sheet_by_name(hoja)
+                months="enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+                year=None
+                for i in range(t.nrows):
+                    y=t.cell_value(i,yc); m=str(t.cell_value(i,mc)).strip().lower()
+                    if isinstance(y,(int,float)) and 2000<=y<=2100: year=int(y)
+                    if year and m in months:
+                        v=t.cell_value(i,vc)
+                        if v not in ("",None): obs.append((f"{year:04d}-{months.index(m)+1:02d}-01",float(v)))
+            continue
         if f.endswith(".xlsx"):  # planilla del BCRA: se lee con pandas, de forma independiente del actualizador
             archivo, hoja, col = src["id"].split("#")
             t = pd.read_excel(f, sheet_name=hoja, header=None)
