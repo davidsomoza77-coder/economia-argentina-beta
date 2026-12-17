@@ -37,3 +37,16 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
  const fit=estimar({ols:()=>({b:[1,2],r2:.5,p:[.1,.2]})},[z,aux],[],{exploratorio:true});assert.equal(fit.resultado.p,undefined);assert.equal(fit.variables[0].conversion.indicador.id,"aux");
  console.log("Denton nativo: calendario, restricciones, trazabilidad y consentimiento OK");
 }
+
+{
+ const assert=require("node:assert/strict"),{desagregar}=require("../motor_nativo.js");
+ const auxs=[0,1].map(j=>({meta:{id:"chow-"+j,frecuencia:"R/P3M",vintage:"ref"+j},observaciones:Array.from({length:36},(_,i)=>[(2000+Math.floor(i/4))+"-"+String(1+3*(i%4)).padStart(2,"0")+"-01",j?20+Math.cos(i/3)+i*i*.02:10+i*.4+Math.sin(i)])}));
+ const s={meta:{id:"chow-y",frecuencia:"R/P1Y",vintage:"annual"},observaciones:Array.from({length:9},(_,i)=>[(2000+i)+"-01-01",100+5*i+4*Math.sin(i)])};
+ const spec={method:"chow_lin",aggregation:"sum",rho:.6,allowNegative:true},z=desagregar(s,"R/P3M",auxs,spec);
+ assert.equal(z.meta.conversion.ajuste.rho,.6);assert.equal(z.meta.conversion.ajuste.beta.length,3);assert.equal(z.meta.conversion.indicadores.length,2);assert.equal(z.meta.conversion.naturaleza,"estimado");assert.equal(z.meta.id,s.meta.id);
+ for(let i=0;i<9;i++)assert.ok(Math.abs(z.observaciones.slice(i*4,i*4+4).reduce((a,x)=>a+x[1],0)-s.observaciones[i][1])<1e-8);
+ assert.throws(()=>desagregar(s,"R/P3M",[auxs[0],auxs[0]],spec));assert.throws(()=>desagregar(s,"R/P3M",[{...auxs[0],observaciones:auxs[0].observaciones.slice(1)}],spec));
+ assert.throws(()=>estimar({},[z,auxs[0]],[],{}),/aceptá expresamente/);
+ const fit=estimar({ols:()=>({b:[1,2],r2:.5,p:[.1,.2]})},[z,auxs[0]],[],{exploratorio:true});assert.equal(fit.resultado.p,undefined);assert.equal(fit.variables[0].conversion.indicadores.length,2);
+ console.log("Chow-Lin nativo: calendario multivariado, restricciones, trazabilidad y consentimiento OK");
+}
