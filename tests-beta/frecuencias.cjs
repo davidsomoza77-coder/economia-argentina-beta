@@ -136,3 +136,18 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
  assert.match(ECO.microEstimar({...spec,macroUniversal:{...macroUniversal,valores:{"2025T1":1}}},bases,{},{}).error,/completo/);
  console.log("EPH micro-macro: ajuste ponderado, trazabilidad, colinealidad y sin inferencia espuria OK");
 }
+
+{
+ const assert=require("node:assert/strict");
+ const q=["2025T1","2025T2","2025T3","2025T4"],bases={},v=[1,3,2,4],z=[3,1,4,2];
+ for(let t=0;t<4;t++){const b={ed:[],sx:[],rg:[],es:[],y:[],w:[],wi:[],ag:[]};for(let i=0;i<60;i++){const age=20+i%35;b.ed.push(age);b.sx.push(1+i%2);b.rg.push(1);b.es.push(1);b.y.push(100+3*age+20*v[t]+7*z[t]+Math.sin(i));b.w.push(1+i%3);b.wi.push(1+i%3);b.ag.push(1+i%5);}bases[q[t]]=b;}
+ const mk=(id,vals)=>({contrato:"ecoarg-macro-eph-v1",id,titulo:id,regla:"nativa",valores:Object.fromEntries(q.map((k,i)=>[k,vals[i]]))});
+ const a=mk("a",v),b=mk("b",z),spec={metodo:"mco",y:"ingreso",x:["edad"],q,sexo:0,region:0,edadMin:18,edadMax:65,peso:"auto",se:"hc1",deflactor:"nominal",macroUniversales:[a,b]};
+ // Replace z with an independent temporal pattern (not affine in v).
+ const c=mk("c",[2,1,4,3]);for(let t=0;t<4;t++)bases[q[t]].y=bases[q[t]].y.map(x=>x-7*z[t]+7*c.valores[q[t]]);
+ const f=ECO.microEstimar({...spec,macroUniversales:[a,c]},bases,{},{});assert.ok(!f.error,f.error);assert.equal(f.n,240);assert.equal(f.inferencia,false);assert.ok(Math.abs(f.coeficientes[2].b-20)<1e-6);assert.ok(Math.abs(f.coeficientes[3].b-7)<1e-6);assert.deepEqual(f.trimestres[0].macros,[1,2]);
+ assert.match(ECO.microEstimar(spec,bases,{},{}).error,/colineales/);
+ assert.match(ECO.microEstimar({...spec,q:q.slice(0,3)},bases,{},{}).error,/trimestres/);
+ assert.match(ECO.microEstimar({...spec,macroUniversales:[a,a]},bases,{},{}).error,/distintas/);
+ console.log("EPH multimacro: coeficientes ponderados, colinealidad temporal y límites OK");
+}
