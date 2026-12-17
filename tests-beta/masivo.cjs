@@ -142,5 +142,19 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  await page.getByRole("button",{name:"Estimar MCO nativo",exact:true}).click();
  await page.waitForFunction(()=>APP.masivo.modelo.fit?.riesgo_metodologico?.inferencia==="omitida");
  console.log("Chow-Lin multivariado en navegador: selección, GLS, restricciones y consentimiento OK");
+
+ // Universal 2SLS: reuse synthetic quarterly indicators; native annual Y converted by Chow-Lin.
+ await page.locator("#masivoMetodo").selectOption("iv");
+ await page.locator('[aria-label="Rol IV X1"]').selectOption("en");
+ await page.locator("#masivoUniversalResultados").getByRole("button",{name:"Añadir como X",exact:true}).nth(1).click();
+ await page.waitForFunction(()=>APP.masivo.modelo.x.length===2);
+ await page.locator('[aria-label="Rol IV X2"]').selectOption("z");
+ await page.getByRole("button",{name:"Estimar 2SLS nativo",exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector("#masivoMcoEstado").textContent.includes("aceptá expresamente"));
+ await page.locator("#masivoMcoExploratorio").check();
+ await page.getByRole("button",{name:"Estimar 2SLS nativo",exact:true}).click();
+ await page.waitForFunction(()=>APP.masivo.modelo.fit?.metodo==="2SLS"&&APP.masivo.modelo.fit?.riesgo_metodologico?.inferencia==="omitida");
+ assert.equal(await page.evaluate(()=>APP.masivo.modelo.fit.variables[2].rol),"Z1");
+ console.log("2SLS universal en navegador: roles, transformación, consentimiento y resultado OK");
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
