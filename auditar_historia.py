@@ -58,7 +58,20 @@ def obs_de_crudos(crudos, rid, clave, src):
         if meta.get("estado_http") not in (None, 200):
             continue  # respuestas de error (se reintentó): no son datos
         if src["fuente"] == "indec":
-            if src["id"] == "ipc":
+            if src["id"] in ("pibn","pibr"):
+                import xlrd
+                t=xlrd.open_workbook(f).sheet_by_name("cuadro 8" if src["id"]=="pibn" else "cuadro 1")
+                fila=next(i for i in range(t.nrows) if str(t.cell_value(i,0)).strip()=="B1b")
+                year=None
+                for col in range(2,t.ncols):
+                    cab=str(t.cell_value(3,col)).strip()[:4]
+                    if cab.isdigit(): year=int(cab)
+                    etiqueta=str(t.cell_value(4,col)).strip().lower()
+                    if year and etiqueta and etiqueta[0] in "1234" and "trimestre" in etiqueta:
+                        val=t.cell_value(fila,col)
+                        if isinstance(val,(int,float)):
+                            obs.append((f"{year:04d}-{3*int(etiqueta[0])-2:02d}-01",float(val)))
+            elif src["id"] == "ipc":
                 import csv
                 raw = open(f,"rb").read()
                 try: txt = raw.decode("utf-8-sig")

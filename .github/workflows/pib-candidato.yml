@@ -1,0 +1,41 @@
+name: D01-02 - candidato PIB oficial
+on:
+  push:
+    branches: [etapa01-pib-oficial]
+permissions:
+  contents: read
+jobs:
+  candidato:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install pandas==2.2.3 numpy==2.3.5 xlrd==2.0.2
+      - run: |
+          set -euo pipefail
+          mkdir -p evidencia-pib
+          python actualizar_datos.py --solo pibn,pibr | tee evidencia-pib/actualizacion.log
+          python actualizar_datos.py --verificar
+          python tests/test_pib_oficial.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: candidato-pib
+          path: |
+            evidencia-pib/
+            crudos/indec/pibn/
+            crudos/indec/pibr/
+            cuarentena/
+            registro_actualizaciones.jsonl
+            alertas.json
+            data.js
+            datos_meta.js
+          retention-days: 30
