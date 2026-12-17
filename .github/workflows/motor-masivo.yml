@@ -14,6 +14,10 @@ jobs:
         with:
           persist-credentials: false
       - run: python tests/test_importacion_masiva.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python tests/test_exportacion_masiva.py
   fuente-real:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -22,10 +26,27 @@ jobs:
         with:
           persist-credentials: false
       - run: python motor/importacion_masiva.py --out bulk
+      - run: python motor/exportar_masivo.py bulk/series.sqlite bulk/web
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: diagnostico-masivo
-          path: bulk/reporte.json
+          path: |
+            bulk/reporte.json
+            bulk/web/
           if-no-files-found: warn
+          retention-days: 30
+  cobertura-catalogos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m motor.cobertura_masiva
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cobertura-por-catalogo
+          path: bulk-catalogos/reporte.json
           retention-days: 30
