@@ -54,9 +54,9 @@ function estimarDiD(rows,op={}){
  if(!Array.isArray(rows)||rows.length<8||rows.length>50000)throw Error("DiD: tamaño inválido");
  const e=S.panel(rows,op);S.validar(e,"DID_PANEL");
  if(!e.balanceado||e.periodos!==2||typeof op.pre!=="string"||typeof op.post!=="string"||op.pre===op.post)throw Error("DiD: requiere exactamente dos períodos balanceados, pre y post explícitos");
- const units=new Map();for(const r of rows){if(!finite(r.y)||![0,1].includes(r.tratado)||![op.pre,op.post].includes(r.periodo))throw Error("DiD: resultado, grupo o período inválido");if(!units.has(r.id))units.set(r.id,{});units.get(r.id)[r.periodo]=r;}
+ const units=new Map();for(const r of rows){if(!finite(r.y)||![0,1].includes(r.tratado)||![op.pre,op.post].includes(r.periodo))throw Error("DiD: resultado, grupo o período inválido");if(!units.has(r.id))units.set(r.id,new Map());units.get(r.id).set(r.periodo,r);}
  const d=[[],[]],levels=[[0,0],[0,0]];
- for(const v of units.values()){const a=v[op.pre],b=v[op.post];if(!a||!b||a.tratado!==b.tratado)throw Error("DiD: el grupo de tratamiento debe ser constante por unidad");const g=a.tratado;d[g].push(b.y-a.y);levels[g][0]+=a.y;levels[g][1]+=b.y;}
+ for(const v of units.values()){const a=v.get(op.pre),b=v.get(op.post);if(!a||!b||a.tratado!==b.tratado)throw Error("DiD: el grupo de tratamiento debe ser constante por unidad");const g=a.tratado;d[g].push(b.y-a.y);levels[g][0]+=a.y;levels[g][1]+=b.y;}
  if(d.some(v=>v.length<2))throw Error("DiD: al menos dos unidades por grupo");
  const mean=v=>v.reduce((a,b)=>a+b,0)/v.length,mu=d.map(mean),variance=(v,m)=>v.reduce((a,b)=>a+(b-m)**2,0)/(v.length-1),infer=d.every(v=>v.length>=10),se=infer?Math.sqrt(d.reduce((a,v,i)=>a+variance(v,mu[i])/v.length,0)):null;
  return {metodo:"DID_PANEL",estructura:e,pre:op.pre,post:op.post,n:rows.length,unidades:units.size,n_control:d[0].length,n_tratado:d[1].length,medias:levels.map((v,i)=>v.map(x=>x/d[i].length)),cambios:mu,att:mu[1]-mu[0],se,inferencia:infer?"diferencias_independientes_por_unidad":"omitida_pocos_grupos",advertencias:["ATT causal requiere tendencias paralelas, ausencia de anticipación, interferencia y cambios diferenciales de composición.","Dos períodos no permiten contrastar tendencias previas.","Error estándar por unidad independiente; no válido si la política se asigna a un nivel superior sin corregir agrupamiento."]};
