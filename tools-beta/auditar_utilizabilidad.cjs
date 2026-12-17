@@ -92,8 +92,8 @@ function macro(s,row){
  const rules=row.frecuencia==="R/P1M"?["media","suma","cierre","compuesta_pct"]:["nativa"],out={};
  for(const rule of rules)try{
   const q=rule==="nativa"?s:N.convertir(s,"R/P3M",rule),by=new Map(q.observaciones),covered=quarters.filter(k=>finite(by.get(quarterDate(k)))),coveredRecent=recent.filter(k=>covered.includes(k));
-  const full=covered.length===quarters.length,recentFull=coveredRecent.length===recent.length,distinct=new Set(covered.map(k=>by.get(quarterDate(k)))).size;
-  if(covered.length>=3&&distinct>=2){const z=N.macroEPH(s,covered,rule);assert.equal(Object.keys(z.valores).length,covered.length);out[rule]={estado:"ok",n:covered.length,n_recientes:coveredRecent.length,completa_41:full,completa_9:recentFull};}
+  const full=covered.length===quarters.length,recentFull=coveredRecent.length===recent.length,distinct=new Set(covered.map(k=>by.get(quarterDate(k)))).size,recentDistinct=new Set(coveredRecent.map(k=>by.get(quarterDate(k)))).size;
+  if(covered.length>=3&&distinct>=2){const z=N.macroEPH(s,covered,rule);assert.equal(Object.keys(z.valores).length,covered.length);if(recentFull&&recentDistinct>=2)N.macroEPH(s,recent,rule);out[rule]={estado:"ok",n:covered.length,n_recientes:coveredRecent.length,completa_41:full,completa_9:recentFull&&recentDistinct>=2};}
   else out[rule]={estado:"sin_variacion_o_solapamiento",n:covered.length,n_recientes:coveredRecent.length,completa_41:false,completa_9:false};
  }catch(e){out[rule]={estado:"rechazado",error:err(e)};}
  return {estado:"evaluado",reglas:out};
@@ -109,8 +109,9 @@ function audit(s,item,deep=true){
  if(item.n!==obs.length)row.alertas.push("n_buscador_distinto");
  if(s.meta.inicio!==obs[0]?.[0]||s.meta.fin!==obs.at(-1)?.[0])row.alertas.push("cobertura_metadato_distinta");
  row.inicio=obs[0]?.[0]??null;row.fin=obs.at(-1)?.[0]??null;
- try{N.preparar(s);row.calendario="ok";const m=N.malla(s);row.malla={estado:"ok",n:m.length,faltantes:m.filter(x=>x[1]===null).length};}
- catch(e){row.calendario="rechazado";row.error_calendario=err(e);return row;}
+ try{N.preparar(s);row.calendario="ok";}
+ catch(e){row.calendario="rechazado";row.error_calendario=err(e);row.estado="calendario_invalido";row.patron_fechas=[...new Set(s.observaciones.map(r=>String(r[0]).slice(5)))].slice(0,24);return row;}
+ try{const m=N.malla(s);row.malla={estado:"ok",n:m.length,faltantes:m.filter(x=>x[1]===null).length};}catch(e){row.malla={estado:"error",error:err(e)};}
  for(const tr of TR)try{
   const z=N.transformar(s,tr),v=z.filter(x=>finite(x[1])),m=N.muestra([{serie:s,rol:"Y",transformacion:tr}]);assert.deepEqual(m.fechas,v.map(x=>x[0]));assert.deepEqual(m.columnas[0],v.map(x=>x[1]));
   row.transformaciones[tr]=profile(m.columnas[0],m.time,m.fechas);
@@ -122,13 +123,14 @@ function audit(s,item,deep=true){
 }
 function write(stream,obj){return new Promise((resolve,reject)=>stream.write(JSON.stringify(obj)+"\n",e=>e?reject(e):resolve()));}
 const count=(o,k)=>o[k]=(o[k]||0)+1;
-const summary={version:1,fecha:new Date().toISOString(),codigo:process.env.GITHUB_SHA||null,datos:global.ECO_MANIF.id,masivo:manifest.id,armonizacion:global.ECO_ESTADO.armonizacion.sha256,criterios:{serie:"representaciones seleccionables sin derivadas locales",transformaciones:TR,metodos:"Pruebas numéricas con regresores sintéticos y series reales, primera transformación elegible que funciona. No prueba pertinencia ni identificación.",python:"Solicitudes por cada serie elegible; ejecución Python estratificada separada.",conversiones:"Reglas matemáticas, no selección económica automática.",eph:"Solapamiento trimestral observado, no inferencia micro."},total:0,por_origen:{},por_frecuencia:{},carga:{},calendario:{},estado:{},alertas:{},transformaciones:{},metodos:{},conversiones:{},macro_eph:{alguna:0,completa_41:0,completa_9:0},origenes_armonizados:{},ejemplos:{}};
+const summary={version:2,fecha:new Date().toISOString(),codigo:process.env.GITHUB_SHA||null,datos:global.ECO_MANIF.id,masivo:manifest.id,armonizacion:global.ECO_ESTADO.armonizacion.sha256,criterios:{serie:"representaciones seleccionables sin derivadas locales",transformaciones:TR,metodos:"Pruebas numéricas con regresores sintéticos y series reales, primera transformación elegible que funciona. No prueba pertinencia ni identificación.",python:"Solicitudes por cada serie elegible; ejecución Python estratificada separada.",conversiones:"Reglas matemáticas, no selección económica automática.",eph:"Solapamiento trimestral observado, no inferencia micro."},total:0,por_origen:{},por_frecuencia:{},carga:{},calendario:{},estado:{},alertas:{},transformaciones:{},metodos:{},conversiones:{},macro_eph:{alguna:0,completa_41:0,completa_9:0},origenes_armonizados:{},ejemplos:{},por_origen_frecuencia:{},pruebas_modelos:{},problemas_calendario:{},malla:{},mco_niveles_ambos:0,mco_alguna_transformacion_ambos:0,algun_metodo_js:0,conversión_con_rechazos:0};
 function aggregate(r){
- summary.total++;count(summary.por_origen,r.origen);count(summary.por_frecuencia,r.frecuencia);count(summary.carga,r.carga);count(summary.calendario,r.calendario||"no_evaluado");count(summary.estado,r.estado||"no_procesable");for(const a of r.alertas||[])count(summary.alertas,a);
+ summary.total++;const cross=summary.por_origen_frecuencia[r.origen+"|"+r.frecuencia]??={total:0,carga_ok:0,calendario_ok:0,mco_ambos:0,metodos:{},macro_eph_41:0,macro_eph_9:0};cross.total++;if(r.carga==="ok")cross.carga_ok++;if(r.calendario==="ok")cross.calendario_ok++;count(summary.malla,r.malla?.estado||"no_evaluada");if(r.error_calendario)count(summary.problemas_calendario,r.error_calendario);count(summary.por_origen,r.origen);count(summary.por_frecuencia,r.frecuencia);count(summary.carga,r.carga);count(summary.calendario,r.calendario||"no_evaluado");count(summary.estado,r.estado||"no_procesable");for(const a of r.alertas||[])count(summary.alertas,a);
  for(const [tr,p] of Object.entries(r.transformaciones||{})){const a=summary.transformaciones[tr]??={evaluadas:0,error:0,n_positivo:0,n_7:0,no_constante_n7:0,racha_30:0};a.evaluadas++;if(p.error)a.error++;else{if(p.n)a.n_positivo++;if(p.n>=7)a.n_7++;if(p.n>=7&&!p.constante&&!p.casi_constante)a.no_constante_n7++;if(p.racha_max>=30)a.racha_30++;}}
- for(const k of methods){const a=summary.metodos[k]??={};count(a,r.metodos?.[k]?.estado||"no_evaluado");}
+ for(const k of methods){const a=summary.metodos[k]??={},b=cross.metodos[k]??={};const estado=r.metodos?.[k]?.estado||"no_evaluado";count(a,estado);count(b,estado);if(["ejecutado","solicitud_valida"].includes(estado)){const d=summary.pruebas_modelos[k]??={};count(d,r.metodos[k].transformacion);}}
+ const both=r.metodos?.mco_y?.estado==="ejecutado"&&r.metodos?.mco_x?.estado==="ejecutado";if(both){summary.mco_alguna_transformacion_ambos++;cross.mco_ambos++;if(r.metodos.mco_y.transformacion==="niv"&&r.metodos.mco_x.transformacion==="niv")summary.mco_niveles_ambos++;}if(Object.values(r.metodos||{}).some(v=>v.estado==="ejecutado"))summary.algun_metodo_js++;
  for(const [f,rules] of Object.entries(r.conversiones?.destinos||{}))for(const [rule,v] of Object.entries(rules)){const a=summary.conversiones[f+":"+rule]??={};count(a,v.estado);}
- const macro=Object.values(r.macro_eph?.reglas||{});if(macro.some(x=>x.estado==="ok"))summary.macro_eph.alguna++;if(macro.some(x=>x.completa_41&&x.estado==="ok"))summary.macro_eph.completa_41++;if(macro.some(x=>x.completa_9&&x.estado==="ok"))summary.macro_eph.completa_9++;
+ const macro=Object.values(r.macro_eph?.reglas||{});if(macro.some(x=>x.estado==="ok"))summary.macro_eph.alguna++;if(macro.some(x=>x.completa_41&&x.estado==="ok")){summary.macro_eph.completa_41++;cross.macro_eph_41++;}if(macro.some(x=>x.completa_9&&x.estado==="ok")){summary.macro_eph.completa_9++;cross.macro_eph_9++;}if(Object.values(r.conversiones?.destinos||{}).some(rules=>Object.values(rules).some(v=>v.estado==="rechazado")))summary.conversión_con_rechazos++;
  for(const k of [r.estado||"no_procesable",r.error_calendario?"error_calendario":null].filter(Boolean)){const a=summary.ejemplos[k]??=[];if(a.length<5)a.push({id:r.id,titulo:r.titulo,error:r.error_calendario||r.error||null});}
 }
 async function main(){
@@ -146,7 +148,7 @@ async function main(){
   const item=items[i];let r;
   try{const s=await api.serieUniversal(item.id);r=audit(s,item);}catch(e){r={...item,carga:"error",error:err(e),estado:"error_carga_o_auditoria",alertas:[]};}
   aggregate(r);await write(resultFile,r);
-  if(r.calendario!=="ok"||r.estado!=="mco_ambos_roles"||r.alertas.length||Object.values(r.metodos||{}).some(v=>v.estado==="fallo_numerico_o_especificacion"))await write(exceptionsFile,r);
+  if(r.calendario!=="ok"||r.malla?.estado!=="ok"||r.estado!=="mco_ambos_roles"||r.alertas.length||Object.values(r.metodos||{}).some(v=>v.estado==="fallo_numerico_o_especificacion"))await write(exceptionsFile,r);
   if((i+1)%2000===0)console.log("AUDITORIA_PROGRESO",i+1,JSON.stringify({carga:summary.carga,calendario:summary.calendario,estado:summary.estado}));
  }
  // Separately inspect both representations hidden behind every certified merge.
