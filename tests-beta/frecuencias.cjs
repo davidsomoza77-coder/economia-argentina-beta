@@ -237,3 +237,16 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
  const q=N.convertir(sparse,"R/P1M","cierre_observado");assert.equal(q.observaciones[1][1],60);assert.equal(q.cobertura_diaria[1].ultima_observacion,"2024-02-29");assert.throws(()=>N.convertir(sparse,"R/P1M","reparto_uniforme"),/Diaria/);
  console.log("Calendarios de fase fija y agregación diaria: fechas, cobertura, bisiesto, bordes, no imputación y consentimiento OK");
 }
+
+{
+ const assert=require("node:assert/strict"),N=require("../motor_nativo.js"),E=global.ECO;
+ const y={meta:{id:"first_only",frecuencia:"R/P1Y"},observaciones:Array.from({length:14},(_,i)=>[(1993+i)+"-01-01",i===0?3.6:0])};
+ const x={meta:{id:"x",frecuencia:"R/P1Y"},observaciones:y.observaciones.map(([d],i)=>[d,Math.sin(i*1.7)+.1*i])};
+ assert.throws(()=>N.estimarARDL(E,[y,x],[],{p:1,q:1}),/constante después/);
+ const a={...y,observaciones:y.observaciones.map(([d],i)=>[d,i===13?3.6:0])};
+ assert.throws(()=>N.estimarVAR(E,[a,x],[],{p:1}),/constante en la ventana/);
+ const review={...x,meta:{...x.meta,frecuencia_declarada:"R/P1Y",revision_frecuencia:{nota:"fixture"}}};
+ assert.throws(()=>N.muestra([{serie:review}]),/advertencia/);
+ const m=N.muestra([{serie:review}],{exploratorio:true});assert.equal(m.riesgo_metodologico.inferencia,"omitida");assert.equal(m.variables[0].revision_frecuencia.nota,"fixture");assert.throws(()=>N.convertir(review,"R/P3M","nivel_constante"),/revisión/);
+ console.log("Restricciones de rango y variación: VAR y ARDL; frecuencia discrepante controlada OK");
+}
