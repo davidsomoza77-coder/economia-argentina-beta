@@ -207,3 +207,15 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
  assert.equal(s.meta.n,3);
  console.log("Original trimestral: excluye período parcial declarado al cierre del trimestre OK");
 }
+
+{
+ const assert=require("node:assert/strict"),P=require("../panel_universal.js");
+ const rows=Array.from({length:24},(_,i)=>({id:String(Math.floor(i/6)),periodo:String(i%6),x:[(i%6)**2+Math.floor(i/6)*(i%6)],y:3*((i%6)**2+Math.floor(i/6)*(i%6))+2*Math.floor(i/6)+(i%6)}));
+ const op={identidadVerificada:true,fuenteIdentidad:"fixture",tiempo:true};
+ const fit=P.estimar(ECO,rows,op);assert.ok(Math.abs(fit.b[0]-3)<1e-9);assert.equal(fit.se,null);
+ assert.throws(()=>P.estimar(ECO,rows,{...op,identidadVerificada:false}),/identidad/);
+ assert.throws(()=>P.estimar(ECO,[...rows,rows[0]],op),/duplicada/);
+ assert.throws(()=>P.estimar(ECO,rows.slice(1),op),/balanceado/);
+ assert.throws(()=>P.estimar(ECO,rows.map(r=>({...r,x:[Number(r.periodo)]})),op),/absorbido/);
+ console.log("Panel FE: identidad, duplicados, balance, absorción y pocos clusters OK");
+}
