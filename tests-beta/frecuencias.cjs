@@ -185,3 +185,16 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
  assert.equal(m.estructura.tipo,"serie_temporal");assert.equal(m.filas.length,2);assert.equal(m.variables[0].deflactacion.base,"2025T2");
  console.log("EPH agregada: calendario, regiones, deflactación, faltantes y muestra trimestral OK");
 }
+
+{
+ const assert=require("node:assert/strict"),N=require("../motor_nativo.js");
+ const mk=(shift=0,n=40)=>({ed:Array(n).fill(35),sx:Array(n).fill(2),rg:Array(n).fill(1),es:Array(n).fill(1),co:Array(n).fill(3),fo:Array(n).fill(1),y:Array.from({length:n},(_,i)=>i+1+shift),wi:Array(n).fill(2)});
+ const bases={"2025T1":mk(),"2025T2":mk(100),"2025T3":null,"2025T4":mk(0,10)},op={estadistico:"mediana",poblacion:"formales",sexo:2,region:"1"};
+ const s=N.serieEPHPersonalizada(bases,op,"fixture");assert.deepEqual(s.observaciones,[["2025-01-01",20],["2025-04-01",120],["2025-07-01",null],["2025-10-01",null]]);
+ assert.equal(s.meta.derivacion.ponderador,"PONDIIO");assert.equal(s.meta.derivacion.diagnosticos[0].n_kish,40);
+ assert.equal(N.serieEPHPersonalizada(bases,{...op,estadistico:"media"}).observaciones[0][1],20.5);
+ assert.equal(N.serieEPHPersonalizada(bases,{...op,estadistico:"percentil",percentil:90}).observaciones[0][1],36);
+ assert.throws(()=>N.serieEPHPersonalizada(bases,{...op,sexo:1}),/muestra suficiente/);
+ assert.throws(()=>N.serieEPHPersonalizada(bases,{...op,percentil:100}),/inválidos/);
+ console.log("EPH personalizada: media, mediana, P90, ponderación, filtros y faltantes OK");
+}
