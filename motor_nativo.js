@@ -173,5 +173,23 @@ function estimarARDL(E,series,tr=[],op={}){
  const risk=m.riesgo_metodologico,conditional=risk?.inferencia==="convencional_condicional_no_validada";
  return {metodo:"ARDL",frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,diagnostico_muestra:m.diagnostico,resultado:risk&&!conditional?{b:fit.b,r2:fit.r2}:fit,orden:{p,q},exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"ARDL en niveles transformados; no implica cointegración. Prueba de límites y multiplicadores de largo plazo no incluidos."};
 }
-const api={frec,preparar,transformar,alinear,malla,convertir,desagregar,desdeOriginal,muestra,estimar,estimarIV,estimarVAR,estimarARDL};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
+function estimarFGLS(E,series,tr=[],op={}){
+ if(series.length<2||series.length>7)throw Error("FGLS: elegir Y y 1 a 6 regresores");
+ const m=muestra(series.map((serie,i)=>({serie,rol:i===0?"Y":"X"+i,transformacion:tr[i]})),op);
+ if(m.filas.length<series.length+5)throw Error("Muy pocas observaciones completas para FGLS");
+ const fit=E.fgls(m.columnas[0],m.filas.map(r=>[1,...r.slice(1)]));
+ if(!fit||!fit.b?.every(Number.isFinite))throw Error(E.olsErr||"FGLS no estimable");
+ const risk=m.riesgo_metodologico,conditional=risk?.inferencia==="convencional_condicional_no_validada";
+ return {metodo:"FGLS",frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,diagnostico_muestra:m.diagnostico,resultado:risk&&!conditional?{b:fit.b,r2:fit.r2}:fit,exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"FGLS factible para heterocedasticidad log-lineal, con HC1 ponderada; no corrige autocorrelación ni endogeneidad."};
+}
+function solicitudPython(metodo,series,tr=[],op={}){
+ if(!["ARIMA","VECM"].includes(metodo))throw Error("Método Python no admitido");
+ if(metodo==="ARIMA"?series.length!==1:series.length<2||series.length>6)throw Error("Cantidad de series incompatible con el método");
+ const m=muestra(series.map((serie,i)=>({serie,rol:"V"+(i+1),transformacion:tr[i]})),{...op,continua:true});
+ if(m.filas.length<30)throw Error("Se requieren al menos 30 períodos completos y continuos");
+ const integer=(v,min,max)=>{if(!Number.isInteger(v)||v<min||v>max)throw Error("Orden fuera de límites");return v};
+ const parametros=metodo==="ARIMA"?{p:integer(op.p??1,0,12),d:integer(op.d??0,0,2),q:integer(op.q??0,0,12)}:{k_ar_diff:integer(op.k_ar_diff??1,0,12),rank:integer(op.rank??1,1,series.length-1),deterministic:"ci"};
+ return {version:1,metodo,parametros,frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,filas:m.filas,contrato_muestra:m.contrato,diagnostico_muestra:m.diagnostico,riesgo_metodologico:m.riesgo_metodologico};
+}
+const api={frec,preparar,transformar,alinear,malla,convertir,desagregar,desdeOriginal,muestra,estimar,estimarIV,estimarVAR,estimarARDL,estimarFGLS,solicitudPython};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
 })(typeof window!=="undefined"?window:globalThis);
