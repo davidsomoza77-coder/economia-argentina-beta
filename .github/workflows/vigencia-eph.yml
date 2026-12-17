@@ -4,7 +4,7 @@ on:
     - cron: '25 13 * * 1-5'
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, beta-vigencia-calidad-85]
     paths: ['tools-beta/vigencia_eph.py','tests-beta/vigencia_eph.py','.github/workflows/vigencia-eph.yml']
 permissions:
   contents: read
