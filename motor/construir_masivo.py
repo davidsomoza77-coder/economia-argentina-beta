@@ -4,6 +4,7 @@ El primer despliegue se limita a fuentes seleccionadas. No se incluyen catálogo
 import argparse,concurrent.futures,json,pathlib,sqlite3,datetime as dt,hashlib,shutil
 from motor.importacion_masiva import BASE,descargar,importar,SCHEMA
 from motor.exportar_masivo import exportar
+from motor.comparar_masivo import attach
 CATS=("sspm","agroindustria","energia","bcra","turismo","transporte","siep")
 def construir(work,dest,cats=CATS):
     work.mkdir(parents=True,exist_ok=True)
@@ -39,7 +40,9 @@ def construir(work,dest,cats=CATS):
     temp=dest.with_name(dest.name+".staging");shutil.rmtree(temp,ignore_errors=True)
     manifest=exportar(final,temp,fuentes)
     if manifest["series"]!=states.get("importada",0):raise ValueError("Cobertura exportada incompleta")
-    report={"calidad":json.loads((temp/"calidad.json").read_text()),"estados":states,"frecuencias":freq,"datasets":dataset,"catalogos":{cat:r for cat,_,r,_ in bases},"id":manifest["id"],"series_exportadas":manifest["series"],"bytes":sum(a["bytes"] for a in manifest["archivos"].values())}
+    revisiones=attach(dest,temp)
+    if revisiones:manifest=revisiones[1]
+    report={"revisiones":({k:v for k,v in revisiones[0].items() if k not in ("detalle","series_nuevas","series_ausentes")} if revisiones else None),"calidad":json.loads((temp/"calidad.json").read_text()),"estados":states,"frecuencias":freq,"datasets":dataset,"catalogos":{cat:r for cat,_,r,_ in bases},"id":manifest["id"],"series_exportadas":manifest["series"],"bytes":sum(a["bytes"] for a in manifest["archivos"].values())}
     (work/"reporte.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     if dest.exists():shutil.rmtree(dest)
     temp.rename(dest)

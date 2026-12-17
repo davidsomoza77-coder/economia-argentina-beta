@@ -18,7 +18,17 @@ jobs:
       - run: node tests/test_puente_masivo.cjs
       - run: node tests/test_motor_nativo.cjs
       - run: python tests/test_calidad_masiva.py
-      - run: python -m motor.construir_masivo --work bulk --dest series-masivas
+      - run: python tests/test_revisiones_masivas.py
+      - uses: actions/checkout@v4
+        with:
+          ref: rev26-desarrollo
+          path: anterior
+          sparse-checkout: |
+            series-masivas
+          persist-credentials: false
+      - run: |
+          if [ -f anterior/series-masivas/manifiesto.json ]; then cp -a anterior/series-masivas .; fi
+          python -m motor.construir_masivo --work bulk --dest series-masivas
       - uses: actions/checkout@v4
         with:
           ref: main
