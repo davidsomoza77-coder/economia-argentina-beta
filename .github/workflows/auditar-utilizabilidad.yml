@@ -1,0 +1,50 @@
+name: Auditoría exhaustiva de utilizabilidad
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, beta-auditoria-utilidad-82]
+    paths: ['tools-beta/auditar_utilizabilidad.cjs','tools-beta/resumir_utilizabilidad.py','.github/workflows/auditar-utilizabilidad.yml']
+permissions:
+  contents: read
+jobs:
+  auditar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: web
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 93da352fc2aeeb3dffcc94cb72a5d1f8289bf9f1
+          path: motor
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Preparar candidato de datos de la ejecución 81, sin publicar
+        run: |
+          python web/tools-beta/preparar_sitio.py construir --web web --motor motor --dest sitio --alcance auditoria
+          node web/tools-beta/armonizar.cjs motor sitio > "$RUNNER_TEMP/armonizacion-auditoria.log"
+          mkdir -p evidencia-utilizabilidad
+          cp "$RUNNER_TEMP/armonizacion-auditoria.log" evidencia-utilizabilidad/
+          git -C motor rev-parse HEAD > evidencia-utilizabilidad/commit-datos.txt
+      - name: Auditar el universo completo mediante el motor real
+        run: |
+          node --check web/tools-beta/auditar_utilizabilidad.cjs
+          node --max-old-space-size=4096 web/tools-beta/auditar_utilizabilidad.cjs sitio evidencia-utilizabilidad
+      - name: Ejecutar muestra Python real y exportar inventario
+        run: |
+          python -m pip install 'numpy<3' 'statsmodels==0.14.6'
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python web/tools-beta/resumir_utilizabilidad.py evidencia-utilizabilidad
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auditoria-utilizabilidad-${{ github.run_id }}
+          path: evidencia-utilizabilidad/
+          retention-days: 90
+          if-no-files-found: error
