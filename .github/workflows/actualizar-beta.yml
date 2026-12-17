@@ -200,6 +200,7 @@ jobs:
           python web/tests-beta/fgls_reference.py
           python web/tests-beta/panel_reference.py
           python web/tests-beta/re_did_reference.py
+          python web/tests-beta/did_cortes_reference.py
           python web/tests-beta/python_universal.py
           node web/tools-beta/armonizar.cjs --test
           if [ -f sitio/series-masivas/manifiesto.json ]; then
