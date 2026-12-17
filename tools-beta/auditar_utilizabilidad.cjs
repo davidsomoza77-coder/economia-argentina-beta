@@ -42,7 +42,7 @@ function attempt(row,s,key){
  const failures=[];
  for(const [tr,p] of eligible){
   try{
-   const a=fixture(s,"x"),b=fixture(s,"z"),yy=fixture(s,"y"),op={se:"hc1"};
+   const a=fixture(s,"x"),b=fixture(s,"z"),yy=fixture(s,"y"),op={se:"hc1",exploratorio:!!s.meta.revision_frecuencia};
    let fit,req;
    if(key==="mco_y")fit=numericResult(N.estimar(E,[s,a],[tr,"niv"],op));
    if(key==="mco_x")fit=numericResult(N.estimar(E,[yy,s],["niv",tr],op));
@@ -62,13 +62,13 @@ function attempt(row,s,key){
     const bucket=[row.origen,row.frecuencia,model,req.filas.length<60?"30_59":req.filas.length<120?"60_119":"120_mas"].join("|");
     if(!pendingPython.some(x=>x.bucket===bucket))pendingPython.push({bucket,id:row.id,transformacion:tr,solicitud:req});
    }
-   return {estado:req?"solicitud_valida":"ejecutado",transformacion:tr,n:req?req.filas.length:fit.fechas.length,desde:(req||fit).fechas[0],hasta:(req||fit).fechas.at(-1),...(key==="var_1"?{estable:fit.resultado.stable,radio:fit.resultado.rho}:{}),...(failures.length?{intentos_previos:failures}:{})};
+   return {estado:req?"solicitud_valida":"ejecutado",exploratorio:!!s.meta.revision_frecuencia,transformacion:tr,n:req?req.filas.length:fit.fechas.length,desde:(req||fit).fechas[0],hasta:(req||fit).fechas.at(-1),...(key==="var_1"?{estable:fit.resultado.stable,radio:fit.resultado.rho}:{}),...(failures.length?{intentos_previos:failures}:{})};
   }catch(e){failures.push({tr,error:err(e)});}
  }
- return {estado:"fallo_numerico_o_especificacion",intentos:failures};
+ return {estado:failures.length&&failures.every(v=>/constante|colineal|rango/i.test(v.error))?"restriccion_variacion_o_rango":"fallo_numerico_o_especificacion",intentos:failures};
 }
 function conversions(s,row){
- const from=steps[row.frecuencia];if(row.fase!==0)return {estado:"fase_no_civil",destinos:{}};
+ const from=steps[row.frecuencia];if(s.meta.revision_frecuencia)return {estado:"frecuencia_en_revision",destinos:{}};if(row.fase!==0)return {estado:"fase_no_civil",destinos:{}};
  const dest={};for(const [freq,to] of Object.entries(steps)){
   if(to===from)continue;if(from&&Math.max(to,from)%Math.min(to,from)!==0)continue;
   const rules=!from?["suma","media","cierre","compuesta_pct","media_observada","cierre_observado"]:to>from?["suma","media","cierre","compuesta_pct"]:["reparto_uniforme","nivel_constante"],results={};
@@ -89,7 +89,7 @@ function conversions(s,row){
  return {estado:"evaluado",destinos:dest};
 }
 function macro(s,row){
- if(!["R/P1M","R/P3M"].includes(row.frecuencia))return {estado:"frecuencia_no_admitida",reglas:{}};
+ if(s.meta.revision_frecuencia)return {estado:"frecuencia_en_revision",reglas:{}};if(!["R/P1M","R/P3M"].includes(row.frecuencia))return {estado:"frecuencia_no_admitida",reglas:{}};
  const rules=row.frecuencia==="R/P1M"?["media","suma","cierre","compuesta_pct"]:["nativa"],out={};
  for(const rule of rules)try{
   const q=rule==="nativa"?s:N.convertir(s,"R/P3M",rule),by=new Map(q.observaciones),covered=quarters.filter(k=>finite(by.get(quarterDate(k)))),coveredRecent=recent.filter(k=>covered.includes(k));
@@ -101,7 +101,7 @@ function macro(s,row){
 }
 function audit(s,item,deep=true){
  const row={id:item.id,origen:item.origen,frecuencia:item.frecuencia,titulo:item.titulo,unidad:item.unidad||null,catalogo:byId.get(item.id)?.catalogo||null,alertas:[],transformaciones:{},metodos:{}};
- if(s.meta.id!==item.id)row.alertas.push("identidad_resultado_distinta");
+ if(s.meta.revision_frecuencia){row.alertas.push("frecuencia_declarada_discrepante");row.revision_frecuencia=s.meta.revision_frecuencia;}if(s.meta.id!==item.id)row.alertas.push("identidad_resultado_distinta");
  if(!s.meta.unidad||!String(s.meta.unidad).trim())row.alertas.push("unidad_no_declarada");
  if(s.meta.frecuencia!==item.frecuencia)row.alertas.push("frecuencia_resultado_distinta");
  if(!Array.isArray(s.observaciones))throw Error("Observaciones ausentes");
@@ -114,7 +114,7 @@ function audit(s,item,deep=true){
  catch(e){row.calendario="rechazado";row.error_calendario=err(e);row.estado="calendario_invalido";row.patron_fechas=[...new Set(s.observaciones.map(r=>String(r[0]).slice(5)))].slice(0,24);return row;}
  try{const m=N.malla(s);row.malla={estado:"ok",n:m.length,faltantes:m.filter(x=>x[1]===null).length};}catch(e){row.malla={estado:"error",error:err(e)};}
  for(const tr of TR)try{
-  const z=N.transformar(s,tr),v=z.filter(x=>finite(x[1])),m=N.muestra([{serie:s,rol:"Y",transformacion:tr}]);assert.deepEqual(m.fechas,v.map(x=>x[0]));assert.deepEqual(m.columnas[0],v.map(x=>x[1]));
+  const z=N.transformar(s,tr),v=z.filter(x=>finite(x[1])),m=N.muestra([{serie:s,rol:"Y",transformacion:tr}],{exploratorio:!!s.meta.revision_frecuencia});assert.deepEqual(m.fechas,v.map(x=>x[0]));assert.deepEqual(m.columnas[0],v.map(x=>x[1]));
   row.transformaciones[tr]=profile(m.columnas[0],m.time,m.fechas);
  }catch(e){row.transformaciones[tr]={error:err(e)};}
  if(deep){for(const key of methods)row.metodos[key]=attempt(row,s,key);row.conversiones=conversions(s,row);row.macro_eph=macro(s,row);}
@@ -124,9 +124,9 @@ function audit(s,item,deep=true){
 }
 function write(stream,obj){return new Promise((resolve,reject)=>stream.write(JSON.stringify(obj)+"\n",e=>e?reject(e):resolve()));}
 const count=(o,k)=>o[k]=(o[k]||0)+1;
-const summary={version:2,fecha:new Date().toISOString(),codigo:process.env.GITHUB_SHA||null,datos:global.ECO_MANIF.id,masivo:manifest.id,armonizacion:global.ECO_ESTADO.armonizacion.sha256,criterios:{serie:"representaciones seleccionables sin derivadas locales",transformaciones:TR,metodos:"Pruebas numéricas con regresores sintéticos y series reales, primera transformación elegible que funciona. No prueba pertinencia ni identificación.",python:"Solicitudes por cada serie elegible; ejecución Python estratificada separada.",conversiones:"Reglas matemáticas, no selección económica automática.",eph:"Solapamiento trimestral observado, no inferencia micro."},total:0,por_origen:{},por_frecuencia:{},carga:{},calendario:{},estado:{},alertas:{},transformaciones:{},metodos:{},conversiones:{},macro_eph:{alguna:0,completa_41:0,completa_9:0},origenes_armonizados:{},ejemplos:{},por_origen_frecuencia:{},pruebas_modelos:{},problemas_calendario:{},fases_no_civiles:{},malla:{},mco_niveles_ambos:0,mco_alguna_transformacion_ambos:0,algun_metodo_js:0,conversión_con_rechazos:0};
+const summary={version:2,fecha:new Date().toISOString(),codigo:process.env.GITHUB_SHA||null,datos:global.ECO_MANIF.id,masivo:manifest.id,armonizacion:global.ECO_ESTADO.armonizacion.sha256,criterios:{serie:"representaciones seleccionables sin derivadas locales",transformaciones:TR,metodos:"Pruebas numéricas con regresores sintéticos y series reales, primera transformación elegible que funciona. No prueba pertinencia ni identificación.",python:"Solicitudes por cada serie elegible; ejecución Python estratificada separada.",conversiones:"Reglas matemáticas, no selección económica automática.",eph:"Solapamiento trimestral observado, no inferencia micro."},total:0,por_origen:{},por_frecuencia:{},carga:{},calendario:{},estado:{},alertas:{},transformaciones:{},metodos:{},conversiones:{},macro_eph:{alguna:0,completa_41:0,completa_9:0},origenes_armonizados:{},ejemplos:{},por_origen_frecuencia:{},pruebas_modelos:{},problemas_calendario:{},fases_no_civiles:{},malla:{},mco_niveles_ambos:0,mco_alguna_transformacion_ambos:0,algun_metodo_js:0,exploratorias_frecuencia_discrepante:0,conversión_con_rechazos:0};
 function aggregate(r){
- summary.total++;const cross=summary.por_origen_frecuencia[r.origen+"|"+r.frecuencia]??={total:0,carga_ok:0,calendario_ok:0,mco_ambos:0,metodos:{},macro_eph_41:0,macro_eph_9:0};cross.total++;if(r.carga==="ok")cross.carga_ok++;if(r.calendario==="ok")cross.calendario_ok++;count(summary.malla,r.malla?.estado||"no_evaluada");if(r.error_calendario)count(summary.problemas_calendario,r.error_calendario);if(r.fase)count(summary.fases_no_civiles,r.frecuencia+":"+r.fase);count(summary.por_origen,r.origen);count(summary.por_frecuencia,r.frecuencia);count(summary.carga,r.carga);count(summary.calendario,r.calendario||"no_evaluado");count(summary.estado,r.estado||"no_procesable");for(const a of r.alertas||[])count(summary.alertas,a);
+ summary.total++;if(r.revision_frecuencia)summary.exploratorias_frecuencia_discrepante++;const cross=summary.por_origen_frecuencia[r.origen+"|"+r.frecuencia]??={total:0,carga_ok:0,calendario_ok:0,mco_ambos:0,metodos:{},macro_eph_41:0,macro_eph_9:0};cross.total++;if(r.carga==="ok")cross.carga_ok++;if(r.calendario==="ok")cross.calendario_ok++;count(summary.malla,r.malla?.estado||"no_evaluada");if(r.error_calendario)count(summary.problemas_calendario,r.error_calendario);if(r.fase)count(summary.fases_no_civiles,r.frecuencia+":"+r.fase);count(summary.por_origen,r.origen);count(summary.por_frecuencia,r.frecuencia);count(summary.carga,r.carga);count(summary.calendario,r.calendario||"no_evaluado");count(summary.estado,r.estado||"no_procesable");for(const a of r.alertas||[])count(summary.alertas,a);
  for(const [tr,p] of Object.entries(r.transformaciones||{})){const a=summary.transformaciones[tr]??={evaluadas:0,error:0,n_positivo:0,n_7:0,no_constante_n7:0,racha_30:0};a.evaluadas++;if(p.error)a.error++;else{if(p.n)a.n_positivo++;if(p.n>=7)a.n_7++;if(p.n>=7&&!p.constante&&!p.casi_constante)a.no_constante_n7++;if(p.racha_max>=30)a.racha_30++;}}
  for(const k of methods){const a=summary.metodos[k]??={},b=cross.metodos[k]??={};const estado=r.metodos?.[k]?.estado||"no_evaluado";count(a,estado);count(b,estado);if(["ejecutado","solicitud_valida"].includes(estado)){const d=summary.pruebas_modelos[k]??={};count(d,r.metodos[k].transformacion);}}
  const both=r.metodos?.mco_y?.estado==="ejecutado"&&r.metodos?.mco_x?.estado==="ejecutado";if(both){summary.mco_alguna_transformacion_ambos++;cross.mco_ambos++;if(r.metodos.mco_y.transformacion==="niv"&&r.metodos.mco_x.transformacion==="niv")summary.mco_niveles_ambos++;}if(Object.values(r.metodos||{}).some(v=>v.estado==="ejecutado"))summary.algun_metodo_js++;
