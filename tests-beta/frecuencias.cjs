@@ -79,3 +79,19 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
  assert.deepEqual(estimarIV(E,es,{exploratorio:true,inferenciaConvencional:true}).resultado.p,[.1,.01]);
  console.log("Contrato universal: rezagos calendario, faltantes, roles IV, trazabilidad y consentimiento OK");
 }
+
+{
+ const assert=require("node:assert/strict"),{estimarVAR,estimarARDL}=require("../motor_nativo.js");
+ const mk=(id,fn)=>({meta:{id,frecuencia:"R/P1M"},observaciones:Array.from({length:36},(_,i)=>[(2020+Math.floor(i/12))+"-"+String(i%12+1).padStart(2,"0")+"-01",fn(i)])});
+ const y=mk("Y",i=>10+i+Math.sin(i)),x=mk("X",i=>5+i*.2+Math.cos(i));
+ const E={varFit:(Y,p)=>{assert.equal(Y.length,36);assert.equal(p,2);return {B:[[1,2,3,4,5],[2,3,4,5,6]],p,K:2,n:34,stable:true,rho:.8}},ols:(y,X,o)=>{assert.equal(y.length,34);assert.equal(X[0].length,6);assert.equal(o.time.length,34);return {b:[1,2,3,4,5,6],r2:.8,p:[.1]}}};
+ const v=estimarVAR(E,[y,x],[],{p:2});assert.equal(v.fechas[0],"2020-03-01");assert.equal(v.resultado.n,34);
+ const missing={...x,observaciones:x.observaciones.filter((_,i)=>i!==8)};
+ assert.throws(()=>estimarVAR(E,[y,missing],[],{p:2}),/huecos/);
+ const a=estimarARDL(E,[y,x],[],{p:2,q:2});assert.equal(a.variables[2].rol,"Y.L2");assert.equal(a.variables[5].rol,"X1.L2");
+ const est={...x,meta:{...x.meta,conversion:{naturaleza:"estimado",desde:"R/P1Y",observaciones_origen:3}}};
+ assert.throws(()=>estimarVAR(E,[y,est],[],{p:2}),/aceptá expresamente/);
+ assert.equal(estimarVAR(E,[y,est],[],{p:2,exploratorio:true,inferenciaConvencional:true}).riesgo_metodologico.inferencia,"omitida");
+ assert.equal(estimarARDL(E,[y,est],[],{p:2,q:2,exploratorio:true}).resultado.p,undefined);
+ console.log("Adaptadores dinámicos: VAR continuo, ARDL rezagos reales y consentimiento OK");
+}
