@@ -14,5 +14,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pandas
+      - run: pip install pandas==2.2.3 numpy==2.3.5 xlrd==2.0.2
       - run: python tests/test_ipc_integral.py
+      - name: Actualizar familia completa en copia descartable
+        run: |
+          set -euo pipefail
+          mkdir -p evidencia-ipc
+          cp data.js evidencia-ipc/data-antes.js
+          solo=$(python -c 'import json; print(",".join(k for k in json.load(open("catalogo_series.json"))["series"] if k.startswith("ipc")))')
+          python actualizar_datos.py --solo "$solo" 2>&1 | tee evidencia-ipc/actualizacion.log
+          python actualizar_datos.py --verificar 2>&1 | tee evidencia-ipc/verificacion.log
+          python tests/verificar_candidato_ipc.py | tee evidencia-ipc/contraste.log
+      - name: Evidencia del candidato (sin despliegue)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidato-ipc
+          path: |
+            evidencia-ipc
+            data.js
+            datos_meta.js
+            manifiesto_datos.js
+            alertas.json
+            registro_actualizaciones.jsonl
+            releases/ACTUAL
+          retention-days: 14
