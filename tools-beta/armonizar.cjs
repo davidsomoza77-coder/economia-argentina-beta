@@ -2168,6 +2168,51 @@ Object.assign(policies,{
   }
 });
 
+Object.assign(policies,{
+  "mlc_servicios": {
+    "id": "182.1_CUENTA_CORIOS_0_M_42",
+    "titulo": "cuenta_corriente_cambiaria_total_servicios",
+    "descripcion": "Cuenta Corriente Cambiaria Total Servicios",
+    "distribucion": "Balance Cambiario. Valores mensuales",
+    "unidad": "Millones de dólares",
+    "original": "US$ millones",
+    "fuente": "Banco Central de la República Argentina (BCRA)",
+    "frecuencia": "M",
+    "min": 120,
+    "rel": 0.000001,
+    "allowTail": true,
+    "nota": "Misma serie oficial del balance cambiario BCRA, identidad y descripción corroboradas en catálogo original. Extensión de la historia publicada, no reconstrucción a metodología constante; considerar cambios regulatorios y de clasificación."
+  },
+  "mlc_bienes": {
+    "id": "182.1_CUENTA_CORNES_0_M_39",
+    "titulo": "cuenta_corriente_cambiaria_total_bienes",
+    "descripcion": "Cuenta Corriente Cambiaria Total Bienes",
+    "distribucion": "Balance Cambiario. Valores mensuales",
+    "unidad": "Millones de dólares",
+    "original": "US$ millones",
+    "fuente": "Banco Central de la República Argentina (BCRA)",
+    "frecuencia": "M",
+    "min": 120,
+    "rel": 0.000001,
+    "allowTail": true,
+    "nota": "Misma serie oficial del balance cambiario BCRA, identidad y descripción corroboradas en catálogo original. Extensión de la historia publicada, no reconstrucción a metodología constante; considerar cambios regulatorios y de clasificación."
+  },
+  "mlc_ingreso_primario": {
+    "id": "182.1_CUENTA_CORRIO_0_M_49",
+    "titulo": "cuenta_corriente_cambiaria_total_ingreso_primario",
+    "descripcion": "Cuenta Corriente Cambiaria Total Ingreso Primario",
+    "distribucion": "Balance Cambiario. Valores mensuales",
+    "unidad": "Millones de dólares",
+    "original": "US$ millones",
+    "fuente": "Banco Central de la República Argentina (BCRA)",
+    "frecuencia": "M",
+    "min": 120,
+    "rel": 0.000001,
+    "allowTail": true,
+    "nota": "Misma serie oficial del balance cambiario BCRA, identidad y descripción corroboradas en catálogo original. Extensión de la historia publicada, no reconstrucción a metodología constante; considerar cambios regulatorios y de clasificación."
+  }
+});
+
 function eligible(p,c,m,alias,stats){
  return !!p&&c.f===(p.frecuencia||"M")&&m.frecuencia===({M:"R/P1M",T:"R/P3M"})[c.f]&&m.calidad?.calendario_valido===true&&p.id===m.id&&p.titulo===m.titulo&&p.unidad===m.unidad&&p.original===c.unidad&&p.fuente===m.fuente&&(!p.descripcion||p.descripcion===m.descripcion)&&(!p.distribucion||p.distribucion===m.distribucion_titulo)&&alias.escala===(p.escala??1)&&Number.isFinite(alias.escala)&&alias.escala>0&&c.fuentes?.some(x=>x.fuente==="datosgob"&&x.id===m.id&&(x.escala??1)===alias.escala)&&stats.comunes>=p.min&&stats.max_rel!==null&&stats.max_rel<=p.rel;
 }
