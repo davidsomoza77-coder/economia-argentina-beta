@@ -73,20 +73,25 @@ function convertir(s,dest,regla){
  return {meta:{...s.meta,frecuencia:dest,inicio:valid[0]?.[0]??null,fin:valid.at(-1)?.[0]??null,n:valid.length,calidad:null,conversion},observaciones:rows,periodos_origen:origin};
 }
 function desagregar(s,dest,aux,op={}){
- const {f,obs}=preparar(s),a=preparar(aux),target=frec(dest),steps={M:1,T:3,A:12};
- if(s.meta.conversion||aux.meta.conversion||!steps[f]||!steps[target]||steps[f]<=steps[target]||a.f!==target)throw Error("Usar series de origen y un indicador auxiliar en la frecuencia destino");
+ const {f,obs}=preparar(s),auxs=Array.isArray(aux)?aux:[aux],chow=op.method==="chow_lin",target=frec(dest),steps={M:1,T:3,A:12};
+ if(!auxs.length||auxs.length>(chow?5:1)||new Set(auxs.map(x=>x.meta.id)).size!==auxs.length)throw Error("Cantidad de auxiliares inválida o repetidos");
+ const aa=auxs.map(preparar);
+ if(s.meta.conversion||auxs.some(x=>x.meta.conversion)||!steps[f]||!steps[target]||steps[f]<=steps[target]||aa.some(x=>x.f!==target))throw Error("Usar series de origen y un indicador auxiliar en la frecuencia destino");
  if(!obs.length||obs.some(x=>!Number.isFinite(x[1])))throw Error("La serie oficial debe ser completa");
- if(s.meta.id===aux.meta.id)throw Error("El indicador debe ser una serie distinta");
- const ratio=steps[f]/steps[target], dates=[], origins=[], by=new Map(a.obs);
+ if(auxs.some(x=>s.meta.id===x.meta.id))throw Error("El indicador debe ser una serie distinta");
+ const ratio=steps[f]/steps[target], dates=[], origins=[], maps=aa.map(a=>new Map(a.obs));
  const d=fecha(obs[0][0]);
  for(const [key] of obs){
   if(d.toISOString().slice(0,10)!==key)throw Error("Calendario oficial discontinuo");
   for(let j=0;j<ratio;j++){const k=d.toISOString().slice(0,10);dates.push(k);origins.push([k,[key]]);d.setUTCMonth(d.getUTCMonth()+steps[target]);}
  }
- const kernel=typeof module==="object"&&module.exports?require("./denton.js"):root.ECO_DENTON;
- if(!kernel)throw Error("Motor Denton no disponible");
- const z=kernel.denton({benchmarks:obs.map(x=>x[1]),indicator:dates.map(k=>by.get(k)),ratio,aggregation:op.aggregation,method:op.method,mode:op.mode,allowNegative:op.allowNegative===true});
- const conversion={version:2,desde:s.meta.frecuencia,hasta:dest,regla:z.method+"_"+z.mode+"_"+z.aggregation,naturaleza:"estimado",observaciones_origen:obs.length,vintage_origen:s.meta.vintage||null,indicador:{id:aux.meta.id,vintage:aux.meta.vintage||null,frecuencia:aux.meta.frecuencia},politica_faltantes:"estricta; sin extrapolación",error_restriccion:z.maxError,supuesto:z.warning};
+ const kernel=typeof module==="object"&&module.exports?(chow?require("./chow_lin.js"):require("./denton.js")):(chow?root.ECO_CHOW_LIN:root.ECO_DENTON);
+ if(!kernel)throw Error("Motor de desagregación no disponible");
+ const common={benchmarks:obs.map(x=>x[1]),ratio,aggregation:op.aggregation,allowNegative:op.allowNegative===true};
+ const indicators=maps.map(by=>dates.map(k=>by.get(k)));
+ const z=chow?kernel.chowLin({...common,indicators,rho:op.rho??null}):kernel.denton({...common,indicator:indicators[0],method:op.method,mode:op.mode});
+ const refs=auxs.map(a=>({id:a.meta.id,vintage:a.meta.vintage||null,frecuencia:a.meta.frecuencia}));
+ const conversion={version:2,desde:s.meta.frecuencia,hasta:dest,regla:chow?"chow_lin_"+z.aggregation:z.method+"_"+z.mode+"_"+z.aggregation,naturaleza:"estimado",observaciones_origen:obs.length,vintage_origen:s.meta.vintage||null,indicador:refs[0],indicadores:refs,politica_faltantes:"estricta; sin extrapolación",error_restriccion:z.maxError,supuesto:z.warning,...(chow?{ajuste:{rho:z.rho,modo_rho:z.rhoMode,limite_rho:z.rhoBoundary,beta:z.beta}}:{})};
  return {meta:{...s.meta,frecuencia:dest,inicio:dates[0],fin:dates.at(-1),n:dates.length,calidad:null,conversion},observaciones:dates.map((k,i)=>[k,z.values[i]]),periodos_origen:origins};
 }
 function desdeOriginal(key,raw,catalogo,meta,vintage){
