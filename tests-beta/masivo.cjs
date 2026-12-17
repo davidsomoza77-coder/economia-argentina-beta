@@ -265,5 +265,29 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  assert.equal(await page.evaluate(()=>APP.microResultado.inferencia),false);
  assert.deepEqual(await page.evaluate(()=>APP.microResultado.trimestres[0].macros),[1,2]);
  console.log("EPH multimacro en navegador: selección múltiple y muestra trimestral OK");
+
+ // Real published EPH history, real official IPC; no synthetic EPH rows in this route.
+ await page.evaluate(()=>APP.irEconometria("ts"));
+ await page.locator("#masivoMco").waitFor({state:"visible"});
+ await page.getByRole("button",{name:"Limpiar",exact:true}).click();
+ await page.locator("#masivoMetodo").selectOption("mco");
+ await page.locator("#masivoEphPicker > summary").click();
+ await page.waitForFunction(()=>document.querySelector("#masivoEphEstado").textContent.includes("41 trimestres válidos"));
+ await page.locator("#masivoEphReal").selectOption("real");
+ await page.waitForFunction(()=>document.querySelector("#masivoEphEstado").textContent.includes("ARS de 2026T2"));
+ await page.getByRole("button",{name:"Usar EPH como Y",exact:true}).click();
+ const eph=await page.evaluate(()=>APP.masivo.modelo.y.s);
+ assert.equal(eph.meta.frecuencia,"R/P3M");assert.equal(eph.observaciones.length,41);assert.ok(eph.meta.n>=30);
+ assert.equal(eph.meta.deflactacion.base,"2026T2");
+ const base=await page.evaluate(()=>window.EPH_SERIES.nat.at(-1).y_f);
+ assert.ok(Math.abs(eph.observaciones.at(-1)[1]-base)<1e-6);
+ await page.locator("#masivoEphIndicador").selectOption("des");
+ await page.waitForFunction(()=>document.querySelector("#masivoEphEstado").textContent.includes("41 trimestres válidos"));
+ await page.getByRole("button",{name:"Añadir EPH como X",exact:true}).click();
+ await page.getByRole("button",{name:"Estimar MCO nativo",exact:true}).click();
+ await page.waitForFunction(()=>APP.masivo.modelo.fit?.estructura?.tipo==="serie_temporal");
+ assert.ok(await page.evaluate(()=>APP.masivo.modelo.fit.fechas.length>=30));
+ assert.equal(await page.evaluate(()=>APP.masivo.modelo.fit.variables[0].deflactacion.base),"2026T2");
+ console.log("EPH agregada histórica en navegador: 41 trimestres, IPC real y MCO trimestral OK");
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
