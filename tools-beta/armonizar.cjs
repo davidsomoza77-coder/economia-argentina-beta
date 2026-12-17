@@ -440,6 +440,232 @@ Object.assign(policies,{
     "nota": "Mismo identificador oficial, concepto, frecuencia y unidad compatibles; solapamiento numérico certificado. Extensión histórica sin sustituir datos originales; no certifica ausencia de cambios metodológicos históricos."
   }
 });
+Object.assign(policies,{
+  "qx_expo": {
+    "id": "80.2_IICENG_0_T_47",
+    "titulo": "ica_indice_cantidad_exportaciones_nivel_general",
+    "descripcion": "Índice de cantidad de exportaciones. Nivel general",
+    "distribucion": "Índices de valor, precios y cantidad de las exportaciones de bienes. Valores trimestrales",
+    "unidad": "Índice 2004=100",
+    "original": "índice 2004=100",
+    "fuente": "Instituto Nacional de Estadística y Censos (INDEC)",
+    "frecuencia": "T",
+    "min": 32,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Identificador oficial y concepto compatibles; extensión histórica con contraste numérico, sin sustituir originales. No certifica ausencia de cambios metodológicos históricos."
+  },
+  "px_expo": {
+    "id": "80.2_IIPENG_0_T_45",
+    "titulo": "ica_indice_precio_exportaciones_nivel_general",
+    "descripcion": "Índice de precio de exportaciones. Nivel general",
+    "distribucion": "Índices de valor, precios y cantidad de las exportaciones de bienes. Valores trimestrales",
+    "unidad": "Índice 2004=100",
+    "original": "índice 2004=100",
+    "fuente": "Instituto Nacional de Estadística y Censos (INDEC)",
+    "frecuencia": "T",
+    "min": 32,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Identificador oficial y concepto compatibles; extensión histórica con contraste numérico, sin sustituir originales. No certifica ausencia de cambios metodológicos históricos."
+  },
+  "px_expo_moa": {
+    "id": "80.2_IIPENA_0_T_42",
+    "titulo": "ica_indice_precio_exportaciones_nivel_agro",
+    "descripcion": "Índice de precio de exportaciones. Agro",
+    "distribucion": "Índices de valor, precios y cantidad de las exportaciones de bienes. Valores trimestrales",
+    "unidad": "Índice 2004=100",
+    "original": "índice 2004=100",
+    "fuente": "Instituto Nacional de Estadística y Censos (INDEC)",
+    "frecuencia": "T",
+    "min": 32,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Identificador oficial y concepto compatibles; extensión histórica con contraste numérico, sin sustituir originales. No certifica ausencia de cambios metodológicos históricos."
+  },
+  "px_expo_pp": {
+    "id": "80.2_IIPENPP_0_T_57",
+    "titulo": "ica_indice_precio_exportaciones_nivel_productos_primarios",
+    "descripcion": "Índice de precio de exportaciones. Productos primarios",
+    "distribucion": "Índices de valor, precios y cantidad de las exportaciones de bienes. Valores trimestrales",
+    "unidad": "Índice 2004=100",
+    "original": "índice 2004=100",
+    "fuente": "Instituto Nacional de Estadística y Censos (INDEC)",
+    "frecuencia": "T",
+    "min": 32,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Identificador oficial y concepto compatibles; extensión histórica con contraste numérico, sin sustituir originales. No certifica ausencia de cambios metodológicos históricos."
+  },
+  "sipa_mono_social": {
+    "id": "151.1_IPENDIETAC_2012_M_43",
+    "titulo": "independientes_monotributo_social_sin_estac",
+    "descripcion": "Independientes con monotributo social. Sin estacionalidad.",
+    "distribucion": "Trabajadores registrados según modalidad ocupacional principal. Total del país en miles. Base 2012. Valores mensuales.",
+    "unidad": "Miles de Personas",
+    "original": "miles de personas",
+    "fuente": "Secretaría de Trabajo, Empleo y Seguridad Social, Ministerio de Capital Humano",
+    "frecuencia": "M",
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Identificador oficial y concepto compatibles; extensión histórica con contraste numérico, sin sustituir originales. No certifica ausencia de cambios metodológicos históricos."
+  },
+  "bp_bienes": {
+    "id": "160.2_CTA_CORNES_0_T_46",
+    "titulo": "cuenta_corriente_bienes_servicios_total_bienes",
+    "descripcion": "Cuenta corriente. Bienes y servicios. Total bienes. Trimestral",
+    "distribucion": "Estimación del Balance de Pagos (MBP6). Valores trimestrales.",
+    "unidad": "Millones de dólares",
+    "original": "US$ millones",
+    "fuente": "Instituto Nacional de Estadística y Censos (INDEC)",
+    "frecuencia": "T",
+    "min": 32,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Identificador oficial y concepto compatibles; extensión histórica con contraste numérico, sin sustituir originales. No certifica ausencia de cambios metodológicos históricos."
+  },
+  "bp_inversion_directa": {
+    "id": "160.2_CTA_FINCTA_0_T_41",
+    "titulo": "cuenta_financiera_total_inversion_directa",
+    "descripcion": "Cuenta financiera. Total inversión directa. Trimestral",
+    "distribucion": "Estimación del Balance de Pagos (MBP6). Valores trimestrales.",
+    "unidad": "Millones de dólares",
+    "original": "US$ millones",
+    "fuente": "Instituto Nacional de Estadística y Censos (INDEC)",
+    "frecuencia": "T",
+    "min": 32,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Identificador oficial y concepto compatibles; extensión histórica con contraste numérico, sin sustituir originales. No certifica ausencia de cambios metodológicos históricos."
+  },
+  "bp_cuenta_financiera": {
+    "id": "160.2_TL_CUENERA_0_T_23",
+    "titulo": "total_cuenta_financiera",
+    "descripcion": "Total cuenta financiera. Trimestral",
+    "distribucion": "Estimación del Balance de Pagos (MBP6). Valores trimestrales.",
+    "unidad": "Millones de dólares",
+    "original": "US$ millones",
+    "fuente": "Instituto Nacional de Estadística y Censos (INDEC)",
+    "frecuencia": "T",
+    "min": 32,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Identificador oficial y concepto compatibles; extensión histórica con contraste numérico, sin sustituir originales. No certifica ausencia de cambios metodológicos históricos."
+  },
+  "bp_cuenta_corriente": {
+    "id": "160.2_TL_CUENNTE_0_T_22",
+    "titulo": "total_cuenta_corriente",
+    "descripcion": "Total cuenta corriente. Trimestral",
+    "distribucion": "Estimación del Balance de Pagos (MBP6). Valores trimestrales.",
+    "unidad": "Millones de dólares",
+    "original": "US$ millones",
+    "fuente": "Instituto Nacional de Estadística y Censos (INDEC)",
+    "frecuencia": "T",
+    "min": 32,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Identificador oficial y concepto compatibles; extensión histórica con contraste numérico, sin sustituir originales. No certifica ausencia de cambios metodológicos históricos."
+  },
+  "bp_reservas": {
+    "id": "160.2_AVOS_RERVA_0_T_15",
+    "titulo": "activos_reserva",
+    "descripcion": "Activos de reserva. Trimestral",
+    "distribucion": "Estimación del Balance de Pagos (MBP6). Valores trimestrales.",
+    "unidad": "Millones de dólares",
+    "original": "US$ millones",
+    "fuente": "Instituto Nacional de Estadística y Censos (INDEC)",
+    "frecuencia": "T",
+    "min": 32,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Identificador oficial y concepto compatibles; extensión histórica con contraste numérico, sin sustituir originales. No certifica ausencia de cambios metodológicos históricos."
+  },
+  "bp_cartera": {
+    "id": "160.2_CTA_FINERA_0_T_41",
+    "titulo": "cuenta_financiera_total_inversion_cartera",
+    "descripcion": "Cuenta financiera. Total inversión de cartera. Trimestral",
+    "distribucion": "Estimación del Balance de Pagos (MBP6). Valores trimestrales.",
+    "unidad": "Millones de dólares",
+    "original": "US$ millones",
+    "fuente": "Instituto Nacional de Estadística y Censos (INDEC)",
+    "frecuencia": "T",
+    "min": 32,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Identificador oficial y concepto compatibles; extensión histórica con contraste numérico, sin sustituir originales. No certifica ausencia de cambios metodológicos históricos."
+  },
+  "bp_servicios": {
+    "id": "160.2_CTA_CORIOS_0_T_49",
+    "titulo": "cuenta_corriente_bienes_servicios_total_servicios",
+    "descripcion": "Cuenta corriente. Bienes y servicios. Total servicios. Trimestral",
+    "distribucion": "Estimación del Balance de Pagos (MBP6). Valores trimestrales.",
+    "unidad": "Millones de dólares",
+    "original": "US$ millones",
+    "fuente": "Instituto Nacional de Estadística y Censos (INDEC)",
+    "frecuencia": "T",
+    "min": 32,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Identificador oficial y concepto compatibles; extensión histórica con contraste numérico, sin sustituir originales. No certifica ausencia de cambios metodológicos históricos."
+  },
+  "bp_errores": {
+    "id": "160.2_ERES_OMTOS_0_T_23",
+    "titulo": "errores_omisiones_netos",
+    "descripcion": "Errores y omisiones netos Trimestral",
+    "distribucion": "Estimación del Balance de Pagos (MBP6). Valores trimestrales.",
+    "unidad": "Millones de dólares",
+    "original": "US$ millones",
+    "fuente": "Instituto Nacional de Estadística y Censos (INDEC)",
+    "frecuencia": "T",
+    "min": 32,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Identificador oficial y concepto compatibles; extensión histórica con contraste numérico, sin sustituir originales. No certifica ausencia de cambios metodológicos históricos."
+  },
+  "iva": {
+    "id": "452.2_IVA_NETO_RROS_0_T_19_67",
+    "titulo": "iva_neto_reintegros",
+    "descripcion": "IMIG. Ingresos totales. Ingresos tributarios. IVA neto de reintegros",
+    "distribucion": "Informe Mensual de Ingresos y Gastos. Sector Público Nacional No Financiero.  Valores mensuales 2015-2018",
+    "unidad": "Millones de pesos",
+    "original": "$ millones",
+    "fuente": "Secretaría de Hacienda, Ministerio de Economía",
+    "frecuencia": "M",
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Identificador oficial y concepto compatibles; extensión histórica con contraste numérico, sin sustituir originales. No certifica ausencia de cambios metodológicos históricos."
+  },
+  "gan": {
+    "id": "452.2_GANANCIASIAS_0_T_9_51",
+    "titulo": "ganancias",
+    "descripcion": "IMIG. Ingresos totales. Ingresos tributarios. Ganancias",
+    "distribucion": "Informe Mensual de Ingresos y Gastos. Sector Público Nacional No Financiero.  Valores mensuales 2015-2018",
+    "unidad": "Millones de pesos",
+    "original": "$ millones",
+    "fuente": "Secretaría de Hacienda, Ministerio de Economía",
+    "frecuencia": "M",
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Identificador oficial y concepto compatibles; extensión histórica con contraste numérico, sin sustituir originales. No certifica ausencia de cambios metodológicos históricos."
+  },
+  "dex": {
+    "id": "452.2_DERECHOS_EION_0_T_20_42",
+    "titulo": "derechos_exportacion",
+    "descripcion": "IMIG. Ingresos totales. Ingresos tributarios. Derechos de exportación",
+    "distribucion": "Informe Mensual de Ingresos y Gastos. Sector Público Nacional No Financiero.  Valores mensuales 2015-2018",
+    "unidad": "Millones de pesos",
+    "original": "$ millones",
+    "fuente": "Secretaría de Hacienda, Ministerio de Economía",
+    "frecuencia": "M",
+    "min": 96,
+    "rel": 0.000001,
+    "allowTail": false,
+    "nota": "Identificador oficial y concepto compatibles; extensión histórica con contraste numérico, sin sustituir originales. No certifica ausencia de cambios metodológicos históricos."
+  }
+});
 function legacyRows(s){
  if(!s||!["M","T"].includes(s.f)||!/^\d{4}-(0[1-9]|1[0-2])$/.test(s.start)||!Array.isArray(s.v))throw Error("formato legacy");
  const [y,m]=s.start.split("-").map(Number), step=s.f==="T"?3:1, start=y*12+(s.f==="T"?Math.floor((m-1)/3)*3:m-1);
@@ -469,7 +695,7 @@ function mergePilot(old,bulk,partial,allowTail){
 }
 
 function eligible(p,c,m,alias,stats){
- return !!p&&c.f==="M"&&m.frecuencia==="R/P1M"&&m.calidad?.calendario_valido===true&&p.id===m.id&&p.titulo===m.titulo&&p.unidad===m.unidad&&p.original===c.unidad&&p.fuente===m.fuente&&(!p.descripcion||p.descripcion===m.descripcion)&&(!p.distribucion||p.distribucion===m.distribucion_titulo)&&alias.escala===1&&c.fuentes?.some(x=>x.fuente==="datosgob"&&x.id===m.id&&(x.escala??1)===alias.escala)&&stats.comunes>=p.min&&stats.max_rel!==null&&stats.max_rel<=p.rel;
+ return !!p&&c.f===(p.frecuencia||"M")&&m.frecuencia===({M:"R/P1M",T:"R/P3M"})[c.f]&&m.calidad?.calendario_valido===true&&p.id===m.id&&p.titulo===m.titulo&&p.unidad===m.unidad&&p.original===c.unidad&&p.fuente===m.fuente&&(!p.descripcion||p.descripcion===m.descripcion)&&(!p.distribucion||p.distribucion===m.distribucion_titulo)&&alias.escala===1&&c.fuentes?.some(x=>x.fuente==="datosgob"&&x.id===m.id&&(x.escala??1)===alias.escala)&&stats.comunes>=p.min&&stats.max_rel!==null&&stats.max_rel<=p.rel;
 }
 
 function selfTest(){
@@ -482,6 +708,8 @@ function selfTest(){
  eq(mergePilot(old,bulk,null,false).observations,[["2024-01-01",1],...old]);
  const p=policies.tc,c={f:"M",unidad:p.original,fuentes:[{fuente:"datosgob",id:p.id}]},m={id:p.id,titulo:p.titulo,unidad:p.unidad,fuente:p.fuente,frecuencia:"R/P1M",calidad:{calendario_valido:true}},s={comunes:24,max_rel:0};
  eq(eligible(p,c,m,{escala:1},s),true);eq(eligible(p,c,m,{escala:100},s),false);eq(eligible(p,c,{...m,unidad:"Otra"},{escala:1},s),false);eq(eligible(p,c,m,{escala:1},{...s,max_rel:.1}),false);eq(eligible(p,c,m,{escala:1},{...s,comunes:3}),false);
+ const pq=policies.qx_expo,cq={f:"T",unidad:pq.original,fuentes:[{fuente:"datosgob",id:pq.id}]},mq={id:pq.id,titulo:pq.titulo,unidad:pq.unidad,fuente:pq.fuente,descripcion:pq.descripcion,distribucion_titulo:pq.distribucion,frecuencia:"R/P3M",calidad:{calendario_valido:true}};
+ eq(eligible(pq,cq,mq,{escala:1},{comunes:42,max_rel:0}),true);eq(eligible(pq,cq,{...mq,frecuencia:"R/P1M"},{escala:1},{comunes:42,max_rel:0}),false);
  let failed=false;try{nativeRows([["2024-02-01",1]],"T",1)}catch{failed=true}eq(failed,true);
 }
 const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
@@ -516,7 +744,7 @@ function run(motor,site){
   if(!eligible(policies[k],c,m,a,r.estadisticas))continue;
   if(canonical[a.id])throw Error("Dos políticas para mismo ID");
   const z=mergePilot(old,bulk,partial,policies[k].allowTail);
-  const provenance=z.provenance.map(([d,origin])=>{if(origin==="masivo")return [d,"datosgob:"+a.id];const month=d.slice(0,7),src=(meta[k]?.origen||[]).find(x=>month>=x.desde&&month<=x.hasta);return [d,src?.fuente||"original:"+k]});
+  const provenance=z.provenance.map(([d,origin])=>{if(origin==="masivo")return [d,"datosgob:"+a.id];const month=c.f==="T"?d.slice(0,5)+String(Number(d.slice(5,7))+2).padStart(2,"0"):d.slice(0,7),src=(meta[k]?.origen||[]).find(x=>month>=x.desde&&month<=x.hasta);return [d,src?.fuente||"original:"+k]});
   const valid=z.observations.filter(x=>x[1]!==null),vintage=sha(JSON.stringify([legacyManifest.id,legacyHashes,manifest.id,k,policies[k],z.observations,provenance]));
   canonical[a.id]={meta:{id:a.id,clave_original:k,titulo:c.nombre,unidad:c.unidad,frecuencia:m.frecuencia,inicio:valid[0][0],fin:valid.at(-1)[0],n:valid.length,vintage,canonico:true,armonizacion:{original:legacyManifest.id,masivo:manifest.id,politica:"piloto-v1",clave:k,nota:policies[k].nota||null}},observaciones:z.observations,procedencia:provenance};
   r.estado="piloto_habilitado";r.n_canonica=valid.length;r.nota_politica=policies[k].nota||null;
