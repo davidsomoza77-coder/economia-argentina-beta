@@ -354,5 +354,21 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  await page.waitForFunction(()=>APP.panelUniversal.resultado?.efectos==="unidad_y_tiempo");
  const panel=await page.evaluate(()=>APP.panelUniversal.resultado);assert.ok(Math.abs(panel.b[0]-3)<1e-9);assert.equal(panel.se,null);
  console.log("Panel universal navegador: EPH geográfica real, identidad propia, FE doble y pocos clusters OK");
+ await page.locator("#puMetodo").selectOption("re");
+ assert.equal(await page.locator("#puTiempo").isDisabled(),true);
+ const reData=["unidad\tperiodo\tY\tX1",...Array.from({length:120},(_,i)=>{const g=Math.floor(i/5),t=i%5,x=Math.sin(i*1.7)+g*.1;return [g,t,2+1.4*x+Math.cos(g)+Math.sin(i*.7)*.3,x].join("\t");})].join("\n");
+ await page.locator("#puDatos").fill(reData);
+ await page.getByRole("button",{name:"Estimar panel universal",exact:true}).click();
+ await page.waitForFunction(()=>APP.panelUniversal.resultado?.metodo==="PANEL_RE");
+ const re=await page.evaluate(()=>APP.panelUniversal.resultado);assert.equal(re.b.length,2);assert.equal(re.variables[0],"Constante");assert.ok(re.se.every(Number.isFinite)&&re.theta>=0&&re.theta<1);
+ const didData=["unidad\tperiodo\ttratado\tY",...Array.from({length:24},(_,i)=>{const g=i>=12?1:0;return [[i,"pre",g,10+i],[i,"post",g,11+i+3*g+Math.sin(i)]].map(r=>r.join("\t")).join("\n");})].join("\n");
+ await page.locator("#duDatos").fill(didData);await page.locator("#duPre").fill("pre");await page.locator("#duPost").fill("post");await page.locator("#duFuente").fill("Fixture longitudinal");await page.locator("#duIdentidad").check();
+ await page.getByRole("button",{name:"Estimar DiD de panel",exact:true}).click();
+ await page.waitForFunction(()=>APP.panelUniversal.did?.metodo==="DID_PANEL");assert.equal(await page.evaluate(()=>APP.panelUniversal.did.se),null);
+ await page.locator("#duAsignacion").check();await page.getByRole("button",{name:"Estimar DiD de panel",exact:true}).click();
+ await page.waitForFunction(()=>Number.isFinite(APP.panelUniversal.did?.se));
+ const did=await page.evaluate(()=>APP.panelUniversal.did);const expectedDid=3+Array.from({length:12},(_,i)=>Math.sin(i+12)-Math.sin(i)).reduce((a,b)=>a+b,0)/12;assert.ok(Math.abs(did.att-expectedDid)<1e-10);
+ console.log("Panel RE y DiD longitudinal navegador: selección, estimación, identidad y consentimiento de inferencia OK");
+
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
