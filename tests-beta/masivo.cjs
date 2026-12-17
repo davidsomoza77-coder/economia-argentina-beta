@@ -401,8 +401,8 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  console.log("Laboratorio individual histórico real: corte 2016T2 y estimación conjunta de 41 cortes OK");
  const utilization=await page.evaluate(async()=>{const s=await APP.masivo.api.serieUniversal("original:ipc");return ECO_UTILIZABILIDAD.profile(s);});
  assert.equal(utilization.metodos.MCO_Y.estado,"prueba aprobada");assert.equal(Object.keys(utilization.transformaciones).length,6);
- const fiscal=await page.evaluate(async()=>{const s=await APP.masivo.api.serieUniversal("452.2_DERECHOS_EION_0_T_20_60");let rejected=false;try{ECO_NATIVO.muestra([{serie:s}]);}catch(e){rejected=/advertencia/.test(e.message);}const m=ECO_NATIVO.muestra([{serie:s}],{exploratorio:true});return {f:s.meta.frecuencia,declarada:s.meta.frecuencia_declarada,n:m.filas.length,rejected,inferencia:m.riesgo_metodologico.inferencia};});
- assert.deepEqual(fiscal,{f:"R/P3M",declarada:"R/P1Y",n:42,rejected:true,inferencia:"omitida"});
- console.log("Ficha econométrica y frecuencia fiscal discrepante: diagnóstico, trazabilidad y consentimiento OK");
+ const fiscal=await page.evaluate(async()=>{const ids=["452.2_DERECHOS_EION_0_T_20_60","452.2_JUBILACIONVAS_0_T_36_28","452.1_DERECHOS_EION_0_A_20_86","452.1_JUBILACIONVAS_0_A_36_30"];const out=[];for(const id of ids){const s=await APP.masivo.api.serieUniversal(id),m=ECO_NATIVO.muestra([{serie:s}]);out.push({id,f:s.meta.frecuencia,declarada:s.meta.frecuencia_declarada,n:m.filas.length,estado:s.meta.correccion_frecuencia.estado,max:s.meta.correccion_frecuencia.max_rel,riesgo:m.riesgo_metodologico});}return out;});
+ for(let i=0;i<fiscal.length;i++){const x=fiscal[i];assert.equal(x.f,i<2?"R/P3M":"R/P1Y");assert.equal(x.declarada,i<2?"R/P1Y":"R/P3M");assert.ok(x.n>=(i<2?42:10));assert.equal(x.estado,"verificada");assert.ok(x.max<=1e-7);assert.equal(x.riesgo,null);}
+ console.log("Ficha econométrica y cuatro correcciones fiscales: valores contrastados con meses del mismo informe OK",JSON.stringify(fiscal));
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
