@@ -289,5 +289,27 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  assert.ok(await page.evaluate(()=>APP.masivo.modelo.fit.fechas.length>=30));
  assert.equal(await page.evaluate(()=>APP.masivo.modelo.fit.variables[0].deflactacion.base),"2026T2");
  console.log("EPH agregada histórica en navegador: 41 trimestres, IPC real y MCO trimestral OK");
+
+ // Historical EPH is discoverable without registering any duplicate.
+ const hist=await page.evaluate(async()=>{const api=APP.masivo.api,r=await api.buscarUniversal("eph:y_f:total",{origen:"eph"}),s=await api.serieUniversal("eph:y_f:total");return {n:s.meta.n,id:r.items[0]?.id}});
+ assert.equal(hist.n,41);assert.equal(hist.id,"eph:y_f:total");
+ // A controlled custom cut fixture, not real historical microdata.
+ await page.evaluate(()=>{for(const k of APP.MQ){const n=40;window.EPH_Q[k]={ed:Array(n).fill(35),sx:Array(n).fill(2),rg:Array(n).fill(1),es:Array(n).fill(1),co:Array(n).fill(3),fo:Array(n).fill(1),y:Array.from({length:n},(_,i)=>i+1),wi:Array(n).fill(2)};}});
+ await page.locator("#masivoEphIndicador").selectOption("y_f");
+ await page.locator("#masivoEphReal").selectOption("nominal");
+ await page.locator("#masivoEphCustom > summary").click();
+ await page.locator("#masivoEphEst").selectOption("mediana");
+ await page.locator("#masivoEphPop").selectOption("formales");
+ await page.locator("#masivoEphSexo").selectOption("2");
+ await page.getByRole("button",{name:"Calcular indicador personalizado",exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector("#masivoEphEstado").textContent.includes("9 trimestres válidos"));
+ await page.getByRole("button",{name:"Guardar serie en catálogo universal",exact:true}).click();
+ await page.waitForFunction(()=>APP.masivo.api.derivadas().length===1);
+ const saved=await page.evaluate(async()=>{const api=ECO_MASIVO.crear(),z=api.derivadas()[0],res=await api.buscarUniversal(z.meta.id,{origen:"derivada"}),loaded=await api.serieUniversal(z.meta.id);return {id:z.meta.id,found:res.items[0]?.id,v:loaded.observaciones[0][1],n:loaded.meta.n,p:loaded.meta.derivacion.ponderador}});
+ assert.equal(saved.id,saved.found);assert.equal(saved.v,20);assert.equal(saved.n,9);assert.equal(saved.p,"PONDIIO");
+ await page.getByRole("button",{name:"Usar guardada como Y",exact:true}).click();
+ assert.equal(await page.evaluate(()=>APP.masivo.modelo.y.s.meta.id),saved.id);
+ await page.evaluate(id=>APP.masivo.api.eliminarDerivada(id),saved.id);
+ console.log("EPH personalizada y registro local: cálculo, búsqueda, recuperación y selección OK");
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
