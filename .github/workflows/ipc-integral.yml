@@ -1,4 +1,4 @@
-name: D01-01 - contraste IPC archivado
+name: D01-01 - certificación IPC y candidato íntegro
 on:
   push:
     branches: [etapa01-ipc-integral]
@@ -38,13 +38,28 @@ jobs:
           set -o pipefail
           node tests/test_ipc_derivados.cjs | tee evidencia-ipc/matematica.log
           node tests/run_tests.js | tee evidencia-ipc/regresiones.log
-      - name: Contrato y navegador Chromium
+      - name: Contrato y navegadores
         run: |
           set -o pipefail
           node tests-beta/contrato.cjs | tee evidencia-ipc/contrato.log
           npm install --no-save --package-lock=false playwright@1.55.0
-          npx playwright install --with-deps chromium
-          node tests-beta/ipc-navegacion.cjs chromium | tee evidencia-ipc/navegacion.log
+          npx playwright install --with-deps chromium firefox webkit
+          for browser in chromium firefox webkit; do
+            node tests-beta/ipc-navegacion.cjs "$browser" | tee "evidencia-ipc/navegacion-$browser.log"
+          done
+      - name: Empaquetar candidato íntegro verificable
+        run: |
+          set -euo pipefail
+          rid=$(cat releases/ACTUAL)
+          test -f "releases/$rid/release.json"
+          python actualizar_datos.py --verificar
+          mkdir -p evidencia-ipc/paquete
+          cp -a "releases/$rid" evidencia-ipc/paquete/
+          cp releases/ACTUAL evidencia-ipc/paquete/ACTUAL
+          cp laboratorio_series.js evidencia-ipc/paquete/
+          git diff --stat > evidencia-ipc/cambios.txt
+          git rev-parse HEAD > evidencia-ipc/commit.txt
+          tar -czf evidencia-ipc/candidato-integral.tar.gz -C evidencia-ipc/paquete .
       - name: Evidencia del candidato (sin despliegue)
         if: always()
         uses: actions/upload-artifact@v4
