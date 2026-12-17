@@ -1,0 +1,15 @@
+const assert=require("node:assert/strict"),N=require("../motor_nativo.js");
+const s=(f,o)=>({meta:{frecuencia:f},observaciones:o});
+const a=s("R/P1Y",[["2020-01-01",100],["2021-01-01",110],["2023-01-01",130]]);
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-10);
+near(N.transformar(a,"vi")[1][1],10);assert.equal(N.transformar(a,"vi")[2][1],null);
+const semi=s("R/P6M",[["2025-01-01",100],["2025-07-01",120],["2026-01-01",130]]);near(N.transformar(semi,"vi")[2][1],30);near(N.transformar(semi,"vp")[1][1],20);
+const daily=s("R/P1D",[["2024-02-28",7],["2024-02-29",8],["2024-03-02",9],["2025-02-28",10]]);assert.equal(N.transformar(daily,"dif")[1][1],1);assert.equal(N.transformar(daily,"dif")[2][1],null);
+assert.deepEqual(N.alinear([a,s("R/P1Y",[["2021-01-01",5],["2023-01-01",null]])]).fechas,["2021-01-01"]);assert.throws(()=>N.alinear([a,semi]),/Frecuencias distintas/);
+assert.throws(()=>N.preparar(s("R/P3M",[["2026-02-01",1]])),/no alineada/);assert.throws(()=>N.preparar(s("R/P1D",[["2026-02-30",1]])),/Fecha inválida/);
+assert.deepEqual(N.malla(a,"niv"),[["2020-01-01",100],["2021-01-01",110],["2022-01-01",null],["2023-01-01",130]]);
+const vm=require("node:vm"),fs=require("node:fs"),ctx={};ctx.window=ctx;vm.createContext(ctx);vm.runInContext(fs.readFileSync("core.js","utf8"),ctx);
+const annual=(id,fn)=>({meta:{id,frecuencia:"R/P1Y",vintage:"v1"},observaciones:Array.from({length:20},(_,i)=>[String(2000+i)+"-01-01",fn(i)])});
+const mco=N.estimar(ctx.ECO,[annual("y",i=>2+3*i+(i%2?0.1:-0.1)),annual("x",i=>i)],["niv","niv"],{se:"hc1"});
+assert.equal(mco.fechas.length,20);assert.ok(Math.abs(mco.resultado.b[1]-3)<0.01);assert.equal(mco.variables[0].vintage,"v1");assert.throws(()=>N.estimar(ctx.ECO,[a,semi],[],{}),/Frecuencias distintas/);
+console.log("Calendario nativo: cinco frecuencias, rezagos exactos, huecos, alineación y rechazo de agregación implícita: OK");
