@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_interes_tm20_de_bancos",
+ "fuente": "bcra",
+ "id": "141",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/141?desde=2016-01-01&hasta=2026-12-17&limit=3000&offset=0",
+ "consulta": "2026-12-17T12:59:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 522,
+ "bytes": 122706,
+ "sha256": "c40de989cafbdaf472ebf9b4ff664b67d0100c5e61a644720f3072e5c11358c3",
+ "archivo": "20261217T125956_bcra_141_p0.json"
+}

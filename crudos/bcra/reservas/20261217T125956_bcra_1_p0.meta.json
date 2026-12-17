@@ -1,0 +1,14 @@
+{
+ "serie": "reservas",
+ "fuente": "bcra",
+ "id": "1",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1?desde=2017-01-01&hasta=2026-12-17&limit=3000&offset=0",
+ "consulta": "2026-12-17T12:59:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 502,
+ "bytes": 118405,
+ "sha256": "bd96134bb24f2214a9c5050b528c23dde4f8fcd369bdc14c1c7ed1db1aa9ed6a",
+ "archivo": "20261217T125956_bcra_1_p0.json"
+}

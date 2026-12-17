@@ -1,0 +1,14 @@
+{
+ "serie": "usd_por_pen",
+ "fuente": "bcracamb",
+ "id": "PEN#pase",
+ "url": "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/PEN?fechadesde=2016-01-01&fechahasta=2026-12-17&limit=1000&offset=1000",
+ "consulta": "2026-12-17T12:59:56",
+ "pagina": 1,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 965,
+ "bytes": 131093,
+ "sha256": "c29b6dc55f8ab8ac2a347633c5da3695c43d17103a91a0779350de7ed82a16fa",
+ "archivo": "20261217T125956_bcracamb_PEN#pase_p1.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_lebac_nobac_y_otras_letras_emitidas_por_",
+ "fuente": "bcra",
+ "id": "1258",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1258?desde=2016-01-01&hasta=2026-12-17&limit=3000&offset=0",
+ "consulta": "2026-12-17T12:59:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 437,
+ "bytes": 130044,
+ "sha256": "68fe0a2946941923a03dd134a39c2da902e1d00c61944e7fd1758ad655baa311",
+ "archivo": "20261217T125956_bcra_1258_p0.json"
+}

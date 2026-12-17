@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_efectivo_en_entidades_financieras",
+ "fuente": "bcra",
+ "id": "18",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/18?desde=2016-01-01&hasta=2026-12-17&limit=3000&offset=0",
+ "consulta": "2026-12-17T12:59:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 618,
+ "bytes": 133104,
+ "sha256": "e947b5d9a798849821f331c37f4bc4aa17b9dc5529cb981be0ab42ecfc384712",
+ "archivo": "20261217T125956_bcra_18_p0.json"
+}

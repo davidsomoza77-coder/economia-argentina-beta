@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_variacion_interanual_del_promedio_movil_",
+ "fuente": "bcra",
+ "id": "25",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/25?desde=2016-01-01&hasta=2026-12-17&limit=3000&offset=0",
+ "consulta": "2026-12-17T12:59:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 423,
+ "bytes": 138714,
+ "sha256": "083ff1a7bd1137964103f98a33e30b744080cca84c80315c52e87f23e12d34cc",
+ "archivo": "20261217T125956_bcra_25_p0.json"
+}

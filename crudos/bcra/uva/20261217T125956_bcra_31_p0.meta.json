@@ -1,0 +1,14 @@
+{
+ "serie": "uva",
+ "fuente": "bcra",
+ "id": "31",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/31?desde=2016-01-01&hasta=2026-12-17&limit=3000&offset=0",
+ "consulta": "2026-12-17T12:59:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 437,
+ "bytes": 140829,
+ "sha256": "90808a8af627315c8f63af6148009e87cd6a5af3b80d9accc5ef8afcbd8a5e94",
+ "archivo": "20261217T125956_bcra_31_p0.json"
+}

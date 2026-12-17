@@ -1,0 +1,14 @@
+{
+ "serie": "ars_por_eur",
+ "fuente": "bcracamb",
+ "id": "EUR#cotizacion",
+ "url": "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/EUR?fechadesde=2016-01-01&fechahasta=2026-12-17&limit=1000&offset=1000",
+ "consulta": "2026-12-17T12:59:56",
+ "pagina": 1,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 830,
+ "bytes": 130553,
+ "sha256": "7b2e085e0042b75cd43471d1a3b9cce61cbcee56981f600152059a55d04c469f",
+ "archivo": "20261217T125956_bcracamb_EUR#cotizacion_p1.json"
+}

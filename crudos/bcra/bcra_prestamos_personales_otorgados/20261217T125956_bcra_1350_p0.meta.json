@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_prestamos_personales_otorgados",
+ "fuente": "bcra",
+ "id": "1350",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1350?desde=2016-01-01&hasta=2026-12-17&limit=3000&offset=0",
+ "consulta": "2026-12-17T12:59:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 600,
+ "bytes": 134632,
+ "sha256": "1f83acb748ed96e0115ffa23aa69381817f984d5c0e0d79d209da941803053e4",
+ "archivo": "20261217T125956_bcra_1350_p0.json"
+}

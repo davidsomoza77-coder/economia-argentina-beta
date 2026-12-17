@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_depositos_a_la_vista_del_sector_privado_",
+ "fuente": "bcra",
+ "id": "1241",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1241?desde=2016-01-01&hasta=2026-12-17&limit=3000&offset=0",
+ "consulta": "2026-12-17T12:59:56",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 605,
+ "bytes": 135772,
+ "sha256": "38171e3312a2177e6f4e2059ce8008d1d5c3ba9c072cbc279ec7547b96c60e0f",
+ "archivo": "20261217T125956_bcra_1241_p0.json"
+}
