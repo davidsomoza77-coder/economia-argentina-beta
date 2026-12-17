@@ -4,7 +4,7 @@ const types=["serie_temporal","corte_transversal","cortes_repetidos","panel_iden
 const allowed={
  serie_temporal:["MCO","2SLS","VAR","ARDL","FGLS","ARIMA","VECM"],
  corte_transversal:["MCO","LOGIT","PROBIT","CUANTIL"],
- cortes_repetidos:["MCO","LOGIT","PROBIT"],
+ cortes_repetidos:["MCO","LOGIT","PROBIT","DID_CORTES"],
  panel_identificado:["PANEL_FE","PANEL_RE","DID_PANEL"],
  agregado_region_tiempo:["PANEL_FE","PANEL_RE","DID_PANEL"]
 };
