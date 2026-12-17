@@ -5,7 +5,8 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from recuperar_eph import download, convert
 
-INDEX="https://www.indec.gob.ar/indec/web/Institucional-Indec-BasesDeDatos-3"
+INDEX="https://www.indec.gob.ar/Institucional/Indec/BasesDeDatos/3"
+INDEX_PUBLICO="https://www.indec.gob.ar/indec/web/Institucional-Indec-BasesDeDatos-3"
 PAT=re.compile(r"^EPH_usu_([1-4])(?:er|do|to)?_?Trim_(20\d{2})_txt\.zip$",re.I)
 class Links(HTMLParser):
     def __init__(self):
@@ -45,7 +46,7 @@ def validate_new(rows,metrics):
 def audit(html,ref,out,fetch=download):
     found=discover(html);hist=dict(zip(ref["q"],ref["nat"],strict=True));latest=max(hist)
     if latest not in found:raise ValueError("El último corte certificado no figura en el índice; revisar fuente")
-    report={"fecha":dt.datetime.now(dt.timezone.utc).isoformat(),"indice":INDEX,"ultimo_certificado":latest,"ultimo_oficial":max(found),"nuevos":[],"estado":"vigente"}
+    report={"enlaces_identificados":len(found),"indice_publico":INDEX_PUBLICO,"fecha":dt.datetime.now(dt.timezone.utc).isoformat(),"indice":INDEX,"ultimo_certificado":latest,"ultimo_oficial":max(found),"nuevos":[],"estado":"vigente"}
     # Recheck latest reference, detecting source revisions without overwriting.
     raw=fetch(found[latest]);rows,metrics=convert(raw,int(latest[:4]),int(latest[-1]))
     report["ultimo_contraste"]={"trimestre":latest,"coincide":compare_known(metrics,hist[latest]),"sha256_zip":hashlib.sha256(raw).hexdigest()}
