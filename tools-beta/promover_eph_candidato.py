@@ -83,7 +83,31 @@ def stage(motor, quarantine, dest):
             (dest/"microdatos"/f.name).write_bytes(f.read_bytes())
         write_js(dest/"eph_series.js","EPH_SERIES",{"q":series["q"]+new["q"],"nat":series["nat"]+new["nat"]})
         write_js(dest/"eph_aglo.js","EPH_AGLO",aglo+new_aglo)
-        evidence={"estado":"candidato_agregado_no_publicado","base":latest,"nuevos":new["q"],"pendientes":["pobreza","manifiestos","certificacion integral"]}
+        poverty_out=root/"poverty"; poverty_out.mkdir()
+        processor=Path(__file__).with_name("procesar_pobreza_actualizable.py")
+        poverty_env=dict(env,EPH_POB_QUARTERS=json.dumps([latest]+new["q"]),
+                         PYTHONPATH=str(motor.resolve())+os.pathsep+str(processor.parent))
+        subprocess.run([sys.executable,str(processor),str(rawdir),str(poverty_out)],env=poverty_env,check=True)
+        old_p=read_js(motor/"eph_pobreza.js","EPH_POB")
+        fresh=read_js(poverty_out/"eph_pobreza.js","EPH_POB")
+        if fresh["q"]!=[latest]+new["q"]:raise ValueError("Calendario pobreza incompleto")
+        if old_p["q"]!=series["q"]:raise ValueError("Histórico pobreza incompatible")
+        for k in ("nat","reg"):
+            if old_p[k][-1]!=fresh[k][0]:raise ValueError("Revisión pobreza del corte anterior")
+            old_p[k].extend(fresh[k][1:])
+        old_p["q"].extend(new["q"])
+        old_p["agl"].extend(a for a in fresh["agl"] if a["q"] in new["q"])
+        for k,v in fresh["sem"].items():
+            if k in old_p["sem"] and old_p["sem"][k]!=v:raise ValueError("Revisión semestral")
+            old_p["sem"][k]=v
+        old_p["micro"]=sorted(set(old_p["micro"]+new["q"]))
+        for k in ("cbt","pob"):old_p["meta"][k].update(fresh["meta"][k])
+        old_p["meta"]["ref"]=new["q"][-1]
+        write_js(dest/"eph_pobreza.js","EPH_POB",old_p)
+        for q in new["q"]:
+            f=poverty_out/"microdatos"/f"hog_{q}.js"
+            (dest/"microdatos"/f.name).write_bytes(f.read_bytes())
+        evidence={"estado":"candidato_agregado_no_publicado","base":latest,"nuevos":new["q"],"pendientes":["manifiestos","certificacion integral"]}
         (dest/"promocion.json").write_text(json.dumps(evidence,ensure_ascii=False,indent=2),encoding="utf8")
     return True
 
