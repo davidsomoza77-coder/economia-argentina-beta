@@ -91,12 +91,14 @@ function obsTiles() {
     tile("Desocupación, " + qlab(de.t), nf(de.v) + "%", "Un año antes " + nf(deA) + "%"),
     tile("Dólar mayorista, " + E.lab(tc.t), "$" + nf(tc.v, 0), sg((tc.v / tcA - 1) * 100) + "% interanual"),
     tile("Tasa BADLAR real, " + E.lab(tr.t), sg(tr.v) + "%", "Anualizada, ex post"),
+    E.tarjetaRiesgoDiario(),
     ...(SR.S.res ? (() => { const rs = lastOf("res"), sa = lastOf("saldo"), ip = lastOf("ipia"), sp = lastOf("sipaa"); return [
       tile("Reservas del BCRA, " + E.lab(rs.t), "US$" + nf(rs.v / 1000) + " mil M", sg((rs.v - atLag("res", rs, 12)) / 1000) + " mil M en un año"),
       tile("Saldo comercial, " + E.lab(sa.t), "US$" + nf(sa.v, 0) + " M", "Exportaciones " + sg(lastOf("expoa").v) + "% interanual"),
       tile("Industria, " + E.lab(ip.t), sg(ip.v) + "%", "IPI manufacturero, variación interanual"),
       tile("Empleo registrado, " + E.lab(sp.t), sg(sp.v) + "%", "Trabajadores SIPA, variación interanual")]; })() : [])
   ].join("");
+  E.actualizarRiesgoDiario();
   const iaA = atLag("infa", ia, 12);
   $("obsLead").textContent = `La inflación interanual fue ${nf(ia.v)}% en ${E.lab(ia.t)}, frente a ${nf(iaA)}% un año antes. La actividad ${ea.v < 0 ? "cae" : "crece"} ${nf(Math.abs(ea.v))}% interanual y el salario real registrado ${sr.v < 0 ? "retrocede" : "avanza"} ${nf(Math.abs(sr.v))}% (${E.lab(ea.t)}).`;
   $("obsFuentes").tBodies[0].innerHTML = Object.values(D).map(s => {
