@@ -132,6 +132,10 @@ jobs:
           python motor/series_temporales.py --solo infnuc,pibr
           node tests/test_ipc_derivados.cjs
           node tests/test_pib_integracion.cjs
+      - name: Contraste específico de IPC en la web pública candidata
+        if: steps.alcance.outputs.valor == 'ipc-pib'
+        working-directory: motor
+        run: python tests/test_ipc_cache.py
       - name: Regresiones y verificación
         working-directory: motor
         run: |
