@@ -1,0 +1,27 @@
+name: Diagnóstico índice oficial EPH
+on:
+  push:
+    branches: [beta-vigencia-calidad-85]
+    paths: ['.github/workflows/diagnosticar-indec.yml']
+permissions:
+  contents: read
+jobs:
+  indice:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspeccionar estructura pública del índice
+        run: |
+          python - <<'PY'
+          import sys,re
+          sys.path.insert(0,'tools-beta')
+          from recuperar_eph import download
+          from vigencia_eph import INDEX,Links
+          h=download(INDEX).decode('utf8','replace')
+          p=Links();p.feed(h)
+          print('INDICE_BYTES',len(h),'LINKS',len(p.hrefs))
+          for x in p.hrefs:
+              if re.search(r'eph|base|zip|\.js',x,re.I):print('ENLACE',x[:500])
+          for line in h.splitlines():
+              if re.search(r'usu_|\.zip|ajax|BasesDeDatos|iframe|fetch\(',line,re.I):print('HTML',line[:1200])
+          PY
