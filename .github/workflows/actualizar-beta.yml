@@ -79,6 +79,15 @@ jobs:
             python actualizar_datos.py 2>&1 | tee "$RUNNER_TEMP/evidencia-beta/macro.log"
           fi
           python actualizar_datos.py --verificar
+      - name: Contrastar vigencia contra INDEC
+        if: contains(fromJSON('["macro","completo","diagnostico"]'),steps.alcance.outputs.valor)
+        env:
+          ALCANCE: ${{ steps.alcance.outputs.valor }}
+        run: |
+          set -o pipefail
+          opciones=()
+          if [ "$ALCANCE" != diagnostico ]; then opciones+=(--estricto); fi
+          python web/tools-beta/vigencia_indec.py --motor motor "${opciones[@]}" 2>&1 | tee "$RUNNER_TEMP/evidencia-beta/vigencia-indec.log"
       - name: Actualizar mercados con protección de eventos societarios
         if: contains(fromJSON('["mercado","completo"]'),steps.alcance.outputs.valor)
         working-directory: motor
