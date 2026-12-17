@@ -103,5 +103,44 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  await page.getByRole("button",{name:"Estimar MCO nativo",exact:true}).click();
  await page.waitForFunction(()=>APP.masivo.modelo.fit?.riesgo_metodologico?.inferencia==="omitida");
  console.log("Denton en navegador (fixture sintético): búsqueda filtrada, conservación y consentimiento OK");
+
+ // Chow-Lin multivariate UI fixture, independent from the preceding Denton fixture.
+ await page.getByRole("button",{name:"Limpiar",exact:true}).click();
+ await page.evaluate(()=>{
+  const a=APP.masivo.api,search=a.buscarUniversal,load=a.serieUniversal;
+  const y={meta:{id:"cl-y",titulo:"Fixture Chow anual",frecuencia:"R/P1Y",unidad:"u",vintage:"cl-v1"},observaciones:Array.from({length:9},(_,i)=>[(2000+i)+"-01-01",100+5*i+4*Math.sin(i)])};
+  const xs=[0,1].map(j=>({meta:{id:"cl-x"+j,titulo:"Fixture Chow auxiliar "+j,frecuencia:"R/P3M",unidad:"u",vintage:"cl-v2"},observaciones:Array.from({length:36},(_,i)=>[(2000+Math.floor(i/4))+"-"+String(1+3*(i%4)).padStart(2,"0")+"-01",j?20+Math.cos(i/3)+i*i*.02:10+i*.4+Math.sin(i)])}));
+  const pool=[y,...xs];
+  a.buscarUniversal=async(q,o={})=>{if(q!=="fixture-chow")return search(q,o);const items=pool.map(s=>({...s.meta,origen:"fixture"})).filter(m=>!o.frecuencia||m.frecuencia===o.frecuencia);return {items,total:items.length,universo:3,armonizadas:0};};
+  a.serieUniversal=async id=>pool.find(s=>s.meta.id===id)||load(id);
+ });
+ await page.locator("#masivoUniversalF").selectOption("R/P1Y");
+ await page.locator("#masivoUniversalQ").fill("fixture-chow");
+ await page.waitForFunction(()=>document.querySelector("#masivoUniversalResultados")?.textContent.includes("Fixture Chow anual"));
+ await page.locator("#masivoUniversalResultados").getByRole("button",{name:"Usar como Y",exact:true}).click();
+ await page.locator('[aria-label="Periodicidad Y"]').selectOption("R/P3M");
+ await page.getByText("Desagregar con indicador auxiliar (estimado)",{exact:true}).click();
+ await page.locator('[aria-label="Método Denton Y"]').selectOption("chow_lin");
+ for(let j=0;j<2;j++){
+  await page.locator('[aria-label="Indicador auxiliar Y"]').fill("fixture-chow");
+  await page.locator('[aria-label="Resultados auxiliar Y"]').getByRole("button",{name:"Fixture Chow auxiliar "+j+" · cl-x"+j,exact:true}).click();
+ }
+ assert.equal(await page.locator('[aria-label="Auxiliares Chow-Lin Y"] button').count(),2);
+ await page.locator('[aria-label="Rho Chow-Lin Y"]').fill("0.6");
+ await page.locator('[aria-label="Restricción Denton Y"]').selectOption("sum");
+ await page.getByRole("button",{name:"Aplicar Chow-Lin Y",exact:true}).click();
+ await page.waitForFunction(()=>APP.masivo.modelo.y?.s.meta.conversion?.ajuste?.rho===.6);
+ const cl=await page.evaluate(()=>APP.masivo.modelo.y.s);
+ assert.equal(cl.meta.conversion.indicadores.length,2);assert.equal(cl.meta.conversion.ajuste.beta.length,3);
+ for(let i=0;i<9;i++)assert.ok(Math.abs(cl.observaciones.slice(i*4,i*4+4).reduce((a,b)=>a+b[1],0)-(100+5*i+4*Math.sin(i)))<1e-8);
+ await page.locator("#masivoUniversalF").selectOption("R/P3M");
+ await page.waitForFunction(()=>document.querySelector("#masivoUniversalResultados")?.textContent.includes("Fixture Chow auxiliar 0"));
+ await page.locator("#masivoUniversalResultados").getByRole("button",{name:"Añadir como X",exact:true}).first().click();
+ await page.getByRole("button",{name:"Estimar MCO nativo",exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector("#masivoMcoEstado").textContent.includes("aceptá expresamente"));
+ await page.locator("#masivoMcoExploratorio").check();
+ await page.getByRole("button",{name:"Estimar MCO nativo",exact:true}).click();
+ await page.waitForFunction(()=>APP.masivo.modelo.fit?.riesgo_metodologico?.inferencia==="omitida");
+ console.log("Chow-Lin multivariado en navegador: selección, GLS, restricciones y consentimiento OK");
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
