@@ -16,6 +16,9 @@ jobs:
           python-version: '3.12'
       - run: pip install pandas==2.2.3 numpy==2.3.5 xlrd==2.0.2
       - run: python tests/test_ipc_integral.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Actualizar familia completa en copia descartable
         run: |
           set -euo pipefail
@@ -25,6 +28,11 @@ jobs:
           python actualizar_datos.py --solo "$solo" 2>&1 | tee evidencia-ipc/actualizacion.log
           python actualizar_datos.py --verificar 2>&1 | tee evidencia-ipc/verificacion.log
           python tests/verificar_candidato_ipc.py | tee evidencia-ipc/contraste.log
+      - name: Contraste matemático y regresiones
+        run: |
+          set -o pipefail
+          node tests/test_ipc_derivados.cjs | tee evidencia-ipc/matematica.log
+          node tests/run_tests.js | tee evidencia-ipc/regresiones.log
       - name: Evidencia del candidato (sin despliegue)
         if: always()
         uses: actions/upload-artifact@v4

@@ -65,8 +65,11 @@ def obs_de_crudos(crudos, rid, clave, src):
                 except UnicodeDecodeError: txt = raw.decode("cp1252")
                 dialect = csv.Sniffer().sniff(txt[:8192], delimiters=";,\t")
                 for row in csv.DictReader(txt.splitlines(), dialect=dialect):
-                    if row["Codigo"].strip()=="0" and row["Region"].strip().lower()=="nacional":
-                        d=row["Periodo"]; obs.append((d[:4]+"-"+d[4:6]+"-01",float(row["Indice_IPC"].replace(",","."))))
+                    if row["Codigo"].strip()==src.get("codigo","0") and row["Region"].strip().casefold()==src.get("region","Nacional").casefold():
+                        d=row["Periodo"]; valor=row[src.get("columna","Indice_IPC")].strip()
+                        if valor in ("NA","") and src.get("columna")=="v_m_IPC" and d=="201612":
+                            continue
+                        obs.append((d[:4]+"-"+d[4:6]+"-01",float(valor.replace(",","."))))
             else:
                 import xlrd
                 libro=xlrd.open_workbook(f)
