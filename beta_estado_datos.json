@@ -1,9 +1,9 @@
 {
   "macro": {
-    "fecha": "2026-12-17T04:42:54.712391+00:00",
-    "release": "20261217T044129",
-    "estado": "IPC, EMAE e IPI verificados contra INDEC; alcance parcial",
-    "run": "49977275635"
+    "fecha": "2026-12-17T07:04:55.963723+00:00",
+    "release": "20261217T070349",
+    "estado": "IPC y PIB verificados; alcance parcial",
+    "run": "49996316534"
   },
   "riesgo": {
     "fecha": "2026-12-17T05:00:20.107764+00:00",
