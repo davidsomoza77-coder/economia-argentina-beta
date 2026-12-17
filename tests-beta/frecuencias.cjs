@@ -128,7 +128,7 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
  const assert=require("node:assert/strict"),{macroEPH}=require("../motor_nativo.js");
  global.window=global;require("../core.js");require("../core2.js");require("../micro_laboratorio.js");
  const q=["2025T1","2025T2","2025T3"],bases={};
- for(let t=0;t<3;t++){const b={ed:[],sx:[],rg:[],es:[],y:[],w:[],wi:[],ag:[]};for(let i=0;i<60;i++){const age=20+i%35;b.ed.push(age);b.sx.push(1+i%2);b.rg.push(1);b.es.push(1);b.y.push(100+3*age+20*t+Math.sin(i));b.w.push(1+i%3);b.wi.push(1+i%3);b.ag.push(1+i%5);}bases[q[t]]=b;}
+ for(let t=0;t<3;t++){const b={ed:[],sx:[],rg:[],es:[],y:[],w:[],wi:[],ag:[],co:[],fo:[],h:[],ne:[]};for(let i=0;i<60;i++){const age=20+i%35;b.ed.push(age);b.sx.push(1+i%2);b.rg.push(1);b.es.push(1);b.y.push(100+3*age+20*t+Math.sin(i));b.w.push(1+i%3);b.wi.push(1+i%3);b.ag.push(1+i%5);b.co.push(3);b.fo.push(1);b.h.push(40);b.ne.push(4);}bases[q[t]]=b;}
  const serie={meta:{id:"m",titulo:"Macro prueba",frecuencia:"R/P3M",vintage:"v1"},observaciones:[["2025-01-01",1],["2025-04-01",2],["2025-07-01",3]]};
  const macroUniversal=macroEPH(serie,q,"nativa"),spec={metodo:"mco",y:"ingreso",x:["edad"],q,sexo:0,region:0,edadMin:18,edadMax:65,peso:"auto",se:"hc1",deflactor:"nominal",macroUniversal};
  const fit=ECO.microEstimar(spec,bases,{},{});assert.ok(!fit.error,fit.error);assert.equal(fit.n,180);assert.equal(fit.inferencia,false);assert.equal(fit.estructura.tipo,"cortes_repetidos");assert.equal(fit.estructura.contexto_macro.realizaciones_temporales,3);assert.deepEqual(fit.trimestres.map(t=>t.macro),[1,2,3]);assert.ok(Math.abs(fit.coeficientes[2].b-20)<1e-6);
@@ -140,7 +140,7 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
 {
  const assert=require("node:assert/strict");
  const q=["2025T1","2025T2","2025T3","2025T4"],bases={},v=[1,3,2,4],z=[4,2,3,1];
- for(let t=0;t<4;t++){const b={ed:[],sx:[],rg:[],es:[],y:[],w:[],wi:[],ag:[]};for(let i=0;i<60;i++){const age=20+i%35;b.ed.push(age);b.sx.push(1+i%2);b.rg.push(1);b.es.push(1);b.y.push(100+3*age+20*v[t]+7*z[t]+Math.sin(i));b.w.push(1+i%3);b.wi.push(1+i%3);b.ag.push(1+i%5);}bases[q[t]]=b;}
+ for(let t=0;t<4;t++){const b={ed:[],sx:[],rg:[],es:[],y:[],w:[],wi:[],ag:[],co:[],fo:[],h:[],ne:[]};for(let i=0;i<60;i++){const age=20+i%35;b.ed.push(age);b.sx.push(1+i%2);b.rg.push(1);b.es.push(1);b.y.push(100+3*age+20*v[t]+7*z[t]+Math.sin(i));b.w.push(1+i%3);b.wi.push(1+i%3);b.ag.push(1+i%5);b.co.push(3);b.fo.push(1);b.h.push(40);b.ne.push(4);}bases[q[t]]=b;}
  const mk=(id,vals)=>({contrato:"ecoarg-macro-eph-v1",id,titulo:id,regla:"nativa",valores:Object.fromEntries(q.map((k,i)=>[k,vals[i]]))});
  const a=mk("a",v),b=mk("b",z),spec={metodo:"mco",y:"ingreso",x:["edad"],q,sexo:0,region:0,edadMin:18,edadMax:65,peso:"auto",se:"hc1",deflactor:"nominal",macroUniversales:[a,b]};
  // Replace z with an independent temporal pattern (not affine in v).
