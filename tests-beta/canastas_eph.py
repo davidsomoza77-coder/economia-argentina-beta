@@ -17,4 +17,45 @@ class Tests(unittest.TestCase):
  def test_nan(self):
   p=self.fixture();p["series"]["CBA"]["1"]["2026-07"]=float("nan")
   with self.assertRaises(ValueError):quarterly(p,["2026T3"])
+ def test_inversion_en_un_mes(self):
+  p=self.fixture();p["series"]["CBT"]["40"]["2026-08"]=80
+  with self.assertRaisesRegex(ValueError,"mensual"): quarterly(p,["2026T3"])
+ def test_invalid_quarter(self):
+  for qs in (["2026T3","2026T3"],["abcdT3"],[],["2026T5"],[None]):
+   with self.assertRaises(ValueError): quarterly(self.fixture(),qs)
+ def test_api(self):
+  from canastas_eph import parse_response
+  def response(rows): return {"data":rows,"meta":[{},{"field":{"id":"serie"}}]}
+  r=response([["2026-07-01",100]])
+  self.assertEqual(parse_response(r,"serie"),{"2026-07":100})
+  for x in ([],[["2026-13-01",1]],[["2026-07-11",1]],[["2026-07-01",True]],r["data"]*2):
+   with self.assertRaises(ValueError): parse_response(response(x),"serie")
+  with self.assertRaises(ValueError): parse_response(r,"otra")
+  with self.assertRaises(ValueError): parse_response({**r,"count":1001},"serie")
+ def test_precision(self):
+  from canastas_eph import compare
+  values=quarterly(self.fixture(),["2026T3"])
+  for k,tol in (("CBA",0.005),("CBT",0.5)):
+   history=copy.deepcopy(values)
+   history[k][1]["2026T3"]+=tol
+   self.assertTrue(compare(values,history)["aprobado"])
+   history[k][1]["2026T3"]+=0.001
+   self.assertEqual(len(compare(values,history)["diferencias"]),1)
+ def test_snapshot(self):
+  from canastas_eph import fetch_official, IDS, SOURCE
+  import hashlib, tempfile, os, json
+  from unittest.mock import patch
+  with tempfile.TemporaryDirectory() as tmp:
+   path=pathlib.Path(tmp)/"snapshot.json"
+   report={**self.fixture(),"ids":IDS,"fuente":SOURCE,"contraste":{"aprobado":True}}
+   path.write_text(json.dumps(report))
+   env={"EPH_CANASTAS_ARCHIVO":str(path),"EPH_CANASTAS_SHA256":hashlib.sha256(path.read_bytes()).hexdigest()}
+   with patch.dict(os.environ,env):
+    self.assertEqual(fetch_official(),report)
+    path.write_bytes(path.read_bytes()+b" ")
+    with self.assertRaisesRegex(ValueError,"cambió"): fetch_official()
+   report["contraste"]["aprobado"]=False
+   path.write_text(json.dumps(report))
+   env["EPH_CANASTAS_SHA256"]=hashlib.sha256(path.read_bytes()).hexdigest()
+   with patch.dict(os.environ,env), self.assertRaisesRegex(ValueError,"sin contraste"): fetch_official()
 if __name__=="__main__":unittest.main()
