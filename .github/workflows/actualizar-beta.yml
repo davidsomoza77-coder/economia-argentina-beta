@@ -183,6 +183,8 @@ jobs:
         with:
           path: ${{ runner.temp }}/eph-cache
           key: eph-historica-v1-${{ hashFiles('web/tools-beta/eph_historica_aprobada.json') }}
+          restore-keys: |
+            eph-historica-v1-
       - name: Construir candidato, sin fuentes ni pruebas públicas
         env:
           ALCANCE: ${{ steps.alcance.outputs.valor }}
