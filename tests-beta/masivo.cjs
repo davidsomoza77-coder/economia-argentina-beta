@@ -227,7 +227,11 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
   window.EPH_Q=window.EPH_Q||{};
   for(let t=0;t<3;t++){const b={ed:[],sx:[],rg:[],es:[],y:[],w:[],wi:[],ag:[]};for(let i=0;i<60;i++){const age=20+i%35;b.ed.push(age);b.sx.push(1+i%2);b.rg.push(1);b.es.push(1);b.y.push(100+3*age+20*t+Math.sin(i));b.w.push(1+i%3);b.wi.push(1+i%3);b.ag.push(1+i%5);}window.EPH_Q[q[t]]=b;}
  });
+ await page.evaluate(()=>{location.hash="#microdatos";});
+ await page.locator("#mdSub").waitFor({state:"visible"});
  await page.evaluate(()=>APP.microRestaurar({metodo:"mco",y:"ingreso",x:["edad"],q:APP.MQ.slice(0,3),sexo:0,region:0,edadMin:18,edadMax:65,peso:"auto",se:"hc1",deflactor:"nominal"}));
+ await page.locator("#microLab").waitFor({state:"visible"});
+ await page.getByText("Agregar variable macroeconómica (opcional)",{exact:true}).click();
  await page.getByText("Buscar macro en todos los catálogos",{exact:true}).click();
  await page.locator("#miMacroUF").selectOption("R/P3M");
  await page.locator("#miMacroUQ").fill("fixture-micro-macro");
