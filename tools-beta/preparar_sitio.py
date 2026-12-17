@@ -41,6 +41,17 @@ def construir(web,motor,dest,alcance):
             copiar((motor/src.name) if src.name in DATA else src,dest/src.name)
     for d in ["microdatos","nativas","vendor"]:
         shutil.copytree((web if d=="vendor" else motor)/d,dest/d)
+    masivo=motor/"series-masivas"
+    masa=None
+    if (masivo/"manifiesto.json").is_file():
+        masa=json.loads((masivo/"manifiesto.json").read_text())
+        if masa.get("version")!=2 or not masa.get("series"):raise ValueError("Manifiesto masivo inválido")
+        for nombre,info in masa["archivos"].items():
+            p=(masivo/nombre).resolve()
+            if not p.is_relative_to(masivo.resolve()) or not p.is_file() or p.stat().st_size!=info["bytes"] or digest(p)!=info["sha256"]:
+                raise ValueError("Divergencia en catálogo masivo: "+nombre)
+            copiar(p,dest/"series-masivas"/nombre)
+        copiar(masivo/"manifiesto.json",dest/"series-masivas/manifiesto.json")
     (dest/".nojekyll").write_text("")
     estado=leer_js(web/"estado_publico.js","ECO_ESTADO")
     release=(motor/"releases/ACTUAL").read_text().strip()
@@ -49,6 +60,7 @@ def construir(web,motor,dest,alcance):
         "actualizacion_beta":json.loads(marca.read_text()) if marca.exists() else {"estado":"sin corrida integral validada","release":release},
         "publicacion":{"candidato":identidad,"paquete_desplegado":None,"verificacion_posterior":None},
         "pruebas":{"alcance":"parcial; controles del flujo de actualización","certificacion":False}})
+    if masa: estado["catalogo_ampliado"]={"id":masa["id"],"series":masa["series"],"estado":masa["estado"]}
     (dest/"estado_publico.js").write_text("window.ECO_ESTADO = "+json.dumps(estado,ensure_ascii=False)+";\n",encoding="utf-8")
     # Cada archivo JS lleva una versión derivada de sus bytes. Evita mezclar código y datos de diferentes releases en la caché.
     html=(dest/"index.html").read_text(encoding="utf-8")

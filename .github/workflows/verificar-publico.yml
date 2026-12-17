@@ -61,6 +61,17 @@ jobs:
               print('DIVERGENCIAS',errores)
               if intento<2:time.sleep(10)
           if errores:raise SystemExit('La URL publica no coincide con el candidato')
+          if (root/'series-masivas/manifiesto.json').is_file():
+              p='series-masivas/manifiesto.json'
+              raw=(root/p).read_bytes()
+              with urllib.request.urlopen(url+p+'?v='+str(time.time_ns()),timeout=35) as res: servido=res.read()
+              assert hashlib.sha256(raw).digest()==hashlib.sha256(servido).digest(),'Manifiesto masivo público distinto'
+              bulk=json.loads(servido)
+              print('CATALOGO MASIVO PUBLICO',bulk['id'],bulk['series'])
+              # Validar catálogo y un bloque real sin descargar todo el universo.
+              for p in ['catalogo.json',next(k for k in bulk['archivos'] if k.startswith('bloques/'))]:
+                  with urllib.request.urlopen(url+'series-masivas/'+p+'?v='+bulk['archivos'][p]['sha256'][:20],timeout=45) as res: raw=res.read()
+                  assert hashlib.sha256(raw).hexdigest()==bulk['archivos'][p]['sha256'],p
           print('URL publica: identidad y archivos de datos verificados.')
           PY
       - uses: actions/setup-node@v4

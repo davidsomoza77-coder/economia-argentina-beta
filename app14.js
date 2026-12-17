@@ -91,9 +91,9 @@ function virtual(k, tr) {
 }
 A.serieVirtual = virtual;
 // categoría de cada serie; las fórmulas propias que se crean después van a «Mis fórmulas»
-const catDe = k => (CATREG.get(k) || {}).categoria || (/^fx_/.test(k) || SR.S[k].formula ? "Mis fórmulas" : "Otras");
+const catDe = k => (CATREG.get(k) || {}).categoria || SR.S[k].categoria || (/^fx_/.test(k) || SR.S[k].formula ? "Mis fórmulas" : "Otras");
 const fteDe = k => (CATREG.get(k) || {}).fuente || "";
-const todas = () => Object.keys(SR.S).filter(k => !SR.S[k].virtual && SR.S[k].v && SR.S[k].v.some(v => v != null) && (CATREG.has(k) || /^fx_/.test(k) || SR.S[k].formula || SR.S[k].ephAgregado))
+const todas = () => Object.keys(SR.S).filter(k => !SR.S[k].virtual && SR.S[k].v && SR.S[k].v.some(v => v != null) && (CATREG.has(k) || SR.S[k].masiva || /^fx_/.test(k) || SR.S[k].formula || SR.S[k].ephAgregado))
   .sort((a, b) => catDe(a).localeCompare(catDe(b)) || SR.S[a].n.localeCompare(SR.S[b].n));
 function picker(id, sinTr) {
   const orig = $(id); if (!orig || orig.dataset.pk) return; orig.dataset.pk = "1";

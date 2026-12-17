@@ -9,7 +9,7 @@ on:
     inputs:
       alcance:
         type: choice
-        options: [completo, macro, mercado, riesgo, ipc-pib, solo-publicar, diagnostico]
+        options: [completo, macro, mercado, riesgo, ipc-pib, masivo, solo-publicar, diagnostico]
         default: completo
   push:
     branches: [main, rev26-consolidacion]
@@ -54,6 +54,7 @@ jobs:
           elif [ "$EVENTO" = schedule ]; then
             case "$HORARIO" in '40 21 * * 1-5') a=mercado;; '10 22 * * 1-5'|'05 14 * * 1-5') a=riesgo;; *) a=macro;; esac
           elif [ "$EVENTO" = workflow_dispatch ]; then a="${INPUT:-completo}"
+          elif [[ "$MENSAJE" == *"[masivo]"* ]]; then a=masivo
           elif [[ "$MENSAJE" == *"[ipc-pib]"* ]]; then a=ipc-pib
           else a=riesgo; fi
           echo "valor=$a" >> "$GITHUB_OUTPUT"
@@ -136,6 +137,16 @@ jobs:
         if: steps.alcance.outputs.valor == 'ipc-pib'
         working-directory: motor
         run: python tests/test_ipc_cache.py
+      - name: Construir y comprobar catálogo masivo de fuentes económicas
+        if: steps.alcance.outputs.valor == 'masivo' || (steps.alcance.outputs.valor == 'completo' && github.event_name == 'workflow_dispatch')
+        working-directory: motor
+        run: |
+          set -euo pipefail
+          python tests/test_importacion_masiva.py
+          python tests/test_exportacion_masiva.py
+          node tests/test_puente_masivo.cjs
+          python -m motor.construir_masivo --work "$RUNNER_TEMP/bulk" --dest series-masivas | tee "$RUNNER_TEMP/evidencia-beta/masivo.log"
+          cp "$RUNNER_TEMP/bulk/reporte.json" "$RUNNER_TEMP/evidencia-beta/masivo-reporte.json"
       - name: Regresiones y verificación
         working-directory: motor
         run: |
@@ -172,12 +183,13 @@ jobs:
           npx playwright install --with-deps chromium
           cd ../sitio
           node ../web/tests-beta/navegacion.cjs chromium
+          if [ -f series-masivas/manifiesto.json ]; then node ../web/tests-beta/masivo.cjs; fi
       - name: Guardar estado válido en rama exclusiva de datos
-        if: (github.ref == 'refs/heads/main' && contains(fromJSON('["macro","mercado","riesgo","completo","ipc-pib"]'),steps.alcance.outputs.valor)) || (github.ref == 'refs/heads/rev26-consolidacion' && steps.alcance.outputs.valor == 'diagnostico')
+        if: (github.ref == 'refs/heads/main' && contains(fromJSON('["macro","mercado","riesgo","completo","ipc-pib","masivo"]'),steps.alcance.outputs.valor)) || (github.ref == 'refs/heads/rev26-consolidacion' && steps.alcance.outputs.valor == 'diagnostico')
         working-directory: motor
         run: |
           test "$(git remote get-url origin)" = 'https://github.com/davidsomoza77-coder/economia-argentina-beta'
-          for item in data.js datos_meta.js catalogo.js nativas mercado.js cotizaciones.js manifiesto_datos.js laboratorio_series.js cointegracion_resultados.js releases crudos cuarentena registro_actualizaciones.jsonl revisiones.jsonl alertas.json beta_estado_datos.json beta_vigencia_indec.json beta_vigencia_embi.json motor/validos motor/estado_laboratorio.json motor/estado_cointegracion.json vintages; do
+          for item in data.js datos_meta.js catalogo.js nativas mercado.js cotizaciones.js manifiesto_datos.js laboratorio_series.js cointegracion_resultados.js releases crudos cuarentena registro_actualizaciones.jsonl revisiones.jsonl alertas.json beta_estado_datos.json beta_vigencia_indec.json beta_vigencia_embi.json motor/validos motor/estado_laboratorio.json motor/estado_cointegracion.json vintages series-masivas; do
             if [ -e "$item" ]; then git add -A -- "$item"; fi
           done
           git config user.name 'economia-argentina-beta'
