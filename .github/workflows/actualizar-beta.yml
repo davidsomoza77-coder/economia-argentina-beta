@@ -186,6 +186,7 @@ jobs:
           node web/tests-beta/frecuencias.cjs
           node web/denton.js
           python web/tests-beta/denton_reference.py
+          python web/tests-beta/chow_lin_reference.py
           node web/tools-beta/armonizar.cjs --test
           if [ -f sitio/series-masivas/manifiesto.json ]; then
             node web/tools-beta/armonizar.cjs motor sitio | tee "$RUNNER_TEMP/evidencia-beta/armonizacion.log"
