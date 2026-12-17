@@ -44,7 +44,7 @@ def stage(motor, quarantine, dest):
         new_aglo=read_js(out/"eph_aglo.js","EPH_AGLO")
         if new["q"]!=[x["trimestre"] for x in report["nuevos"]]: raise ValueError("Trimestres regenerados divergentes")
         for q,n,item in zip(new["q"],new["nat"],report["nuevos"],strict=True):
-            if not compare_known(item,n): raise ValueError("Indicadores nacionales divergentes: "+q)
+            if not compare_known(n,item): raise ValueError("Indicadores nacionales divergentes: "+q)
             if len([a for a in new_aglo if a["q"]==q])!=31: raise ValueError("Panel territorial incompleto")
         dest.mkdir(parents=True,exist_ok=True)
         write_js(dest/"eph_series.js","EPH_SERIES",{"q":series["q"]+new["q"],"nat":series["nat"]+new["nat"]})
