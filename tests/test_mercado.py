@@ -98,10 +98,19 @@ for i, (url, cuerpo) in enumerate(r2.items()):
     open(os.path.join(d, f"r{i}.json"), "wb").write(json.dumps(cuerpo).encode()); mapa[url] = f"r{i}.json"
 json.dump(mapa, open(os.path.join(d, "mapa.json"), "w")); AM.main(["--simular", d, "--hoy", "2026-12-15", "--ahora", "2026-12-14T18:40", "--archivo", arch]); M2 = AM.leer_actual(arch)
 check("160 · actualizar los bonos no sobreescribe la rueda de futuros", M2["fechaBonos"] == "2026-12-14" and M2["fechaFut"] == "2026-12-14" and M2["historiaFut"] == M["historiaFut"], (M2["fechaBonos"], M2["historiaFut"][-1:]))
-wf = open(os.path.join(os.path.dirname(AM.ARCH), ".github", "workflows", "actualizar_datos.yml"), encoding="utf-8").read()
-add = [l for l in wf.splitlines() if "git add -A data.js" in l]
-check("149 · el despliegue guarda mercado.js e inventario_guia.md", len(add) == 1 and " mercado.js " in add[0] and "inventario_guia.md" in add[0], add)
-check("149 · los registros operativos guardan los vintages", any("git add estado_actualizacion.json" in l and "vintages/vintages.json" in l for l in wf.splitlines()))
-check("149 · la foto de mercado corre antes de los modelos y del sellado", wf.index("Mercado (tasa fija") < wf.index("Modelos ARIMA") < wf.index("empaquetar.py --sellar"))
+# La beta conserva las invariantes del flujo anterior, pero usa un workflow independiente.
+beta_wf = os.environ.get("ECOARG_WORKFLOW_BETA")
+if beta_wf:
+    wf = open(beta_wf, encoding="utf-8").read()
+    add = [l for l in wf.splitlines() if "git add -A -- data.js" in l]
+    check("149 · beta guarda los datos y estados de mercado", len(add) == 1 and " mercado.js " in add[0] and " cotizaciones.js " in add[0] and "beta_estado_datos.json" in add[0], add)
+    check("149 · beta guarda crudos, releases y vintages", len(add) == 1 and all(k in add[0] for k in ("crudos","releases","vintages","registro_actualizaciones.jsonl","revisiones.jsonl")), add)
+    check("149 · mercado antes de modelos, regresiones, candidato y guardado", wf.index("Actualizar mercados con protección") < wf.index("Regenerar modelos") < wf.index("Regresiones y verificación") < wf.index("Construir candidato") < wf.index("Guardar estado válido"))
+else:
+    wf = open(os.path.join(os.path.dirname(AM.ARCH), ".github", "workflows", "actualizar_datos.yml"), encoding="utf-8").read()
+    add = [l for l in wf.splitlines() if "git add -A data.js" in l]
+    check("149 · el despliegue guarda mercado.js e inventario_guia.md", len(add) == 1 and " mercado.js " in add[0] and "inventario_guia.md" in add[0], add)
+    check("149 · los registros operativos guardan los vintages", any("git add estado_actualizacion.json" in l and "vintages/vintages.json" in l for l in wf.splitlines()))
+    check("149 · la foto de mercado corre antes de los modelos y del sellado", wf.index("Mercado (tasa fija") < wf.index("Modelos ARIMA") < wf.index("empaquetar.py --sellar"))
 print(f"\n{len(OK)} pasaron, {len(FAIL)} fallaron.")
 sys.exit(1 if FAIL else 0)
