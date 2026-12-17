@@ -1,0 +1,166 @@
+name: Actualizar y publicar beta
+on:
+  schedule:
+    - cron: '17 12 * * *'
+    - cron: '40 21 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      alcance:
+        type: choice
+        options: [completo, macro, mercado, solo-publicar, diagnostico]
+        default: completo
+  push:
+    branches: [main, rev26-consolidacion]
+    paths: ['.github/workflows/actualizar-beta.yml','tools-beta/**','tests-beta/**','*.js','index.html','vendor/**']
+permissions:
+  contents: read
+concurrency:
+  group: beta-datos-publicacion
+  cancel-in-progress: false
+jobs:
+  preparar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: web
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: rev26-desarrollo
+          path: motor
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Seleccionar alcance
+        id: alcance
+        env:
+          EVENTO: ${{ github.event_name }}
+          HORARIO: ${{ github.event.schedule }}
+          INPUT: ${{ inputs.alcance }}
+          RAMA: ${{ github.ref }}
+        run: |
+          if [ "$RAMA" != refs/heads/main ]; then a=diagnostico
+          elif [ "$EVENTO" = schedule ]; then
+            if [ "$HORARIO" = '40 21 * * 1-5' ]; then a=mercado; else a=macro; fi
+          elif [ "$EVENTO" = workflow_dispatch ]; then a="${INPUT:-completo}"
+          else a=solo-publicar; fi
+          echo "valor=$a" >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/evidencia-beta"
+      - name: Instalar dependencias del motor
+        run: python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 statsmodels==0.14.6 openpyxl==3.1.5
+      - name: Verificar punto de partida y preservar código de beta
+        run: |
+          python web/tools-beta/preparar_sitio.py verificar --web web --motor motor
+          python web/tools-beta/preparar_sitio.py overlay --web web --motor motor
+          cp web/tests-beta/eventos.py motor/tests-beta/eventos.py
+          cd motor
+          python tests-beta/eventos.py
+          node tests-beta/contrato.cjs
+          python actualizar_datos.py --verificar
+      - name: Descarga de datos macro con auditoría histórica
+        if: contains(fromJSON('["macro","completo","diagnostico"]'),steps.alcance.outputs.valor)
+        working-directory: motor
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          ALCANCE: ${{ steps.alcance.outputs.valor }}
+        run: |
+          set -o pipefail
+          if [ "$ALCANCE" = diagnostico ]; then
+            python actualizar_datos.py --solo ipc,emae,ipi 2>&1 | tee "$RUNNER_TEMP/evidencia-beta/macro.log"
+          else
+            python actualizar_datos.py 2>&1 | tee "$RUNNER_TEMP/evidencia-beta/macro.log"
+          fi
+          python actualizar_datos.py --verificar
+      - name: Actualizar mercados con protección de eventos societarios
+        if: contains(fromJSON('["mercado","completo"]'),steps.alcance.outputs.valor)
+        working-directory: motor
+        run: |
+          set -o pipefail
+          python actualizar_mercado.py 2>&1 | tee "$RUNNER_TEMP/evidencia-beta/mercados.log"
+          python actualizar_cotizaciones.py 2>&1 | tee "$RUNNER_TEMP/evidencia-beta/cotizaciones.log"
+      - name: Regenerar modelos si hubo actualización
+        if: contains(fromJSON('["macro","mercado","completo"]'),steps.alcance.outputs.valor)
+        working-directory: motor
+        run: |
+          set -o pipefail
+          python motor/series_temporales.py 2>&1 | tee "$RUNNER_TEMP/evidencia-beta/arima.log"
+          python motor/cointegracion.py 2>&1 | tee "$RUNNER_TEMP/evidencia-beta/vecm.log"
+      - name: Regresiones y verificación
+        working-directory: motor
+        run: |
+          set -o pipefail
+          node tests/run_tests.js | tee "$RUNNER_TEMP/evidencia-beta/calculo.log"
+          python tests/test_actualizar.py | tee "$RUNNER_TEMP/evidencia-beta/actualizador.log"
+          python tests/test_mercado.py | tee "$RUNNER_TEMP/evidencia-beta/mercado-pruebas.log"
+          python actualizar_datos.py --verificar
+      - name: Registrar únicamente una actualización exitosa
+        if: contains(fromJSON('["macro","mercado","completo"]'),steps.alcance.outputs.valor)
+        working-directory: motor
+        env:
+          ALCANCE: ${{ steps.alcance.outputs.valor }}
+        run: |
+          python - <<'PY'
+          import json,datetime,os,pathlib
+          p=pathlib.Path('beta_estado_datos.json')
+          x=json.loads(p.read_text()) if p.exists() else {}
+          marca={'fecha':datetime.datetime.now(datetime.timezone.utc).isoformat(),'release':pathlib.Path('releases/ACTUAL').read_text().strip(),'estado':'corrida validada; no implica nuevos períodos','run':os.environ['GITHUB_RUN_ID']}
+          for k in ('macro','mercado'):
+              if os.environ['ALCANCE'] in (k,'completo'): x[k]=marca
+          p.write_text(json.dumps(x,ensure_ascii=False,indent=2))
+          PY
+      - name: Construir candidato, sin fuentes ni pruebas públicas
+        env:
+          ALCANCE: ${{ steps.alcance.outputs.valor }}
+        run: |
+          python web/tools-beta/preparar_sitio.py construir --web web --motor motor --dest sitio --alcance "$ALCANCE"
+          for f in sitio/*.js; do node --check "$f"; done
+      - name: Guardar estado válido en rama exclusiva de datos
+        if: github.ref == 'refs/heads/main' && contains(fromJSON('["macro","mercado","completo"]'),steps.alcance.outputs.valor)
+        working-directory: motor
+        run: |
+          test "$(git remote get-url origin)" = 'https://github.com/davidsomoza77-coder/economia-argentina-beta'
+          git add -A -- data.js datos_meta.js catalogo.js nativas mercado.js cotizaciones.js manifiesto_datos.js laboratorio_series.js cointegracion_resultados.js releases crudos cuarentena registro_actualizaciones.jsonl revisiones.jsonl alertas.json beta_estado_datos.json motor/validos motor/estado_laboratorio.json motor/estado_cointegracion.json vintages
+          git config user.name 'economia-argentina-beta'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --cached --quiet; then
+            git commit -m "Beta: datos validados en corrida $GITHUB_RUN_ID"
+            git push origin HEAD:refs/heads/rev26-desarrollo
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencia-actualizacion-beta
+          path: ${{ runner.temp }}/evidencia-beta
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: steps.alcance.outputs.valor == 'diagnostico'
+        with:
+          name: sitio-candidato-diagnostico
+          path: sitio
+          include-hidden-files: true
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && steps.alcance.outputs.valor != 'diagnostico'
+        with:
+          path: sitio
+  desplegar:
+    needs: preparar
+    if: github.ref == 'refs/heads/main' && inputs.alcance != 'diagnostico'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
