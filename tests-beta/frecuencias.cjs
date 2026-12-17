@@ -167,3 +167,21 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
  assert.equal(muestra([{serie:s}]).estructura.tipo,"serie_temporal");
  assert.throws(()=>muestra([{serie:{...s,meta:{...s.meta,estructura:"cortes_repetidos"}}}]),/microdatos/);
 }
+
+{
+ const assert=require("node:assert/strict"),N=require("../motor_nativo.js");
+ const data={q:["2025T1","2025T2","2025T3"],nat:[{y_f:100,reg:{1:{y_f:90}}},{y_f:200,reg:{1:{y_f:180}}},{y_f:300,reg:{1:{y_f:270}}}]};
+ const s=N.serieEPH(data,"y_f","total","v1");
+ assert.equal(s.meta.n,3);assert.equal(s.meta.estructura,"serie_temporal");
+ assert.deepEqual(s.observaciones,[["2025-01-01",100],["2025-04-01",200],["2025-07-01",300]]);
+ assert.equal(N.serieEPH(data,"y_f","1").observaciones[0][1],90);
+ const ipc={meta:{id:"ipc",frecuencia:"R/P1M",vintage:"ipc-v1"},observaciones:[["2025-01-01",90],["2025-02-01",100],["2025-03-01",110],["2025-04-01",180],["2025-05-01",200],["2025-06-01",220],["2025-07-01",300],["2025-09-01",320]]};
+ const z=N.deflactarEPH(s,ipc,"2025T2");
+ assert.deepEqual(z.observaciones,[["2025-01-01",200],["2025-04-01",200],["2025-07-01",null]]);
+ assert.equal(z.meta.n,2);assert.equal(z.meta.deflactacion.vintage,"ipc-v1");
+ assert.deepEqual(z.meta.deflactacion.periodos_sin_ipc,["2025-07-01"]);
+ assert.throws(()=>N.deflactarEPH(s,ipc,"2025T3"),/incompleto/);
+ const m=N.muestra([{serie:z},{serie:N.convertir(ipc,"R/P3M","media"),rol:"X"}]);
+ assert.equal(m.estructura.tipo,"serie_temporal");assert.equal(m.filas.length,2);assert.equal(m.variables[0].deflactacion.base,"2025T2");
+ console.log("EPH agregada: calendario, regiones, deflactación, faltantes y muestra trimestral OK");
+}
