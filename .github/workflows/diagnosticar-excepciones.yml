@@ -55,6 +55,17 @@ jobs:
                   out.append(row)
               print('FISCAL_CONTRASTE',json.dumps({'id':x['id'],'valores':list(v.items())[-12:],'alternativas':out},ensure_ascii=False))
           PY
+      - name: Ejecutar correcciones fiscales sobre los bloques reales
+        run: |
+          node <<'JS'
+          const fs=require('node:fs/promises'),assert=require('node:assert/strict');
+          const api=require('./acceso_masivo.js').crear("motor/series-masivas",async u=>new Response(await fs.readFile(String(u).split("?")[0])));
+          const N=require('./motor_nativo.js');
+          (async()=>{
+          const ids=["452.2_DERECHOS_EION_0_T_20_60","452.2_JUBILACIONVAS_0_T_36_28","452.1_DERECHOS_EION_0_A_20_86","452.1_JUBILACIONVAS_0_A_36_30"];
+          for(let i=0;i<ids.length;i++){const s=await api.serie(ids[i]),m=N.muestra([{serie:s}]);assert.equal(s.meta.frecuencia,i<2?"R/P3M":"R/P1Y");assert.equal(s.meta.correccion_frecuencia.estado,"verificada");assert.equal(m.riesgo_metodologico,null);console.log("FISCAL_RECONCILIACION",JSON.stringify({id:s.meta.id,frecuencia:s.meta.frecuencia,n:m.filas.length,evidencia:s.meta.correccion_frecuencia}));}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
       - name: Descargar evidencia de auditoría finalizada
         env:
           GH_TOKEN: ${{ github.token }}
