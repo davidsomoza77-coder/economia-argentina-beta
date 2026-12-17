@@ -19,6 +19,8 @@ def run(req):
     if y.ndim != 2 or not 30 <= len(y) <= 10000 or not np.isfinite(y).all():
         raise ValueError("Muestra inválida")
     n,k = y.shape
+    if any(np.all(y[:,j] == y[0,j]) for j in range(k)):
+        raise ValueError("Alguna variable es constante en la muestra efectiva")
     if (method == "ARIMA" and k != 1) or (method == "VECM" and not 2 <= k <= 6):
         raise ValueError("Dimensión incompatible")
     dates = [date.fromisoformat(v) for v in req["fechas"]]
