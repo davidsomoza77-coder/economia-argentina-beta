@@ -75,8 +75,10 @@ def obs_de_crudos(crudos, rid, clave, src):
                 months="enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
                 year=None
                 for i in range(t.nrows):
-                    y=t.cell_value(i,yc); m=str(t.cell_value(i,mc)).strip().lower()
-                    if isinstance(y,(int,float)) and 2000<=y<=2100: year=int(y)
+                    y=t.cell_value(i,yc); m=str(t.cell_value(i,mc)).strip().lower().split()[0] if str(t.cell_value(i,mc)).strip() else ""
+                    m=m.strip("()*0123456789.")
+                    ys=str(y).strip()[:4]
+                    if ys.isdigit() and 2000<=int(ys)<=2100: year=int(ys)
                     if year and m in months:
                         v=t.cell_value(i,vc)
                         if v not in ("",None): obs.append((f"{year:04d}-{months.index(m)+1:02d}-01",float(v)))
