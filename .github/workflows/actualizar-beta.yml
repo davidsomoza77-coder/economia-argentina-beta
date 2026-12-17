@@ -99,7 +99,7 @@ jobs:
           set -o pipefail
           node tests/run_tests.js | tee "$RUNNER_TEMP/evidencia-beta/calculo.log"
           python tests/test_actualizar.py | tee "$RUNNER_TEMP/evidencia-beta/actualizador.log"
-          python tests/test_mercado.py | tee "$RUNNER_TEMP/evidencia-beta/mercado-pruebas.log"
+          ECOARG_WORKFLOW_BETA="$GITHUB_WORKSPACE/web/.github/workflows/actualizar-beta.yml" python tests/test_mercado.py | tee "$RUNNER_TEMP/evidencia-beta/mercado-pruebas.log"
           python actualizar_datos.py --verificar
       - name: Registrar únicamente una actualización exitosa
         if: contains(fromJSON('["macro","mercado","completo"]'),steps.alcance.outputs.valor)
@@ -122,6 +122,13 @@ jobs:
         run: |
           python web/tools-beta/preparar_sitio.py construir --web web --motor motor --dest sitio --alcance "$ALCANCE"
           for f in sitio/*.js; do node --check "$f"; done
+      - name: Navegacion real sobre el candidato antes de guardar o publicar
+        run: |
+          cd web
+          npm install --no-save --package-lock=false playwright@1.55.0
+          npx playwright install --with-deps chromium
+          cd ../sitio
+          node ../web/tests-beta/navegacion.cjs chromium
       - name: Guardar estado válido en rama exclusiva de datos
         if: github.ref == 'refs/heads/main' && contains(fromJSON('["macro","mercado","completo"]'),steps.alcance.outputs.valor)
         working-directory: motor
