@@ -12,6 +12,22 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 93da352fc2aeeb3dffcc94cb72a5d1f8289bf9f1
+          path: motor
+      - name: Metadatos y fechas de las dos series
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('motor/series-masivas')
+          ids={'452.2_DERECHOS_EION_0_T_20_60','452.2_JUBILACIONVAS_0_T_36_28'}
+          cat=json.loads((p/'catalogo.json').read_text())
+          for x in cat:
+              if x['id'] in ids:
+                  rows=json.loads((p/'bloques'/f"{x['bloque']}.json").read_text())[x['id']]
+                  print("METADATOS_EXCEPCION",json.dumps({'meta':x,'fechas':[r[0] for r in rows]},ensure_ascii=False))
+          PY
       - name: Descargar evidencia de auditoría finalizada
         env:
           GH_TOKEN: ${{ github.token }}
