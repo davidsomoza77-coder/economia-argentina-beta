@@ -67,5 +67,41 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  await page.getByRole("button",{name:"Abrir MCO nativo",exact:true}).click();await page.getByRole("button",{name:"Limpiar",exact:true}).click();await page.getByText("Agregar indicadores del catálogo original",{exact:true}).click();await page.locator("#masivoOriginalQ").fill("ipc");await page.locator("#masivoOriginalResultados button").first().click();await page.waitForFunction(()=>APP.masivo.modelo.y?.s?.meta?.id==="original:ipc");await page.locator('[aria-label="Periodicidad Y"]').selectOption("R/P3M");await page.locator('[aria-label="Regla temporal Y"]').selectOption("media");await page.getByRole("button",{name:"Aplicar frecuencia Y",exact:true}).click();await page.waitForFunction(()=>APP.masivo.modelo.y?.s?.meta?.frecuencia==="R/P3M");console.log("MCO mixto original/canónico y selector temporal dentro del modelo: OK");
  const unified=await page.evaluate(async()=>{const a=APP.masivo.api,r=await a.buscarUniversal("recaud_iva"),tc=await a.buscarUniversal("tc"),o=await a.buscarUniversal("",{origen:"original",limit:1}),m=await a.buscarUniversal("",{origen:"masiva",frecuencia:"R/P1Y",limit:1});const s=await a.serieUniversal(tc.items[0].id);return {universe:tc.universo,canonical:s.meta.canonico===true,tc:tc.items[0],fiscal:r.items[0],orig:o.total,annual:m.total}});assert.ok(unified.universe>=19537&&unified.canonical&&unified.tc.clave_original==="tc"&&unified.orig>0&&unified.annual>0);
  await page.getByText("Buscar en todos los catálogos",{exact:true}).click();await page.locator("#masivoUniversalQ").fill("tc");await page.waitForFunction(()=>document.querySelector("#masivoUniversalResultados")?.textContent.includes("armonizada"));await page.locator("#masivoUniversalResultados button").first().click();await page.waitForFunction(()=>APP.masivo.modelo.y?.s?.meta?.clave_original==="tc");assert.ok(await page.evaluate(()=>APP.masivo.modelo.y.s.meta.canonico));console.log("Buscador integrado de MCO: "+unified.universe+" representaciones, "+unified.orig+" originales no fusionadas; selección canónica OK");
+
+ // Deterministic browser fixture: real DOM, picker, solver and MCO; synthetic inputs only.
+ await page.getByRole("button",{name:"Limpiar",exact:true}).click();
+ await page.evaluate(()=>{
+  const a=APP.masivo.api,search=a.buscarUniversal,load=a.serieUniversal;
+  const y={meta:{id:"fixture-y",titulo:"Fixture Denton anual",frecuencia:"R/P1Y",unidad:"u",vintage:"fixture"},observaciones:[[ "2020-01-01",100],["2021-01-01",160],["2022-01-01",130]]};
+  const x={meta:{id:"fixture-x",titulo:"Fixture Denton auxiliar",frecuencia:"R/P3M",unidad:"u",vintage:"fixture"},observaciones:Array.from({length:12},(_,i)=>[(2020+Math.floor(i/4))+"-"+String(1+3*(i%4)).padStart(2,"0")+"-01",10+i+(i%3)])};
+  a.buscarUniversal=async(q,o={})=>{if(!q.startsWith("fixture-denton"))return search(q,o);const items=[y,x].map(s=>({...s.meta,origen:"fixture"})).filter(m=>!o.frecuencia||m.frecuencia===o.frecuencia);return {items,total:items.length,universo:2,armonizadas:0};};
+  a.serieUniversal=async id=>id===y.meta.id?y:id===x.meta.id?x:load(id);
+ });
+ await page.locator("#masivoUniversalF").selectOption("R/P1Y");
+ await page.locator("#masivoUniversalQ").fill("fixture-denton");
+ await page.waitForFunction(()=>document.querySelector("#masivoUniversalResultados")?.textContent.includes("Fixture Denton anual"));
+ await page.locator("#masivoUniversalResultados").getByRole("button",{name:"Usar como Y",exact:true}).click();
+ await page.locator('[aria-label="Periodicidad Y"]').selectOption("R/P3M");
+ await page.getByText("Desagregar con indicador auxiliar (estimado)",{exact:true}).click();
+ await page.locator('[aria-label="Indicador auxiliar Y"]').fill("fixture-denton");
+ const suggestions=page.locator('[aria-label="Resultados auxiliar Y"]');
+ await suggestions.getByRole("button",{name:/Fixture Denton auxiliar/}).waitFor();
+ assert.equal(await suggestions.getByRole("button",{name:/anual/}).count(),0);
+ await suggestions.getByRole("button",{name:/Fixture Denton auxiliar/}).click();
+ await page.locator('[aria-label="Variante Denton Y"]').selectOption("proportional");
+ await page.locator('[aria-label="Restricción Denton Y"]').selectOption("sum");
+ await page.getByRole("button",{name:"Aplicar Denton Y",exact:true}).click();
+ await page.waitForFunction(()=>APP.masivo.modelo.y?.s.meta.conversion?.indicador?.id==="fixture-x");
+ const vals=await page.evaluate(()=>APP.masivo.modelo.y.s.observaciones.map(x=>x[1]));
+ for(let i=0;i<3;i++)assert.ok(Math.abs(vals.slice(i*4,i*4+4).reduce((a,b)=>a+b,0)-[100,160,130][i])<1e-8);
+ await page.locator("#masivoUniversalF").selectOption("R/P3M");
+ await page.waitForFunction(()=>document.querySelector("#masivoUniversalResultados")?.textContent.includes("Fixture Denton auxiliar"));
+ await page.locator("#masivoUniversalResultados").getByRole("button",{name:"Añadir como X",exact:true}).click();
+ await page.getByRole("button",{name:"Estimar MCO nativo",exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector("#masivoMcoEstado").textContent.includes("aceptá expresamente"));
+ await page.locator("#masivoMcoExploratorio").check();
+ await page.getByRole("button",{name:"Estimar MCO nativo",exact:true}).click();
+ await page.waitForFunction(()=>APP.masivo.modelo.fit?.riesgo_metodologico?.inferencia==="omitida");
+ console.log("Denton en navegador (fixture sintético): búsqueda filtrada, conservación y consentimiento OK");
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
