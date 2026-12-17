@@ -5,8 +5,8 @@ const allowed={
  serie_temporal:["MCO","2SLS","VAR","ARDL","FGLS","ARIMA","VECM"],
  corte_transversal:["MCO","LOGIT","PROBIT","CUANTIL"],
  cortes_repetidos:["MCO","LOGIT","PROBIT","DID_CORTES"],
- panel_identificado:["PANEL_FE","PANEL_RE","DID_PANEL"],
- agregado_region_tiempo:["PANEL_FE","PANEL_RE","DID_PANEL"]
+ panel_identificado:["PANEL_FE","PANEL_RE","DID_PANEL","DID_ESCALONADO"],
+ agregado_region_tiempo:["PANEL_FE","PANEL_RE","DID_PANEL","DID_ESCALONADO"]
 };
 function temporal(periodos,frecuencia){
  if(!Array.isArray(periodos)||new Set(periodos).size!==periodos.length)throw Error("Períodos duplicados o inválidos");
