@@ -55,15 +55,15 @@ async function detalle(id){const n=++selSeq;ficha.replaceChildren();line(ficha,"
  line(d,"Alertas",c.alertas.join(" · ")||"Sin alertas de este perfil");line(d,"Alcance","Indicadores exploratorios, no certificación económica ni prueba de duplicación semántica.");ficha.append(d);}
  if(window.ECO_NATIVO?.convertir){
   const d=document.createElement("details");d.className="meto";const h=document.createElement("summary");h.textContent="Cambiar periodicidad";d.append(h);
-  line(d,"Alcance","Elegí una regla acorde al concepto económico. Los períodos incompletos quedan sin dato. Desagregación estimada, no observada. Diarias requieren calendario validado.");
+  line(d,"Alcance","Elegí una regla acorde al concepto económico. Los períodos incompletos quedan sin dato. Desagregación estimada, no observada. Diarias: calendario civil completo o media/último dato observado con cobertura no verificada.");
   const controls=document.createElement("div");controls.className="exbar";
   const fq=document.createElement("select"),rule=document.createElement("select");fq.id="masivoConvertF";rule.id="masivoConvertRegla";fq.setAttribute("aria-label","Periodicidad deseada");rule.setAttribute("aria-label","Regla de conversión");
   for(const [k,label] of [["R/P1M","Mensual"],["R/P3M","Trimestral"],["R/P6M","Semestral"],["R/P1Y","Anual"]])fq.add(new Option(label,k));
-  for(const [k,label] of [["","Elegí regla"],["suma","Suma (flujos)"],["media","Media simple (niveles)"],["cierre","Cierre (stocks)"],["compuesta_pct","Capitalización (% periódica)"],["reparto_uniforme","Reparto uniforme (flujo estimado)"],["nivel_constante","Nivel constante (estimado)"]])rule.add(new Option(label,k));
+  for(const [k,label] of [["","Elegí regla"],["suma","Suma (flujos)"],["media","Media simple (niveles)"],["cierre","Cierre (stocks)"],["compuesta_pct","Capitalización (% periódica)"],["media_observada","Diaria: media observada"],["cierre_observado","Diaria: último valor observado"],["reparto_uniforme","Reparto uniforme (flujo estimado)"],["nivel_constante","Nivel constante (estimado)"]])rule.add(new Option(label,k));
   fq.value=s.meta.frecuencia;controls.append(fq,rule);d.append(controls);
   const result=document.createElement("div");result.id="masivoConvertEstado";d.append(result);
   const view=()=>{const z=window.ECO_NATIVO.convertir(frequencySource,fq.value,rule.value);if(z===frequencySource)throw Error("Elegí una frecuencia distinta de la fuente");return z;};
-  const run=fn=>{result.replaceChildren();try{const z=view();line(result,"Representación",z.meta.conversion.naturaleza+" · "+z.meta.n+" períodos con dato · "+z.meta.conversion.regla);line(result,"Origen",z.meta.conversion.observaciones_origen+" observaciones disponibles; no cambia la identidad.");fn(z);}catch(e){line(result,"Error",e.message);}};
+  const run=fn=>{result.replaceChildren();try{const z=view();line(result,"Representación",z.meta.conversion.naturaleza+" · "+z.meta.n+" períodos con dato · "+z.meta.conversion.regla);line(result,"Origen",z.meta.conversion.observaciones_origen+" observaciones disponibles; no cambia la identidad.");if(z.meta.conversion.cobertura_no_verificada)line(result,"Advertencia",z.meta.conversion.supuesto);fn(z);}catch(e){line(result,"Error",e.message);}};
   d.append(button("Graficar periodicidad elegida",()=>run(z=>{selected=z;$("masivoNativoTitulo").textContent=z.meta.titulo+" · "+z.meta.conversion.naturaleza;dibujarNativo()})),
    button("Usar conversión como Y",()=>run(z=>elegirModelo("y",z))),button("Añadir conversión como X",()=>run(z=>elegirModelo("x",z))),
    button("CSV de periodicidad elegida",()=>run(z=>{const periods=new Map(z.periodos_origen),cell=x=>'"'+String(x??"").replaceAll('"','""')+'"';const rows=[["serie_id","fecha","valor","unidad","naturaleza","regla","periodos_origen","vintage"],...z.observaciones.map(([d,v])=>[z.meta.id,d,v,z.meta.unidad,z.meta.conversion.naturaleza,z.meta.conversion.regla,periods.get(d).join(";"),z.meta.vintage])];const blob=new Blob([rows.map(r=>r.map(cell).join(",")).join("\n")],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="periodicidad_"+z.meta.id.replace(/[^a-z0-9_-]/gi,"_")+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})),
@@ -105,9 +105,9 @@ const variables=$("masivoMcoVariables"),out=$("masivoMcoSalida"),msg=$("masivoMc
 function invalidar(){model.fit=null;model.solicitud=null;if(out)out.replaceChildren();if(msg)msg.textContent="Estimación pendiente.";}
 function actualizarRiesgo(reset=true){
  const panel=$("masivoMcoRiesgo"),acepta=$("masivoMcoExploratorio"),inf=$("masivoMcoInferencia"),detail=$("masivoMcoRiesgoDetalle");if(!panel)return;
- const items=[...(model.y?[["Y",model.y]]:[]),...model.x.map((v,i)=>["X"+(i+1),v])].filter(([,z])=>z.s.meta.conversion?.naturaleza==="estimado");
+ const items=[...(model.y?[["Y",model.y]]:[]),...model.x.map((v,i)=>["X"+(i+1),v])].filter(([,z])=>z.s.meta.conversion?.naturaleza==="estimado"||z.s.meta.conversion?.cobertura_no_verificada===true);
  panel.hidden=items.length===0;detail.replaceChildren();
- for(const [rol,z] of items){const c=z.s.meta.conversion;line(detail,rol,z.s.meta.titulo+" · "+c.desde+" → "+c.hasta+" · "+c.regla+" · "+c.observaciones_origen+" observaciones de origen disponibles");}
+ for(const [rol,z] of items){const c=z.s.meta.conversion;line(detail,rol,z.s.meta.titulo+" · "+c.desde+" → "+c.hasta+" · "+c.regla+" · "+c.observaciones_origen+" observaciones de origen disponibles"+(c.cobertura_no_verificada?" · cobertura diaria no verificada":""));}
  if(reset||!items.length){acepta.checked=false;inf.checked=false;}
  inf.disabled=!acepta.checked;if(inf.disabled)inf.checked=false;
 }
@@ -117,10 +117,10 @@ function pintarModelo(){if(!variables)return;variables.replaceChildren();const i
  for(const [role,z] of items){const row=document.createElement("div");row.className="exbar";line(row,role,z.s.meta.titulo+" · "+z.s.meta.frecuencia+(z.s.meta.conversion?" · "+z.s.meta.conversion.naturaleza+" · "+z.s.meta.conversion.regla:""));const sel=document.createElement("select");sel.setAttribute("aria-label","Transformación "+role);
  for(const [k,label] of [["niv","Nivel"],["vp","Variación % período anterior"],["vi","Variación % interanual"],["dif","Diferencia"],["log","Logaritmo"],["b100","Base 100"]])sel.add(new Option(label,k));
  sel.value=z.tr;sel.onchange=()=>{z.tr=sel.value;cambiarEspecificacion();};row.append(sel);if(role!=="Y"&&$("masivoMetodo").value==="iv"){const iv=document.createElement("select");iv.setAttribute("aria-label","Rol IV "+role);for(const [v,l] of [["ex","Exógena"],["en","Endógena"],["z","Instrumento excluido"]])iv.add(new Option(l,v));iv.value=z.iv||"ex";iv.onchange=()=>{z.iv=iv.value;cambiarEspecificacion()};row.append(iv);}
- const origin=z.origen||z.s;if(!origin.meta.conversion&&origin.meta.frecuencia!=="R/P1D"){
+ const origin=z.origen||z.s;if(!origin.meta.conversion){
   const fq=document.createElement("select"),rule=document.createElement("select");fq.setAttribute("aria-label","Periodicidad "+role);rule.setAttribute("aria-label","Regla temporal "+role);
   for(const [k,label] of [["R/P1M","Mensual"],["R/P3M","Trimestral"],["R/P6M","Semestral"],["R/P1Y","Anual"]])fq.add(new Option(label,k));fq.value=z.s.meta.frecuencia;
-  for(const [k,label] of [["","Elegí regla"],["suma","Suma"],["media","Media"],["cierre","Cierre"],["compuesta_pct","Capitalización %"],["reparto_uniforme","Reparto estimado"],["nivel_constante","Nivel constante estimado"]])rule.add(new Option(label,k));rule.value=z.s.meta.conversion?.regla||"";
+  for(const [k,label] of [["","Elegí regla"],["suma","Suma"],["media","Media"],["cierre","Cierre"],["compuesta_pct","Capitalización %"],["media_observada","Diaria: media observada"],["cierre_observado","Diaria: último valor observado"],["reparto_uniforme","Reparto estimado"],["nivel_constante","Nivel constante estimado"]])rule.add(new Option(label,k));rule.value=z.s.meta.conversion?.regla||"";
   const aux=document.createElement("input");aux.type="search";aux.placeholder="Nombre o ID del indicador auxiliar";aux.setAttribute("aria-label","Indicador auxiliar "+role);
   const auxResults=document.createElement("div"),auxStatus=document.createElement("p");auxResults.setAttribute("aria-label","Resultados auxiliar "+role);auxStatus.setAttribute("role","status");auxStatus.className="small";
   let auxChoice=null,auxSeq=0,auxTimer,chosen=[];
