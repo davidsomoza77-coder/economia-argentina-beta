@@ -23,3 +23,20 @@ for(const th of [1,2,4])for(const al of [.25,.4]){
  assert(r.cs>0);n++;
 }
 console.log("MODELOS ESTRUCTURALES: "+n+" casos de identidades, equilibrio y dinámica");
+
+let nd=0;
+for(const ri of [0,.5,.8])for(const fpi of [1.5,2])for(const shock of ["dem","cos","mon"]){
+ const q={be:.99,sig:1.2,kap:.15,fpi,fx:.25,ri,rr:.6,ru:.5,rv:.4},H=16;
+ const r=E.dsgeIrf(q,shock,.1,H),long=E.dsgeIrf(q,shock,.1,H+1);
+ assert(r.ok&&long.ok);
+ let state=[0,shock==="dem"?.1:0,shock==="cos"?.1:0,shock==="mon"?.1:0];
+ for(let t=0;t<=H;t++){
+  const z=r.path[t],next=long.path[t+1],pi=z.pi/4,i=z.i/4;
+  close(z.x,next.x-(i-next.pi/4-state[1])/q.sig,1e-7);
+  close(pi,q.be*next.pi/4+q.kap*z.x+state[2],1e-7);
+  close(i,q.ri*state[0]+(1-q.ri)*(q.fpi*pi+q.fx*z.x)+state[3],1e-7);
+  close(z.r,z.i-next.pi,1e-7);
+  state=[i,state[1]*q.rr,state[2]*q.ru,state[3]*q.rv];
+ }nd++;
+}
+console.log("DSGE: "+nd+" casos, ecuaciones de equilibrio y tasa real esperada");

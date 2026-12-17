@@ -217,6 +217,8 @@ jobs:
           python web/tests-beta/denton_reference.py
           python web/tests-beta/chow_lin_reference.py
           python web/tests-beta/iv_reference.py
+          python web/tests-beta/iv_primera_etapa.py
+          node web/tests-beta/modelos_estructurales.cjs
           python web/tests-beta/fgls_reference.py
           python web/tests-beta/var_ardl_reference.py
           python web/tests-beta/panel_reference.py

@@ -906,7 +906,7 @@
       out.push({ t, x: y[0], pi: y[1] * 4, i: y[2] * 4, r: (y[2] - (t < H ? 0 : 0)) * 4, rn: s[1] * 4 });
       s = [y[2], s[1] * rho[1], s[2] * rho[2], s[3] * rho[3]];
     }
-    for (let t = 0; t < out.length; t++) out[t].r = out[t].i - (t + 1 < out.length ? out[t + 1].pi : out[t].pi);
+    for (let t = 0; t < out.length; t++) out[t].r = out[t].i - (t + 1 < out.length ? out[t + 1].pi : 4 * sol.F[1].reduce((a,v,j)=>a+v*s[j],0));
     return { ok: true, det: sol.det, path: out, F: sol.F };
   };
 

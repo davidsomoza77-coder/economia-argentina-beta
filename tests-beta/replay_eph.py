@@ -33,6 +33,11 @@ def replay(motor,out):
         checks={}
         for f,name,expected in [("eph_series.js","EPH_SERIES",series),("eph_aglo.js","EPH_AGLO",aglo),("eph_trans.js","EPH_TRANS",trans),("eph_desoc.js","EPH_DESOC",des)]:
             actual=read_js(dest/f,name)
+            if f=="eph_aglo.js":
+                key=lambda x:(x["q"],x["ag"])
+                assert len({key(x) for x in actual})==len(actual)
+                assert len({key(x) for x in expected})==len(expected)
+                actual,expected=sorted(actual,key=key),sorted(expected,key=key)
             checks[f]=actual==expected
         old=(motor/"microdatos"/f"eph_{q}.js").read_text()
         new=(dest/"microdatos"/f"eph_{q}.js").read_text()
