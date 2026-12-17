@@ -8,7 +8,7 @@ base=link("EPH_usu_2_Trim_2026_txt.zip")
 new=link("EPH_usu_3_Trim_2026_txt.zip")
 def fixture():
     n=12000
-    rows={"ed":[30]*n,"rg":[[1,40,41,42,43,44][i%6] for i in range(n)],"ag":[i%31 for i in range(n)],"sx":[1]*n,"es":[1]*n,"w":[2]*n,"wi":[3]*n}
+    rows={"ed":[30]*n,"rg":[[1,40,41,42,43,44][i%6] for i in range(n)],"ag":[[2,3,4,5,6,7,8,9,10,12,13,14,15,17,18,19,20,22,23,25,26,27,29,30,31,32,33,34,36,38,91,93][i%32] for i in range(n)],"sx":[1]*n,"es":[1]*n,"w":[2]*n,"wi":[3]*n}
     metrics={"n_total":15000,"n_compacto":n,"n_inc":n,"y_oc":100.,"y_med":90.}
     return rows,metrics
 ref={"q":["2026T2"],"nat":[{"n":15000,"n_inc":12000,"y_oc":100.,"y_med":90.}]}

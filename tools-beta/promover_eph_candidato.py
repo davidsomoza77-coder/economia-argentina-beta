@@ -53,7 +53,7 @@ def stage(motor, quarantine, dest):
         if new["q"]!=[x["trimestre"] for x in report["nuevos"]]: raise ValueError("Trimestres regenerados divergentes")
         for q,n,item in zip(new["q"],new["nat"],report["nuevos"],strict=True):
             if not compare_known(item,n): raise ValueError("Indicadores nacionales divergentes: "+q)
-            if len([a for a in new_aglo if a["q"]==q])!=31: raise ValueError("Panel territorial incompleto")
+            if {a["ag"] for a in new_aglo if a["q"]==q}!={2,3,4,5,6,7,8,9,10,12,13,14,15,17,18,19,20,22,23,25,26,27,29,30,31,32,33,34,36,38,91,93} or len([a for a in new_aglo if a["q"]==q])!=32: raise ValueError("Panel territorial incompleto")
         with zipfile.ZipFile(io.BytesIO(previous)) as z:
             (rawdir/f"individual_{latest}.txt").write_bytes(z.read(prev_metrics["archivo"]))
         (out/"microdatos").mkdir(exist_ok=True)
