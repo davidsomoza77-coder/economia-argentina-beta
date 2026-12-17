@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, beta-vigencia-calidad-85]
-    paths: ['tools-beta/vigencia_eph.py','tests-beta/vigencia_eph.py','.github/workflows/vigencia-eph.yml']
+    paths: ['tools-beta/vigencia_eph.py','tools-beta/promover_eph_candidato.py','tests-beta/vigencia_eph.py','.github/workflows/vigencia-eph.yml']
 permissions:
   contents: read
 concurrency:
@@ -32,6 +32,12 @@ jobs:
         run: python web/tests-beta/vigencia_eph.py
       - name: Consultar índice oficial y contrastar
         run: python web/tools-beta/vigencia_eph.py --reference motor/eph_series.js --out "$RUNNER_TEMP/eph-vigencia"
+      - name: Instalar dependencias de agregación
+        if: always() && !cancelled()
+        run: python -m pip install numpy==2.3.5 pandas==2.2.3
+      - name: Regenerar agregados en cuarentena
+        if: always() && !cancelled()
+        run: python web/tools-beta/promover_eph_candidato.py --motor motor --quarantine "$RUNNER_TEMP/eph-vigencia" --dest "$RUNNER_TEMP/eph-vigencia/agregados"
       - name: Conservar evidencia y candidatos sin publicar
         if: always()
         uses: actions/upload-artifact@v4
