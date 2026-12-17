@@ -322,12 +322,23 @@ def periodos_iniciales(desde, primera, frecuencia):
     return max(0, -(-meses // paso))
 
 
+_CACHE_IPC_CORRIDA = {}
+
+
 def bajar(clave, src, desde, simular, ahora):
     """Descarga todas las páginas de una fuente. Devuelve (pares sin duplicados, metadatos, consultas)."""
     pares, metas, consultas, off, pag, repetidas = [], {}, [], 0, 0, 0
     while True:
         url = url_de(src, desde, off)
-        t0 = time.time(); est, body, nint = descargar(url, simular); ms = round((time.time() - t0) * 1000)
+        t0 = time.time()
+        compartido = src["fuente"] == "indec" and src["id"] == "ipc" and not simular
+        if compartido and url in _CACHE_IPC_CORRIDA:
+            est, body, nint = _CACHE_IPC_CORRIDA[url]
+        else:
+            est, body, nint = descargar(url, simular)
+            if compartido and est == 200 and body:
+                _CACHE_IPC_CORRIDA[url] = (est, body, nint)
+        ms = round((time.time() - t0) * 1000)
         m = guardar_crudo(clave, src, url, est, body, ahora, pag, nint, ms)
         consultas.append({k: m[k] for k in ("fuente", "url", "consulta", "sha256", "intentos", "ms", "estado_http")})
         if est != 200 or not body:
@@ -688,6 +699,7 @@ def catalogo_js(cat, estado, rid):
 
 
 def correr(simular=None, offline=False, solo=None):
+    _CACHE_IPC_CORRIDA.clear()
     cat = json.load(open(CATALOGO, encoding="utf-8"))
     ahora = dt.datetime.now().replace(microsecond=0)
     if os.environ.get("ECOARG_AHORA"):

@@ -16,6 +16,7 @@ jobs:
           python-version: '3.12'
       - run: pip install pandas==2.2.3 numpy==2.3.5 xlrd==2.0.2
       - run: python tests/test_ipc_integral.py
+      - run: python tests/test_ipc_cache.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
