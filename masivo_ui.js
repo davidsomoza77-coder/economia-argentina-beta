@@ -99,7 +99,7 @@ $("masivoNativoTr")?.addEventListener("change",dibujarNativo);$("masivoNativoRan
 async function abrir(id){location.hash="#observatorio";document.querySelector('#obsSub [data-v="cat"]').click();panel.open=true;resetFiltros();q.value=id;page=0;await buscar();await detalle(id);$("masivoNativo")?.scrollIntoView({block:"nearest"});}
 // Se utiliza el mismo E.ols de Econometría; no se mantiene otro estimador.
 const host=$("ecoTs"),card=document.createElement("div");card.className="card";card.style.gridColumn="1/-1";card.id="masivoMco";
-card.innerHTML='<h3>MCO con frecuencia e historia nativas</h3><p class="note">Elegí Y y hasta seis X desde el catálogo ampliado. Se alinean por fecha y frecuencia; las conversiones se eligen explícitamente en la ficha de cada serie.</p><div id="masivoMcoVariables"></div><div class="exbar"><label>Errores estándar<select id="masivoMcoSe"><option value="hac">HAC (Newey-West)</option><option value="hc1">Robustos HC1</option><option value="clasico">Clásicos</option></select></label><label>Desde<input type="date" id="masivoMcoDesde"></label><label>Hasta<input type="date" id="masivoMcoHasta"></label></div><div id="masivoMcoRiesgo" class="msg warn" hidden><strong>Advertencia metodológica: datos desagregados estimados</strong><p>El aumento de frecuencia no crea observaciones independientes. Puede generar autocorrelación artificial, relaciones mecánicas e inferencia inválida; HC1 y HAC no garantizan corregirlo.</p><div id="masivoMcoRiesgoDetalle"></div><label class="chkl"><input type="checkbox" id="masivoMcoExploratorio">Comprendo las limitaciones y deseo estimar de todos modos.</label><label class="chkl"><input type="checkbox" id="masivoMcoInferencia" disabled>Mostrar también inferencia convencional condicional (errores estándar, t y p; validez no garantizada).</label></div><div id="masivoMcoAcciones"></div><p id="masivoMcoEstado" role="status" class="note"></p><div id="masivoMcoSalida"></div>';
+card.innerHTML='<h3>MCO con frecuencia e historia nativas</h3><p class="note">Elegí Y y hasta seis X desde el catálogo ampliado. Se alinean por fecha y frecuencia; las conversiones se eligen explícitamente en la ficha de cada serie.</p><details class="meto" id="masivoOriginalPicker"><summary>Agregar indicadores del catálogo original</summary><label>Buscar indicador<input id="masivoOriginalQ" type="search" placeholder="IPC, reservas, riesgo país, PIB…"></label><div id="masivoOriginalResultados"></div><p class="note" id="masivoOriginalEstado" role="status"></p></details><div id="masivoMcoVariables"></div><div class="exbar"><label>Errores estándar<select id="masivoMcoSe"><option value="hac">HAC (Newey-West)</option><option value="hc1">Robustos HC1</option><option value="clasico">Clásicos</option></select></label><label>Desde<input type="date" id="masivoMcoDesde"></label><label>Hasta<input type="date" id="masivoMcoHasta"></label></div><div id="masivoMcoRiesgo" class="msg warn" hidden><strong>Advertencia metodológica: datos desagregados estimados</strong><p>El aumento de frecuencia no crea observaciones independientes. Puede generar autocorrelación artificial, relaciones mecánicas e inferencia inválida; HC1 y HAC no garantizan corregirlo.</p><div id="masivoMcoRiesgoDetalle"></div><label class="chkl"><input type="checkbox" id="masivoMcoExploratorio">Comprendo las limitaciones y deseo estimar de todos modos.</label><label class="chkl"><input type="checkbox" id="masivoMcoInferencia" disabled>Mostrar también inferencia convencional condicional (errores estándar, t y p; validez no garantizada).</label></div><div id="masivoMcoAcciones"></div><p id="masivoMcoEstado" role="status" class="note"></p><div id="masivoMcoSalida"></div>';
 if(host)host.prepend(card);
 const variables=$("masivoMcoVariables"),out=$("masivoMcoSalida"),msg=$("masivoMcoEstado");
 function invalidar(){model.fit=null;if(out)out.replaceChildren();if(msg)msg.textContent="Estimación pendiente.";}
@@ -116,14 +116,32 @@ function pintarModelo(){if(!variables)return;variables.replaceChildren();const i
  if(!items.length)line(variables,"Variables","Todavía no seleccionadas.");
  for(const [role,z] of items){const row=document.createElement("div");row.className="exbar";line(row,role,z.s.meta.titulo+" · "+z.s.meta.frecuencia+(z.s.meta.conversion?" · "+z.s.meta.conversion.naturaleza+" · "+z.s.meta.conversion.regla:""));const sel=document.createElement("select");sel.setAttribute("aria-label","Transformación "+role);
  for(const [k,label] of [["niv","Nivel"],["vp","Variación % período anterior"],["vi","Variación % interanual"],["dif","Diferencia"],["log","Logaritmo"],["b100","Base 100"]])sel.add(new Option(label,k));
- sel.value=z.tr;sel.onchange=()=>{z.tr=sel.value;cambiarEspecificacion();};row.append(sel,button("Quitar "+role,()=>{if(role==="Y")model.y=null;else model.x=model.x.filter(x=>x!==z);invalidar();pintarModelo();}));variables.append(row);}
+ sel.value=z.tr;sel.onchange=()=>{z.tr=sel.value;cambiarEspecificacion();};row.append(sel);
+ const origin=z.origen||z.s;if(!origin.meta.conversion&&origin.meta.frecuencia!=="R/P1D"){
+  const fq=document.createElement("select"),rule=document.createElement("select");fq.setAttribute("aria-label","Periodicidad "+role);rule.setAttribute("aria-label","Regla temporal "+role);
+  for(const [k,label] of [["R/P1M","Mensual"],["R/P3M","Trimestral"],["R/P6M","Semestral"],["R/P1Y","Anual"]])fq.add(new Option(label,k));fq.value=z.s.meta.frecuencia;
+  for(const [k,label] of [["","Elegí regla"],["suma","Suma"],["media","Media"],["cierre","Cierre"],["compuesta_pct","Capitalización %"],["reparto_uniforme","Reparto estimado"],["nivel_constante","Nivel constante estimado"]])rule.add(new Option(label,k));rule.value=z.s.meta.conversion?.regla||"";
+  row.append(fq,rule,button("Aplicar frecuencia "+role,()=>{try{z.s=window.ECO_NATIVO.convertir(origin,fq.value,rule.value);invalidar();pintarModelo()}catch(e){msg.textContent=e.message}}));
+ }
+ row.append(button("Quitar "+role,()=>{if(role==="Y")model.y=null;else model.x=model.x.filter(x=>x!==z);invalidar();pintarModelo();}));variables.append(row);}
  actualizarRiesgo(true);
 }
-function elegirModelo(role,s){try{window.ECO_NATIVO.preparar(s);const z={s,tr:"niv"};
+async function originalNativo(k,usarCanonica=true){
+ const raw=window.ECO_DATA?.[k],c=window.ECO_CAT?.series?.[k],m=window.ECO_META?.series?.[k];
+ if(usarCanonica&&window.ECO_ESTADO?.armonizacion){const r=await api.armonizacion(),match=r?.detalle.find(z=>z.clave===k&&z.estado==="piloto_habilitado");if(match&&r.canonicas[match.id])return r.canonicas[match.id];}
+ return window.ECO_NATIVO.desdeOriginal(k,raw,c,m,window.ECO_MANIF?.id);
+}
+function pintarOriginal(){
+ const host=$("masivoOriginalResultados"),query=$("masivoOriginalQ");if(!host||!query)return;host.replaceChildren();const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();const terms=norm(query.value).trim().split(/\s+/).filter(Boolean);
+ const items=Object.entries(window.ECO_CAT?.series||{}).filter(([k,c])=>window.ECO_DATA?.[k]?.v?.some(Number.isFinite)&&["M","T"].includes(c.f)&&terms.every(t=>norm([k,c.nombre,c.unidad,c.categoria,c.id,(c.etiquetas||[]).join(" ")].join(" ")).includes(t)));
+ line(host,"Resultados",items.length+" indicadores; se muestran hasta 15. Las correspondencias piloto usan historia armonizada si está disponible.");
+ for(const [k,c] of items.slice(0,15)){const row=document.createElement("div");row.className="exbar";line(row,c.nombre,k+" · "+c.f+" · "+c.unidad);for(const role of ["y","x"]){row.append(button(role==="y"?"Usar como Y":"Añadir como X",async()=>{const status=$("masivoOriginalEstado");try{const s=await originalNativo(k);elegirModelo(role,s,status); }catch(e){status.textContent=e.message;}}));}host.append(row);}
+}
+function elegirModelo(role,s,feedback=ficha){try{window.ECO_NATIVO.preparar(s);const z={s,origen:s,tr:"niv"};
  if(role==="y"){if(model.x.some(v=>v.s.meta.id===s.meta.id))throw Error("La variable ya se usa como regresor");model.y=z;}
  else{if(model.y?.s.meta.id===s.meta.id||model.x.some(v=>v.s.meta.id===s.meta.id))throw Error("La variable ya está seleccionada");if(model.x.length>=6)throw Error("Máximo seis regresores");model.x.push(z);}
- invalidar();pintarModelo();line(ficha,"MCO nativo",role==="y"?"Dependiente seleccionada. Buscá al menos un regresor.":"Regresor añadido.");
- }catch(e){line(ficha,"MCO nativo",e.message);}}
+ invalidar();pintarModelo();line(feedback,"MCO nativo",role==="y"?"Dependiente seleccionada. Buscá al menos un regresor.":"Regresor añadido.");
+ }catch(e){line(feedback,"MCO nativo",e.message);}}
 function abrirModelo(){if(A.irEconometria)A.irEconometria("ts");else{location.hash="#econometria";document.querySelector('#ecoSub [data-v="ts"]')?.click();}card.scrollIntoView({block:"start"});}
 function ejecutarModelo(){invalidar();try{if(!model.y||!model.x.length)throw Error("Seleccioná una dependiente y al menos un regresor desde el catálogo ampliado.");
  const vars=[model.y,...model.x],fit=window.ECO_NATIVO.estimar(E,vars.map(z=>z.s),vars.map(z=>z.tr),{se:$("masivoMcoSe").value,desde:$("masivoMcoDesde").value||null,hasta:$("masivoMcoHasta").value||null,exploratorio:$("masivoMcoExploratorio").checked,inferenciaConvencional:$("masivoMcoInferencia").checked});
@@ -135,5 +153,6 @@ function ejecutarModelo(){invalidar();try{if(!model.y||!model.x.length)throw Err
  out.append(button("Exportar resultado JSON",()=>{const blob=new Blob([JSON.stringify(model.fit,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="mco_nativo.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}));
  }catch(e){msg.textContent=e.message;}}
 if(host){$("masivoMcoAcciones").append(button("Estimar MCO nativo",ejecutarModelo),button("Elegir otras series",()=>{location.hash="#observatorio";document.querySelector('#obsSub [data-v="cat"]')?.click();panel.open=true;q.focus();}),button("Limpiar",()=>{model.y=null;model.x=[];invalidar();pintarModelo();}));for(const id of ["masivoMcoSe","masivoMcoDesde","masivoMcoHasta"])$(id).onchange=cambiarEspecificacion;$("masivoMcoExploratorio").onchange=()=>{invalidar();actualizarRiesgo(false)};$("masivoMcoInferencia").onchange=invalidar;pintarModelo();}
-A.masivo={buscar,detalle,api,abrir,modelo:model,preparar:s=>window.ECO_MASIVO_PUENTE.preparar(s,A.SR.idx)};
+$("masivoOriginalQ")?.addEventListener("input",pintarOriginal);$("masivoOriginalPicker")?.addEventListener("toggle",()=>{if($("masivoOriginalPicker").open)pintarOriginal()});
+A.masivo={buscar,detalle,api,abrir,modelo:model,originalNativo,preparar:s=>window.ECO_MASIVO_PUENTE.preparar(s,A.SR.idx)};
 })();

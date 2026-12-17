@@ -37,7 +37,8 @@ jobs:
               return json.loads(re.search(rb'window\.'+var.encode()+rb'\s*=\s*(\{[\s\S]*\});?\s*$',b).group(1))
           expected=js((root/'manifiesto_datos.js').read_bytes(),'ECO_MANIF')
           print('IDENTIDAD ESPERADA',expected['id'])
-          for intento in range(3):
+          branch_snapshot=js(pathlib.Path('manifiesto_datos.js').read_bytes(),'ECO_MANIF')['id']
+          for intento in range(6):
               errores=[]
               for p in ['index.html','manifiesto_datos.js','datos_meta.js','data.js','nativas/embi.js']:
                   target=url+('' if p=='index.html' else p)
@@ -53,14 +54,16 @@ jobs:
                           print('PERIODOS SERVIDOS',json.dumps({k:m['series'][k]['ultimo_periodo'] for k in ('ipc','emae','ipi','embi')}))
                           if hashlib.sha256(b).hexdigest()!=expected['archivos'].get(p,hashlib.sha256((root/p).read_bytes()).hexdigest()):errores.append(p)
                       elif p=='index.html':
-                          if b'ECONOM' not in b:errores.append(p)
+                          if hashlib.sha256(b).digest()!=hashlib.sha256((root/p).read_bytes()).digest():errores.append(p)
                           print('SCRIPT DATA',re.findall(rb'<script[^>]+src="[^"]*data\.js[^"]*"',b))
                       elif hashlib.sha256(b).hexdigest()!=expected['archivos'].get(p,hashlib.sha256((root/p).read_bytes()).hexdigest()):errores.append(p)
                   except Exception as e: errores.append(p);print('ERROR HTTP',p,str(e))
               if not errores:break
               print('DIVERGENCIAS',errores)
-              if intento<2:time.sleep(10)
-          if errores:raise SystemExit('La URL publica no coincide con el candidato')
+              if intento<5:time.sleep(15)
+          if errores:
+              if 'm' in locals() and expected['id']!=branch_snapshot:print('DIAGNOSTICO: comparar manifiesto servido con snapshot de main',branch_snapshot)
+              raise SystemExit('La URL publica no coincide con el candidato; revisar Pages Settings > Build and deployment > Source = GitHub Actions; no publicar desde una rama en paralelo.')
           if (root/'series-masivas/manifiesto.json').is_file():
               p='series-masivas/manifiesto.json'
               raw=(root/p).read_bytes()

@@ -1,4 +1,4 @@
-const {convertir,estimar}=require("../motor_nativo.js");
+const {convertir,estimar,desdeOriginal}=require("../motor_nativo.js");
 function fixture(convertir,estimar){
  const eq=(a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error(JSON.stringify({a,b}))};
  const s={meta:{id:"a",frecuencia:"R/P1Y",unidad:"pesos",vintage:"fixture"},observaciones:[["2024-01-01",1200],["2026-01-01",2400]]};
@@ -15,3 +15,9 @@ function fixture(convertir,estimar){
  let blocked=false;try{estimar(stub,[m,x],[],{inferenciaConvencional:true})}catch{blocked=true}eq(blocked,true);
 }
 fixture(convertir,estimar);console.log("Conversion temporal: conservación, faltantes, capitalización, trazabilidad e inferencia OK");
+
+const old=desdeOriginal("test",{f:"T",start:"2024-06",v:[1,null,3],pp:"2024-10"},{f:"T",nombre:"Original",unidad:"%"},{origen:[{desde:"2024-06",hasta:"2024-06",fuente:"INDEC"}]},"v1");
+require("node:assert/strict").deepEqual(old.observaciones,[["2024-04-01",1],["2024-07-01",null]]);
+require("node:assert/strict").equal(old.procedencia[0][1],"INDEC");
+require("node:assert/strict").equal(old.meta.n,1);
+console.log("Adaptador de series originales: calendario, nulos, parciales y procedencia OK");

@@ -72,6 +72,14 @@ function convertir(s,dest,regla){
  const conversion={version:1,desde:s.meta.frecuencia,hasta:dest,regla,naturaleza:aggregate?"agregado":"estimado",observaciones_origen:obs.filter(x=>x[1]!==null).length,politica_faltantes:"estricta; sin rellenar ni extrapolar",supuesto:aggregate?"regla elegida por usuario":"distribución intraperíodo supuesta; no observaciones independientes",vintage_origen:s.meta.vintage||null};
  return {meta:{...s.meta,frecuencia:dest,inicio:valid[0]?.[0]??null,fin:valid.at(-1)?.[0]??null,n:valid.length,calidad:null,conversion},observaciones:rows,periodos_origen:origin};
 }
+function desdeOriginal(key,raw,catalogo,meta,vintage){
+ if(!raw||!catalogo||!["M","T"].includes(raw.f)||raw.f!==catalogo.f||!Array.isArray(raw.v)||!/^\d{4}-(0[1-9]|1[0-2])$/.test(raw.start))throw Error("Serie original no disponible en calendario nativo");
+ if(!catalogo.unidad)throw Error("Unidad original no declarada");
+ const [y,m]=raw.start.split("-").map(Number),step=raw.f==="T"?3:1,t0=y*12+(raw.f==="T"?Math.floor((m-1)/3)*3:m-1),partial=meta?.parcial?.periodo||raw.pp||null;
+ const observations=raw.v.map((v,i)=>{const t=t0+i*step,d=String(Math.floor(t/12)).padStart(4,"0")+"-"+String(t%12+1).padStart(2,"0")+"-01";if(v!==null&&!Number.isFinite(v))throw Error("Dato original inválido");return [d,v]}).filter(([d])=>!partial||d.slice(0,7)!==partial.slice(0,7));
+ const valid=observations.filter(x=>x[1]!==null);if(!valid.length)throw Error("Serie original sin observaciones completas");
+ return {meta:{id:"original:"+key,clave_original:key,titulo:catalogo.nombre||raw.nombre||key,unidad:catalogo.unidad,frecuencia:raw.f==="T"?"R/P3M":"R/P1M",inicio:valid[0][0],fin:valid.at(-1)[0],n:valid.length,vintage:vintage||null,fuente:raw.fuente||catalogo.fuente,identidad_fuente:raw.id||null,original:true},observaciones:observations,procedencia:observations.map(([d])=>{const period=d.slice(0,7),cmp=raw.f==="T"?period.slice(0,5)+String(Number(period.slice(5))+2).padStart(2,"0"):period;const src=(meta?.origen||[]).find(x=>cmp>=x.desde&&cmp<=x.hasta);return [d,src?.fuente||"original:"+key]})};
+}
 function estimar(E,series,transformaciones=[],op={}){
  if(series.length<2||series.length>7)throw Error("Elegir una dependiente y entre 1 y 6 regresores");
  const estimadas=series.some(s=>s.meta.conversion?.naturaleza==="estimado");
@@ -88,5 +96,5 @@ function estimar(E,series,transformaciones=[],op={}){
  const resultado=!estimadas?fit:inferenciaCondicional?{...fit,warn}:{b:fit.b,r2:fit.r2,warn};
  return {frecuencia:f,fechas:dates,variables:series.map((s,i)=>({id:s.meta.id,vintage:s.meta.vintage||null,armonizacion:s.meta.armonizacion||null,conversion:s.meta.conversion||null,transformacion:transformaciones[i]||"niv"})),resultado,exploratorio:estimadas,riesgo_metodologico:riesgo,interpretacion:estimadas?(inferenciaCondicional?"Ajuste de datos construidos con inferencia convencional condicional no validada.":"Ajuste exploratorio de datos construidos; sin inferencia convencional."):"Asociación estadística; no identifica causalidad."};
 }
-const api={frec,preparar,transformar,alinear,malla,convertir,estimar};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
+const api={frec,preparar,transformar,alinear,malla,convertir,desdeOriginal,estimar};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
 })(typeof window!=="undefined"?window:globalThis);
