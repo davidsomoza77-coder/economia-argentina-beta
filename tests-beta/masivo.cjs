@@ -336,5 +336,23 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  console.log("EPH completa: equivalencia secuencial y regresión macro trimestral con trazabilidad OK");
  console.log("EPH histórica individual en navegador: "+expected.n+" cortes reales, faltantes explícitos, huellas y cálculo ponderado OK");
 
+
+ await page.evaluate(()=>APP.irEconometria("pan"));
+ await page.locator("#puOrigen").waitFor({state:"visible"});
+ await page.getByRole("button",{name:"Estimar panel universal",exact:true}).click();
+ await page.waitForFunction(()=>APP.panelUniversal.resultado?.estructura?.unidad==="aglomerado-periodo");
+ const geographic=await page.evaluate(()=>APP.panelUniversal.resultado);
+ assert.ok(geographic.g>=20&&geographic.t>=30&&geographic.b.every(Number.isFinite));assert.equal(geographic.inferencia,"CR1_por_unidad");
+ await page.locator("#puOrigen").selectOption("propio");
+ const data=["unidad\tperiodo\tY\tX1",...Array.from({length:24},(_,i)=>{const g=Math.floor(i/6),t=i%6,x=t*t+g*t;return [g,t,3*x+2*g+t,x].join("\t");})].join("\n");
+ await page.locator("#puDatos").fill(data);
+ await page.getByRole("button",{name:"Estimar panel universal",exact:true}).click();
+ assert.match(await page.locator("#puEstado").textContent(),/identidad/);
+ await page.locator("#puFuente").fill("Datos sintéticos de prueba");
+ await page.locator("#puIdentidad").check();await page.locator("#puTiempo").check();
+ await page.getByRole("button",{name:"Estimar panel universal",exact:true}).click();
+ await page.waitForFunction(()=>APP.panelUniversal.resultado?.efectos==="unidad_y_tiempo");
+ const panel=await page.evaluate(()=>APP.panelUniversal.resultado);assert.ok(Math.abs(panel.b[0]-3)<1e-9);assert.equal(panel.se,null);
+ console.log("Panel universal navegador: EPH geográfica real, identidad propia, FE doble y pocos clusters OK");
  assert.deepEqual(err,[]);console.log("Explorador real: búsqueda y selección bajo demanda, registro en econometría, sin errores JS");
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});
