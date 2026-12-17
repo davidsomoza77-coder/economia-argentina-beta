@@ -77,7 +77,7 @@ def main():
         k=f"{a.year}T{q}"
         if k not in hist: continue
         item={"trimestre":k,"estado":"pendiente","fuente":"INDEC, www.indec.gob.ar"}
-        url=BASE+f"EPH_usu_{q}_Trim_{a.year}_txt.zip"
+        url=BASE+{"2016T2":"EPH_usu_2doTrim_2016_txt.zip","2016T3":"EPH_usu_3erTrim_2016_txt.zip","2016T4":"EPH_usu_4toTrim_2016_txt.zip","2017T1":"EPH_usu_1er_Trim_2017_txt.zip"}.get(k,f"EPH_usu_{q}_Trim_{a.year}_txt.zip")
         item["url_candidata"]=url
         try:
             raw=download(url);item["sha256_zip"]=hashlib.sha256(raw).hexdigest()
