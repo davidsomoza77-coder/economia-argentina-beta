@@ -68,8 +68,8 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
  assert.throws(()=>muestra([{serie:y},{serie:{...x,meta:{...x.meta,frecuencia:"R/P3M"}}}]),/Frecuencias|calendario/);
  const spec={y:{serie:y},endogenas:[{serie:x}],instrumentos:[{serie:z}]};
  let called=false;
- const E={tsls:(yy,X,Z)=>{called=true;assert.equal(yy.length,11);assert.deepEqual(X[0],[1,1]);assert.deepEqual(Z[0],[1,3]);assert.deepEqual(X[1],[1,3]);assert.deepEqual(Z[1],[1,2]);return {b:[1,2],se:[.1,.2],p:[.1,.01]}}};
- const fit=estimarIV(E,spec);assert.ok(called);assert.equal(fit.metodo,"2SLS");assert.equal(fit.variables[2].rol,"Z1");assert.equal(fit.variables[2].vintage,"fixture-z");
+ const E={ols:(v,X)=>({resid:v.map((x,i)=>x-(X[0].length===1?5: X[i][1]*.5))}),tsls:(yy,X,Z)=>{called=true;assert.equal(yy.length,11);assert.deepEqual(X[0],[1,1]);assert.deepEqual(Z[0],[1,3]);assert.deepEqual(X[1],[1,3]);assert.deepEqual(Z[1],[1,2]);return {b:[1,2],se:[.1,.2],p:[.1,.01]}}};
+ const fit=estimarIV(E,spec);assert.ok(called);assert.equal(fit.resultado.primera_etapa.length,1);assert.equal(fit.metodo,"2SLS");assert.equal(fit.variables[2].rol,"Z1");assert.equal(fit.variables[2].vintage,"fixture-z");
  assert.throws(()=>estimarIV(E,{...spec,instrumentos:[]}),/identificada/);
  assert.throws(()=>estimarIV(E,{...spec,instrumentos:[{serie:x}]}),/repetidas/);
  const estimated={...z,meta:{...z.meta,conversion:{naturaleza:"estimado",desde:"R/P1Y",regla:"reparto_uniforme",observaciones_origen:1}}};
