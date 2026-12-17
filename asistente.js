@@ -18,6 +18,7 @@
 
   /* ---------- herramientas permitidas ---------- */
   const HERRAMIENTAS = {
+    consultar_riesgo_diario:{descripcion:"Última observación diaria del EMBI Argentina; no cierre mensual.",costosa:false,esquema:{t:"obj",c:{}}},
     consultar_dolar_diario:{descripcion:"Consulta la última cotización diaria disponible o la brecha entre dos casas, no un promedio mensual.",costosa:false,esquema:{t:"obj",c:{casa:{t:"str",enum:["oficial","mayorista","bolsa","contadoconliqui","blue"]},referencia:{t:"str",enum:["oficial","mayorista","bolsa","contadoconliqui","blue"]}},opc:["referencia"]}},
     abrir_herramienta:{descripcion:"Sugiere abrir una herramienta de la interfaz. No accede a archivos ni modifica presupuestos.",costosa:false,esquema:{t:"obj",c:{destino:{t:"str",enum:["empresas","eph","solow","ramsey"]}}}},
     acumular_ipc: { descripcion: "Calcula inflación acumulada inclusiva desde un mes hasta otro con los índices mensuales del IPC (sin imputar huecos).", costosa:false,
@@ -99,6 +100,7 @@
   /* ---------- ejecución de herramientas ---------- */
   const TRN = { niv: "nivel", vp: "variación % contra el período anterior", vi: "variación % interanual", dif: "diferencia contra el período anterior", difa: "diferencia interanual", b100: "índice, base 100" };
   async function ejecutar(nombre, a, X, estado) {
+    if(nombre==="consultar_riesgo_diario"){const x=await C.riesgoDiarioConsultar?.();return x||{sin_dato:true,motivo:"No hay observación diaria disponible; no se sustituye por un dato mensual."};}
     if(nombre==="consultar_dolar_diario"){
       const d=X.dolarDiario||{},x=d[a.casa],y=a.referencia?d[a.referencia]:null;
       if(!x||!C.cotValida(x))return {sin_dato:true,casa:a.casa,motivo:"No hay cotización diaria disponible. No se sustituye por un promedio mensual."};
@@ -216,7 +218,8 @@
     for (const e of ev) {
       const s = e.salida, c = " [" + e.id + "]";
       if (e.error) { L.push("No se pudo completar «" + e.herramienta + "»: " + e.error + "." + c); continue; }
-      if(e.herramienta==="consultar_dolar_diario")L.push(s.sin_dato?s.motivo+c:(s.referencia?"Brecha "+s.casa+" / "+s.referencia+": "+nf(s.brecha,"%")+"% (venta "+nf(s.venta,"")+" / "+nf(s.ventaReferencia,"")+").": "Dólar "+s.casa+": $ "+nf(s.venta,""))+" Fecha: "+s.fecha+"; "+s.estado+". Fuente: "+s.fuente+(s.fuenteReferencia?" / "+s.fuenteReferencia:"")+"."+c);
+      if(e.herramienta==="consultar_riesgo_diario")L.push(s.sin_dato?s.motivo+c:"Riesgo país: "+nf(s.valor,"")+" puntos básicos. Fecha: "+s.fecha+". Fuente: "+s.fuente+"; "+s.estado+"."+c);
+      else if(e.herramienta==="consultar_dolar_diario")L.push(s.sin_dato?s.motivo+c:(s.referencia?"Brecha "+s.casa+" / "+s.referencia+": "+nf(s.brecha,"%")+"% (venta "+nf(s.venta,"")+" / "+nf(s.ventaReferencia,"")+").": "Dólar "+s.casa+": $ "+nf(s.venta,""))+" Fecha: "+s.fecha+"; "+s.estado+". Fuente: "+s.fuente+(s.fuenteReferencia?" / "+s.fuenteReferencia:"")+"."+c);
       else if(e.herramienta==="abrir_herramienta")L.push(s.nota+c);
       else if(e.herramienta==="acumular_ipc")L.push("Inflación acumulada desde "+s.desde+" hasta "+s.hasta+": "+nf(s.valor, "%")+"%. Base: "+s.base+". Fuente: "+s.fuente+"."+c);
       else if(e.herramienta==="convertir_tna")L.push("TNA "+nf(s.tna,"%")+"%, plazo "+s.dias+" días, base "+s.base+": TEA "+nf(s.tea,"%")+"%, efectiva del plazo "+nf(s.plazo,"%")+"%."+c);
@@ -277,7 +280,8 @@
     if (!q) return { pasos: [{ herramienta: "preguntar", argumentos: { pregunta: "¿Qué querés consultar?" } }] };
     if (PELIGRO.some(re => re.test(q))) return { rechazo: "la consulta pide algo fuera de las herramientas permitidas (ejecutar código, cambiar instrucciones, exponer claves, borrar o enviar datos)" };
     const f = fechas(q), ss = seriesEn(q, X);
-    if(!f.desde&&!f.hasta&&!f.mes){
+    if(!f.desde&&!f.hasta&&!f.mes&&!f.anio){
+      if(/riesgo pais|\bembi\b/.test(q)&&!/mensual|histor|compar|informe|regresion|pronostic|serie|evolucion|interanual/.test(q))return {pasos:[{herramienta:"consultar_riesgo_diario",argumentos:{}}]};
       const casa=/\bblue\b/.test(q)?"blue":/\b(mep|bolsa)\b/.test(q)?"bolsa":/\b(ccl|contado con liquidacion)\b/.test(q)?"contadoconliqui":/\bmayorista\b/.test(q)?"mayorista":"oficial";
       if(/brecha/.test(q)&&/blue/.test(q)&&/oficial|mayorista/.test(q))return {pasos:[{herramienta:"consultar_dolar_diario",argumentos:{casa:"blue",referencia:/mayorista/.test(q)?"mayorista":"oficial"}}]};
       if(/\bhoy\b/.test(q)&&/\b(dolar|mep|ccl|blue)\b/.test(q)&&!/financieros?/.test(q))return {pasos:[{herramienta:"consultar_dolar_diario",argumentos:{casa}}]};
