@@ -67,3 +67,74 @@ def registro(path, zip_sha):
                 raise ValueError("Permutación incompatible")
             data[k].append(rank.tolist())
     return {"zip_sha256": zip_sha, "firma": FIRMA, "orden": data}
+
+# Sólo posiciones de desempate, nunca ingresos ni participaciones por decil.
+ORDEN_SHA = "1be87094a8858ab6c9e9d231b23134729f3225481c850334eaac951a78525db2"
+
+
+def cargar_orden():
+    raw = Path(__file__).with_name("orden_ipcf_2026T2.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != ORDEN_SHA:
+        raise ValueError("Huella del orden histórico de IPCF inválida")
+    datos = json.loads(raw)
+    if datos["zip_sha256"] != ZIP_2026T2 or datos["firma"] != FIRMA:
+        raise ValueError("Versión de la permutación histórica inválida")
+    return datos
+
+
+def ordenar(x, w, bloques=None):
+    import numpy as np
+    indices = np.argsort(x, kind="stable")
+    limites = cruces(x, w, indices)
+    if bloques is not None:
+        if len(limites) != len(bloques):
+            raise ValueError("Inventario de empates incompatible")
+        for (a, b), perm in zip(limites, bloques, strict=True):
+            if (not all(type(j) is int for j in perm) or sorted(perm) != list(range(b - a))
+                    or x[indices[a]] != x[indices[b - 1]]):
+                raise ValueError("Desempate fuera de su grupo")
+            indices[a:b] = indices[a:b][perm]
+    return indices
+
+
+def participaciones(x, w, indices):
+    """Regla del motor: asignar el peso íntegro según el acumulado previo."""
+    import numpy as np
+    x, w = x[indices], w[indices]
+    decil = np.minimum(9, (np.r_[0, (np.cumsum(w) / w.sum())[:-1]] * 10).astype(int))
+    total = np.sum(x * w)
+    if not np.isfinite(total) or total <= 0:
+        raise ValueError("Total de ingreso no positivo o no finito")
+    return [round(float(np.sum(x[decil == i]*w[decil == i])/total*100), 4) for i in range(10)]
+
+
+def calcular(path, sha, indicadores):
+    """Controlar el cálculo original y usar orden reproducible sólo en los empates."""
+    import numpy as np
+    historico = sha == ZIP_2026T2
+    reglas = cargar_orden()["orden"] if historico else None
+    dominios = {}
+    for k, x, w in universos(path):
+        serie = indicadores if k == "total" else indicadores["reg"][k]
+        if participaciones(x, w, np.argsort(x)) != serie["dec"]:
+            raise ValueError("Cambió el cálculo original de deciles en " + k)
+        indices = ordenar(x, w, reglas[k] if historico else None)
+        dominios[k] = participaciones(x, w, indices)
+    requeridos = {k for k, s in indicadores["reg"].items() if "dec" in s}
+    if "dec" in indicadores:
+        requeridos.add("total")
+    if set(dominios) != requeridos or historico and set(dominios) != set(reglas):
+        raise ValueError("Cobertura de deciles divergente")
+    for k, valores in dominios.items():
+        (indicadores if k == "total" else indicadores["reg"][k])["dec"] = valores
+    return "orden_ipcf_2026T2" if historico else "orden_estable_archivo"
+
+
+if __name__ == "__main__":
+    import sys
+    archivo, sha, procesado = sys.argv[1:]
+    nat = json.loads(Path(procesado).read_text(encoding="utf8"))["nat"]
+    if len(nat) != 1:
+        raise ValueError("El contraste aislado requiere un trimestre")
+    calcular(archivo, sha, nat[0])
+    print(json.dumps(nat[0], allow_nan=False))

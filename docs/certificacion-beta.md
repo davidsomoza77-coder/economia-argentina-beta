@@ -32,6 +32,14 @@ Al llegar un período posterior, el cálculo de pobreza exige la instantánea co
 
 Un nuevo trimestre real deja una señal de revisión en la ejecución y genera evidencia. El flujo de vigencia tiene permisos de lectura y no promueve microdatos automáticamente. La aprobación de un agregado requiere comprobar también cambios de diccionario, comparabilidad, denominadores, fuentes regionales y controles externos del período. La prueba retrospectiva usa datos ya certificados. Las pruebas con ZIP artificiales sólo ejercitan la mecánica de incorporación.
 
+### Reproducibilidad de los deciles
+
+La regla heredada asigna el peso completo de cada registro de ingreso per cápita familiar (IPCF) al decil que le corresponde según el peso acumulado anterior. Dos personas con el mismo ingreso pueden tener ponderadores diferentes. Si el orden cambia donde se corta el decil, cambia la participación de ingreso asignada. En la ejecución [EPH 20](https://github.com/davidsomoza77-coder/economia-argentina-beta/actions/runs/50229254615) se aislaron esas diferencias usando el mismo ZIP y distintas rutas de ordenación de NumPy 2.3.5.
+
+Para el ZIP certificado de 2026T2 se preserva la permutación histórica sólo dentro de los 63 grupos empatados que contienen un corte. El registro de orden contiene posiciones relativas y dos huellas, sin pesos, ingresos, identificadores ni resultados. Se obtuvo a partir del orden de los ingresos del archivo de entrada. Se comprueba la huella del registro, la correspondencia con el ZIP y que cada permutación sea completa y no salga de su grupo. Se vuelve a generar desde cero en equipos con la misma firma de ordenación.
+
+El cálculo verifica primero los deciles del motor con el orden nativo. Luego reconstruye la asignación de pesos con el desempate reproducible. El ensayo con el ZIP real exige igualdad exacta con la referencia nacional y regional, también cuando se desactiva la vectorización. Para otros archivos, el orden estable conserva la posición relativa de registros empatados en el TXT. Esta convención se registra en la evidencia del candidato y debe revisarse antes de promover un trimestre nuevo. La prueba sintética de orden contrasta 200 distribuciones con un cálculo independiente de acumulados enteros y fracciones.
+
 ## Métodos y resultados
 
 - 2SLS utiliza residuos estructurales y regresores proyectados. HC1 aplica la corrección por grados de libertad. HAC usa Bartlett y distancias reales de calendario. El Wald de exclusión se calcula por ecuación. La exogeneidad de los instrumentos y la identificación débil requieren análisis adicionales.
@@ -47,6 +55,7 @@ Desde el directorio que contiene los dos árboles, con las dependencias de Actio
 python web/tests-beta/iv_hac_reference.py
 python web/tests-beta/var_irf_reference.py
 python web/tests-beta/ardl_largo_reference.py
+python web/tests-beta/orden_deciles.py
 python web/tests-beta/manifiesto_eph.py --motor motor
 python web/tests-beta/integrar_eph.py --motor motor
 python web/tests-beta/eph_sintetica.py --motor motor

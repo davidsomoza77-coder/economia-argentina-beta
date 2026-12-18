@@ -32,27 +32,29 @@ def contrast_sort(raw,item,motor,root,expected,candidate):
         raise ValueError("Cambió el ZIP durante el contraste de reproducibilidad")
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         (rawdir/"individual.txt").write_bytes(z.read(item["archivo"]))
-    from deciles_eph import FIRMA, ZIP_2026T2, registro, firma
-    print("EPH_FIRMA",firma(),flush=True)
+    from deciles_eph import FIRMA, ZIP_2026T2, registro, firma, cargar_orden
     if firma()==FIRMA and item["sha256_zip"]==ZIP_2026T2:
-        data=registro(rawdir/"individual.txt",item["sha256_zip"])
-        text=json.dumps(data,separators=(",",":"))
-        print("EPH_ORDEN_SHA",hashlib.sha256(text.encode()).hexdigest(),flush=True)
-        for i in range(0,len(text),1500):
-            print("EPH_ORDEN_LOCAL",text[i:i+1500],flush=True)
-    modes={"nativo":candidate}
-    for name,features in (("sin_avx512","AVX512F"),("escalar","AVX2,AVX512F")):
+        assert registro(rawdir/"individual.txt",item["sha256_zip"])==cargar_orden()
+    modes={"candidato":candidate}
+    for name,features in (("nativo",""),("sin_avx512","AVX512F"),("escalar","AVX2,AVX512F")):
         out=root/name
         out.mkdir()
         env=dict(os.environ,ECOARG_EPH=str(rawdir),ECOARG_OUT=str(out),NPY_DISABLE_CPU_FEATURES=features)
         subprocess.run([sys.executable,str((motor/"procesar_eph.py").resolve())],env=env,check=True)
         modes[name]=read_js(out/"eph_series.js","EPH_SERIES")["nat"][-1]
-    evidence={"numpy":np.__version__,"sha256_zip":item["sha256_zip"],"modos":{}}
+        script=Path(__file__).resolve().parents[1]/"tools-beta"/"deciles_eph.py"
+        portable=subprocess.check_output([sys.executable,str(script),str(rawdir/"individual.txt"),
+                                         item["sha256_zip"],str(out/"eph_series.json")],env=env)
+        modes[name+"_portable"]=json.loads(portable)
+    evidence={"numpy":np.__version__,"firma":firma(),"sha256_zip":item["sha256_zip"],"modos":{}}
     for name,result in modes.items():
         fields=list(diff_paths(expected,result))
         evidence["modos"][name]={"campos_distintos":len(fields),"primeros":fields[:10],
                                 "solo_deciles":bool(fields) and all("/dec/" in x for x in fields)}
     print("EPH_REPRODUCIBILIDAD",json.dumps(evidence),flush=True)
+    for key,values in modes.items():
+        if key.endswith("_portable"):
+            assert values==candidate==expected, "Resultado no reproducible en "+key
     return evidence
 
 def index_through(raw, cutoff):
@@ -111,8 +113,11 @@ def replay(motor,out,web=None):
         root=Path(td); base=root/"motor"
         quarantine=root/"quarantine";quarantine.mkdir()
         ref,source=previous_quarter(motor,base,series,aglo,trans,des,pob)
+        ultima_descarga={}
         def fetch(url):
             raw=download(url)
+            if url!=INDEX:
+                ultima_descarga[hashlib.sha256(raw).hexdigest()]=raw
             return index_through(raw,q) if url==INDEX else raw
         report=audit(fetch(INDEX).decode("utf8"),ref,quarantine,fetch=fetch)
         (out/"deteccion.json").write_text(json.dumps(report,indent=2),encoding="utf8")
@@ -124,7 +129,7 @@ def replay(motor,out,web=None):
         if web is not None:
             item=report["nuevos"][0]
             values=read_js(dest/"eph_series.js","EPH_SERIES")["nat"][-1]
-            evidence=contrast_sort(fetch(item["url"]),item,base,root,series["nat"][-1],values)
+            evidence=contrast_sort(ultima_descarga[item["sha256_zip"]],item,base,root,series["nat"][-1],values)
             (out/"reproducibilidad.json").write_text(json.dumps(evidence,indent=2),encoding="utf8")
         checks={}
         for f,name,expected in [("eph_series.js","EPH_SERIES",series),("eph_aglo.js","EPH_AGLO",aglo),("eph_trans.js","EPH_TRANS",trans),("eph_desoc.js","EPH_DESOC",des)]:

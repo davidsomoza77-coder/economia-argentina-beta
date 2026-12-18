@@ -69,6 +69,15 @@ class Tests(unittest.TestCase):
     def save(self):
         (self.quarantine/"vigencia.json").write_text(json.dumps(self.report))
 
+    def test_desempate_no_puede_cambiar_entre_calculo_e_integracion(self):
+        self.stage()
+        path = self.dest/"promocion.json"
+        data = json.loads(path.read_text())
+        data["desempate_ipcf"] = {}
+        path.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError,"Evidencia"):
+            candidate.verify_candidate(*self.args)
+
     def stage(self):
         with patch.object(candidate,"build",side_effect=fixture_delta):
             self.assertTrue(candidate.stage(*self.args))

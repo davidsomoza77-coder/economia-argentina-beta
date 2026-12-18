@@ -52,6 +52,7 @@ class Tests(unittest.TestCase):
         source = (motor/f"microdatos/hog_{q}.js").read_bytes()
         (cls.qdir/"canastas-oficiales.json").write_bytes(source)
         proof = {"base":last,"manifiesto_base":cls.initial,"nuevos":[q],"estado":"candidato_agregado_no_publicado",
+                 "desempate_ipcf":candidate.reglas_deciles(cls.report),
                  "sha256_vigencia":sha(vigencia),"sha256_canastas":sha(source),"manifiesto_candidato":cls.original["id"]}
         (cls.delta/"promocion.json").write_text(json.dumps(proof))
         cls.args = cls.base, cls.qdir, cls.delta, cls.out

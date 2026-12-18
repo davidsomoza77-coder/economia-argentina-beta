@@ -3,6 +3,7 @@ import argparse, hashlib, io, json, os, re, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 from vigencia_eph import compare_known, nextq, discover, INDEX, validate_new
 from recuperar_eph import download, convert
+from deciles_eph import ZIP_2026T2, ORDEN_SHA, calcular
 
 AGGREGATES = {"eph_series.js", "eph_aglo.js", "eph_trans.js", "eph_desoc.js", "eph_pobreza.js"}
 FIXED = {"data.js", "mercado.js", "cotizaciones.js", "prov.js"}
@@ -114,6 +115,11 @@ def basket_hash(quarantine, expected=None):
         return file_hash(quarantine, "canastas-oficiales.json")
     return None
 
+def reglas_deciles(report):
+    return {i["trimestre"]: ({"metodo":"orden_ipcf_2026T2","sha256":ORDEN_SHA}
+            if i.get("sha256_zip")==ZIP_2026T2 else {"metodo":"orden_estable_archivo"})
+            for i in report["nuevos"]}
+
 def verify_candidate(motor, quarantine, dest):
     """Revalidate an isolated delta without copying it onto certified files."""
     base = verified_base(motor)
@@ -125,6 +131,7 @@ def verify_candidate(motor, quarantine, dest):
     if (evidence["base"] != report["ultimo_certificado"] or evidence["manifiesto_base"] != base["id"]
             or evidence["nuevos"] != quarters or evidence["estado"] != "candidato_agregado_no_publicado"
             or evidence["sha256_vigencia"] != digest
+            or evidence.get("desempate_ipcf") != reglas_deciles(report)
             or (report["ultimo_oficial"] > "2026T2" and not evidence["sha256_canastas"])
             or evidence["sha256_canastas"] != basket_hash(quarantine, evidence["sha256_canastas"])):
         raise ValueError("Evidencia de promoción divergente")
@@ -157,6 +164,7 @@ def stage(motor, quarantine, dest, fetch=download):
             "estado":"candidato_agregado_no_publicado", "base":report["ultimo_certificado"], "nuevos":quarters,
             "manifiesto_base":base["id"], "manifiesto_candidato":manifest["id"],
             "sha256_vigencia":digest, "sha256_canastas":baskets,
+            "desempate_ipcf":reglas_deciles(report),
             "pendientes":["certificacion integral", "promocion a produccion"]
         }
         (pending/"promocion.json").write_text(json.dumps(evidence, ensure_ascii=False, indent=2), encoding="utf8")
@@ -205,6 +213,9 @@ def build(motor, quarantine, dest, report, fetch):
         new_aglo=read_js(out/"eph_aglo.js","EPH_AGLO")
         if new["q"]!=[x["trimestre"] for x in report["nuevos"]]: raise ValueError("Trimestres regenerados divergentes")
         for q,n,item in zip(new["q"],new["nat"],report["nuevos"],strict=True):
+            metodo=calcular(rawdir/f"individual_{q}.txt",item["sha256_zip"],n)
+            if metodo!=reglas_deciles(report)[q]["metodo"]:
+                raise ValueError("Regla de deciles divergente")
             if not compare_known(item,n): raise ValueError("Indicadores nacionales divergentes: "+q)
             if {a["ag"] for a in new_aglo if a["q"]==q}!={2,3,4,5,6,7,8,9,10,12,13,14,15,17,18,19,20,22,23,25,26,27,29,30,31,32,33,34,36,38,91,93} or len([a for a in new_aglo if a["q"]==q])!=32: raise ValueError("Panel territorial incompleto")
         with zipfile.ZipFile(io.BytesIO(previous)) as z:

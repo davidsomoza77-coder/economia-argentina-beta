@@ -5,7 +5,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main, beta-vigencia-calidad-85, 'beta-certificacion-*']
-    paths: ['tools-beta/vigencia_eph.py','tools-beta/promover_eph_candidato.py','tools-beta/recuperar_eph.py','tests-beta/vigencia_eph.py','tests-beta/replay_eph.py','tests-beta/manifiesto_eph.py','tests-beta/eph_sintetica.py','tests-beta/integrar_eph.py','tools-beta/integrar_eph.py','tests-beta/recuperar_eph.py','tools-beta/canastas_eph.py','tools-beta/procesar_pobreza_actualizable.py','tests-beta/canastas_eph.py','.github/workflows/vigencia-eph.yml']
+    # Los controles de desempate y el registro histórico forman parte del motor de pruebas.
+    paths: ['tools-beta/deciles_eph.py','tools-beta/orden_ipcf_2026T2.json','tests-beta/orden_deciles.py','tools-beta/vigencia_eph.py','tools-beta/promover_eph_candidato.py','tools-beta/recuperar_eph.py','tests-beta/vigencia_eph.py','tests-beta/replay_eph.py','tests-beta/manifiesto_eph.py','tests-beta/eph_sintetica.py','tests-beta/integrar_eph.py','tools-beta/integrar_eph.py','tests-beta/recuperar_eph.py','tools-beta/canastas_eph.py','tools-beta/procesar_pobreza_actualizable.py','tests-beta/canastas_eph.py','.github/workflows/vigencia-eph.yml']
 permissions:
   contents: read
 concurrency:
@@ -44,6 +45,9 @@ jobs:
       - name: Instalar dependencias de agregación
         if: always() && !cancelled()
         run: python -m pip install numpy==2.3.5 pandas==2.2.3
+      - name: Contrastar deciles ponderados y validar permutaciones
+        if: always() && !cancelled()
+        run: python web/tests-beta/orden_deciles.py
       - name: Reproducir la llegada de dos trimestres con ZIP sintéticos
         if: always() && !cancelled()
         run: python web/tests-beta/eph_sintetica.py --motor motor
