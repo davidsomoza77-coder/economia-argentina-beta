@@ -4,6 +4,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools-beta"))
 from promover_eph_candidato import read_js,write_js,stage,verified_base,verify_candidate,AGGREGATES,MANIFEST
 from preparar_sitio import verificar
+from integrar_eph import compact_hashes, copy_motor, integrate
 from vigencia_eph import audit,discover,INDEX
 from recuperar_eph import download
 
@@ -16,10 +17,11 @@ def index_through(raw, cutoff):
 
 def prepare_base(motor, base, q):
     source = verified_base(motor)
-    (base/"microdatos").mkdir()
+    compact_hashes(motor, source)
+    (base/"microdatos"/f"eph_{q}.json").unlink(missing_ok=True)
     removed = {f"microdatos/{kind}_{q}.js" for kind in ("eph", "hog")}
-    for f in set(source["archivos"]) - removed - AGGREGATES:
-        shutil.copyfile(motor/f, base/f)
+    for f in removed:
+        (base/f).unlink()
     # Build the previous quarter's reference independently from the candidate.
     names = set(source["archivos"]) - removed
     hashes = {f:hashlib.sha256((base/f).read_bytes()).hexdigest() for f in sorted(names)}
@@ -28,35 +30,40 @@ def prepare_base(motor, base, q):
     assert verificar(base) == ident
     return source
 
-def replay(motor,out):
+def previous_quarter(motor,base,series,aglo,trans,des,pob):
+    q,prev=series["q"][-1],series["q"][-2]
+    copy_motor(motor,base)
+    ref={"q":series["q"][:-1],"nat":series["nat"][:-1]}
+    write_js(base/"eph_series.js","EPH_SERIES",ref)
+    write_js(base/"eph_aglo.js","EPH_AGLO",[a for a in aglo if a["q"]!=q])
+    write_js(base/"eph_trans.js","EPH_TRANS",[a for a in trans if a["q"]<prev])
+    keep=[i for i,k in enumerate(des["q"]) if k<len(ref["q"])-1]
+    write_js(base/"eph_desoc.js","EPH_DESOC",{k:([v[i] for i in keep] if k!="qs" else v[:-1]) for k,v in des.items()})
+    import copy
+    p=copy.deepcopy(pob)
+    for k in ("q","nat","reg"):p[k].pop()
+    p["agl"]=[a for a in p["agl"] if a["q"]!=q]
+    p["micro"].remove(q)
+    for k in ("cbt","pob"):p["meta"][k].pop(q)
+    p["meta"]["ref"]=prev
+    if q[-1] in "24":p["sem"].pop(q[:4]+"S"+("1" if q[-1]=="2" else "2"),None)
+    write_js(base/"eph_pobreza.js","EPH_POB",p)
+    source=prepare_base(motor,base,q)
+    return ref,source
+
+def replay(motor,out,web=None):
     out.mkdir(parents=True,exist_ok=True)
     series=read_js(motor/"eph_series.js","EPH_SERIES")
     aglo=read_js(motor/"eph_aglo.js","EPH_AGLO")
     trans=read_js(motor/"eph_trans.js","EPH_TRANS")
     des=read_js(motor/"eph_desoc.js","EPH_DESOC")
-    q=series["q"][-1]; prev=series["q"][-2]
+    pob=read_js(motor/"eph_pobreza.js","EPH_POB")
+    q=series["q"][-1]
     assert des["qs"]==series["q"]
     with tempfile.TemporaryDirectory() as td:
-        root=Path(td); base=root/"motor";base.mkdir()
+        root=Path(td); base=root/"motor"
         quarantine=root/"quarantine";quarantine.mkdir()
-        for f in ("procesar_eph.py","eph_panel.py","datos_extra.py"):shutil.copy2(motor/f,base/f)
-        ref={"q":series["q"][:-1],"nat":series["nat"][:-1]}
-        write_js(base/"eph_series.js","EPH_SERIES",ref)
-        write_js(base/"eph_aglo.js","EPH_AGLO",[a for a in aglo if a["q"]!=q])
-        write_js(base/"eph_trans.js","EPH_TRANS",[a for a in trans if a["q"]<prev])
-        keep=[i for i,k in enumerate(des["q"]) if k<len(ref["q"])-1]
-        write_js(base/"eph_desoc.js","EPH_DESOC",{k:([v[i] for i in keep] if k!="qs" else v[:-1]) for k,v in des.items()})
-        pob=read_js(motor/"eph_pobreza.js","EPH_POB")
-        import copy
-        p=copy.deepcopy(pob)
-        for k in ("q","nat","reg"):p[k].pop()
-        p["agl"]=[a for a in p["agl"] if a["q"]!=q]
-        p["micro"].remove(q)
-        for k in ("cbt","pob"):p["meta"][k].pop(q)
-        p["meta"]["ref"]=prev
-        if q[-1] in "24":p["sem"].pop(q[:4]+"S"+("1" if q[-1]=="2" else "2"),None)
-        write_js(base/"eph_pobreza.js","EPH_POB",p)
-        source=prepare_base(motor,base,q)
+        ref,source=previous_quarter(motor,base,series,aglo,trans,des,pob)
         def fetch(url):
             raw=download(url)
             return index_through(raw,q) if url==INDEX else raw
@@ -88,10 +95,16 @@ def replay(motor,out):
         untouched=set(source["archivos"])-AGGREGATES-{f"microdatos/{k}_{q}.js" for k in ("eph","hog")}
         checks["huellas_preservadas"]=(set(manifest["archivos"])==set(source["archivos"]) and
             all(manifest["archivos"][f]==source["archivos"][f] for f in untouched))
-        # Materialize in the isolated replay directory and run the real deployment verifier.
-        for f in dest.rglob("*.js"):
-            shutil.copyfile(f,base/f.relative_to(dest))
-        checks["manifiesto_integrado"]=verificar(base)==manifest["id"]
+        original=verificar(base)
+        assembled=root/"integrado"
+        proof=integrate(base,quarantine,dest,assembled,web)
+        checks["manifiesto_integrado"]=verificar(assembled)==manifest["id"]
+        checks["base_intacta"]=verificar(base)==original and verificar(motor)==source["id"]
+        checks["cobertura_integrada"]=set(proof["altas"])=={q}
+        if web is not None:
+            checks["sitio_candidato"]=proof["sitio_verificado"]
+        shutil.copyfile(assembled/"integracion_eph.json",out/"integracion_eph.json")
+        print("EPH_INTEGRACION",json.dumps(proof),flush=True)
         shutil.copyfile(dest/"promocion.json",out/"promocion.json")
         shutil.copyfile(dest/MANIFEST,out/MANIFEST)
         result={"trimestre":q,"controles":checks,"aprobado":all(checks.values()),
@@ -102,4 +115,5 @@ def replay(motor,out):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--motor",type=Path,required=True);p.add_argument("--out",type=Path,required=True)
-    a=p.parse_args();replay(a.motor,a.out)
+    p.add_argument("--web",type=Path)
+    a=p.parse_args();replay(a.motor,a.out,a.web)

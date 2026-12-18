@@ -218,6 +218,57 @@ function estimarIV(E,spec,op={}){
  const alcance=risk&&!conditional?"Se omite la inferencia.":cov.se==="hac"?"HAC ajusta por heterocedasticidad y dependencia temporal bajo supuestos de dependencia débil.":"HC1 no corrige autocorrelación temporal.";
  return {metodo:"2SLS",frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,estructura:m.estructura,diagnostico_muestra:m.diagnostico,resultado:result,exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:alcance+" La interpretación causal requiere instrumentos relevantes y exógenos que cumplan la restricción de exclusión."};
 }
+// IRF[h] es la respuesta al cabo de h períodos, incluido el impacto h=0.
+// FEVD[H-1] usa las respuestas 0,...,H-1 para un error de predicción a H pasos.
+function impulsosVAR(E,fit,variables,spec){
+ const {K,p,Sig,B,n}=fit,{horizonte:H,orden}=spec;
+ if(!Number.isInteger(H)||H<1||H>120)throw Error("VAR: elegí un horizonte entero de 1 a 120 períodos.");
+ if(!Array.isArray(orden)||orden.length!==K||new Set(orden).size!==K||
+    Array.from(orden).some(i=>!Number.isInteger(i)||i<0||i>=K))throw Error("VAR: el orden recursivo debe incluir cada variable una sola vez.");
+ const info={
+  identificacion:"Cholesky recursiva",orden:orden.slice(),horizonte:H,
+  variables:orden.map(i=>variables[i].rol),gl:n-1-K*p,
+  ejes:"[horizonte][respuesta][impulso] en orden recursivo. IRF desde 0, FEVD desde 1 en proporciones.",
+  alcance:"Respuestas puntuales a una innovación ortogonal de un desvío estándar, en la escala transformada. El orden impone restricciones contemporáneas. Sin bandas ni interpretación causal automática."
+ };
+ const omitir=motivo=>({...info,estado:"omitida",motivo});
+ if(!fit.stable||!Number.isFinite(fit.rho)||fit.rho>=.999)return omitir("El VAR no cumple el margen de estabilidad del motor (radio espectral menor que 0,999).");
+ if(info.gl<K)return omitir("Grados de libertad insuficientes para identificar todas las innovaciones.");
+ // Resolver en unidades de desvío residual evita que la cota absoluta del
+ // Cholesky histórico altere un resultado al pasar de pesos a millones de pesos.
+ const sd=orden.map(i=>Math.sqrt(Sig[i][i]));
+ if(sd.some((x,i)=>!Number.isFinite(x)||x<=Number.EPSILON*n*Math.sqrt(fit.ys.reduce((s,y)=>s+y[orden[i]]**2,0)/n)))
+  return omitir("Hay una ecuación sin variación residual identificable.");
+ const cov=orden.map(a=>orden.map(b=>Sig[a][b]));
+ const corr=cov.map((row,i)=>row.map((v,j)=>v/sd[i]/sd[j]));
+ const coefs=orden.map((a,i)=>[0,...Array.from({length:p*K},(_,t)=>{
+  const j=t%K;
+  return B[a][1+(t-j)+orden[j]]*sd[j]/sd[i];
+ })]);
+ const z=E.irf({B:coefs,K,p,Sig:corr},H),L=z[0];
+ // Rechazar matrices singulares (incluido cualquier pivote truncado por core).
+ for(let i=0;i<K;i++){
+  if(!(L[i][i]>1e-6))return omitir("Covarianza residual singular o casi singular. Revisá variables redundantes.");
+  for(let j=0;j<=i;j++){
+   const v=L[i].reduce((s,x,k)=>s+x*L[j][k],0);
+   if(!Number.isFinite(v)||Math.abs(v-corr[i][j])>1e-10)return omitir("La factorización no reproduce la covarianza residual.");
+  }
+ }
+ const irf=z.map(M=>M.map((row,i)=>row.map(x=>x*sd[i])));
+ if(!irf.every(M=>M.every(row=>row.every(Number.isFinite))))return omitir("Respuestas no finitas. Revisá escalas y estabilidad.");
+ const accum=Array.from({length:K},()=>Array(K).fill(0)),fevd=[];
+ for(let h=0;h<H;h++){
+  const shares=[];
+  for(let i=0;i<K;i++){
+   for(let j=0;j<K;j++)accum[i][j]+=z[h][i][j]**2;
+   const total=accum[i].reduce((s,v)=>s+v,0);
+   if(!(total>0&&Number.isFinite(total)))return omitir("Varianza de pronóstico inválida.");
+   shares.push(accum[i].map(v=>v/total));
+  }
+  fevd.push(shares);
+ }
+ return {...info,estado:"calculada",covarianza_residual:cov,irf,fevd};
+}
 function estimarVAR(E,series,tr=[],op={}){
  const p=Number(op.p??1),K=series.length;
  if(K<2||K>6||!Number.isInteger(p)||p<1||p>12)throw Error("VAR: elegir 2 a 6 series y 1 a 12 rezagos");
@@ -226,7 +277,9 @@ function estimarVAR(E,series,tr=[],op={}){
  if(m.filas.length-p<=1+K*p+4)throw Error("Muy pocas observaciones para el orden VAR");
  if(m.columnas.some(v=>new Set(v.slice(0,-p)).size<2||new Set(v.slice(p)).size<2))throw Error("VAR: al menos una variable es constante en la ventana continua efectiva de rezagos o respuestas.");const fit=E.varFit(m.filas,p);if(!fit||!fit.B?.every(row=>row.every(Number.isFinite)))throw Error(E.olsErr||"VAR no estimable");
  const risk=m.riesgo_metodologico;if(risk){risk.filas_ajuste=fit.n; risk.inferencia="omitida";}
- return {metodo:"VAR",frecuencia:m.frecuencia,fechas:m.fechas.slice(p),variables:m.variables,contrato_muestra:m.contrato,estructura:m.estructura,diagnostico_muestra:m.diagnostico,resultado:{B:fit.B,p,K,n:fit.n,rho:fit.rho,stable:fit.stable,estado:fit.estado,cond:fit.cond},exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"VAR reducido; comprobar estacionariedad, estabilidad y orden de rezagos. No identifica shocks estructurales."};
+ const resultado={B:fit.B,p,K,n:fit.n,rho:fit.rho,stable:fit.stable,estado:fit.estado,cond:fit.cond};
+ if(op.impulsos!==undefined)resultado.dinamica=impulsosVAR(E,fit,m.variables,op.impulsos);
+ return {metodo:"VAR",frecuencia:m.frecuencia,fechas:m.fechas.slice(p),variables:m.variables,contrato_muestra:m.contrato,estructura:m.estructura,diagnostico_muestra:m.diagnostico,resultado,exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"VAR reducido. Comprobá estacionariedad, estabilidad y orden de rezagos. La identificación recursiva depende de los supuestos elegidos."};
 }
 function estimarARDL(E,series,tr=[],op={}){
  const p=Number(op.p??1),q=Number(op.q??1);

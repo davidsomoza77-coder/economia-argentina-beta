@@ -225,6 +225,7 @@ jobs:
           node web/tests-beta/modelos_estructurales.cjs
           python web/tests-beta/fgls_reference.py
           python web/tests-beta/var_ardl_reference.py
+          python web/tests-beta/var_irf_reference.py
           python web/tests-beta/panel_reference.py
           python web/tests-beta/re_did_reference.py
           python web/tests-beta/did_cortes_reference.py
@@ -234,8 +235,11 @@ jobs:
           if [ -f sitio/series-masivas/manifiesto.json ]; then
             node web/tools-beta/armonizar.cjs motor sitio | tee "$RUNNER_TEMP/evidencia-beta/armonizacion.log"
             node web/tests-beta/armonizacion_segura.cjs sitio
+            node web/tests-beta/buscador.cjs sitio
             cp sitio/armonizacion.json "$RUNNER_TEMP/evidencia-beta/armonizacion.json"
           fi
+          python web/tests-beta/paquete.py
+          python web/tools-beta/verificar_paquete.py --sitio sitio --motor motor --out "$RUNNER_TEMP/evidencia-beta/paquete.json"
           for f in sitio/*.js; do node --check "$f"; done
       - name: Navegacion real sobre el candidato antes de guardar o publicar
         run: |

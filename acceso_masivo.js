@@ -33,10 +33,13 @@ function verificarFrecuencia(m,rows,ref){
 let registroVerificado=null;
 function crear(base="series-masivas",fetcher=globalThis.fetch){
   const path=base.replace(/\/$/,""),norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-  let catalogo,aliases,manifestPromise;const cache=new Map();
-  async function manifest(){if(!manifestPromise)manifestPromise=(async()=>{const r=await fetcher(path+"/manifiesto.json",{cache:"no-cache"});if(!r.ok)throw Error("Manifiesto no disponible: "+r.status);const m=await r.json();if(m.version!==2||!/^\w{64}$/.test(m.id)||!m.archivos)throw Error("Manifiesto incompatible");return m;})().catch(e=>{manifestPromise=null;throw e});return manifestPromise;}
+  let catalogo,aliases,manifestPromise,indiceUniversal;const cache=new Map();
+  async function manifest(){if(!manifestPromise)manifestPromise=(async()=>{const r=await fetcher(path+"/manifiesto.json",{cache:"no-cache"});if(!r.ok)throw Error("Manifiesto no disponible: "+r.status);const m=await r.json();if(m.version!==2||!/^([a-f0-9]{64})$/.test(m.id)||!m.archivos)throw Error("Manifiesto incompatible");
+    const version=root.ECO_ESTADO?.catalogo_ampliado?.id;
+    if(version&&m.id!==version)throw Error("Cambió el catálogo durante la sesión. Recargá la página para trabajar con la nueva versión.");
+    return m;})().catch(e=>{manifestPromise=null;throw e});return manifestPromise;}
   async function json(file){const m=await manifest(),expected=m.archivos[file];if(!expected)throw Error("Archivo no declarado: "+file);const res=await fetcher(path+"/"+file+"?v="+expected.sha256.slice(0,20));if(!res.ok)throw Error("No se pudo cargar "+file+": "+res.status);const raw=await res.arrayBuffer();if(raw.byteLength!==expected.bytes)throw Error("Tamaño inválido: "+file);const hash=Array.from(new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256",raw))).map(b=>b.toString(16).padStart(2,"0")).join("");if(hash!==expected.sha256)throw Error("Huella inválida: "+file);return JSON.parse(new TextDecoder().decode(raw));}
-  async function catalog(){if(!catalogo){const data=await json("catalogo.json");if(!Array.isArray(data))throw Error("Catálogo incompatible");catalogo=data.map(frecuenciaObservada).map(x=>({...x,_texto:norm([x.id,x.titulo,x.descripcion,x.fuente,x.catalogo,x.dataset,x.unidad,x.dataset_titulo,x.distribucion_titulo,x.responsable].join(" "))}));}return catalogo;}
+  async function catalog(){if(!catalogo)catalogo=(async()=>{const data=await json("catalogo.json");if(!Array.isArray(data))throw Error("Catálogo incompatible");return data.map(frecuenciaObservada).map(x=>({...x,_texto:norm([x.id,x.titulo,x.descripcion,x.fuente,x.catalogo,x.dataset,x.unidad,x.dataset_titulo,x.distribucion_titulo,x.responsable].join(" "))}));})().catch(e=>{catalogo=null;throw e});return catalogo;}
   async function buscar(q="",opt={}){const all=await catalog(),terms=norm(q).trim().split(/\s+/).filter(Boolean);const items=all.filter(s=>terms.every(t=>s._texto.includes(t))&&(!opt.frecuencia||s.frecuencia===opt.frecuencia)&&(!opt.catalogo||s.catalogo===opt.catalogo)&&(!opt.minObs||s.n>=opt.minObs)&&(opt.maxFaltantes==null||(s.calidad?.faltantes_pct!=null&&s.calidad.faltantes_pct<=opt.maxFaltantes))&&(!opt.vigencia||s.calidad?.vigencia===opt.vigencia)&&(!opt.sinConstantes||s.calidad?.constante===false)&&(!opt.calendarioValido||s.calidad?.calendario_valido===true)&&(!opt.alerta||s.calidad?.alertas.includes(opt.alerta)));const off=Math.max(0,opt.offset||0),lim=Math.min(200,Math.max(1,opt.limit||40));return {total:items.length,items:items.slice(off,off+lim).map(({_texto,...s})=>s)};}
   async function serie(id){const all=await catalog(),m=all.find(x=>x.id===id);if(!m)throw Error("Serie no disponible: "+id);if(!/^[a-f0-9]{2}$/.test(m.bloque))throw Error("Bloque inválido");if(!cache.has(m.bloque)){const v=await json("bloques/"+m.bloque+".json");cache.set(m.bloque,v);if(cache.size>8)cache.delete(cache.keys().next().value);}const data=cache.get(m.bloque)[id];if(!Array.isArray(data)||data.filter(x=>x[1]!=null).length!==m.n)throw Error("Serie incompleta");const correccion=m.correccion_frecuencia?verificarFrecuencia(m,data,await serie(m.correccion_frecuencia.referencia)):null;const {_texto,...meta}=m;return {meta:{...meta,...(correccion?{correccion_frecuencia:correccion,calidad_fuente:meta.calidad}:{}),vintage:(await manifest()).id},observaciones:data.map(x=>x.slice())};}
   async function legacy(clave){aliases??=await json("alias.json");const a=aliases[clave];if(!a)return null;return {...await serie(a.id),escalaLegacy:a.escala};}
@@ -182,17 +185,56 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
       try{out.push(N.serieEPH(root.EPH_SERIES,k,rg,root.ECO_MANIF?.id||null));}catch(e){/* Only candidates with data enter the catalog. */}
     }return out;
   }
+  // Se ordena el catálogo grande una sola vez por versión. Se vuelven a leer
+  // las series locales en cada consulta para reflejar cambios entre pestañas.
+  const collator=new Intl.Collator("es");
+  const order=(a,b)=>collator.compare(a.titulo,b.titulo)||a.id.localeCompare(b.id);
+  const indexar=x=>({...x,_clave:norm(x.clave_original),_id:norm(x.id),_titulo:norm(x.titulo)});
+  function indexarCatalogo(all,report,keys){
+    if(indiceUniversal?.all===all&&indiceUniversal.report===report&&indiceUniversal.keys===keys)return indiceUniversal;
+    const canonical=report?.canonicas||{},byKey=new Set(Object.values(canonical).map(z=>z.meta.clave_original));
+    const list=all.map(m=>{
+      const z=canonical[m.id],meta=z?.meta||m,key=meta.clave_original;
+      const texto=z?m._texto+" "+norm([meta.titulo,key,keys?.[key]?.nombre,(keys?.[key]?.etiquetas||[]).join(" ")].join(" ")):m._texto;
+      return indexar({id:m.id,titulo:meta.titulo||m.id,unidad:meta.unidad,frecuencia:meta.frecuencia,n:meta.n,
+        inicio:meta.inicio,fin:meta.fin,origen:z?"armonizada":"masiva",clave_original:key||null,_texto:texto});
+    }).sort(order);
+    return indiceUniversal={all,report,keys,list,byKey,armonizadas:Object.keys(canonical).length};
+  }
   async function buscarUniversal(q="",opt={}){
-    const all=await catalog(),report=await armonizacion(),canonical=report?.canonicas||{},byKey=new Map(Object.values(canonical).map(z=>[z.meta.clave_original,z.meta.id]));
-    const keys=root.ECO_CAT?.series||{},raw=root.ECO_DATA||{},items=[];
-    for(const m of all){const z=canonical[m.id],meta=z?.meta||m,legacyKey=meta.clave_original;items.push({id:m.id,titulo:meta.titulo,unidad:meta.unidad,frecuencia:meta.frecuencia,n:meta.n,inicio:meta.inicio,fin:meta.fin,origen:z?"armonizada":"masiva",clave_original:legacyKey||null,_texto:norm([m._texto,meta.titulo,legacyKey,keys[legacyKey]?.nombre,(keys[legacyKey]?.etiquetas||[]).join(" ")].join(" "))});}
-    for(const [k,c] of Object.entries(keys)){const s=raw[k];if(byKey.has(k)||!s?.v?.some(Number.isFinite)||!["M","T"].includes(c.f)||s.f!==c.f||!c.unidad)continue;items.push({id:"original:"+k,titulo:c.nombre||s.nombre||k,unidad:c.unidad,frecuencia:c.f==="T"?"R/P3M":"R/P1M",origen:"original",clave_original:k,n:s.v.filter(Number.isFinite).length,_texto:norm([k,c.nombre,s.id,c.unidad,c.categoria,(c.etiquetas||[]).join(" ")].join(" "))});}
-    for(const z of [...ephCatalogo(),...(await estadoDerivadas()).series]){const m=z.meta;items.push({id:m.id,titulo:m.titulo,unidad:m.unidad,frecuencia:m.frecuencia,n:m.n,inicio:m.inicio,fin:m.fin,origen:m.registro?"derivada":"eph",clave_original:null,_texto:norm([m.id,m.titulo,m.unidad,m.fuente,JSON.stringify(m.derivacion?.especificacion||{})].join(" "))});}
-    const terms=norm(q).trim().split(/\s+/).filter(Boolean),query=norm(q).trim(),rank=x=>[norm(x.id),norm(x.clave_original)].includes(query)&&query?0:norm(x.titulo)===query?1:norm(x.titulo).startsWith(query)?2:3;
-    const filtered=items.filter(x=>(!opt.frecuencia||x.frecuencia===opt.frecuencia)&&(!opt.origen||x.origen===opt.origen)&&terms.every(t=>x._texto.includes(t)));
-    filtered.sort((a,b)=>rank(a)-rank(b)||a.titulo.localeCompare(b.titulo,"es")||a.id.localeCompare(b.id));
+    const [all,report,guardadas]=await Promise.all([catalog(),armonizacion(),estadoDerivadas()]);
+    const keys=root.ECO_CAT?.series,raw=root.ECO_DATA||{},dynamic=[];
+    const {list,byKey,armonizadas}=indexarCatalogo(all,report,keys||null);
+    for(const [k,c] of Object.entries(keys||{})){
+      const s=raw[k];
+      if(byKey.has(k)||!s?.v?.some(Number.isFinite)||!["M","T"].includes(c.f)||s.f!==c.f||!c.unidad)continue;
+      const titulo=c.nombre||s.nombre||k;
+      dynamic.push(indexar({id:"original:"+k,titulo,unidad:c.unidad,frecuencia:c.f==="T"?"R/P3M":"R/P1M",origen:"original",
+        clave_original:k,n:s.v.filter(Number.isFinite).length,_texto:norm(["original:"+k,titulo,s.id,c.unidad,c.categoria,(c.etiquetas||[]).join(" ")].join(" "))}));
+    }
+    const eph=ephCatalogo();
+    for(const z of [...eph,...guardadas.series]){
+      const m=z.meta;
+      dynamic.push(indexar({id:m.id,titulo:m.titulo,unidad:m.unidad,frecuencia:m.frecuencia,n:m.n,inicio:m.inicio,fin:m.fin,
+        origen:m.registro?"derivada":"eph",clave_original:null,_texto:norm([m.id,m.titulo,m.unidad,m.fuente,JSON.stringify(m.derivacion?.especificacion||{})].join(" "))}));
+    }
+    const query=norm(q).trim(),terms=query.split(/\s+/).filter(Boolean);
+    const buckets=[[],[],[],[]];
+    dynamic.sort(order);
+    // Fusión estable, con precedencia para identificadores y títulos exactos.
+    for(let i=0,j=0;i<list.length||j<dynamic.length;){
+      const x=j===dynamic.length||(i<list.length&&order(list[i],dynamic[j])<=0)?list[i++]:dynamic[j++];
+      if((opt.frecuencia&&x.frecuencia!==opt.frecuencia)||(opt.origen&&x.origen!==opt.origen))continue;
+      if(query&&!terms.every(t=>x._texto.includes(t)))continue;
+      const rank=!query?3:x._id===query||x._clave===query?0:x._titulo===query?1:x._titulo.startsWith(query)?2:3;
+      buckets[rank].push(x);
+    }
+    const filtered=buckets[0].concat(...buckets.slice(1));
     const offset=Math.max(0,opt.offset||0),limit=Math.min(200,Math.max(1,opt.limit||20));
-    return {total:filtered.length,universo:items.length,armonizadas:Object.keys(canonical).length,items:filtered.slice(offset,offset+limit).map(({_texto,...x})=>x)};
+    const origenes={masiva:list.length-armonizadas,armonizada:armonizadas,original:dynamic.length-eph.length-guardadas.series.length,
+      eph:eph.length,derivada:guardadas.series.length};
+    return {total:filtered.length,universo:list.length+dynamic.length,armonizadas,origenes,
+      items:filtered.slice(offset,offset+limit).map(({_texto,_titulo,_id,_clave,...x})=>x)};
   }
   async function serieUniversal(id){
     if(id.startsWith("derivada:")){const {series,problema}=await estadoDerivadas(),z=series.find(z=>z.meta.id===id);if(!z)throw Error(problema||"Serie derivada no guardada en este navegador");return z;}

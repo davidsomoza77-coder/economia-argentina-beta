@@ -1,5 +1,5 @@
 """Construcción de la beta con datos validados de su rama de desarrollo, sin publicar archivos internos."""
-import argparse, datetime as dt, hashlib, json, pathlib, re, shutil
+import argparse, datetime as dt, hashlib, json, os, pathlib, re, shutil
 
 DATA = {"data.js","datos_meta.js","catalogo.js","mercado.js","cotizaciones.js","prov.js",
         "eph_series.js","eph_aglo.js","eph_trans.js","eph_desoc.js","eph_pobreza.js",
@@ -53,13 +53,32 @@ def construir(web,motor,dest,alcance):
             copiar(p,dest/"series-masivas"/nombre)
         copiar(masivo/"manifiesto.json",dest/"series-masivas/manifiesto.json")
     (dest/".nojekyll").write_text("")
-    estado=leer_js(web/"estado_publico.js","ECO_ESTADO")
     release=(motor/"releases/ACTUAL").read_text().strip()
     marca=motor/"beta_estado_datos.json"
-    estado.update({"datos":identidad,"release":release,"generado":dt.datetime.now(dt.timezone.utc).isoformat(),
+    # Construir a partir de los bytes actuales. El registro histórico del árbol
+    # de código incluye otra fecha y otra identidad de modelos.
+    catalogo=leer_js(motor/"catalogo.js","ECO_CAT")
+    meta=leer_js(motor/"datos_meta.js","ECO_META")
+    if catalogo["release"]!=release or meta["release"]!=release:
+        raise ValueError("El catálogo y los metadatos pertenecen a otra actualización")
+    pobreza=leer_js(motor/"eph_pobreza.js","EPH_POB")
+    trimestres=leer_js(motor/"eph_series.js","EPH_SERIES")["q"]
+    if pobreza["q"]!=trimestres or not trimestres or pobreza["micro"][-1]!=trimestres[-1]:
+        raise ValueError("Cobertura EPH divergente")
+    modelos={}
+    for key,file,name,field in [("arima","laboratorio_series.js","ECO_LAB","version_motor"),
+                                ("cointegracion","cointegracion_resultados.js","ECO_COINT","version")]:
+        m=leer_js(motor/file,name)
+        modelos[key]={"motor":m[field],"clasificacion":m["clasificacion"],"datos":m["datos"],
+                      "misma_base":m["datos"]==identidad}
+    estado={"version":1,"datos":identidad,"release":release,"generado":dt.datetime.now(dt.timezone.utc).isoformat(),
+        "macro":{"series":{"actualizador":len(meta["series"]),"catalogo":len(catalogo["series"]),
+                           "con_error":sum(bool(c.get("error")) for c in catalogo["series"].values())}},
+        "eph":{"bases":pobreza["micro"],"trimestres":trimestres,"nota":"Aglomerados urbanos de la EPH"},
+        "modelos":modelos,
         "actualizacion_beta":json.loads(marca.read_text()) if marca.exists() else {"estado":"sin corrida integral validada","release":release},
-        "publicacion":{"candidato":identidad,"paquete_desplegado":None,"verificacion_posterior":None},
-        "pruebas":{"alcance":"parcial; controles del flujo de actualización","certificacion":False}})
+        "publicacion":{"candidato":identidad,"corrida":os.environ.get("GITHUB_RUN_ID"),"commit":os.environ.get("GITHUB_SHA")},
+        "pruebas":{"alcance":"controles de actualización, cálculo, navegación e integridad del candidato","certificacion":False}}
     if masa:
         estado["catalogo_ampliado"]={"id":masa["id"],"series":masa["series"],"estado":masa["estado"]}
         q=dest/"series-masivas/calidad.json"
