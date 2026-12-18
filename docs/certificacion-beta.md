@@ -10,6 +10,12 @@ La línea `BUSCADOR_REAL` muestra el universo y sus componentes con el almacenam
 
 Las observaciones adicionales se pueden rastrear en `armonizacion.json`. La serie original conserva sus ceros y sus faltantes. Para extenderla después del último período se requiere permiso en la política del indicador, canal habilitado, coincidencia en el último dato y período cerrado. La antigüedad relativa del perfil de calidad es orientativa. La consulta exitosa de una fuente tampoco implica que se hayan incorporado períodos.
 
+## Cómo revisar posibles empalmes
+
+En Observatorio → Explorador de series → Catálogo ampliado, abrir «Auditoría de compatibilidad de catálogos». El listado «Empalmes en revisión» permite buscar por nombre, fuente o identificador. Se puede ordenar por diferencia máxima o por cantidad de observaciones anteriores, abrir una ficha y regresar al mismo par. La descarga JSON conserva la selección completa, los filtros, las versiones y la huella del informe verificado.
+
+Las diferencias se calculan como |a − b| / máximo(1, |a|, |b|) en cada fecha común tras aplicar la escala declarada. La coincidencia numérica requiere que el máximo no supere 0,000001. Las franjas de revisión usan límites superiores inclusivos de 0,1 %, 1 % y 10 %. Ninguna magnitud autoriza por sí sola un empalme. El orden de revisión no modifica los datos ni la política de extensión.
+
 ## Datos y publicación
 
 1. Revisar el código y los datos con sus dos SHA. En la rama de certificación, el mensaje de commit con `[verificar-fuentes]` ejecuta la reconstrucción masiva en la copia del corredor. Comparar `masivo-reporte.json`, revisiones, ausencias, cobertura, vigencia y alertas. Los cambios ensayados allí se descartan al finalizar.

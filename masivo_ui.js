@@ -94,10 +94,83 @@ async function detalle(id){const n=++selSeq;ficha.replaceChildren();line(ficha,"
  const native=$("masivoNativo");if(native){native.hidden=false;$("masivoNativoTitulo").textContent=s.meta.titulo||id;$("masivoNativoTr").value="niv";$("masivoNativoInfo").textContent="Historia nativa completa, sin convertir frecuencia.";dibujarNativo();}
  const table=document.createElement("table");table.className="stack";const tbody=document.createElement("tbody");for(const [d,v] of s.observaciones.slice(-8).reverse()){const tr=document.createElement("tr");for(const val of [d,v==null?"Sin dato":String(v)]){const td=document.createElement("td");td.textContent=val;tr.append(td);}tbody.append(tr);}table.append(tbody);ficha.append(table);
 }catch(e){if(n===selSeq){ficha.replaceChildren();line(ficha,"Error",e.message);}}}
+function revisionEmpalmes(host,informe){
+ const area=document.createElement("div");
+ area.id="revisionEmpalmes";
+ area.style.cssText="margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere";
+ area.innerHTML=`
+  <h4>Empalmes en revisión</h4>
+  <p class="note">Las series siguen separadas. La diferencia máxima permite elegir qué revisar primero. Su magnitud por sí sola no demuestra un error ni una revisión de la fuente.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px">
+   <label>Buscar pares<input type="search" placeholder="Nombre, código o fuente" id="revisionTexto"></label>
+   <label>Coincidencia y diferencia máxima<select id="revisionGrupo">
+    <option value="todos">Todos los pares pendientes</option><option value="coincidencia">Coincidencia numérica</option>
+    <option value="diferencias">Todas las diferencias</option><option value="minima">Hasta 0,1 % con diferencias</option>
+    <option value="baja">Más de 0,1 % y hasta 1 %</option><option value="media">Más de 1 % y hasta 10 %</option>
+    <option value="alta">Más de 10 %</option></select></label>
+   <label>Ordenar por<select id="revisionOrden"><option value="brecha">Mayor diferencia</option>
+    <option value="historia">Más datos anteriores</option><option value="nombre">Nombre</option></select></label>
+  </div>
+  <p id="revisionTotales" role="status" tabindex="-1"></p>
+  <div id="revisionAcciones" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+  <div id="revisionLista"></div>
+  <div id="revisionPaginas" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"></div>
+  <details><summary>Cómo se calcula la diferencia</summary>
+   <p>En cada fecha con ambos valores se divide su diferencia absoluta por el máximo entre 1 y los dos valores absolutos. Se informa el máximo por par en porcentaje, después de aplicar la escala declarada. Hay coincidencia numérica si ese máximo no supera 0,0001 %.</p>
+   <p>Los datos anteriores son observaciones del catálogo masivo previas al primer dato válido del original. Los ejemplos muestran hasta cinco diferencias en orden de fecha. El archivo incluye todos los pares filtrados, sus fuentes, estadísticas y versiones.</p>
+  </details>`;
+ host.append(area);
+ const texto=$("revisionTexto"),grupo=$("revisionGrupo"),orden=$("revisionOrden"),totales=$("revisionTotales");
+ const lista=$("revisionLista"),paginas=$("revisionPaginas"),tam=6;
+ const fmt=n=>n.toLocaleString("es-AR",{maximumSignificantDigits:12});
+ let vista,indice=0;
+ const bajar=button("Descargar selección JSON",()=>descargarJSON({...vista,sha256_informe:window.ECO_ESTADO.armonizacion.sha256},"empalmes_en_revision.json"));
+ const limpiar=button("Limpiar selección",()=>{texto.value="";grupo.value="todos";orden.value="brecha";filtrar();texto.focus()});
+ $("revisionAcciones").append(bajar,limpiar);
+ function dibujar(){
+  lista.replaceChildren();paginas.replaceChildren();
+  const r=vista.resumen,total=Math.ceil(r.pares/tam);
+  bajar.disabled=!r.pares;
+  totales.textContent=r.pares?fmt(r.pares)+" pares · "+fmt(r.comunes)+" observaciones comunes · "+fmt(r.anteriores)+" datos anteriores sin integrar · Página "+(indice+1)+" de "+total:"Sin coincidencias. Probá otra búsqueda o limpiá la selección.";
+  for(const par of vista.items.slice(indice*tam,(indice+1)*tam)){
+   const s=par.estadisticas,h=par.evidencia,d=document.createElement("details"),titulo=document.createElement("summary");
+   d.style.cssText="padding:10px 0;border-bottom:1px solid var(--line)";titulo.style.cssText="cursor:pointer;white-space:normal;overflow-wrap:anywhere";
+   titulo.textContent=par.nombre+" · "+(s.diferencias?fmt(100*s.max_rel)+" %":"Coincidencia numérica")+" · "+fmt(h.extra_anteriores)+" anteriores";
+   d.append(titulo);
+   line(d,"Original",par.clave+" · "+par.unidad_original+" · "+par.frecuencia_original);
+   line(d,"Catálogo ampliado",par.id+" · "+par.unidad_masiva+" · "+par.frecuencia_masiva+" · Escala aplicada × "+par.escala);
+   line(d,"Fuente",par.fuente);line(d,"Descripción de origen",h.descripcion_masiva);
+   line(d,"Ventana común",s.inicio_comun+" a "+s.fin_comun+" · "+s.diferencias+" diferencias en "+s.comunes+" fechas");
+   if(par.revision)line(d,"Qué revisar",par.revision);
+   if(s.diferencias){
+    line(d,"Máxima diferencia normalizada",fmt(100*s.max_rel)+" % el "+s.fecha_max_rel);
+    for(const ej of s.ejemplos)line(d,ej.fecha,"Original "+fmt(ej.original)+" · Ampliado a escala "+fmt(ej.masivo));
+   }
+   const abrir=button("Consultar ficha de fuente",async()=>{
+    const request=detalle(par.id),ticket=selSeq;await request;
+    if(ticket!==selSeq||!abrir.isConnected)return;
+    const volver=button("Volver al par en revisión",()=>{abrir.focus();abrir.scrollIntoView({block:"center"});});
+    ficha.prepend(volver);volver.focus();ficha.scrollIntoView({block:"start"});
+   });
+   d.append(abrir);lista.append(d);
+  }
+  if(total>1){
+   const mover=paso=>{indice+=paso;dibujar();totales.focus();totales.scrollIntoView({block:"center"})};
+   const ant=button("Pares anteriores",()=>mover(-1)),sig=button("Más pares",()=>mover(1));
+   ant.disabled=indice===0;sig.disabled=indice+1===total;paginas.append(ant,sig);
+  }
+ }
+ function filtrar(){
+  indice=0;
+  vista=window.ECO_MASIVO.revisarEmpalmes(informe,{texto:texto.value,grupo:grupo.value,orden:orden.value});
+  dibujar();
+ }
+ texto.oninput=grupo.onchange=orden.onchange=filtrar;filtrar();
+}
 if(window.ECO_ESTADO?.armonizacion){const audit=document.createElement("div");const summary=button("Auditoría de compatibilidad de catálogos",async()=>{audit.replaceChildren();try{const r=await api.armonizacion();line(audit,"Correspondencias",r.alias_registrados+" de "+r.universo_original+" claves originales");for(const [k,n] of Object.entries(r.conteos))line(audit,k.replaceAll("_"," "),String(n));if(r.extensiones){const x=r.extensiones;
  line(audit,"Historia recuperada",x.anteriores.toLocaleString("es-AR")+" observaciones anteriores a las series originales");
  line(audit,"Períodos posteriores",x.posteriores+" observaciones incorporadas · "+x.autorizadas+" series con extensión habilitada al "+x.fecha_perfil);
-}line(audit,"Alcance",r.nota);const a=document.createElement("a");a.href="armonizacion.json?v="+window.ECO_ESTADO.armonizacion.sha256.slice(0,20);a.download="auditoria_armonizacion.json";a.textContent="Descargar auditoría completa";audit.append(a);}catch(e){line(audit,"Error",e.message);}});status.before(summary,audit);}
+}line(audit,"Alcance",r.nota);const a=document.createElement("a");a.href="armonizacion.json?v="+window.ECO_ESTADO.armonizacion.sha256.slice(0,20);a.download="auditoria_armonizacion.json";a.textContent="Descargar auditoría completa";audit.append(a);revisionEmpalmes(audit,r);}catch(e){line(audit,"Error",e.message);}});status.before(summary,audit);}
 panel.addEventListener("toggle",()=>{if(panel.open&&!results.childNodes.length)buscar();});
 let resumenCargado=false;
 $("masivoFiltros")?.addEventListener("toggle",async()=>{if(resumenCargado||!$("masivoFiltros").open)return;try{const v=await api.calidad();$("masivoResumen").textContent=v.auditadas.toLocaleString("es-AR")+" series auditadas al "+v.fecha+" · "+(v.vigencia.reciente||0).toLocaleString("es-AR")+" recientes · "+(v.vigencia.historica||0).toLocaleString("es-AR")+" históricas";const cat=$("masivoCat");if(cat&&v.catalogos){for(const [k,z] of Object.entries(v.catalogos).sort())cat.add(new Option(k+" ("+z.total.toLocaleString("es-AR")+")",k));}resumenCargado=true;}catch(e){$("masivoResumen").textContent="Perfil agregado no disponible: "+e.message;}});

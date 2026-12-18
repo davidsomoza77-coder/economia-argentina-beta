@@ -31,6 +31,41 @@ function verificarFrecuencia(m,rows,ref){
 }
 // Una sola copia verificada por página. Nunca exponer objetos mutables de la caché.
 let registroVerificado=null;
+// Trabaja sobre el informe de integridad ya verificado. No une ni reescala datos.
+function revisarEmpalmes(informe,{texto="",grupo="todos",orden="brecha"}={}){
+ const grupos=["todos","coincidencia","diferencias","minima","baja","media","alta"];
+ if(!grupos.includes(grupo)||!["brecha","historia","nombre"].includes(orden))throw Error("Filtro de revisión desconocido");
+ const normal=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+ const palabras=normal(texto).trim().split(/\s+/).filter(Boolean);
+ const items=[],claves=new Set();
+ const resumen={pares:0,comunes:0,anteriores:0,posteriores:0,con_diferencias:0,coincidencias:0};
+ const natural=x=>Number.isSafeInteger(x)&&x>=0;
+ for(const par of informe.detalle){
+  if(!["diferencias","coincidencia_numerica"].includes(par.estado))continue;
+  const e=par.estadisticas,h=par.evidencia,coincide=par.estado==="coincidencia_numerica";
+  if(!par.id||!par.clave||claves.has(par.clave)||!e||!h||!natural(e.comunes)||!e.comunes||
+    !natural(e.diferencias)||e.diferencias>e.comunes||!natural(h.extra_anteriores)||!natural(h.extra_posteriores)||
+    !Number.isFinite(e.max_rel)||e.max_rel<0||coincide!==(e.diferencias===0)||coincide!==(e.max_rel<=1e-6)){
+    throw Error("Correspondencia incompleta o contradictoria en el informe de armonización");
+  }
+  claves.add(par.clave);
+  const rango=coincide?"coincidencia":e.max_rel<=.001?"minima":e.max_rel<=.01?"baja":e.max_rel<=.1?"media":"alta";
+  if(grupo!=="todos"&&grupo!==rango&&!(grupo==="diferencias"&&!coincide))continue;
+  const campos=normal([par.nombre,par.clave,par.id,par.fuente,h.titulo_masivo,h.descripcion_masiva,h.distribucion_masiva].join(" "));
+  if(!palabras.every(p=>campos.includes(p)))continue;
+  resumen.pares++;resumen.comunes+=e.comunes;
+  resumen.anteriores+=h.extra_anteriores;resumen.posteriores+=h.extra_posteriores;
+  if(coincide)resumen.coincidencias++;else resumen.con_diferencias++;
+  items.push(par);
+ }
+ items.sort((a,b)=>(orden==="historia"?b.evidencia.extra_anteriores-a.evidencia.extra_anteriores:
+   orden==="brecha"?b.estadisticas.max_rel-a.estadisticas.max_rel:0)||
+   a.nombre.localeCompare(b.nombre,"es")||a.clave.localeCompare(b.clave,"es"));
+ return {version:1,original:informe.original,masivo:informe.masivo,filtros:{texto,grupo,orden},resumen,
+   formula:"Máximo de |a − b| / max(1, |a|, |b|) sobre fechas con dos datos, luego de aplicar la escala declarada.",
+   alcance:"Pares sin empalme. Las diferencias no identifican su causa. Los datos anteriores y posteriores siguen separados.",
+   items};
+}
 function crear(base="series-masivas",fetcher=globalThis.fetch){
   const path=base.replace(/\/$/,""),norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   let catalogo,aliases,manifestPromise,indiceUniversal;const cache=new Map();
@@ -244,5 +279,5 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
   }
   return {buscar,serie,legacy,manifest,calidad,coincidencias,revisiones,armonizacion,canonica,buscarUniversal,serieUniversal,registrarDerivada,derivadas,estadoDerivadas,eliminarDerivada,repararDerivadas,restaurarDerivadas};
 }
-if(typeof module==="object"&&module.exports)module.exports={crear};else root.ECO_MASIVO={crear};
+if(typeof module==="object"&&module.exports)module.exports={crear,revisarEmpalmes};else root.ECO_MASIVO={crear,revisarEmpalmes};
 })(typeof window!=="undefined"?window:globalThis);
