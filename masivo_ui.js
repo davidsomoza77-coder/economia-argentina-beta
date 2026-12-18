@@ -372,8 +372,11 @@ function ejecutarModelo(){invalidar();try{if(!model.y||($("masivoMetodo").value!
  if(fit.riesgo_metodologico){const w=document.createElement("div");w.className="msg warn";w.setAttribute("role","note");line(w,"Advertencia metodológica",fit.riesgo_metodologico.advertencia);line(w,"Inferencia",fit.riesgo_metodologico.inferencia==="omitida"?"Omitida":"Convencional condicional; validez no establecida");line(w,"Tamaño de muestra",fit.fechas.length+" filas de ajuste; no equivale al número de observaciones independientes.");for(const z of fit.riesgo_metodologico.variables)line(w,z.rol,z.titulo+" · "+z.frecuencia_origen+" → "+z.frecuencia_ajuste+" · "+z.observaciones_origen_disponibles+" datos de origen disponibles");out.append(w);}
  if(method==="var"&&r.dinamica)resultadoVAR(r.dinamica,vars);
  if(method==="ardl"&&r.largo_plazo){
-  const d=r.largo_plazo,box=document.createElement("section"),title=document.createElement("h4");
-  box.id="masivoArdlLargo";title.textContent="Multiplicadores condicionales de largo plazo";
+  // La navegación reserva main section para las pantallas completas de la aplicación.
+  const d=r.largo_plazo,box=document.createElement("div"),title=document.createElement("h4");
+  box.id="masivoArdlLargo";title.id="masivoArdlTitulo";
+  title.textContent="Multiplicadores condicionales de largo plazo";
+  box.setAttribute("role","region");box.setAttribute("aria-labelledby",title.id);
   box.append(title);out.append(box);
   const fmt=v=>Number.isFinite(v)?v.toLocaleString("es-AR",{maximumSignificantDigits:7}):"No disponible";
   line(box,"Denominador",fmt(d.denominador)+" · 1 menos la suma de los coeficientes de los rezagos de Y");
