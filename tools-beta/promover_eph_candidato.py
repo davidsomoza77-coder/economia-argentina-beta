@@ -8,6 +8,12 @@ AGGREGATES = {"eph_series.js", "eph_aglo.js", "eph_trans.js", "eph_desoc.js", "e
 FIXED = {"data.js", "mercado.js", "cotizaciones.js", "prov.js"}
 MANIFEST = "manifiesto_datos.js"
 
+# Con NumPy 2.3.5 el orden de empates en argsort cambia según el ancho de
+# vector. El motor histórico asigna pesos indivisibles al comienzo del decil.
+# Fijar la ruta de ordenación sólo para ese proceso, sin tocar el motor.
+def entorno_indicadores(env):
+    return dict(env, NPY_DISABLE_CPU_FEATURES="AVX512F")
+
 def unique_keys(pairs):
     obj = dict(pairs)
     if len(obj) != len(pairs):
@@ -200,7 +206,8 @@ def build(motor, quarantine, dest, report, fetch):
         if not compare_known(prev_metrics,series["nat"][-1]):
             raise ValueError("Referencia anterior divergente")
         env=dict(os.environ,ECOARG_EPH=str(rawdir),ECOARG_OUT=str(out))
-        subprocess.run([sys.executable,str((motor/"procesar_eph.py").resolve())],env=env,check=True)
+        subprocess.run([sys.executable,str((motor/"procesar_eph.py").resolve())],
+                       env=entorno_indicadores(env),check=True)
         new=read_js(out/"eph_series.js","EPH_SERIES")
         new_aglo=read_js(out/"eph_aglo.js","EPH_AGLO")
         if new["q"]!=[x["trimestre"] for x in report["nuevos"]]: raise ValueError("Trimestres regenerados divergentes")

@@ -8,6 +8,45 @@ from integrar_eph import compact_hashes, copy_motor, integrate
 from vigencia_eph import audit,discover,INDEX
 from recuperar_eph import download
 
+def diff_paths(a,b,key=""):
+    """Nombres de campos agregados únicamente. Mantener la igualdad exacta."""
+    if isinstance(a,dict) and isinstance(b,dict):
+        for k in sorted(set(a)|set(b)):
+            if k not in a or k not in b:
+                yield key+"/"+k
+            else:
+                yield from diff_paths(a[k],b[k],key+"/"+k)
+    elif isinstance(a,list) and isinstance(b,list) and len(a)==len(b):
+        for i,(x,y) in enumerate(zip(a,b)):
+            yield from diff_paths(x,y,key+"/"+str(i))
+    elif a!=b:
+        yield key
+
+def contrast_sort(raw,item,motor,root,expected,candidate):
+    """Aislar el orden de empates del mismo ZIP. El control del candidato es independiente."""
+    import io,os,subprocess,zipfile
+    import numpy as np
+    rawdir=root/"contraste_raw"
+    rawdir.mkdir()
+    if hashlib.sha256(raw).hexdigest()!=item["sha256_zip"]:
+        raise ValueError("Cambió el ZIP durante el contraste de reproducibilidad")
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        (rawdir/"individual.txt").write_bytes(z.read(item["archivo"]))
+    modes={"avx2":candidate}
+    for name,features in (("nativo",""),("escalar","AVX2,AVX512F")):
+        out=root/name
+        out.mkdir()
+        env=dict(os.environ,ECOARG_EPH=str(rawdir),ECOARG_OUT=str(out),NPY_DISABLE_CPU_FEATURES=features)
+        subprocess.run([sys.executable,str((motor/"procesar_eph.py").resolve())],env=env,check=True)
+        modes[name]=read_js(out/"eph_series.js","EPH_SERIES")["nat"][-1]
+    evidence={"numpy":np.__version__,"sha256_zip":item["sha256_zip"],"modos":{}}
+    for name,result in modes.items():
+        fields=list(diff_paths(expected,result))
+        evidence["modos"][name]={"campos_distintos":len(fields),"primeros":fields[:10],
+                                "solo_deciles":bool(fields) and all("/dec/" in x for x in fields)}
+    print("EPH_REPRODUCIBILIDAD",json.dumps(evidence),flush=True)
+    return evidence
+
 def index_through(raw, cutoff):
     """Replay only information available at the cutoff. Detection still uses the full index."""
     links = discover(raw.decode("utf8", errors="replace"))
@@ -74,6 +113,11 @@ def replay(motor,out,web=None):
         (quarantine/"vigencia.json").write_text(json.dumps(report),encoding="utf8")
         dest=root/"candidate"
         assert stage(base,quarantine,dest,fetch=fetch)
+        if web is not None:
+            item=report["nuevos"][0]
+            values=read_js(dest/"eph_series.js","EPH_SERIES")["nat"][-1]
+            evidence=contrast_sort(fetch(item["url"]),item,base,root,series["nat"][-1],values)
+            (out/"reproducibilidad.json").write_text(json.dumps(evidence,indent=2),encoding="utf8")
         checks={}
         for f,name,expected in [("eph_series.js","EPH_SERIES",series),("eph_aglo.js","EPH_AGLO",aglo),("eph_trans.js","EPH_TRANS",trans),("eph_desoc.js","EPH_DESOC",des)]:
             actual=read_js(dest/f,name)
