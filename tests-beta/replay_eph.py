@@ -32,8 +32,16 @@ def contrast_sort(raw,item,motor,root,expected,candidate):
         raise ValueError("Cambió el ZIP durante el contraste de reproducibilidad")
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         (rawdir/"individual.txt").write_bytes(z.read(item["archivo"]))
-    modes={"avx2":candidate}
-    for name,features in (("nativo",""),("escalar","AVX2,AVX512F")):
+    from deciles_eph import FIRMA, ZIP_2026T2, registro, firma
+    print("EPH_FIRMA",firma(),flush=True)
+    if firma()==FIRMA and item["sha256_zip"]==ZIP_2026T2:
+        data=registro(rawdir/"individual.txt",item["sha256_zip"])
+        text=json.dumps(data,separators=(",",":"))
+        print("EPH_ORDEN_SHA",hashlib.sha256(text.encode()).hexdigest(),flush=True)
+        for i in range(0,len(text),1500):
+            print("EPH_ORDEN_LOCAL",text[i:i+1500],flush=True)
+    modes={"nativo":candidate}
+    for name,features in (("sin_avx512","AVX512F"),("escalar","AVX2,AVX512F")):
         out=root/name
         out.mkdir()
         env=dict(os.environ,ECOARG_EPH=str(rawdir),ECOARG_OUT=str(out),NPY_DISABLE_CPU_FEATURES=features)
