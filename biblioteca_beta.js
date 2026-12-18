@@ -267,7 +267,7 @@
   });
   pintar();
 
-  for(const [id,t,label] of [["microdatos","EPH","Guías de la EPH"],["econometria","","Guías de métodos"]]) {
+  for(const [id,t,label] of [["microdatos","EPH","Guías de la EPH"],["econometria","","Guías de métodos"],["observatorio","","Guías de métodos"]]) {
     const a=el("a",label);
     a.href="#ayuda";
     a.className="blAcceso";

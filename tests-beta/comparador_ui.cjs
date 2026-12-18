@@ -88,6 +88,8 @@ const site=process.cwd(),origin="http://127.0.0.1:8824";
    await page.waitForFunction(()=>APP.masivo.modelo.fit?.riesgo_metodologico?.inferencia==="omitida");
    const fit=await page.evaluate(()=>APP.masivo.modelo.fit);
    assert.deepEqual(fit.fechas,m.comunes);assert.equal(fit.variables[0].conversion.regla,"nivel_constante");
+   assert.equal(fit.riesgo_metodologico.variables[0].periodos_origen_en_muestra,12);
+   assert.match(await $("masivoMcoSalida").innerText(),/12 períodos de origen representados/);
    for(const k of ["p","t","se"])assert.equal(fit.resultado[k],undefined);
    await $("masivoCompararModelo").click();await show();
    await $("freqHasta").fill("2020-12-01");
@@ -151,6 +153,50 @@ const site=process.cwd(),origin="http://127.0.0.1:8824";
      });
     }
     console.log("CUATRO_ORIGENES_OK",cuatro.comunes.length,cuatro.series.map(s=>s.periodos_origen_comunes));
+    // Datos artificiales sólo en esta pestaña de prueba. Se prueba una restricción
+    // con cobertura completa sin asumir que dos fuentes públicas son comparables.
+    await $("freqReset").click();
+    await page.evaluate(()=>{
+     const api=APP.masivo.api,buscar=api.buscarUniversal,serie=api.serieUniversal;
+     function make(id,f,paso,n,fn){
+      const meta={id:"ensayo-"+id,titulo:"Ensayo "+id,frecuencia:f,vintage:"sintético",unidad:"u"};
+      return {meta,observaciones:Array.from({length:n},(_,i)=>[new Date(Date.UTC(2018,paso*i,1)).toISOString().slice(0,10),fn(i)])};
+     }
+     const series=[make("anual","R/P1Y",12,7,i=>80+5*i+Math.sin(i)),make("semestral","R/P6M",6,14,i=>28+i+Math.cos(i*2))];
+     api.buscarUniversal=async(q,opt)=>{
+      if(!q.startsWith("ensayo-"))return buscar(q,opt);
+      const items=series.map(s=>s.meta).filter(m=>m.id===q&&(!opt.frecuencia||opt.frecuencia===m.frecuencia));
+      return {items,total:items.length};
+     };
+     api.serieUniversal=async id=>series.find(s=>s.meta.id===id)||serie(id);
+    });
+    for(const id of ["ensayo-anual","ensayo-semestral"]){
+     await $("freqBuscar").fill(id);
+     await page.locator("#freqResultados button").filter({hasText:id}).click();
+     await page.waitForFunction(k=>document.getElementById("freqSeries").textContent.includes(k),id);
+    }
+    await $("freqDestino").selectOption("R/P6M");
+    const y=page.locator('#freqSeries [aria-label="Serie Y"]');
+    for(const method of ["cholette","denton","chow_lin"]){
+     await y.locator("details > summary").click();
+     await y.locator('[aria-label="Método Denton serie Y"]').selectOption(method);
+     await y.locator('[aria-label="Restricción Denton serie Y"]').selectOption("sum");
+     if(method==="chow_lin")await y.locator('[aria-label="Rho Chow-Lin serie Y"]').fill("0.3");
+     await y.locator('input[type="search"]').fill("ensayo-semestral");
+     await y.getByRole("button",{name:/Ensayo semestral/}).click();
+     await y.getByRole("button",{name:/Aplicar .* serie Y/}).click();
+     await y.locator('details:not([open])').waitFor({state:"attached"});
+     await show();
+     const data=JSON.parse(await descargar("freqJson")),conv=data.series[0].conversion;
+     assert.ok(conv.regla.startsWith(method+"_"));assert.equal(conv.indicadores[0].id,"ensayo-semestral");
+     assert.ok(data.advertencias.some(t=>t.includes("indicador auxiliar")));
+     const v=data.series[0].valores;
+     for(let j=0;j<7;j++)assert.ok(Math.abs(v[2*j]+v[2*j+1]-(80+5*j+Math.sin(j)))<1e-8);
+    }
+    await $("freqModelo").click();
+    assert.match(await $("masivoMcoRiesgoDetalle").innerText(),/relación mecánica/);
+    assert.equal(await $("masivoMcoExploratorio").isChecked(),false);
+    console.log("AUXILIAR_UI_OK tres métodos anuales a semestrales con siete restricciones cada uno");
    }
    assert.deepEqual(errors,[]);
    console.log("FRECUENCIAS_UI_OK",JSON.stringify({engine,width,base:demo.base_comun,trimestres:demo.comunes.length,meses:m.comunes.length,origen:m.series[0].procedencia.length,inferencia:fit.riesgo_metodologico.inferencia}));

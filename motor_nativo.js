@@ -149,8 +149,20 @@ function desagregar(s,dest,aux,op={}){
 function desdeOriginal(key,raw,catalogo,meta,vintage){
  if(!raw||!catalogo||!["M","T"].includes(raw.f)||raw.f!==catalogo.f||!Array.isArray(raw.v)||!/^\d{4}-(0[1-9]|1[0-2])$/.test(raw.start))throw Error("Serie original no disponible en calendario nativo");
  if(!catalogo.unidad)throw Error("Unidad original no declarada");
- const [y,m]=raw.start.split("-").map(Number),step=raw.f==="T"?3:1,t0=y*12+(raw.f==="T"?Math.floor((m-1)/3)*3:m-1),partialRaw=meta?.parcial?.periodo||raw.pp||null,partial=partialRaw&&(()=>{const parts=/^(\d{4})-(0[1-9]|1[0-2])(?:-\d{2})?$/.exec(partialRaw);if(!parts)throw Error("Período parcial inválido");return parts[1]+"-"+String(raw.f==="T"?1+3*Math.floor((Number(parts[2])-1)/3):Number(parts[2])).padStart(2,"0");})();
- const observations=raw.v.map((v,i)=>{const t=t0+i*step,d=String(Math.floor(t/12)).padStart(4,"0")+"-"+String(t%12+1).padStart(2,"0")+"-01";if(v!==null&&!Number.isFinite(v))throw Error("Dato original inválido");return [d,v]}).filter(([d])=>!partial||d.slice(0,7)!==partial.slice(0,7));
+ const [y,m]=raw.start.split("-").map(Number),step=raw.f==="T"?3:1,t0=y*12+Math.floor((m-1)/step)*step;
+ function referencia(d){
+  if(!/^\d{4}-(0[1-9]|1[0-2])(?:-\d{2})?$/.test(d))throw Error("Período parcial inválido");
+  return +d.slice(0,4)*12+Math.floor((+d.slice(5,7)-1)/step)*step;
+ }
+ // Una marca en cualquiera de las tres fuentes excluye el período.
+ const parciales=new Set([meta?.parcial?.periodo,catalogo.parcial?.periodo,raw.pp].filter(Boolean).map(referencia));
+ const imputados=new Set(Object.keys(meta?.imputados||{}).map(referencia));
+ const observations=[];
+ raw.v.forEach((v,i)=>{
+  const t=t0+i*step,d=String(Math.floor(t/12)).padStart(4,"0")+"-"+String(t%12+1).padStart(2,"0")+"-01";
+  if(v!==null&&!Number.isFinite(v))throw Error("Dato original inválido");
+  if(!parciales.has(t))observations.push([d,imputados.has(t)?null:v]);
+ });
  const valid=observations.filter(x=>x[1]!==null);if(!valid.length)throw Error("Serie original sin observaciones completas");
  return {meta:{id:"original:"+key,clave_original:key,titulo:catalogo.nombre||raw.nombre||key,unidad:catalogo.unidad,frecuencia:raw.f==="T"?"R/P3M":"R/P1M",inicio:valid[0][0],fin:valid.at(-1)[0],n:valid.length,vintage:vintage||null,fuente:raw.fuente||catalogo.fuente,identidad_fuente:raw.id||null,original:true},observaciones:observations,procedencia:observations.map(([d])=>{const period=d.slice(0,7),cmp=raw.f==="T"?period.slice(0,5)+String(Number(period.slice(5))+2).padStart(2,"0"):period;const src=(meta?.origen||[]).find(x=>cmp>=x.desde&&cmp<=x.hasta);return [d,src?.fuente||"original:"+key]})};
 }
@@ -180,7 +192,17 @@ function muestra(columnas,op={}){
  for(const d of candidates){const t=periodo(d,f),row=spec.map(c=>c.by.get(t-c.lag));if(row.every(Number.isFinite)){dates.push(d);time.push(t);rows.push(row);}}
  if(op.continua===true&&time.some((t,i)=>i>0&&t!==time[i-1]+1))throw Error("La muestra contiene huecos calendario; elegir un tramo continuo.");
  const variables=spec.map(c=>({rol:c.rol,id:c.s.meta.id,vintage:c.s.meta.vintage||null,armonizacion:c.s.meta.armonizacion||null,conversion:c.s.meta.conversion||null,revision_frecuencia:c.s.meta.revision_frecuencia||null,correccion_frecuencia:c.s.meta.correccion_frecuencia||null,derivacion:c.s.meta.derivacion||null,deflactacion:c.s.meta.deflactacion||null,transformacion:c.tr,...(c.tr==="b100"&&c.s.meta.base_comparacion?{base_comparacion:c.s.meta.base_comparacion}:{}),rezago:c.lag}));
- const riesgo=estimadas?{version:1,aceptacion_explicita:true,inferencia:inferenciaCondicional?"convencional_condicional_no_validada":"omitida",advertencia,filas_ajuste:dates.length,variables:spec.flatMap(c=>incierta(c)?[{rol:c.rol,id:c.s.meta.id,titulo:c.s.meta.titulo||c.s.meta.id,frecuencia_origen:c.s.meta.conversion?.desde||c.s.meta.frecuencia_declarada,frecuencia_ajuste:c.s.meta.frecuencia,regla:c.s.meta.conversion?.regla||"frecuencia_declarada_discrepante",observaciones_origen_disponibles:c.s.meta.conversion?.observaciones_origen??c.s.meta.n}]:[])}:null;
+ // Fechas de origen que corresponden a las filas completas de cada columna.
+ // No se interpretan como grados de libertad ni como tamaño efectivo.
+ function contarOrigen(c){
+  if(c.s.meta.conversion?.naturaleza!=="estimado"||!c.s.periodos_origen)return null;
+  const efectivos=new Set(time.map(t=>t-c.lag)),referencias=new Set();
+  for(const [d,keys] of c.s.periodos_origen){
+   if(efectivos.has(periodo(d,f)))for(const key of keys)referencias.add(key);
+  }
+  return referencias.size;
+ }
+ const riesgo=estimadas?{version:1,aceptacion_explicita:true,inferencia:inferenciaCondicional?"convencional_condicional_no_validada":"omitida",advertencia,filas_ajuste:dates.length,variables:spec.flatMap(c=>incierta(c)?[{rol:c.rol,id:c.s.meta.id,titulo:c.s.meta.titulo||c.s.meta.id,frecuencia_origen:c.s.meta.conversion?.desde||c.s.meta.frecuencia_declarada,frecuencia_ajuste:c.s.meta.frecuencia,regla:c.s.meta.conversion?.regla||"frecuencia_declarada_discrepante",periodos_origen_en_muestra:contarOrigen(c),observaciones_origen_disponibles:c.s.meta.conversion?.observaciones_origen??c.s.meta.n}]:[])}:null;
  return {contrato:"ecoarg-muestra-temporal-v1",estructura:estructura.temporal(dates,f),frecuencia:f,fechas:dates,time,filas:rows,columnas:spec.map((_,i)=>rows.map(r=>r[i])),variables,diagnostico:{candidatas:candidates.length,completas:dates.length,descartadas:candidates.length-dates.length,huecos:time.slice(1).reduce((n,t,i)=>n+t-time[i]-1,0),politica:"casos completos; rezagos por calendario; sin imputación"},exploratorio:estimadas,riesgo_metodologico:riesgo};
 }
 function estimar(E,series,transformaciones=[],op={}){

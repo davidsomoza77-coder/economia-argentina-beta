@@ -15,9 +15,23 @@ const testMuestra=({informe:m,columnas:cols})=>{
  const sample=N.muestra(items,{...opts,exploratorio:risk});
  assert.deepEqual(sample.fechas,m.comunes);
  if(risk)assert.equal(sample.riesgo_metodologico.inferencia,"omitida");
+ if(risk)for(const c of sample.riesgo_metodologico.variables){
+  const serie=m.series.find(s=>s.id===c.id);
+  if(serie.naturaleza==="estimado")assert.equal(c.periodos_origen_en_muestra,serie.periodos_origen_comunes);
+ }
  if(m.base_comun)assert.ok(sample.variables.every(c=>c.base_comparacion===m.base_comun));
  sample.filas.forEach((row,i)=>row.forEach((x,j)=>eq(x,m.series[j].valores[m.fechas.indexOf(sample.fechas[i])])));
 };
+const parcial=N.desdeOriginal("parcial",{f:"M",start:"2000-01",v:[3,0,7,10,12,22,25],pp:"2000-07"},
+ {f:"M",unidad:"u",parcial:{periodo:"2000-06"}},{imputados:{"2000-03":7},parcial:{periodo:"2000-05"}},"control");
+assert.deepEqual(parcial.observaciones,[[date(0),3],[date(1),0],[date(2),null],[date(3),10]]);
+assert.deepEqual(N.convertir(parcial,T,"suma").observaciones,[[date(0),null],[date(3),null]]);
+const lag=N.muestra([{serie:N.convertir(mk("anual",A,4),M,"nivel_constante"),rezago:1}],
+ {desde:date(12),hasta:date(24),exploratorio:true});
+assert.equal(lag.riesgo_metodologico.variables[0].periodos_origen_en_muestra,2);
+const lagUnico=N.muestra([{serie:N.convertir(mk("anual",A,4),M,"nivel_constante"),rezago:1}],
+ {desde:date(13),hasta:date(24),exploratorio:true});
+assert.equal(lagUnico.riesgo_metodologico.variables[0].periodos_origen_en_muestra,1);
 const cols=Object.keys(paso).map((f,i)=>mk("s"+i,f,144/paso[f],j=>10+j*j+.25*i));
 let casos=0;
 for(const f of Object.keys(paso)){

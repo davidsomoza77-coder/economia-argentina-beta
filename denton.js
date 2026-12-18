@@ -1,4 +1,4 @@
-/* Núcleo experimental: Denton de primeras diferencias y variante sin anclaje inicial (Denton-Cholette). No integra aún interfaz ni calendario. */
+/* Núcleo experimental: Denton de primeras diferencias y variante sin anclaje inicial (Denton-Cholette). El motor nativo verifica el calendario de origen y de destino. */
 (function(root){'use strict';
 function denton({benchmarks,indicator,ratio,aggregation,method="cholette",mode="additive",allowNegative=false}){
  if(![2,3,4,6,12].includes(ratio)||!["sum","mean","last","first"].includes(aggregation)||!["denton","cholette"].includes(method)||!["additive","proportional"].includes(mode))throw Error("Configuración no admitida");
