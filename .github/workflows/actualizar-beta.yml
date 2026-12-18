@@ -65,6 +65,9 @@ jobs:
           else a=riesgo; fi
           echo "valor=$a" >> "$GITHUB_OUTPUT"
           mkdir -p "$RUNNER_TEMP/evidencia-beta"
+      - name: Releer el canal directo sin modificar datos
+        if: startsWith(github.ref, 'refs/heads/beta-certificacion-') && contains(github.event.head_commit.message, '[cobertura-api]')
+        run: python web/tools-beta/consultar_cobertura.py motor/series-masivas "$RUNNER_TEMP/evidencia-beta/consultas.json"
       - name: Instalar dependencias del motor
         run: python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 statsmodels==0.14.6 openpyxl==3.1.5 xlrd==2.0.2
       - name: Verificar punto de partida y preservar código de beta

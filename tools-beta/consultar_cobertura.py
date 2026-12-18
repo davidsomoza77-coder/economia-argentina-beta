@@ -1,0 +1,104 @@
+"""Segunda vía de datos.gob.ar. Lee lotes homogéneos sin remuestrear ni escribir la base."""
+import argparse
+import collections
+import concurrent.futures
+import datetime as dt
+import hashlib
+import json
+from pathlib import Path
+import re
+import time
+import urllib.error
+import urllib.request
+
+ENDPOINT = "https://apis.datos.gob.ar/series/api/series/?ids="
+FREQ = {"R/P1M": "month", "R/P3M": "quarter", "R/P1Y": "year"}
+
+
+def batches(folder):
+    catalog = json.loads((folder / "catalogo.json").read_text())
+    aliases = {a["id"] for a in json.loads((folder / "alias.json").read_text()).values()}
+    year = int(json.loads((folder / "calidad.json").read_text())["fecha"][:4])
+    groups = collections.defaultdict(list)
+    for m in catalog:
+        if (m["catalogo"] != "sspm" or m["frecuencia"] not in FREQ
+                or not m["calidad"]["calendario_valido"] or
+                m["id"] in {"452.1_DERECHOS_EION_0_A_20_86","452.1_JUBILACIONVAS_0_A_36_30"}):
+            continue
+        if m["id"] not in aliases and int(m["calidad"]["ultimo"][:4]) < year-2:
+            continue
+        if not re.fullmatch(r"[A-Za-z0-9._-]{1,120}", m["id"]):
+            continue
+        groups[m["frecuencia"]].append((m["dataset"], m["distribucion_titulo"], m["id"]))
+    for f, entries in groups.items():
+        ids = [row[-1] for row in sorted(entries)]
+        for i in range(0, len(ids), 28):
+            yield f, ids[i:i+28]
+
+
+def address(ids):
+    return ENDPOINT + ",".join(ids) + "&start_date=1950-01-01&limit=1000&start=0&format=json&metadata=simple"
+
+
+def fetch(batch):
+    f, ids = batch
+    url = address(ids)
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Economia-Argentina-BETA/cobertura"})
+            with urllib.request.urlopen(req, timeout=25) as response:
+                if response.status != 200 or response.url != url:
+                    raise ValueError("destino inesperado")
+                raw = response.read(4_000_001)
+            if len(raw) > 4_000_000:
+                raise ValueError("respuesta excesiva")
+            body = json.loads(raw)
+            meta, rows = body["meta"], body["data"]
+            if (len(meta) != len(ids)+1 or not rows or len(rows) >= 1000 or len(rows) != body["count"]
+                    or [m["field"]["id"] for m in meta[1:]] != ids or
+                    meta[0]["frequency"] not in (f, FREQ[f]) or meta[0]["end_date"] != rows[-1][0]
+                    or any(len(row) != len(ids)+1 for row in rows)):
+                raise ValueError("identidad, calendario o paginación")
+            return dict(f=f, ids=ids, fecha=dt.datetime.now(dt.timezone.utc).isoformat(),
+                        sha256=hashlib.sha256(raw).hexdigest(), texto=raw.decode("utf8"))
+        except (OSError, KeyError, IndexError, TypeError, ValueError) as exc:
+            reason = str(exc)[:110]
+            if isinstance(exc, (ValueError, KeyError)) or getattr(exc,"code",None) in (400,404,422):
+                break
+            if attempt < 2:
+                time.sleep(2**(attempt+1))
+        finally:
+            time.sleep(.35)
+    return dict(f=f, ids=ids, error=reason)
+
+
+def obtain(folder, dest):
+    jobs = list(batches(folder))
+    start = time.monotonic()
+    fail, results = 0, []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+        for i in range(0, len(jobs), 6):
+            if fail >= 12 or time.monotonic()-start > 660:
+                results.extend(dict(f=f, ids=ids, error="interrumpido por disponibilidad") for f, ids in jobs[i:])
+                break
+            for item in pool.map(fetch, jobs[i:i+6]):
+                results.append(item)
+                if "error" in item:
+                    print("PENDIENTE", item["ids"][0], item["error"], flush=True)
+                    fail += 1
+                else:
+                    fail = 0
+            if i % 36 == 0:
+                print("CONSULTAS", len(results), "de", len(jobs), flush=True)
+    manifest = json.loads((folder / "manifiesto.json").read_text())
+    dest.write_text(json.dumps({"masivo":manifest["id"],"lotes":results},ensure_ascii=False,allow_nan=False))
+    print("COBERTURA_API", json.dumps({"lotes": len(results), "consultadas": sum(len(r["ids"]) for r in results),
+          "respuestas":sum(len(r["ids"]) for r in results if "texto" in r)}),flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("folder",type=Path)
+    parser.add_argument("dest",type=Path)
+    a=parser.parse_args()
+    obtain(a.folder,a.dest)
