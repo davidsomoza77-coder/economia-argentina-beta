@@ -26,7 +26,7 @@ function texto(m,c=m.vigencia){
  const partes=[names[c.estado]];
  if(c.oficial)partes.push("INDEC · control "+c.oficial.fecha.slice(0,10));
  else if(c.api?.fecha)partes.push("API · control "+c.api.fecha.slice(0,10));
- if(c.api?.control==="sin_respuesta")partes.push("Contraste pendiente");
+ if(c.api?.control==="sin_respuesta")partes.push(c.api.diferida?"Consulta pendiente":"Sin respuesta válida");
  if(c.api?.sin_revalidar)partes.push("Falló la última consulta. Se conserva el corte anterior.");
  if(c.api?.nuevos&&!c.ampliada)partes.push("Ampliación opcional hasta "+periodo(c.api.hasta,f));
  if(c.par?.fin>fin)partes.push("Otra versión llega a "+periodo(c.par.fin,f)+". Revisá la definición antes de elegir.");
@@ -97,7 +97,8 @@ function montar({api,button,comparador,descargarJSON}){
   if(v){
    if(v.hasta)detail.append(el("p","Último período cerrado en la API · "+periodo(v.hasta,f)));
    if(v.comunes)detail.append(el("p","Valores comparados · "+number(v.comunes)));
-   if(messages[v.control])detail.append(el("p",messages[v.control]));
+   if(v.diferida)detail.append(el("p","Consulta diferida. Se prioriza en la próxima actualización."));
+   else if(messages[v.control])detail.append(el("p",messages[v.control]));
    if(v.ejemplo)detail.append(el("p",v.ejemplo[0]+" · archivo "+(v.ejemplo[1]??"sin dato")+" · API "+(v.ejemplo[2]??"sin dato")));
    if(v.nuevos)detail.append(el("p","Se conservan todas las observaciones del archivo. La opción ampliada añade "+v.nuevos+" períodos cerrados de la misma serie."));
   }

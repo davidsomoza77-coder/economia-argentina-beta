@@ -171,11 +171,11 @@ jobs:
           input=()
           if [[ "$ALCANCE" == masivo || ( "$ALCANCE" == completo && "$EVENTO" == workflow_dispatch ) ]]; then
             destino="$RUNNER_TEMP/evidencia-beta/consultas.json"
-            python web/tools-beta/consultar_cobertura.py motor/series-masivas "$destino"
+            python web/tools-beta/consultar_cobertura.py motor/series-masivas "$destino" --anterior motor/beta_cobertura.json --segundos 2100
             input=("$destino")
           elif [[ "$ALCANCE" == vigencia ]]; then
             destino="$RUNNER_TEMP/evidencia-beta/reintento.json"
-            python web/tools-beta/consultar_cobertura.py motor/series-masivas "$destino" --pendientes motor/beta_cobertura.json
+            python web/tools-beta/consultar_cobertura.py motor/series-masivas "$destino" --pendientes motor/beta_cobertura.json --segundos 180
             input=("$destino" --pendientes)
           fi
           python web/tools-beta/continuidad.py motor "${input[@]}"

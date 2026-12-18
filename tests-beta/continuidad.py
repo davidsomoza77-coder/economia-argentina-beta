@@ -5,6 +5,7 @@ import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools-beta"))
 from tempfile import TemporaryDirectory
+from consultar_cobertura import prioritize, download
 from continuidad import build, carry, check_response, contrast, sha
 
 
@@ -77,6 +78,13 @@ class Control(unittest.TestCase):
             for invalid in [[],[batch("uno")],[batch("dos")]*2]:
                 with self.assertRaises(ValueError):build(path,{"masivo":"ed1","lotes":invalid},first,pending=True)
             with self.assertRaises(ValueError):build(path,valid,{**first,"masivo":"ed2"},pending=True)
+            postponed={"masivo":"ed1","lotes":[{"ids":["dos"],"f":"R/P1M","error":"interrumpido por disponibilidad"}]}
+            next_try=build(path,postponed,first,pending=True)
+            self.assertEqual(next_try["resumen"]["sin_respuesta"],1)
+            self.assertEqual(next_try["resumen"]["omitidas"],0)
+            no_time=build(path,{"masivo":"ed1","lotes":[batch("uno")]+postponed["lotes"]})
+            self.assertEqual(no_time["resumen"]["omitidas"],1)
+            self.assertEqual(no_time["resumen"]["sin_respuesta"],0)
             updated=build(path,valid,first,pending=True)
             self.assertEqual(updated["resumen"]["nuevos"],4)
             self.assertEqual(updated["resumen"]["sin_respuesta"],0)
@@ -85,6 +93,24 @@ class Control(unittest.TestCase):
             stable=build(path,{"masivo":"ed1","lotes":[]},updated,pending=True)
             self.assertEqual(stable,updated)
             with self.assertRaises(ValueError):build(path,valid,first,pending=False)
+
+    def test_plazo(self):
+        jobs=[("R/P1M",[k]) for k in ("reciente","pendiente","nueva","anterior")]
+        prior={"reciente":{"control":"coincide"},"pendiente":{"control":"sin_respuesta"},
+               "anterior":{"control":"ampliable","sin_revalidar":True}}
+        self.assertEqual(prioritize(jobs,prior),jobs[1:]+jobs[:1])
+        prior["anterior"]["diferida"]=True
+        self.assertEqual(prioritize(jobs,prior)[0],jobs[3])
+        started=[]
+        def once(batch):
+            started.append(batch)
+            return {"f":batch[0],"ids":batch[1],"texto":"ok"}
+        rows=download(jobs,30,workers=1,request=once,clock=lambda: 40 if started else 0)
+        self.assertEqual(started,jobs[:1])
+        self.assertEqual([r["ids"] for r in rows],[b[1] for b in jobs])
+        self.assertEqual([r.get("error") for r in rows],[None]+["interrumpido por disponibilidad"]*3)
+        self.assertEqual(download([],5),[])
+        with self.assertRaises(ValueError):download(jobs,0)
 
     def test_identidad(self):
         j={"params":{"ids":"uno","identifiers":[{"id":"uno"}]},"count":36,

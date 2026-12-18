@@ -79,26 +79,63 @@ def retryable(record):
     return record["control"] == "sin_respuesta" or bool(record.get("sin_revalidar"))
 
 
-def obtain(folder, dest, pending=None):
-    jobs = list(batches(folder))
-    if pending:
-        prior=json.loads(pending.read_text())["series"]
-        missing = [(f, [k for k in ids if retryable(prior[k])]) for f,ids in jobs]
-        jobs = [(f,ids[i:i+8]) for f,ids in missing for i in range(0,len(ids),8)]
-    failures, results = 0, []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
-        for i in range(0, len(jobs), 50):
-            if failures >= 40:
-                results.extend(dict(f=f, ids=ids, error="interrumpido por disponibilidad") for f, ids in jobs[i:])
+def prioritize(jobs, prior):
+    # Si una edición se corta por tiempo, iniciar la siguiente por los grupos sin control.
+    def rank(job):
+        if any(prior.get(k,{}).get("diferida") for k in job[1]):
+            return -1
+        for key in job[1]:
+            if key not in prior or retryable(prior[key]):
+                return 0
+        return 1
+    return sorted(jobs, key=rank)
+
+
+def download(jobs, seconds, workers=4, request=fetch, clock=time.monotonic):
+    if seconds < 1 or not 1 <= workers <= 10:
+        raise ValueError("Presupuesto o concurrencia inválidos")
+    limit = clock() + seconds
+    results = [None] * len(jobs)
+    pos, failures, completed = 0, 0, 0
+    running = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        while running or pos < len(jobs):
+            # Terminar las consultas en curso sin enviar nuevos lotes fuera del presupuesto.
+            while (pos < len(jobs) and len(running) < workers and
+                    failures < 40 and clock() < limit):
+                running[pool.submit(request, jobs[pos])] = pos
+                pos += 1
+            if not running:
                 break
-            for item in pool.map(fetch, jobs[i:i+50]):
-                results.append(item)
+            ready, _ = concurrent.futures.wait(running, return_when=concurrent.futures.FIRST_COMPLETED)
+            for task in ready:
+                item = task.result()
+                results[running.pop(task)] = item
+                completed += 1
                 if "error" in item:
                     print("PENDIENTE", item["ids"][0], item["error"], flush=True)
                     failures += 1
                 else:
                     failures = 0
-            print("CONSULTAS",len(results),"de",len(jobs),flush=True)
+                if completed % 25 == 0 or completed == len(jobs):
+                    print("CONSULTAS", completed, "de", len(jobs), flush=True)
+    for i in range(pos, len(jobs)):
+        f, ids = jobs[i]
+        results[i] = dict(f=f,ids=ids,error="interrumpido por disponibilidad")
+    if pos < len(jobs):
+        print("LOTES_DIFERIDOS",len(jobs)-pos,flush=True)
+    return results
+
+
+def obtain(folder, dest, pending=None, previous=None, seconds=2100):
+    jobs = list(batches(folder))
+    if pending:
+        prior=json.loads(pending.read_text())["series"]
+        missing = [(f, [k for k in ids if retryable(prior[k])]) for f,ids in jobs]
+        jobs = prioritize([(f,ids[i:i+8]) for f,ids in missing for i in range(0,len(ids),8)],prior)
+    elif previous:
+        jobs = prioritize(jobs, json.loads(previous.read_text())["series"])
+    results = download(jobs, seconds)
     manifest = json.loads((folder / "manifiesto.json").read_text())
     dest.write_text(json.dumps({"masivo":manifest["id"],"lotes":results},ensure_ascii=False,allow_nan=False))
     print("COBERTURA_API", json.dumps({"lotes": len(results), "consultadas": sum(len(r["ids"]) for r in results),
@@ -110,5 +147,7 @@ if __name__ == "__main__":
     parser.add_argument("folder",type=Path)
     parser.add_argument("dest",type=Path)
     parser.add_argument("--pendientes",type=Path)
+    parser.add_argument("--anterior",type=Path)
+    parser.add_argument("--segundos",type=int,default=2100)
     a=parser.parse_args()
-    obtain(a.folder,a.dest,a.pendientes)
+    obtain(a.folder,a.dest,a.pendientes,a.anterior,a.segundos)

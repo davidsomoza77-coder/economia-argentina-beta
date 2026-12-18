@@ -182,6 +182,9 @@ def build(folder, incoming, previous=None, pending=False):
             if old and old.get("extra") and old.get("lote") is not None:
                 old={**old,**previous["lotes"][old["lote"]]}
             rec=carry(rec,old,base,raw)
+            if batch.get("error") == "interrumpido por disponibilidad":
+                # Si ya hubo un intento fallido en esta edición, conservar ese diagnóstico.
+                rec["diferida"] = not (pending and old and not old.get("diferida"))
             if rec.get("sin_revalidar"):
                 # Retener evidencia de la lectura anterior junto con su fecha real.
                 pos=len(proofs)
@@ -193,7 +196,7 @@ def build(folder, incoming, previous=None, pending=False):
             records[key]={**rec,"lote":pos}
             if "extra" in rec:
                 records[key]["base"]=base
-    skipped = sum(len(b["ids"]) for b in incoming["lotes"] if b.get("error")=="interrumpido por disponibilidad")
+    skipped = sum(bool(rec.get("diferida")) for rec in records.values())
     summary={"objetivo":len(records),"consultadas":len(records)-skipped,"omitidas":skipped,"controles":dict(Counter(r["control"] for r in records.values())),
              "nuevos":sum(len(r.get("extra",[])) for r in records.values()),
              "sin_revalidar":sum(bool(r.get("sin_revalidar")) for r in records.values()),
