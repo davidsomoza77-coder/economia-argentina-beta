@@ -68,6 +68,10 @@
     "Elegí «Variables instrumentales (2SLS)» y asigná un rol a cada X. Para cada regresor endógeno, el contraste de primera etapa evalúa si los coeficientes de los instrumentos excluidos son conjuntamente cero, dados los controles.",
     "Una primera etapa significativa no descarta instrumentos débiles ni demuestra exogeneidad. Justificá por qué los instrumentos afectan al resultado solo a través de los regresores instrumentados y son ortogonales al error.",
     "motor_nativo.js");
+  guia("Econometría", "Elegir errores robustos en 2SLS", "HC1 HAC Bartlett autocorrelación pares rezagos calendario", "series",
+    "HC1 admite heterocedasticidad. Para errores con dependencia temporal débil, seleccioná HAC y revisá cuántos pares completos aporta cada rezago. El kernel de Bartlett reduce el peso con la distancia de calendario. Si falta febrero, enero y marzo quedan a dos rezagos.",
+    "El ajuste usa los residuos estructurales y los regresores proyectados. Compará ventanas de rezagos y documentá la elegida. Cambiar la covarianza no corrige endogeneidad residual, identificación débil ni dependencia creada por interpolación.",
+    "core2.js");
   guia("Econometría", "Modelar la heterocedasticidad con FGLS", "mínimos cuadrados generalizados ponderados varianza", "series",
     "Elegí FGLS para estimar una varianza condicional log-lineal y ponderar la regresión. Compará los coeficientes con MCO sobre las mismas observaciones.",
     "La inferencia HC1 ponderada no corrige la autocorrelación temporal ni la endogeneidad. Revisá la sensibilidad a la especificación de la varianza.",
@@ -75,6 +79,10 @@
   guia("Econometría", "Examinar la dinámica con VAR o ARDL", "rezagos estabilidad radio espectral autorregresión", "series",
     "Elegí VAR reducido para modelar conjuntamente varias series en una ventana continua y revisá el radio espectral. En ARDL, p determina los rezagos de Y y q el máximo rezago de cada X, que también entra en el período actual.",
     "La estabilidad dinámica de un VAR no identifica un shock causal. Un ajuste ARDL en niveles tampoco demuestra cointegración. Revisá órdenes de integración antes de interpretar el largo plazo.",
+    "motor_nativo.js");
+  guia("Econometría", "Interpretar impulsos y descomposición de varianza", "IRF FEVD Cholesky shock orden recursivo VAR", "series",
+    "En VAR reducido, activá impulso-respuesta y elegí el orden de Cholesky. La IRF muestra la trayectoria ante una innovación ortogonal de un desvío estándar desde el impacto. La FEVD atribuye a cada innovación una fracción de la varianza del error de pronóstico, desde el primer período.",
+    "Las variables anteriores en el orden pueden afectar a las posteriores dentro del período. Invertí el orden para evaluar sensibilidad. Los gráficos presentan estimaciones puntuales y requieren estabilidad y una matriz de covarianza definida positiva. La interpretación causal exige justificar las restricciones contemporáneas.",
     "motor_nativo.js");
   guia("Econometría", "Preparar ARIMA y VECM para Python", "pronóstico cointegración statsmodels exportar JSON", "series",
     "Elegí ARIMA para una serie o VECM para un sistema con rango de cointegración justificado. Exportá la solicitud, ejecutá el archivo estimar_universal.py en un entorno Python e importá el JSON de resultados en el mismo modelo.",

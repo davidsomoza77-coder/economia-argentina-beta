@@ -52,7 +52,9 @@ jobs:
           RAMA: ${{ github.ref }}
           MENSAJE: ${{ github.event.head_commit.message }}
         run: |
-          if [[ "$RAMA" == refs/heads/beta-certificacion-* ]]; then a=solo-publicar
+          if [[ "$RAMA" == refs/heads/beta-certificacion-* ]]; then
+            a=solo-publicar
+            if [[ "$MENSAJE" == *"[verificar-fuentes]"* ]]; then a=masivo; fi
           elif [ "$RAMA" != refs/heads/main ]; then a=diagnostico
           elif [ "$EVENTO" = schedule ]; then
             case "$HORARIO" in '35 10 * * *') a=masivo;; '40 21 * * 1-5') a=mercado;; '10 22 * * 1-5'|'05 14 * * 1-5') a=riesgo;; *) a=macro;; esac
@@ -240,6 +242,8 @@ jobs:
           fi
           python web/tests-beta/paquete.py
           python web/tools-beta/verificar_paquete.py --sitio sitio --motor motor --out "$RUNNER_TEMP/evidencia-beta/paquete.json"
+          python web/tests-beta/despliegue.py
+          python web/tools-beta/verificar_despliegue.py --local sitio --paquete "$RUNNER_TEMP/evidencia-beta/paquete.json"
           for f in sitio/*.js; do node --check "$f"; done
       - name: Navegacion real sobre el candidato antes de guardar o publicar
         run: |
@@ -310,3 +314,20 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+  verificar-publicacion:
+    needs: desplegar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools-beta
+      - uses: actions/download-artifact@v4
+        with:
+          name: evidencia-actualizacion-beta
+          path: evidencia
+      - name: Cotejar la página, scripts y manifiestos públicos con el candidato
+        run: python3 tools-beta/verificar_despliegue.py --paquete evidencia/paquete.json
