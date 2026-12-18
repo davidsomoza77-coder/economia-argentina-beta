@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_prestamos_hipotecarios_y_prendarios_otor",
+ "fuente": "bcra",
+ "id": "1237",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1237?desde=2016-01-01&hasta=2026-12-18&limit=3000&offset=0",
+ "consulta": "2026-12-18T13:00:32",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 664,
+ "bytes": 134281,
+ "sha256": "a408cf557f54f3aa4d631c9adbec6af0acb11d1e627869588c548371204e6bfe",
+ "archivo": "20261218T130032_bcra_1237_p0.json"
+}

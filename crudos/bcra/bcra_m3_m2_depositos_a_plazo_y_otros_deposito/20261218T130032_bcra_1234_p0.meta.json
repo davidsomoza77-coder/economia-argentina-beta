@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_m3_m2_depositos_a_plazo_y_otros_deposito",
+ "fuente": "bcra",
+ "id": "1234",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1234?desde=2016-01-01&hasta=2026-12-18&limit=3000&offset=0",
+ "consulta": "2026-12-18T13:00:32",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 710,
+ "bytes": 137635,
+ "sha256": "0e9f4c03509fd31bb090698bb6050ec7fef271aa0bd9bb3b6233b619787019f4",
+ "archivo": "20261218T130032_bcra_1234_p0.json"
+}

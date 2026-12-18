@@ -1,0 +1,14 @@
+{
+ "serie": "emae",
+ "fuente": "indec",
+ "id": "emae",
+ "url": "https://www.indec.gob.ar/ftp/cuadros/economia/sh_emae_mensual_base2004.xls",
+ "consulta": "2026-12-18T13:00:32",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 911,
+ "bytes": 72192,
+ "sha256": "a198b55ccba8fa4ad6910c05224d075404ce8341dbcc04534f53b6b985784a33",
+ "archivo": "20261218T130032_indec_emae_p0.xls"
+}

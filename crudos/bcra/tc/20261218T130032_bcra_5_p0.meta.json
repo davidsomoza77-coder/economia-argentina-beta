@@ -1,0 +1,14 @@
+{
+ "serie": "tc",
+ "fuente": "bcra",
+ "id": "5",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/5?desde=2016-12-01&hasta=2026-12-18&limit=3000&offset=0",
+ "consulta": "2026-12-18T13:00:32",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 728,
+ "bytes": 113959,
+ "sha256": "59b0ab24e0e3b039c42485529a7070b416f37014f8cdb1f082226e93e1d781de",
+ "archivo": "20261218T130032_bcra_5_p0.json"
+}

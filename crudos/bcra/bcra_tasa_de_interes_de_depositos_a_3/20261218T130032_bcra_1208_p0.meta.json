@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_interes_de_depositos_a_3",
+ "fuente": "bcra",
+ "id": "1208",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1208?desde=2016-01-01&hasta=2026-12-18&limit=3000&offset=0",
+ "consulta": "2026-12-18T13:00:32",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 590,
+ "bytes": 122757,
+ "sha256": "a2997cb54b6658b89c9d7c8ec3f5f9f4e04d44dceaf9be44a6154e588331100f",
+ "archivo": "20261218T130032_bcra_1208_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "usd_por_eur",
+ "fuente": "bcracamb",
+ "id": "EUR#pase",
+ "url": "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/EUR?fechadesde=2016-01-01&fechahasta=2026-12-18&limit=1000&offset=2000",
+ "consulta": "2026-12-18T13:00:32",
+ "pagina": 2,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 2363,
+ "bytes": 87953,
+ "sha256": "66a6f476cc5268a02869086e4111326bf971c1deddd9a88f42895245fcde8dce",
+ "archivo": "20261218T130032_bcracamb_EUR#pase_p2.json"
+}
