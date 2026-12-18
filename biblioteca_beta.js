@@ -3,6 +3,7 @@
   "use strict";
 
   const destinos = {
+    vigencia: ["#observatorio/cat", "vigTexto", "Ver la vigencia de las series"],
     frecuencias: ["#observatorio/cat", "freqBuscar", "Abrir el comparador de frecuencias"],
     catalogo: ["#observatorio/cat", "masivoQ", "Buscar en el catálogo ampliado"],
     series: ["#econometria/ts", "masivoMetodo", "Ir al selector de estimador"],
@@ -22,10 +23,10 @@
   }
 
   // Las cuatro primeras cubren los cuatro temas de entrada.
-  guia("Series", "Comprobar la vigencia de una serie", "fuentes actualización revisiones calendario duplicados", "catalogo",
-    "Buscá el indicador por nombre o identificador. Compará el último período observado con la frecuencia esperada y consultá las revisiones en «Perfil estadístico y alertas». La ficha permite abrir la serie en la API oficial.",
-    "La fecha de descarga indica cuándo se consultó la fuente. Una serie reciente puede tener huecos y el último período puede ser parcial.",
-    "masivo_ui.js");
+  guia("Series", "Comprobar la vigencia de una serie", "fuentes actualización revisiones calendario duplicados ampliación API", "vigencia",
+    "Buscá el indicador y abrí «Fuente y controles». Revisá el último período, la fecha de consulta y las diferencias detectadas. Elegí «Con ampliación por API» y «Comparar con ampliación» para incluir los períodos adicionales sin cambiar la versión de origen.",
+    "«Reciente por antigüedad» solo describe la distancia al último dato. «Al día con la fuente consultada» indica coincidencia con el corte de esa fuente. El organismo productor puede publicar antes que el portal de datos.",
+    "vigencia_ui.js");
   guia("EPH", "Calcular la mediana de ingresos", "salarios PONDIIO Kish percentiles ponderadores series trimestrales", "ingresos",
     "Elegí la población y los filtros. El cálculo incluye ocupados con ingreso positivo declarado de la ocupación principal y peso PONDIIO positivo. La mediana es el primer ingreso ordenado que alcanza el 50 % del peso acumulado.",
     "El constructor personalizado deja el trimestre sin dato si hay menos de 30 casos válidos o si el tamaño efectivo de Kish, (Σw)² / Σw², es menor que 20. Este control usa los pesos y no reconstruye el diseño muestral completo.",

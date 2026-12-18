@@ -22,7 +22,7 @@ function indice() {
     if (g.fuente) assert.equal(new URL(g.fuente[1]).hostname, "www.indec.gob.ar");
   }
   for(const [consulta,destino] of [
-    ["comparador semestral","frecuencias"], ["tasa efectiva equivalente","frecuencias"],
+    ["ampliación API","vigencia"], ["comparador semestral","frecuencias"], ["tasa efectiva equivalente","frecuencias"],
     ["deflactacion", "real"], ["DEFLaCTACIÓN","real"], ["PONDIH","pobreza"],
     ["Kish PONDIIO","ingresos"], ["chow-lin","series"], ["PRIMERA ETAPA","series"],
     ["Schur ARDL","series"], ["FEVD Cholesky","series"], ["HAC Bartlett","series"],
@@ -148,6 +148,12 @@ async function navegador() {
     await q.waitFor();
     assert.equal(await tema.inputValue(),"EPH");
     assert.equal(await page.locator("main section.on .ruta-invalida").count(),0);
+    await box.locator("#bibliotecaBetaReset").click();
+    await q.fill("ampliación API");
+    await q.press("Enter");
+    await box.getByRole("link",{name:"Ver la vigencia de las series"}).click();
+    await page.waitForFunction(()=>location.hash==="#observatorio/cat" && document.activeElement.id==="vigTexto" && document.getElementById("vigPanel").open);
+    await page.locator("#vigLista article").first().waitFor();
     assert.deepEqual(errores,[]);
     console.log("Biblioteca · integración con buscador global, teclado, recarga, enlaces y móvil de 360 px OK.");
   } finally {

@@ -10,6 +10,20 @@ La línea `BUSCADOR_REAL` muestra el universo y sus componentes con el almacenam
 
 Las observaciones adicionales se pueden rastrear en `armonizacion.json`. La serie original conserva sus ceros y sus faltantes. Para extenderla después del último período se requiere permiso en la política del indicador, canal habilitado, coincidencia en el último dato y período cerrado. La antigüedad relativa del perfil de calidad es orientativa. La consulta exitosa de una fuente tampoco implica que se hayan incorporado períodos.
 
+## Vigencia de las series
+
+En [Coyuntura → Explorador de series](https://davidsomoza77-coder.github.io/economia-argentina-beta/#observatorio/cat) abrí **Vigencia de las series**. También se llega desde la guía **Comprobar la vigencia de una serie**. La lista cuenta indicadores del sitio y excluye los guardados en el navegador. Cada descarga respeta todos los filtros y abarca todas las páginas.
+
+- **Fuente y controles** distingue el último período utilizable, la consulta del canal y el contraste adicional. Los datos parciales se identifican aparte cuando la ficha los declara. El perfil de antigüedad se calcula a la fecha del sitio y por frecuencia. Sólo una baja explícita cuenta como discontinuación.
+- **Control directo de INDEC** compara el período publicado por el organismo con el de la serie incorporada. Requiere una comprobación de hasta 48 horas que corresponda al mismo corte. La consulta adicional de la API compara dos canales del portal de datos abiertos. Una coincidencia con la API no garantiza que el productor carezca de un dato más nuevo.
+- **Otra versión llega más lejos** identifica un indicador relacionado con otra fecha de cierre. Revisá el concepto y la unidad antes de elegir. **Con ampliación por API** ofrece una vista opcional del mismo identificador en el comparador y en Econometría. Continúan disponibles los valores de origen.
+
+El ciclo masivo consulta series de la SSPM mensuales, trimestrales y anuales con calendario válido y último año en el año del perfil o los dos anteriores, además de los alias compatibles con esos criterios de frecuencia y calendario. Se excluyen dos identificadores con frecuencia corregida. El proceso coteja identificador, fuente, unidad, descripción, conjunto, distribución y frecuencia. Compara el intervalo común desde 1950, incluidos faltantes, con tolerancia 10⁻⁶ × máx(1, |archivo|, |API|) y al menos 36 meses, 12 trimestres o 5 años. Sólo ofrece períodos cerrados y consecutivos hasta dos años después del último valor. Las series con alias, las constantes y los tramos en revisión quedan fuera de la ampliación.
+
+Cada corte conserva fecha, URL y huella SHA-256 de las respuestas utilizadas en `beta_cobertura.json`. La evidencia inicial comprimida sólo se admite para su versión del archivo. Si la consulta falla, el proceso puede conservar la ampliación anterior con su fecha y una advertencia, siempre que la base siga idéntica. Una revisión de valores adicionales suspende la vista hasta su conciliación. El registro de datos se guarda en la rama de datos por el flujo de actualización. Las publicaciones de código no cambian esa rama.
+
+Los controles se reproducen con `python web/tests-beta/continuidad.py`, `node web/tests-beta/vigencia.cjs sitio` y las pruebas de navegación de `tests-beta/vigencia_ui.cjs` en Chromium, Firefox y WebKit.
+
 ## Comparar series de distintas frecuencias
 
 En [Coyuntura → Explorador de series](https://davidsomoza77-coder.github.io/economia-argentina-beta/#observatorio/cat), desplegá **Comparar series de distintas frecuencias**. Elegí entre dos y siete indicadores con el buscador integrado, o usá **Probar ingresos EPH e IPC**. El ejemplo combina el ingreso medio nominal de los ocupados en los aglomerados EPH con el nivel general del IPC nacional. La frecuencia común es trimestral y el IPC exige tres niveles mensuales completos.
