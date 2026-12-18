@@ -47,6 +47,15 @@ async function validar(root,motor){
   if(old[0][1]===0)revisado[0][1]=1;
   assert.ok(probe(p,c[k],m0,revisado).motivo);
   assert.ok(probe(p,c[k],m0,old.slice(1)).motivo);
+  // Simular un cierre posterior en una copia. La historia nunca aporta una cola.
+  const date=new Date(old.at(-1)[0]);date.setUTCMonth(date.getUTCMonth()+paso);
+  const mes=date.toISOString().slice(0,10),nuevo=old.concat([[mes,old.at(-1)[1]]]);
+  date.setUTCMonth(date.getUTCMonth()+paso-1);
+  const actualizado={...m0,origen:[{...m0.origen[0],hasta:date.toISOString().slice(0,7)}]};
+  assert.deepEqual(probe(p,c[k],actualizado,nuevo).prefijo,r.historia_api[k].prefijo);
+  assert.ok(probe(p,c[k],m0,nuevo).motivo);
+  assert.ok(probe(p,c[k],actualizado,nuevo.concat([nuevo.at(-1)])).motivo);
+  assert.ok(probe(p,c[k],{...m0,imputados:{"2000-04":true}}).motivo);
   const tamper=[...valores];tamper[0]+=1;
   assert.throws(()=>probe(p,c[k],m0,old,tamper),/Huella/);
   const parcial={...p,evidencia:{...p.evidencia,periodo_parcial:v.hasta.slice(0,7)}};

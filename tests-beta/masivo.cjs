@@ -78,6 +78,22 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
  await search.fill("sinCoincidenciaParaEstaPrueba");
  await page.getByRole("button",{name:"Restablecer búsqueda",exact:true}).click();
  assert.equal(await source.inputValue(),"");assert.equal(await search.inputValue(),"");
+ if(await page.evaluate(async()=>!!(await APP.masivo.api.armonizacion()).historia_api.expo)){
+  await source.selectOption("historia");
+  await search.fill("historia:expo");
+  const larga=page.locator('#masivoUniversalResultados [role="group"][aria-label$=" · historia:expo"]');
+  await larga.getByRole("button",{name:"Usar como Y",exact:true}).click();
+  await page.waitForFunction(()=>APP.masivo.modelo.y?.s.meta.id==="historia:expo");
+  assert.equal(await page.evaluate(()=>APP.masivo.modelo.y.s.meta.inicio),"1992-01-01");
+  await source.selectOption("original");await search.fill("original:expo");
+  const corta=page.locator('#masivoUniversalResultados [role="group"][aria-label$=" · original:expo"]');
+  await corta.getByRole("button",{name:"Añadir como X",exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector("#masivoUniversalEstado").textContent.includes("ya está seleccionada"));
+  assert.ok(await page.evaluate(()=>!APP.masivo.modelo.x.some(z=>z.s.meta.id==="original:expo")));
+  await source.selectOption("");await search.fill("");
+  await page.waitForFunction(()=>document.querySelector("#masivoUniversalEstado").textContent.includes("series disponibles"));
+  console.log("SELECTOR_HISTORIA_OK · extensión explícita y detección de la misma identidad en Y y X");
+ }
  console.log("Catálogo universal · filtrado por origen, teclado y recuperación de búsqueda vacía OK");
  await page.locator("#masivoUniversalQ").fill("tc");await page.waitForFunction(()=>document.querySelector("#masivoUniversalResultados")?.textContent.includes("armonizada"));await page.locator("#masivoUniversalResultados button").first().click();await page.waitForFunction(()=>APP.masivo.modelo.y?.s?.meta?.clave_original==="tc");assert.ok(await page.evaluate(()=>APP.masivo.modelo.y.s.meta.canonico));console.log("Buscador integrado de MCO: "+unified.universe+" representaciones, "+unified.orig+" originales no fusionadas; selección canónica OK");
 

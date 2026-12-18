@@ -31,12 +31,13 @@ function construir(p,c,meta,old,registro,valores){
  const filas=valores.map((x,i)=>[fecha(v.desde,i,c.f),x]);
  if(firma(filas)!==v.serie||filas.at(-1)[0]!==v.hasta||!/^([a-f0-9]{64})$/.test(v.sha256))throw Error("Huella de API inválida "+p.clave);
  if(valores.some(x=>x!==null&&(!Number.isFinite(x)||x<c.rango[0]||x>c.rango[1])))return {motivo:"valores fuera del rango"};
- const cierre=d=>c.f==="T"?fecha(d,0,"M").slice(0,5)+String(Number(d.slice(5,7))+2).padStart(2,"0"):d.slice(0,7);
+ const cierre=d=>c.f==="T"?d.slice(0,5)+String(Number(d.slice(5,7))+2).padStart(2,"0"):d.slice(0,7);
  const canales=meta?.origen;
- if(!old.length||meta?.imputados&&Object.keys(meta.imputados).length||canales?.length!==1||
+ if(!old.length||(meta?.imputados&&Object.keys(meta.imputados).length)||canales?.length!==1||
   canales[0].fuente!=="datosgob:"+p.id||canales[0].desde!==cierre(old[0][0])||canales[0].hasta<cierre(old.at(-1)[0]))
   return {motivo:"procedencia incompleta o cambiada"};
  if(p.evidencia.periodo_parcial&&p.evidencia.periodo_parcial<=v.hasta.slice(0,7))return {motivo:"período parcial en el tramo auditado"};
+ if(old.some(([d,v],i)=>d!==fecha(old[0][0],i,c.f)||(v!==null&&!Number.isFinite(v))))return {motivo:"calendario original discontinuo"};
  const inicio=filas.findIndex(([d])=>d===old[0][0]);
  if(inicio<=0||old.at(-1)[0]<v.hasta)return {motivo:"cobertura insuficiente"};
  let comunes=0,max_rel=0;
@@ -70,7 +71,11 @@ function archivos(){
 }
 function analizar(p,c,meta,old,bulk){
  const {manifiesto,series}=archivos(),v=manifiesto.pares[p.clave];
- if(!v||v.id!==p.id||identidad(p,c)!==v.identidad)return null;
+ if(!v)return null;
+ if(v.id!==p.id||identidad(p,c)!==v.identidad){
+  if(ids.has(p.clave))p.dictamen.historia_suspendida="cambió la identidad del indicador";
+  return null;
+ }
  // La comparación de tres versiones se invalida si cambia cualquiera de las dos locales.
  if(firma([old,bulk])===v.ventanas){
   const {id,fecha,sha256,desde,hasta,previas,distintas_a,compartidas_a,original,distintas_o,masiva,distintas_m,cubre_original}=v;

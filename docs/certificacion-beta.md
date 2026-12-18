@@ -46,11 +46,45 @@ Los datos diarios se pueden agregar a los cuatro destinos. La regla civil exige 
 - `tests-beta/comparador.cjs` verifica la igualdad del gráfico y la muestra para cuatro frecuencias por seis transformaciones, además de fechas, signos, faltantes, límites, procedencia y escape de campos CSV. Con el directorio del candidato calcula en paralelo la referencia de ingresos EPH e IPC a partir de los archivos de datos.
 - `tests-beta/comparador_ui.cjs` recorre el navegador con datos del sitio candidato. Comprueba el cambio de frecuencia, las descargas, el retorno desde el modelo, el consentimiento y su restablecimiento. El ejercicio con cuatro series del período 2019–2023 es una prueba de calendario y trazabilidad. No expresa una hipótesis económica.
 
-## Cómo revisar posibles empalmes
+## Decisiones de empalme
 
-En Observatorio → Explorador de series → Catálogo ampliado, abrir «Auditoría de compatibilidad de catálogos». El listado «Empalmes en revisión» permite buscar por nombre, fuente o identificador. Se puede ordenar por diferencia máxima o por cantidad de observaciones anteriores, abrir una ficha y regresar al mismo par. La descarga JSON conserva la selección completa, los filtros, las versiones y la huella del informe verificado.
+En [Coyuntura → Explorador de series](https://davidsomoza77-coder.github.io/economia-argentina-beta/#observatorio/cat), abrí **Catálogo ampliado → Auditoría de compatibilidad de catálogos**. La lista comienza con los pares separados. En **Estado y diferencia máxima** podés incluir las series armonizadas. Filtrá por familia o por diagnóstico para ver la mayor brecha, los períodos que difieren, el criterio aplicado y las referencias. La descarga JSON conserva los filtros, ambas versiones, la huella del informe y todas las filas de la selección.
 
-Las diferencias se calculan como |a − b| / máximo(1, |a|, |b|) en cada fecha común tras aplicar la escala declarada. La coincidencia numérica requiere que el máximo no supere 0,000001. Las franjas de revisión usan límites superiores inclusivos de 0,1 %, 1 % y 10 %. Ninguna magnitud autoriza por sí sola un empalme. El orden de revisión no modifica los datos ni la política de extensión.
+Para cada par se calcula `|a − b| / máximo(1, |a|, |b|)` por fecha común después de aplicar la escala declarada. El límite es 0,000001. Una sola fecha por encima del límite impide la unión. Las franjas de 0,1 %, 1 % y 10 % solo sirven para ordenar el diagnóstico. Las fechas de observaciones trimestrales se representan por el primer día del trimestre. Se preserva la ventana original, incluidos sus faltantes. Los períodos parciales quedan fuera.
+
+El primer diagnóstico aplicable determina el grupo. Un posible desfase exige al menos tres períodos consecutivos con diferencias y una coincidencia desplazada de hasta 24 períodos en la serie original. Le siguen una diferencia puntual, toda la ventana, los últimos doce meses comunes y los otros casos según coincida o difiera el cierre. Estos controles describen patrones. No determinan la causa, corrigen fechas ni sustituyen valores.
+
+### Dos empalmes con referencias externas
+
+- **IPP, nivel general.** El nombre de la distribución, la base diciembre de 2015 y los cuadros 1 y 5 del [SIPM de diciembre de 2025](https://www.indec.gob.ar/uploads/informesdeprensa/ipm_01_26E8B4A5F8B3.pdf) permiten contrastar la mención contradictoria de IPIM en el campo. Se comprueban 2,43 % mensual y 28,0 % interanual en ambos catálogos. Solo se admite la observación de base anterior.
+- **Derechos de importación y otros.** Se explicita que el agregado contiene la tasa de estadística. El [informe fiscal de 2015](https://www.mecon.gov.ar/sip/rec_trib/4trim2015.pdf) desagrega los componentes de 2014 y 2015 a una décima de millón. La suma de dos cantidades redondeadas puede diferir hasta 0,1 millones. El [cuadro de diciembre de 2024](https://www.argentina.gob.ar/sites/default/files/recaudacion_-_completa_-_2024-12_250102_192625.pdf) permite comprobar el total del mes al millón más próximo. La regla entre catálogos sigue en 0,000001.
+
+Ambos empalmes exigen una huella exacta de la historia previa, calendario mensual continuo, metadatos compatibles, procedencia verificada y la ventana común completa de referencia. Sin extensión posterior desde el catálogo ampliado. El título del agregado se corrige en su vista armonizada y se conserva el original en la auditoría.
+
+Los otros cuatro casos numéricamente coincidentes al 18 de diciembre de 2026 se mantienen separados. El haber mínimo difiere de la [resolución de ANSES](https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-298-2016-265104/texto). El impuesto PAIS tiene ceros antes de su [entrada en vigencia](https://www.argentina.gob.ar/sites/default/files/no-2023-145731495-apn-dnimec.pdf). En agua de red falta conciliar [unidad y frecuencia](https://datos.gob.ar/ar/dataset/sspm-estadisticas-servicios-publicos/archivo/sspm_302.3) con el [cuadro de INDEC](https://www.indec.gob.ar/uploads/informesdeprensa/esp_01_14.pdf#page=7). El BCRA documenta el [cambio de instrumento de política monetaria](https://www.bcra.gob.ar/archivos/Pdfs/PoliticaMonetaria/ipom_abril_2017.pdf#page=44) de enero de 2017.
+
+### Ampliar la historia sin unir catálogos incompatibles
+
+En el comparador, activá **Solo series originales con historia verificada en la API**. En Econometría, elegí **Originales con historia verificada** en el filtro de origen. En la auditoría podés descargar la serie desde **Historia verificada en la API**. Por ejemplo, las vistas largas de exportaciones e importaciones totales parten en enero de 1992. Para sumar flujos por año elegí la regla de suma y comprobá que haya doce meses completos.
+
+La clave `historia:expo` ofrece la ventana más larga de `original:expo`. Esta vista opcional no cambia los modelos guardados ni incrementa el conteo de identidades. Usa exclusivamente el canal de la serie original. Los datos anteriores provienen de una descarga íntegra de esa API por el mismo identificador. Se conserva el calendario original de ahí en adelante. Una coincidencia con una segunda consulta al mismo canal aporta evidencia de consistencia de versión, no una validación independiente del fenómeno económico.
+
+- El artefacto de la [ejecución 122](https://github.com/davidsomoza77-coder/economia-argentina-beta/actions/runs/50298851397) contiene el contraste de 166 pares. Las 114 historias seleccionadas cubren todo el original de esa fecha con una única fuente compatible y sin discrepancias por encima de la tolerancia. Se exige igualdad de los faltantes, escala unitaria, fecha trimestral o mensual correcta y validación de rangos. El mínimo es 96 observaciones comunes mensuales o 40 trimestrales y nunca se permite reducir las observaciones del corte aprobado.
+- Si cambia la versión de alguno de los catálogos, las estadísticas de la consulta previa se muestran solo donde permanecen idénticas las dos ventanas. La extensión de la API se revalida por separado. Un nuevo dato original posterior sigue su canal habitual. Una revisión incompatible del tramo común suspende la opción hasta reconstruir y verificar un corte. Los faltantes históricos se conservan como nulos.
+- No se obtiene ninguna extensión del archivo masivo cuando el par difiere. Los casos sin respaldo suficiente incluyen la distinta moneda declarada en depósitos, las frecuencias de servicios públicos, la cobertura incompleta de la API en indicadores con datos adicionales de INDEC y las diferencias entre las publicaciones del PIB.
+
+### Reproducir el control
+
+En la rama de certificación, `[contrastar-historia]` descarga las series del canal directo sin cambiar los almacenes. El artefacto de evidencia contiene `historia-api.json` y `armonizacion.json`. Usá el directorio de esa evidencia y el motor de datos de la misma ejecución. Para reproducir el corte inicial, el motor corresponde a `b2958708da248ff08e1b508d1a1c30820b2a004f`. El generador comprueba cada fecha antes de representar una sucesión regular como un vector de valores, incluidos los nulos.
+
+```sh
+node web/tools-beta/preparar_historia_api.cjs evidencia motor corte
+node web/tests-beta/armonizacion_segura.cjs sitio
+node web/tests-beta/empalmes_historicos.cjs sitio motor
+node web/tests-beta/historia_api.cjs sitio motor
+```
+
+La lista explícita y los archivos compactos están en `tools-beta/historia`. Las huellas del cuerpo descargado, la secuencia en su escala y los datos anteriores se distinguen en la evidencia. La publicación usa los archivos aprobados y la serie vigente, sin descargas externas desde el navegador. Los scripts de comprobación también fuerzan cambios de valores, recortes de ventana, errores de escala y de procedencia para confirmar que se detenga la extensión.
 
 ## Datos y publicación
 
