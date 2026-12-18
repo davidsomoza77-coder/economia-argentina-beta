@@ -175,7 +175,7 @@ jobs:
             input=("$destino")
           elif [[ "$ALCANCE" == vigencia ]]; then
             destino="$RUNNER_TEMP/evidencia-beta/reintento.json"
-            python web/tools-beta/consultar_cobertura.py motor/series-masivas "$destino" --pendientes motor/beta_cobertura.json --segundos 180
+            python web/tools-beta/consultar_cobertura.py motor/series-masivas "$destino" --pendientes motor/beta_cobertura.json --segundos 900
             input=("$destino" --pendientes)
           fi
           python web/tools-beta/continuidad.py motor "${input[@]}"

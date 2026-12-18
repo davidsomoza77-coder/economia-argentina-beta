@@ -132,10 +132,23 @@ def obtain(folder, dest, pending=None, previous=None, seconds=2100):
     if pending:
         prior=json.loads(pending.read_text())["series"]
         missing = [(f, [k for k in ids if retryable(prior[k])]) for f,ids in jobs]
-        jobs = prioritize([(f,ids[i:i+8]) for f,ids in missing for i in range(0,len(ids),8)],prior)
+        jobs = prioritize([(f,ids) for f,ids in missing if ids],prior)
     elif previous:
         jobs = prioritize(jobs, json.loads(previous.read_text())["series"])
+    deadline = time.monotonic() + seconds
     results = download(jobs, seconds)
+    # Un lote puede tener un calendario común incompatible aunque sus miembros sean válidos.
+    # Reintentar sólo esos casos por separado sin alterar fechas ni completar valores.
+    incompatible = [i for i,row in enumerate(results)
+                    if len(row["ids"]) > 1 and row.get("error","").startswith("identidad, calendario o paginación")]
+    if incompatible and deadline-time.monotonic() >= 1:
+        singletons = [(results[i]["f"],[key]) for i in incompatible for key in results[i]["ids"]]
+        replacements = download(singletons, max(1,int(deadline-time.monotonic())))
+        results = [r for i,r in enumerate(results) if i not in incompatible]
+        for r in replacements:
+            if r.get("error")=="interrumpido por disponibilidad":
+                r["error"]="respuesta agrupada incompatible"
+        results.extend(replacements)
     manifest = json.loads((folder / "manifiesto.json").read_text())
     dest.write_text(json.dumps({"masivo":manifest["id"],"lotes":results},ensure_ascii=False,allow_nan=False))
     print("COBERTURA_API", json.dumps({"lotes": len(results), "consultadas": sum(len(r["ids"]) for r in results),

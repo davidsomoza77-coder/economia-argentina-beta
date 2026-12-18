@@ -5,7 +5,8 @@ import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools-beta"))
 from tempfile import TemporaryDirectory
-from consultar_cobertura import prioritize, download
+from unittest.mock import patch
+from consultar_cobertura import prioritize, download, obtain
 from continuidad import build, carry, check_response, contrast, sha
 
 
@@ -111,6 +112,21 @@ class Control(unittest.TestCase):
         self.assertEqual([r.get("error") for r in rows],[None]+["interrumpido por disponibilidad"]*3)
         self.assertEqual(download([],5),[])
         with self.assertRaises(ValueError):download(jobs,0)
+
+    def test_desagrupar(self):
+        with TemporaryDirectory() as temp:
+            path=Path(temp)
+            (path/"manifiesto.json").write_text('{"id":"local"}')
+            prior=path/"anterior.json"
+            prior.write_text(json.dumps({"series":{k:{"control":"sin_respuesta"} for k in ("a","b","c")}}))
+            jobs=[("R/P1M",["a","b"]),("R/P1M",["c"])]
+            def replies(batch, seconds):
+                return [dict(f=f,ids=ids,**({"texto":"real"} if len(ids)==1 else {"error":"identidad, calendario o paginación"})) for f,ids in batch]
+            with patch("consultar_cobertura.batches",return_value=jobs), patch("consultar_cobertura.download",side_effect=replies):
+                obtain(path,path/"salida.json",pending=prior,seconds=5)
+            calls=json.loads((path/"salida.json").read_text())["lotes"]
+            self.assertEqual(sorted(k for lot in calls for k in lot["ids"]),["a","b","c"])
+            self.assertTrue(all("texto" in lot for lot in calls))
 
     def test_identidad(self):
         j={"params":{"ids":"uno","identifiers":[{"id":"uno"}]},"count":36,
