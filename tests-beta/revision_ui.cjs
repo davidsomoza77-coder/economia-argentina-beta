@@ -62,7 +62,7 @@ const root=process.cwd(),origin="http://127.0.0.1:8872";
     assert.equal(best.evidencia.extra_anteriores,Math.max(...subset.map(x=>x.extra_anteriores)));
     assert.deepEqual(best,report.detalle.find(x=>x.clave===best.clave));
     await q.fill(best.id);
-    await list.first().locator("summary").press("Enter");
+    await list.first().locator(":scope > summary").press("Enter");
     assert.ok((await list.first().innerText()).includes(best.id));
     if(best.revision)assert.ok((await list.first().innerText()).includes(best.revision));
     if(best.estadisticas.diferencias)assert.ok((await list.first().innerText()).includes(best.estadisticas.ejemplos[0].fecha));
@@ -75,12 +75,42 @@ const root=process.cwd(),origin="http://127.0.0.1:8872";
     await q.fill("");
    }
   }
+  const patron=page.locator("#revisionPatron"),familia=page.locator("#revisionFamilia");
+  await group.selectOption("ambos");
+  const todo=await save();
+  assert.equal(todo.items.length,expected+Object.keys(report.canonicas).length);
+  for(const g of ["desfase","puntual","total","documental","extendida"]){
+   await patron.selectOption(g);
+   const filtrados=todo.items.filter(x=>g==="documental"?x.estado==="coincidencia_numerica":g==="extendida"?x.extension?.anteriores>0:x.dictamen?.patron===g);
+   assert.equal(await list.count(),Math.min(6,filtrados.length));
+   if(!filtrados.length)continue;
+   const r=await save();
+   assert.deepEqual(r.items.map(x=>x.id).sort(),filtrados.map(x=>x.id).sort());
+   const {dictamen:d}=r.items[0];
+   await list.first().locator("summary").first().press("Enter");
+   assert.ok((await list.first().innerText()).includes(d.motivo));
+   await familia.selectOption(d.familia);
+   const seleccion=await save();
+   assert.ok(seleccion.items.length&&seleccion.items.every(p=>p.dictamen.familia===d.familia));
+   await familia.selectOption("");
+  }
+  await group.selectOption("unidos");
+  for(const z of todo.items.filter(x=>x.dictamen.bloque===3&&x.extension)){
+   await q.fill(z.id);assert.equal(await list.count(),1);
+   await list.first().locator("summary").first().press("Enter");
+   assert.ok((await list.first().innerText()).includes(z.dictamen.titulo));
+   assert.equal(await list.first().locator("a[href^='https://']").count(),z.dictamen.referencias.length);
+   await list.getByText("Contrastes con publicaciones oficiales",{exact:true}).click();
+   assert.ok((await list.first().innerText()).includes(z.dictamen.pruebas[0].concepto));
+  }
+  await btn("Limpiar selección").click();
+  assert.equal(await patron.inputValue(),"");assert.equal(await familia.inputValue(),"");
   await q.fill("zzz-par-sin-coincidencia-729");
   assert.equal(await list.count(),0);
   assert.equal(await exportar.isDisabled(),true);
   await btn("Limpiar selección").click();
   assert.equal(await list.count(),Math.min(expected,6));
   assert.deepEqual(errors,[]);
-  console.log("Empalmes móvil · "+expected+" pendientes, filtros, paginación, ejemplos, exportación, ficha y retorno con foco OK");
+  console.log("Empalmes móvil · "+expected+" separados, diagnósticos, referencias, familias, filtros, paginación, ejemplos, exportación, ficha y retorno con foco OK");
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

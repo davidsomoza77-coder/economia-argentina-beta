@@ -32,26 +32,30 @@ function verificarFrecuencia(m,rows,ref){
 // Una sola copia verificada por página. Nunca exponer objetos mutables de la caché.
 let registroVerificado=null;
 // Trabaja sobre el informe de integridad ya verificado. No une ni reescala datos.
-function revisarEmpalmes(informe,{texto="",grupo="todos",orden="brecha"}={}){
- const grupos=["todos","coincidencia","diferencias","minima","baja","media","alta"];
- if(!grupos.includes(grupo)||!["brecha","historia","nombre"].includes(orden))throw Error("Filtro de revisión desconocido");
+function revisarEmpalmes(informe,{texto="",grupo="todos",orden="brecha",familia="",patron=""}={}){
+ const grupos=["todos","coincidencia","diferencias","minima","baja","media","alta","unidos","ambos"];
+ if(!grupos.includes(grupo)||!["","desfase","puntual","total","reciente","interior","dispersa","documental","extendida"].includes(patron)||!["brecha","historia","nombre"].includes(orden))throw Error("Filtro de revisión desconocido");
  const normal=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
  const palabras=normal(texto).trim().split(/\s+/).filter(Boolean);
  const items=[],claves=new Set();
  const resumen={pares:0,comunes:0,anteriores:0,posteriores:0,con_diferencias:0,coincidencias:0};
  const natural=x=>Number.isSafeInteger(x)&&x>=0;
  for(const par of informe.detalle){
-  if(!["diferencias","coincidencia_numerica"].includes(par.estado))continue;
-  const e=par.estadisticas,h=par.evidencia,coincide=par.estado==="coincidencia_numerica";
-  if(!par.id||!par.clave||claves.has(par.clave)||!e||!h||!natural(e.comunes)||!e.comunes||
+  const unido=par.estado==="piloto_habilitado",d=par.dictamen;
+  if(unido?!["unidos","ambos"].includes(grupo):grupo==="unidos"||!["diferencias","coincidencia_numerica"].includes(par.estado))continue;
+  const e=par.estadisticas,h=par.evidencia,coincide=unido||par.estado==="coincidencia_numerica";
+  if((d&&d.decision!==(unido?"unir":"separar"))||(unido&&(!natural(par.extension?.anteriores)||!natural(par.extension?.posteriores)))||
+    !par.id||!par.clave||claves.has(par.clave)||!e||!h||!natural(e.comunes)||!e.comunes||
     !natural(e.diferencias)||e.diferencias>e.comunes||!natural(h.extra_anteriores)||!natural(h.extra_posteriores)||
     !Number.isFinite(e.max_rel)||e.max_rel<0||coincide!==(e.diferencias===0)||coincide!==(e.max_rel<=1e-6)){
     throw Error("Correspondencia incompleta o contradictoria en el informe de armonización");
   }
   claves.add(par.clave);
   const rango=coincide?"coincidencia":e.max_rel<=.001?"minima":e.max_rel<=.01?"baja":e.max_rel<=.1?"media":"alta";
-  if(grupo!=="todos"&&grupo!==rango&&!(grupo==="diferencias"&&!coincide))continue;
-  const campos=normal([par.nombre,par.clave,par.id,par.fuente,h.titulo_masivo,h.descripcion_masiva,h.distribucion_masiva].join(" "));
+  if(!["todos","ambos","unidos"].includes(grupo)&&grupo!==rango&&!(grupo==="diferencias"&&!coincide))continue;
+  if(familia&&d?.familia!==familia)continue;
+  if(patron==="documental"?unido||!coincide:patron==="extendida"?!par.extension?.anteriores:patron&&patron!==d?.patron)continue;
+  const campos=normal([par.nombre,par.clave,par.id,par.fuente,d?.criterio,d?.familia,d?.motivo,d?.titulo,d?.accion,h.titulo_masivo,h.descripcion_masiva,h.distribucion_masiva].join(" "));
   if(!palabras.every(p=>campos.includes(p)))continue;
   resumen.pares++;resumen.comunes+=e.comunes;
   resumen.anteriores+=h.extra_anteriores;resumen.posteriores+=h.extra_posteriores;
@@ -61,9 +65,9 @@ function revisarEmpalmes(informe,{texto="",grupo="todos",orden="brecha"}={}){
  items.sort((a,b)=>(orden==="historia"?b.evidencia.extra_anteriores-a.evidencia.extra_anteriores:
    orden==="brecha"?b.estadisticas.max_rel-a.estadisticas.max_rel:0)||
    a.nombre.localeCompare(b.nombre,"es")||a.clave.localeCompare(b.clave,"es"));
- return {version:1,original:informe.original,masivo:informe.masivo,filtros:{texto,grupo,orden},resumen,
+ return {version:1,original:informe.original,masivo:informe.masivo,filtros:{texto,grupo,orden,familia,patron},resumen,
    formula:"Máximo de |a − b| / max(1, |a|, |b|) sobre fechas con dos datos, luego de aplicar la escala declarada.",
-   alcance:"Pares sin empalme. Las diferencias no identifican su causa. Los datos anteriores y posteriores siguen separados.",
+   alcance:"La historia disponible se contabiliza antes de aplicar la política. Solo extension.anteriores y extension.posteriores identifican datos efectivamente incorporados. Una discrepancia no establece su causa.",
    items};
 }
 function crear(base="series-masivas",fetcher=globalThis.fetch){
