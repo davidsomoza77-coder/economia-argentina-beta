@@ -1,9 +1,9 @@
 "use strict";
-const {chromium}=require("playwright");
+const engine=process.argv[2]||"chromium",pw=require("playwright");
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
 const root=process.cwd(),origin="http://127.0.0.1:8872";
 (async()=>{
- const browser=await chromium.launch();
+ const browser=await pw[engine].launch();
  try{
   const page=await browser.newPage({viewport:{width:390,height:844},acceptDownloads:true});
   const errors=[];
@@ -105,6 +105,22 @@ const root=process.cwd(),origin="http://127.0.0.1:8872";
   }
   await btn("Limpiar selección").click();
   assert.equal(await patron.inputValue(),"");assert.equal(await familia.inputValue(),"");
+  if(report.balance_api.verificadas){
+   await patron.selectOption("directa");
+   const directas=await save();
+   assert.equal(directas.items.length,report.balance_api.verificadas);
+   const par=directas.items[0],historia=par.dictamen.historia_api;
+   await q.fill(par.id);
+   await list.first().locator(":scope > summary").press("Enter");
+   const [descarga]=await Promise.all([page.waitForEvent("download"),btn("Descargar serie con historia").first().click()]);
+   const datos=JSON.parse(fs.readFileSync(await descarga.path(),"utf8"));
+   assert.deepEqual(datos.meta.armonizacion.historia_api,historia);
+   assert.equal(datos.observaciones[0][0],historia.desde);
+   assert.equal(datos.observaciones[historia.anteriores+historia.nulos][0],historia.inicio_comun);
+   assert.equal(datos.procedencia.length,datos.observaciones.length);
+   await btn("Limpiar selección").click();
+   console.log("DESCARGA_HISTORIA_OK",engine,par.clave,historia.desde,datos.meta.n);
+  }
   await q.fill("zzz-par-sin-coincidencia-729");
   assert.equal(await list.count(),0);
   assert.equal(await exportar.isDisabled(),true);

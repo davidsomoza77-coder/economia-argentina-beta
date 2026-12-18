@@ -211,6 +211,15 @@ function diagnosticar(r,c,old,bulk,validacion,aceptado){
    " coinciden dentro de tolerancia con el original entre "+corrida.original_desde+" y "+corrida.original_hasta+". No se desplazaron fechas.";
  }
  // Señalar si un único factor podría explicar la diferencia. Nunca se aplica.
+ if(k==="depu"&&id==="90.1_DTDPRI_0_0_33"){
+  d.motivo+=" El original se expresa en pesos y el recurso declara dólares.";
+  d.accion="Comprobar la valuación y la unidad a lo largo de la serie. No aplicar otra conversión sin verificar la moneda de cada tramo.";
+ }
+ if(grupo==="302.3")d.motivo+=" El recurso se titula semanal y las fechas son mensuales. La distribución combina índices y magnitudes físicas.";
+ if(k==="pibr"||k==="pibn"){
+  d.motivo+=" El original prioriza el cuadro de INDEC y la otra versión proviene de la distribución de Datos Argentina.";
+  d.accion="Contrastar las dos publicaciones de Cuentas Nacionales en la misma fecha de corte.";
+ }
  const razones=old.filter(([t,v])=>v!=null&&b.get(t)!=null&&b.get(t)!==0).map(([t,v])=>v/b.get(t));
  const factor=razones[0];
  d.factor_constante=razones.length>=3&&Number.isFinite(factor)&&factor>0&&old.every(([t,v])=>v==null||b.get(t)==null||igual(v,b.get(t)*factor))?factor:null;

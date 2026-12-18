@@ -2289,7 +2289,7 @@ function eligible(p,c,m,alias,stats){
  return !!p&&c.f===(p.frecuencia||"M")&&m.frecuencia===({M:"R/P1M",T:"R/P3M"})[c.f]&&m.calidad?.calendario_valido===true&&p.id===m.id&&p.titulo===m.titulo&&p.unidad===m.unidad&&p.original===c.unidad&&p.fuente===m.fuente&&(!p.descripcion||p.descripcion===m.descripcion)&&(!p.distribucion||p.distribucion===m.distribucion_titulo)&&alias.escala===(p.escala??1)&&Number.isFinite(alias.escala)&&alias.escala>0&&c.fuentes?.some(x=>x.fuente==="datosgob"&&x.id===m.id&&(x.escala??1)===alias.escala)&&stats.comunes>=p.min&&stats.max_rel!==null&&stats.max_rel<=p.rel;
 }
 
-const historia=require("./empalmes_historicos.cjs");
+const historia=require("./empalmes_historicos.cjs"),canal=require("./historia_api.cjs");
 Object.assign(policies,historia.reglas);
 
 function selfTest(){
@@ -2330,7 +2330,7 @@ function run(motor,site,log=console.log){
  const cat=new Map(catalog.map(x=>[x.id,x])),blocks=new Map(),detail=[],canonical={};
  if(cat.size!==catalog.length||cat.size!==manifest.series||quality.auditadas!==cat.size)throw Error("Catálogo duplicado o incompleto");
  for(const k of Object.keys(aliases))if(!Object.hasOwn(conf,k))throw Error("Alias sin clave original "+k);
- const vigencia={};
+ const vigencia={},historias={};
  for(const m of catalog){
   const status=m.calidad?.vigencia;
   if(!["reciente","historica","no_evaluable"].includes(status))throw Error("Vigencia no reconocida "+m.id);
@@ -2370,6 +2370,8 @@ function run(motor,site,log=console.log){
    if(r.estado==="coincidencia_numerica")r.revision=historia.exclusiones[k]?.id===a.id?historia.exclusiones[k].requiere:
     (policies[k]?"Revisar política, referencias, metadatos y cobertura mínima.":"Sin política aprobada para esta identidad.");
    r.dictamen=historia.diagnosticar(r,c,old,bulk,controles,false);
+   const previas=canal.analizar(r,c,meta[k],old,bulk);
+   if(previas)historias[k]={prefijo:previas,vintage:sha(JSON.stringify([legacyManifest.id,legacyHashes,k,r.dictamen.historia_api]))};
    continue;
   }
   if(canonical[a.id])throw Error("Dos políticas para mismo ID");
@@ -2384,6 +2386,7 @@ function run(motor,site,log=console.log){
   canonical[a.id]={meta:{id:a.id,clave_original:k,titulo:policies[k].canonico||c.nombre,unidad:c.unidad,frecuencia:m.frecuencia,inicio:valid[0][0],fin:valid.at(-1)[0],n:valid.length,vintage,canonico:true,armonizacion:{original:legacyManifest.id,masivo:manifest.id,politica:controles?"historia-v1":"piloto-v1",clave:k,escala_masivo_a_canonico:a.escala,unidad_masiva:m.unidad,extension:r.extension,nota:policies[k].nota||null}},observaciones:z.observations,procedencia:provenance};
   r.estado="piloto_habilitado";r.escala_aplicada=a.escala;r.n_canonica=valid.length;r.nota_politica=policies[k].nota||null;
   r.dictamen=historia.diagnosticar(r,c,old,bulk,controles,true);
+  canal.analizar(r,c,meta[k],old,bulk);
  }
  const counts={},diagnosticos={};for(const r of detail){counts[r.estado]=(counts[r.estado]||0)+1;if(r.diagnostico)diagnosticos[r.diagnostico]=(diagnosticos[r.diagnostico]||0)+1;}
  if(extensiones.autorizadas+extensiones.bloqueadas!==Object.keys(canonical).length)throw Error("Inventario de extensiones incompleto");
@@ -2401,6 +2404,18 @@ function run(motor,site,log=console.log){
   if(d.bloque===3)resumen.controles.push([r.clave,d.decision,r.extension?.anteriores||0,d.criterio,d.fallos??[]]);
  }
  report.dictamenes=resumen;
+ report.historia_api=historias;
+ const balance={verificadas:0,anteriores:0,faltantes:0,comunes:0,max_rel:0,suspendidas:[],contrastes:0};
+ for(const p of detail){
+  const d=p.dictamen,h=d?.historia_api;
+  if(d?.relectura)balance.contrastes++;
+  if(d?.historia_suspendida)balance.suspendidas.push([p.clave,d.historia_suspendida]);
+  if(!h)continue;
+  balance.verificadas++;balance.anteriores+=h.anteriores;balance.faltantes+=h.nulos;
+  balance.comunes+=h.comunes;balance.max_rel=Math.max(balance.max_rel,h.max_rel);
+ }
+ report.balance_api=balance;
+ log("BALANCE_HISTORIA_API",JSON.stringify(balance));
  log("BALANCE_EMPALMES",JSON.stringify(resumen));
  log("REVISION_COMPLETA_ARMONIZACION",JSON.stringify(candidates.map(r=>({clave:r.clave,id:r.id,nombre:r.nombre,titulo_masivo:r.titulo_masivo,descripcion_masiva:r.descripcion_masiva,distribucion_masiva:r.distribucion_masiva,unidad_original:r.unidad_original,unidad_masiva:r.unidad_masiva,frecuencia_original:r.frecuencia_original,frecuencia_masiva:r.frecuencia_masiva,escala:r.escala,fuente:r.fuente,comunes:r.comunes,max_rel:r.max_rel,extra_anteriores:r.extra_anteriores,extra_posteriores:r.extra_posteriores,calendario_valido:r.calendario_valido,estado:r.estado}))));
  log("CANDIDATOS_ARMONIZACION",JSON.stringify(candidates.filter(r=>r.estado==="coincidencia_numerica"&&r.extra_anteriores>0).sort((a,b)=>b.extra_anteriores-a.extra_anteriores).slice(0,30)));

@@ -110,6 +110,38 @@ const site=process.cwd(),origin="http://127.0.0.1:8824";
    assert.ok(await $("masivoMcoRiesgo").isHidden());
    await $("masivoCompararModelo").click();await show();await $("freqReset").click();
    assert.ok(await $("freqSalida").isHidden());
+   const h=await page.evaluate(async()=>{
+    const r=await APP.masivo.api.armonizacion();
+    return !!(r.historia_api.expo&&r.historia_api.impo);
+   });
+   if(h){
+    await $("freqHistoria").check();
+    for(const id of ["historia:expo","historia:impo"]){
+     await $("freqBuscar").fill(id);
+     await page.locator("#freqResultados button").filter({hasText:id+" ·"}).first().click();
+     await page.waitForFunction(id=>document.querySelector("#freqSeries").textContent.includes(id),id);
+    }
+    await show();await ancho();
+    const completa=JSON.parse(await descargar("freqJson"));
+    assert.deepEqual(completa.series.map(x=>x.id),["historia:expo","historia:impo"]);
+    assert.equal(completa.comunes[0],"1992-01-01");
+    for(const x of completa.series)assert.ok(x.armonizacion.historia_api.anteriores===300);
+    await $("freqModelo").click();await btn("Estimar MCO nativo").click();
+    await page.waitForFunction(()=>APP.masivo.modelo.fit?.variables?.[0].id==="historia:expo");
+    const fitHistoria=await page.evaluate(()=>APP.masivo.modelo.fit);
+    assert.deepEqual(fitHistoria.fechas,completa.comunes);
+    assert.ok(fitHistoria.variables.every(z=>z.armonizacion?.historia_api?.sha256));
+    const y=completa.series[0].valores,x=completa.series[1].valores;
+    assert.equal(y.length,completa.comunes.length);
+    const promedio=a=>a.reduce((n,v)=>n+v,0)/a.length;
+    const mx=promedio(x),my=promedio(y);
+    const pendiente=x.reduce((n,v,i)=>n+(v-mx)*(y[i]-my),0)/x.reduce((n,v)=>n+(v-mx)**2,0);
+    assert.ok(Math.abs(fitHistoria.resultado.b[1]-pendiente)<1e-8);
+    assert.ok(Math.abs(fitHistoria.resultado.b[0]-(my-pendiente*mx))<1e-6);
+    await $("masivoCompararModelo").click();await show();await $("freqReset").click();
+    assert.equal(await $("freqHistoria").isChecked(),false);
+    console.log("COMPARAR_HISTORIA_OK",engine,completa.comunes.length,"fechas, trazabilidad, pendiente y constante");
+   }
    for(const id of ["eph:gini:total","eph:des:total"]){
     await $("freqBuscar").fill(id);
     await page.locator("#freqResultados button").first().waitFor();

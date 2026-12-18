@@ -34,7 +34,7 @@ let registroVerificado=null;
 // Trabaja sobre el informe de integridad ya verificado. No une ni reescala datos.
 function revisarEmpalmes(informe,{texto="",grupo="todos",orden="brecha",familia="",patron=""}={}){
  const grupos=["todos","coincidencia","diferencias","minima","baja","media","alta","unidos","ambos"];
- if(!grupos.includes(grupo)||!["","desfase","puntual","total","reciente","interior","dispersa","documental","extendida"].includes(patron)||!["brecha","historia","nombre"].includes(orden))throw Error("Filtro de revisión desconocido");
+ if(!grupos.includes(grupo)||!["","desfase","puntual","total","reciente","interior","dispersa","documental","extendida","directa"].includes(patron)||!["brecha","historia","nombre"].includes(orden))throw Error("Filtro de revisión desconocido");
  const normal=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
  const palabras=normal(texto).trim().split(/\s+/).filter(Boolean);
  const items=[],claves=new Set();
@@ -54,7 +54,10 @@ function revisarEmpalmes(informe,{texto="",grupo="todos",orden="brecha",familia=
   const rango=coincide?"coincidencia":e.max_rel<=.001?"minima":e.max_rel<=.01?"baja":e.max_rel<=.1?"media":"alta";
   if(!["todos","ambos","unidos"].includes(grupo)&&grupo!==rango&&!(grupo==="diferencias"&&!coincide))continue;
   if(familia&&d?.familia!==familia)continue;
-  if(patron==="documental"?unido||!coincide:patron==="extendida"?!par.extension?.anteriores:patron&&patron!==d?.patron)continue;
+  if(patron==="directa"){if(!d?.historia_api)continue}
+  else if(patron==="documental"){if(unido||!coincide)continue}
+  else if(patron==="extendida"){if(!par.extension?.anteriores)continue}
+  else if(patron&&patron!==d?.patron)continue;
   const campos=normal([par.nombre,par.clave,par.id,par.fuente,d?.criterio,d?.familia,d?.motivo,d?.titulo,d?.accion,h.titulo_masivo,h.descripcion_masiva,h.distribucion_masiva].join(" "));
   if(!palabras.every(p=>campos.includes(p)))continue;
   resumen.pares++;resumen.comunes+=e.comunes;
@@ -67,7 +70,7 @@ function revisarEmpalmes(informe,{texto="",grupo="todos",orden="brecha",familia=
    a.nombre.localeCompare(b.nombre,"es")||a.clave.localeCompare(b.clave,"es"));
  return {version:1,original:informe.original,masivo:informe.masivo,filtros:{texto,grupo,orden,familia,patron},resumen,
    formula:"Máximo de |a − b| / max(1, |a|, |b|) sobre fechas con dos datos, luego de aplicar la escala declarada.",
-   alcance:"La historia disponible se contabiliza antes de aplicar la política. Solo extension.anteriores y extension.posteriores identifican datos efectivamente incorporados. Una discrepancia no establece su causa.",
+   alcance:"La historia disponible se contabiliza antes de aplicar la política. La extensión entre catálogos y la historia opcional de la API son vías separadas. La primera se informa en extension y la segunda en dictamen.historia_api. Una discrepancia no establece su causa.",
    items};
 }
 function crear(base="series-masivas",fetcher=globalThis.fetch){
@@ -244,12 +247,16 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
     const [all,report,guardadas]=await Promise.all([catalog(),armonizacion(),estadoDerivadas()]);
     const keys=root.ECO_CAT?.series,raw=root.ECO_DATA||{},dynamic=[];
     const {list,byKey,armonizadas}=indexarCatalogo(all,report,keys||null);
+    const directas=opt.origen==="historia";
+    const historiaPorClave=directas?new Map((report?.detalle||[]).filter(p=>p.dictamen?.historia_api).map(p=>[p.clave,p.dictamen.historia_api])):null;
     for(const [k,c] of Object.entries(keys||{})){
       const s=raw[k];
       if(byKey.has(k)||!s?.v?.some(Number.isFinite)||!["M","T"].includes(c.f)||s.f!==c.f||!c.unidad)continue;
-      const titulo=c.nombre||s.nombre||k;
-      dynamic.push(indexar({id:"original:"+k,titulo,unidad:c.unidad,frecuencia:c.f==="T"?"R/P3M":"R/P1M",origen:"original",
-        clave_original:k,n:s.v.filter(Number.isFinite).length,_texto:norm(["original:"+k,titulo,s.id,c.unidad,c.categoria,(c.etiquetas||[]).join(" ")].join(" "))}));
+      const h=historiaPorClave?.get(k),id=(h?"historia:":"original:")+k;
+      const titulo=(c.nombre||s.nombre||k)+(h?" · historia desde "+h.desde.slice(0,4):"");
+      dynamic.push(indexar({id,titulo,unidad:c.unidad,frecuencia:c.f==="T"?"R/P3M":"R/P1M",origen:h?"historia":"original",
+        clave_original:k,n:s.v.filter(Number.isFinite).length+(h?.anteriores||0),inicio:h?.desde,
+        _texto:norm([id,titulo,s.id,h?.id,h?.fuente,c.unidad,c.categoria,(c.etiquetas||[]).join(" ")].join(" "))}));
     }
     const eph=ephCatalogo();
     for(const z of [...eph,...guardadas.series]){
@@ -272,10 +279,31 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
     const offset=Math.max(0,opt.offset||0),limit=Math.min(200,Math.max(1,opt.limit||20));
     const origenes={masiva:list.length-armonizadas,armonizada:armonizadas,original:dynamic.length-eph.length-guardadas.series.length,
       eph:eph.length,derivada:guardadas.series.length};
+    if(directas){
+      origenes.historia=dynamic.filter(x=>x.origen==="historia").length;
+      origenes.original-=origenes.historia;
+    }
     return {total:filtered.length,universo:list.length+dynamic.length,armonizadas,origenes,
       items:filtered.slice(offset,offset+limit).map(({_texto,_titulo,_id,_clave,...x})=>x)};
   }
   async function serieUniversal(id){
+    if(id.startsWith("historia:")){
+      const k=id.slice(9),r=await armonizacion(),z=r?.historia_api?.[k];
+      const p=r?.detalle.find(x=>x.clave===k),h=p?.dictamen?.historia_api;
+      if(!z||!h||!z.prefijo?.length||h.id!==p.id||r.original!==root.ECO_MANIF?.id||p.extension)throw Error("Historia directa sin certificación vigente");
+      const original=await serieUniversal("original:"+k),m=original.meta;
+      const filas=z.prefijo.map(([d,v])=>[d,v]);
+      if(m.unidad!==p.unidad_original||m.frecuencia!==p.frecuencia_masiva||m.inicio!==h.inicio_comun||
+         filas[0][0]!==h.desde||filas.at(-1)[0]!==h.hasta||h.hasta>=original.observaciones[0][0]||
+         filas.length!==h.anteriores+h.nulos||filas.filter(x=>Number.isFinite(x[1])).length!==h.anteriores)
+        throw Error("La historia y la serie original no corresponden a la misma ventana");
+      const serie={meta:{...m,id,titulo:m.titulo+" · historia desde "+h.desde.slice(0,4),original:false,fuente:h.fuente,
+        vintage:z.vintage,inicio:h.desde,n:m.n+h.anteriores,armonizacion:{politica:"api-directa-v1",clave:k,original:r.original,
+          historia_api:{...h},nota:"Historia obtenida del mismo identificador de la API. Se preservan originales y faltantes. El archivo masivo se mantiene separado."}},
+        observaciones:filas.concat(original.observaciones),procedencia:filas.map(([d])=>[d,"datosgob:"+h.id]).concat(original.procedencia)};
+      root.ECO_NATIVO.preparar(serie);
+      return serie;
+    }
     if(id.startsWith("derivada:")){const {series,problema}=await estadoDerivadas(),z=series.find(z=>z.meta.id===id);if(!z)throw Error(problema||"Serie derivada no guardada en este navegador");return z;}
     if(id.startsWith("eph:")){const [prefix,k,rg,...rest]=id.split(":");if(rest.length||!root.ECO_NATIVO?.serieEPH||!root.EPH_SERIES)throw Error("Serie EPH no disponible");return root.ECO_NATIVO.serieEPH(root.EPH_SERIES,k,rg,root.ECO_MANIF?.id||null);}
     if(id.startsWith("original:")){const k=id.slice(9);if(!root.ECO_NATIVO?.desdeOriginal)throw Error("Adaptador original no disponible");return root.ECO_NATIVO.desdeOriginal(k,root.ECO_DATA?.[k],root.ECO_CAT?.series?.[k],root.ECO_META?.series?.[k],root.ECO_MANIF?.id);}

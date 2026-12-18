@@ -15,6 +15,7 @@ const opciones=(control,items)=>{
 };
 function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
  const panel=$("Panel"),q=$("Buscar"),filtro=$("Origen"),busqueda=$("BusquedaEstado"),lista=$("Resultados");
+ const historia=$("Historia");
  const fq=$("Destino"),tr=$("Escala"),desde=$("Desde"),hasta=$("Hasta"),seleccion=$("Series"),estado=$("Estado");
  const resultado=$("Salida"),tabla=$("Tabla"),abrirModelo=$("Modelo");
  const colores=["#2479c2","#d14a58","#158878","#9e7312","#8e5abc","#c15b17","#65718c"];
@@ -55,10 +56,10 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
  }
  async function buscar(pag=0){
   const seq=++ticket,limite=10;
-  if(!q.value.trim()&&!filtro.value){cerrarBusqueda();return;}
+  if(!q.value.trim()&&!filtro.value&&!historia.checked){cerrarBusqueda();return;}
   busqueda.textContent="Buscando…";
   try{
-   const r=await api.buscarUniversal(q.value.trim(),{frecuencia:filtro.value,offset:pag*limite,limit:limite});
+   const r=await api.buscarUniversal(q.value.trim(),{origen:historia.checked?"historia":"",frecuencia:filtro.value,offset:pag*limite,limit:limite});
    if(seq!==ticket)return;
    lista.replaceChildren();$("Menu").hidden=r.total===0;
    busqueda.textContent=r.total?r.total.toLocaleString("es-AR")+" coincidencias. Usá las flechas para recorrerlas y Enter para elegir.":"Sin coincidencias. Probá otro nombre o frecuencia.";
@@ -82,7 +83,7 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
   }catch(e){if(seq===ticket){cerrarBusqueda();busqueda.textContent=e.message;}}
  }
  q.addEventListener("input",()=>{cerrarBusqueda();timer=setTimeout(()=>buscar(),180)});
- filtro.onchange=()=>{cerrarBusqueda();buscar()};
+ historia.onchange=filtro.onchange=()=>{cerrarBusqueda();buscar()};
  panel.addEventListener("keydown",e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing||e.target!==q&&!lista.contains(e.target))return;
   if(e.key==="Escape"){e.preventDefault();e.stopPropagation();cerrarBusqueda(true);q.focus();return;}
@@ -99,7 +100,8 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
   return {origen,regla:aplica&&!c.indicadores?c.regla:"",ajustada:aplica&&c.indicadores?s:null};
  }
  function incluir(origen,s){
-  const index=entradas.findIndex(v=>v.origen.meta.id===origen.meta.id);
+  const identidad=x=>x.meta.id.replace(/^historia:/,"original:");
+  const index=entradas.findIndex(v=>identidad(v.origen)===identidad(origen));
   if(index!==-1)throw Error("Esta serie ya figura como "+rol(index)+".");
   if(entradas.length>=7)throw Error("Ya elegiste siete series. Quitá una para seguir.");
   if(!entradas.length)fq.value=C.frecuencias[s.meta.frecuencia]?s.meta.frecuencia:"R/P1M";
@@ -173,7 +175,7 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
   if(foco)document.getElementById(foco)?.focus({preventScroll:true});
  }
  function limpiar(){
-  carga++;cerrarBusqueda(true);entradas=[];desde.value=hasta.value="";tr.value="niv";fq.value="R/P1M";pintar();q.focus();
+  carga++;cerrarBusqueda(true);historia.checked=false;entradas=[];desde.value=hasta.value="";tr.value="niv";fq.value="R/P1M";pintar();q.focus();
  }
  $("Reset").onclick=limpiar;
  fq.onchange=()=>{for(const e of entradas){e.regla="";e.ajustada=null;}pintar();};
@@ -208,6 +210,8 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
     legend.append(mark,el("b",rol(i)+" · "+s.titulo+" · "+s.unidad),el("span"," · "+desc+" · "+s.validos+" valores"));
     const ficha=el("details");
     ficha.append(el("summary","Fuente y método de "+rol(i)),el("div",[fuente,s.id,C.nombre(s.frecuencia_origen),s.unidad_origen,s.vintage].filter(Boolean).join(" · ")));
+    const h=s.armonizacion?.historia_api;
+    if(h)ficha.append(el("div","Historia directa de "+h.id+" · "+h.anteriores+" datos anteriores y "+h.nulos+" faltantes conservados. Desde "+h.inicio_comun+" se usa la serie original."));
     if(s.conversion)ficha.append(el("p",s.conversion.supuesto));
     if(estimada)legend.append(el("div",s.periodos_origen_comunes+" períodos de origen representados en las "+m.comunes.length+" fechas comunes.","small"));
     if(s.revision_frecuencia?.nota)ficha.append(el("p",s.revision_frecuencia.nota));
