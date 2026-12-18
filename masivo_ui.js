@@ -29,6 +29,18 @@ function fichaUtilidad(s,host){
  for(const a of p.advertencias)line(body,"Advertencia",a);body.append(button("Exportar diagnóstico JSON",()=>descargarJSON(p,"utilizabilidad_"+s.meta.id.replace(/[^a-z0-9_-]/gi,"_")+".json")));
  }catch(e){line(body,"Diagnóstico rechazado",e.message);}});return d;
 }
+function vincularReglas(fq,rule,origen,actual=""){
+ const refresh=()=>{
+  rule.replaceChildren();
+  const lista=window.ECO_NATIVO.reglas(origen,fq.value);
+  rule.add(new Option(lista.length?"Elegí una regla":"Frecuencia de origen",""));
+  for(const [k,label] of lista)rule.add(new Option(label,k));
+  rule.disabled=!lista.length;
+ };
+ refresh();
+ if(actual&&[...rule.options].some(o=>o.value===actual))rule.value=actual;
+ fq.addEventListener("change",refresh);
+}
 async function detalle(id){const n=++selSeq;ficha.replaceChildren();line(ficha,"Serie","Cargando…");try{const s=await api.serie(id);if(n!==selSeq)return;selected=s;frequencySource=s;ficha.replaceChildren();
  const h=document.createElement("h4");h.textContent=s.meta.titulo||id;ficha.append(h);
  line(ficha,"ID oficial",id);if(s.meta.dataset_titulo)line(ficha,"Conjunto de datos",s.meta.dataset_titulo);if(s.meta.distribucion_titulo)line(ficha,"Distribución",s.meta.distribucion_titulo);if(s.meta.responsable)line(ficha,"Responsable",s.meta.responsable);line(ficha,"Fuente",["datos.gob.ar",s.meta.fuente,s.meta.catalogo,s.meta.dataset].filter(Boolean).join(" · "));
@@ -77,13 +89,12 @@ async function detalle(id){const n=++selSeq;ficha.replaceChildren();line(ficha,"
   const controls=document.createElement("div");controls.className="exbar";
   const fq=document.createElement("select"),rule=document.createElement("select");fq.id="masivoConvertF";rule.id="masivoConvertRegla";fq.setAttribute("aria-label","Periodicidad deseada");rule.setAttribute("aria-label","Regla de conversión");
   for(const [k,label] of [["R/P1M","Mensual"],["R/P3M","Trimestral"],["R/P6M","Semestral"],["R/P1Y","Anual"]])fq.add(new Option(label,k));
-  for(const [k,label] of [["","Elegí regla"],["suma","Suma (flujos)"],["media","Media simple (niveles)"],["cierre","Cierre (stocks)"],["compuesta_pct","Capitalización (% periódica)"],["media_observada","Diaria: media observada"],["cierre_observado","Diaria: último valor observado"],["reparto_uniforme","Reparto uniforme (flujo estimado)"],["nivel_constante","Nivel constante (estimado)"]])rule.add(new Option(label,k));
-  if(s.meta.frecuencia==="R/P1D")fq.add(new Option("Diaria (origen)","R/P1D"));fq.value=s.meta.frecuencia;controls.append(fq,rule);d.append(controls);
+  if(s.meta.frecuencia==="R/P1D")fq.add(new Option("Diaria (origen)","R/P1D"));fq.value=s.meta.frecuencia;vincularReglas(fq,rule,s.meta.frecuencia);controls.append(fq,rule);d.append(controls);
   const result=document.createElement("div");result.id="masivoConvertEstado";d.append(result);
   const view=()=>{const z=window.ECO_NATIVO.convertir(frequencySource,fq.value,rule.value);if(z===frequencySource)throw Error("Elegí una frecuencia distinta de la fuente");return z;};
   const run=fn=>{result.replaceChildren();try{const z=view();line(result,"Representación",z.meta.conversion.naturaleza+" · "+z.meta.n+" períodos con dato · "+z.meta.conversion.regla);line(result,"Origen",z.meta.conversion.observaciones_origen+" observaciones disponibles; no cambia la identidad.");if(z.meta.conversion.cobertura_no_verificada)line(result,"Advertencia",z.meta.conversion.supuesto);fn(z);}catch(e){line(result,"Error",e.message);}};
   d.append(button("Graficar periodicidad elegida",()=>run(z=>{selected=z;$("masivoNativoTitulo").textContent=z.meta.titulo+" · "+z.meta.conversion.naturaleza;dibujarNativo()})),
-   button("Usar conversión como Y",()=>run(z=>elegirModelo("y",z))),button("Añadir conversión como X",()=>run(z=>elegirModelo("x",z))),
+   button("Usar conversión como Y",()=>run(z=>elegirModelo("y",z,ficha,frequencySource))),button("Añadir conversión como X",()=>run(z=>elegirModelo("x",z,ficha,frequencySource))),
    button("CSV de periodicidad elegida",()=>run(z=>{const periods=new Map(z.periodos_origen),cell=x=>'"'+String(x??"").replaceAll('"','""')+'"';const rows=[["serie_id","fecha","valor","unidad","naturaleza","regla","periodos_origen","vintage"],...z.observaciones.map(([d,v])=>[z.meta.id,d,v,z.meta.unidad,z.meta.conversion.naturaleza,z.meta.conversion.regla,periods.get(d).join(";"),z.meta.vintage])];const blob=new Blob([rows.map(r=>r.map(cell).join(",")).join("\n")],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="periodicidad_"+z.meta.id.replace(/[^a-z0-9_-]/gi,"_")+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})),
    button("Restaurar frecuencia original",()=>{selected=frequencySource;$("masivoNativoTitulo").textContent=selected.meta.titulo;result.replaceChildren();dibujarNativo()}));ficha.append(d);
  }
@@ -217,14 +228,13 @@ function pintarModelo(){if(!variables)return;variables.replaceChildren();const i
  sel.value=z.tr;sel.onchange=()=>{z.tr=sel.value;cambiarEspecificacion();};row.append(sel);if(role!=="Y"&&$("masivoMetodo").value==="iv"){const iv=document.createElement("select");iv.setAttribute("aria-label","Rol IV "+role);for(const [v,l] of [["ex","Exógena"],["en","Endógena"],["z","Instrumento excluido"]])iv.add(new Option(l,v));iv.value=z.iv||"ex";iv.onchange=()=>{z.iv=iv.value;cambiarEspecificacion()};row.append(iv);}
  const origin=z.origen||z.s;if(!origin.meta.conversion){
   const fq=document.createElement("select"),rule=document.createElement("select");fq.setAttribute("aria-label","Periodicidad "+role);rule.setAttribute("aria-label","Regla temporal "+role);
-  for(const [k,label] of [["R/P1M","Mensual"],["R/P3M","Trimestral"],["R/P6M","Semestral"],["R/P1Y","Anual"]])fq.add(new Option(label,k));if(origin.meta.frecuencia==="R/P1D")fq.add(new Option("Diaria (origen)","R/P1D"));fq.value=z.s.meta.frecuencia;
-  for(const [k,label] of [["","Elegí regla"],["suma","Suma"],["media","Media"],["cierre","Cierre"],["compuesta_pct","Capitalización %"],["media_observada","Diaria: media observada"],["cierre_observado","Diaria: último valor observado"],["reparto_uniforme","Reparto estimado"],["nivel_constante","Nivel constante estimado"]])rule.add(new Option(label,k));rule.value=z.s.meta.conversion?.regla||"";
+  for(const [k,label] of [["R/P1M","Mensual"],["R/P3M","Trimestral"],["R/P6M","Semestral"],["R/P1Y","Anual"]])fq.add(new Option(label,k));if(origin.meta.frecuencia==="R/P1D")fq.add(new Option("Diaria (origen)","R/P1D"));fq.value=z.s.meta.frecuencia;vincularReglas(fq,rule,origin.meta.frecuencia,z.s.meta.conversion?.regla);
   const aux=document.createElement("input");aux.type="search";aux.placeholder="Nombre o ID del indicador auxiliar";aux.setAttribute("aria-label","Indicador auxiliar "+role);
   const auxResults=document.createElement("div"),auxStatus=document.createElement("p");auxResults.setAttribute("aria-label","Resultados auxiliar "+role);auxStatus.setAttribute("role","status");auxStatus.className="small";
   let auxChoice=null,auxSeq=0,auxTimer,chosen=[];
   const chosenHost=document.createElement('div');chosenHost.setAttribute('aria-label','Auxiliares Chow-Lin '+role);
   const renderChosen=()=>{chosenHost.replaceChildren();for(const m of chosen){const p=document.createElement('div');line(p,'Auxiliar',m.titulo+' · '+m.id);p.append(button('Quitar auxiliar '+m.id,()=>{chosen=chosen.filter(a=>a.id!==m.id);renderChosen()}));chosenHost.append(p);}};
-  const eligible=()=>{const step={"R/P1M":1,"R/P3M":3,"R/P1Y":12};return !!step[origin.meta.frecuencia]&&!!step[fq.value]&&step[origin.meta.frecuencia]>step[fq.value]};
+  const eligible=()=>{const step={"R/P1M":1,"R/P3M":3,"R/P6M":6,"R/P1Y":12};return !!step[origin.meta.frecuencia]&&!!step[fq.value]&&step[origin.meta.frecuencia]>step[fq.value]};
   async function searchAux(){const seq=++auxSeq,query=aux.value.trim(),dest=fq.value;auxResults.replaceChildren();if(!eligible()||!query){auxStatus.textContent="Elegí una frecuencia superior en detalle y buscá un indicador.";return;}
    auxStatus.textContent="Buscando…";try{const r=await api.buscarUniversal(query,{frecuencia:dest,limit:15});if(seq!==auxSeq||!row.isConnected)return;
     auxStatus.textContent=r.total+" coincidencias · se muestran hasta 15; verificá pertinencia y cobertura.";
@@ -354,7 +364,7 @@ if(host){
  $("masivoEphCustom").addEventListener("toggle",()=>{$("masivoEphCustom").open?invalidarCustom():refreshEPH();});
  $("masivoEphPicker").addEventListener("toggle",()=>{if($("masivoEphPicker").open)refreshEPH();});
 }
-function elegirModelo(role,s,feedback=ficha){try{window.ECO_NATIVO.preparar(s);const z={s,origen:s,tr:"niv"};
+function elegirModelo(role,s,feedback=ficha,origen=s){try{window.ECO_NATIVO.preparar(s);const z={s,origen,tr:"niv"};
  if(role==="y"){if(model.x.some(v=>v.s.meta.id===s.meta.id))throw Error("La variable ya se usa como regresor");model.y=z;}
  else{if(model.y?.s.meta.id===s.meta.id||model.x.some(v=>v.s.meta.id===s.meta.id))throw Error("La variable ya está seleccionada");if(model.x.length>=6)throw Error("Máximo seis regresores");model.x.push(z);}
  invalidar();pintarModelo();line(feedback,"MCO nativo",role==="y"?"Dependiente seleccionada. Buscá al menos un regresor.":"Regresor añadido.");

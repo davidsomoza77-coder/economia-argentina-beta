@@ -4,7 +4,7 @@ import numpy as np
 from scipy.linalg import null_space
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 cases=[]
-for ratio,agg,method,mode in itertools.product((3,4,12),("sum","mean","first","last"),("denton","cholette"),("additive","proportional")):
+for ratio,agg,method,mode in itertools.product((2,3,4,6,12),("sum","mean","first","last"),("denton","cholette"),("additive","proportional")):
     n=ratio*3
     p=10+np.arange(n)*.3+np.sin(np.arange(n))*2
     C=np.zeros((3,n))

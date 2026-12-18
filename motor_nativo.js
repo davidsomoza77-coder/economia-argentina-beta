@@ -57,6 +57,19 @@ function agregarDiaria(s,dest,regla,obs,target){
  const valid=rows.filter(x=>x[1]!==null),conversion={version:2,desde:s.meta.frecuencia,hasta:dest,regla,naturaleza:"agregado",observaciones_origen:obs.filter(x=>x[1]!==null).length,calendario:observed?"observaciones_disponibles":"civil_completo",cobertura_no_verificada:observed&&coverage.some((c,i)=>rows[i][1]!==null&&!c.calendario_civil_completo),politica_faltantes:"sin rellenar; períodos de borde no completos ni acotados se excluyen; nulos explícitos invalidan el grupo",supuesto:observed?"Media o último valor observado; no certifica cobertura hábil ni cierre exacto.":"Exige todos los días civiles del período.",vintage_origen:s.meta.vintage||null};
  return {meta:{...s.meta,frecuencia:dest,inicio:valid[0]?.[0]??null,fin:valid.at(-1)?.[0]??null,n:valid.length,calidad:null,conversion},observaciones:rows,periodos_origen:origin,cobertura_diaria:coverage};
 }
+// El concepto económico lo elige quien investiga. Sólo se filtra por calendario.
+function reglas(origen,dest){
+ const f=frec(origen),target=frec(dest),step={D:0,M:1,T:3,S:6,A:12};
+ if(!f||!target||target==="D"||f===target)return [];
+ if(step[f]>step[target])return [
+  ["reparto_uniforme","Reparto uniforme · flujo estimado"],
+  ["nivel_constante","Nivel constante · estimado"],
+  ["tasa_equivalente_pct","Tasa efectiva equivalente (%) · estimada"]
+ ];
+ const items=[["suma","Suma · flujos"],["media","Media simple · niveles"],["cierre","Cierre · stocks"],["compuesta_pct","Capitalización · variaciones periódicas (%)"]];
+ if(f==="D")items.push(["media_observada","Media de días observados"],["cierre_observado","Último día observado"]);
+ return items;
+}
 function convertir(s,dest,regla){
  const {f,obs,fase}=preparar(s),target=frec(dest),steps={M:1,T:3,S:6,A:12};
  if(!target)throw Error("Frecuencia destino desconocida");
@@ -67,7 +80,7 @@ function convertir(s,dest,regla){
  if(fase!==0)throw Error("Calendario no civil: no convertir sin conocer el período económico de referencia.");
  const from=steps[f],to=steps[target],aggregate=to>from;
  if(Math.max(from,to)%Math.min(from,to)!==0)throw Error("Calendarios no anidados");
- const allowed=aggregate?["suma","media","cierre","compuesta_pct"]:["reparto_uniforme","nivel_constante"];
+ const allowed=reglas(s.meta.frecuencia,dest).map(([key])=>key);
  if(!allowed.includes(regla))throw Error("Seleccioná una regla económica compatible con la dirección de conversión.");
  const month=d=>{const x=fecha(d);return x.getUTCFullYear()*12+x.getUTCMonth()};
  const label=t=>String(Math.floor(t/12)).padStart(4,"0")+"-"+String(t%12+1).padStart(2,"0")+"-01";
@@ -92,19 +105,25 @@ function convertir(s,dest,regla){
    const n=from/to;
    for(let t=first;t<=last;t+=from){
     const v=by.get(t)??null;
+    let x=v;
+    if(v!==null&&regla==="reparto_uniforme")x=v/n;
+    if(v!==null&&regla==="tasa_equivalente_pct"){
+     if(v< -100)throw Error("Variación inferior a -100%");
+     x=v===-100?-100:100*Math.expm1(Math.log1p(v/100)/n);
+     if(!Number.isFinite(x))throw Error("Tasa equivalente no finita");
+    }
     for(let i=0;i<n;i++){
-     const x=v===null?null:regla==="reparto_uniforme"?v/n:v;
      rows.push([label(t+i*to),x]);origin.push([label(t+i*to),[label(t)]]);
     }
    }
   }
  }
  const valid=rows.filter(x=>x[1]!==null);
- const conversion={version:1,desde:s.meta.frecuencia,hasta:dest,regla,naturaleza:aggregate?"agregado":"estimado",observaciones_origen:obs.filter(x=>x[1]!==null).length,politica_faltantes:"estricta; sin rellenar ni extrapolar",supuesto:aggregate?"regla elegida por usuario":"distribución intraperíodo supuesta; no observaciones independientes",vintage_origen:s.meta.vintage||null};
+ const conversion={version:1,desde:s.meta.frecuencia,hasta:dest,regla,naturaleza:aggregate?"agregado":"estimado",observaciones_origen:obs.filter(x=>x[1]!==null).length,politica_faltantes:"estricta; sin rellenar ni extrapolar",supuesto:aggregate?"regla elegida por usuario":regla==="tasa_equivalente_pct"?"Tasa efectiva constante por subperíodo. Capitalizarla reproduce la tasa de origen sin añadir información independiente.":"distribución intraperíodo supuesta; no observaciones independientes",vintage_origen:s.meta.vintage||null};
  return {meta:{...s.meta,frecuencia:dest,inicio:valid[0]?.[0]??null,fin:valid.at(-1)?.[0]??null,n:valid.length,calidad:null,conversion},observaciones:rows,periodos_origen:origin};
 }
 function desagregar(s,dest,aux,op={}){
- const {f,obs,fase}=preparar(s),auxs=Array.isArray(aux)?aux:[aux],chow=op.method==="chow_lin",target=frec(dest),steps={M:1,T:3,A:12};
+ const {f,obs,fase}=preparar(s),auxs=Array.isArray(aux)?aux:[aux],chow=op.method==="chow_lin",target=frec(dest),steps={M:1,T:3,S:6,A:12};
  if(!auxs.length||auxs.length>(chow?5:1)||new Set(auxs.map(x=>x.meta.id)).size!==auxs.length)throw Error("Cantidad de auxiliares inválida o repetidos");
  if(s.meta.revision_frecuencia||auxs.some(a=>a.meta.revision_frecuencia))throw Error("Frecuencia de origen o auxiliar en revisión.");const aa=auxs.map(preparar);if(fase!==0||aa.some(a=>a.fase!==0))throw Error("Desagregación: calendario no civil sin período económico de referencia.");
  if(s.meta.conversion||auxs.some(x=>x.meta.conversion)||!steps[f]||!steps[target]||steps[f]<=steps[target]||aa.some(x=>x.f!==target))throw Error("Usar series de origen y un indicador auxiliar en la frecuencia destino");
@@ -424,5 +443,5 @@ function deflactarEPH(s,ipc,base){
  const obs=s.observaciones.map(([d,v])=>[d,v!==null&&p.get(d)>0?v*b/p.get(d):null]),valid=obs.filter(r=>r[1]!==null);if(!valid.length)throw Error("No hay solapamiento con IPC completo");
  return {...s,meta:{...s.meta,id:s.meta.id+":real:"+ipc.meta.id+":"+base,titulo:s.meta.titulo+" · real ("+base+")",unidad:"ARS de "+base,inicio:valid[0][0],fin:valid.at(-1)[0],n:valid.length,deflactacion:{ipc:ipc.meta.id,vintage:ipc.meta.vintage||null,base,regla:"promedio de tres niveles mensuales completos",indice_base:b,periodos_sin_ipc:s.observaciones.filter(([d,v])=>v!==null&&!(p.get(d)>0)).map(([d])=>d)}},observaciones:obs};
 }
-const api={frec,preparar,transformar,alinear,malla,convertir,desagregar,desdeOriginal,muestra,estimar,estimarIV,estimarVAR,estimarARDL,estimarFGLS,solicitudPython,macroEPH,EPH_INDICADORES,EPH_REGIONES,serieEPH,serieEPHPersonalizada,serieEPHPersonalizadaSecuencial,deflactarEPH};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
+const api={frec,reglas,preparar,transformar,alinear,malla,convertir,desagregar,desdeOriginal,muestra,estimar,estimarIV,estimarVAR,estimarARDL,estimarFGLS,solicitudPython,macroEPH,EPH_INDICADORES,EPH_REGIONES,serieEPH,serieEPHPersonalizada,serieEPHPersonalizadaSecuencial,deflactarEPH};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
 })(typeof window!=="undefined"?window:globalThis);

@@ -1,7 +1,7 @@
 /* Núcleo experimental: Denton de primeras diferencias y variante sin anclaje inicial (Denton-Cholette). No integra aún interfaz ni calendario. */
 (function(root){'use strict';
 function denton({benchmarks,indicator,ratio,aggregation,method="cholette",mode="additive",allowNegative=false}){
- if(![3,4,12].includes(ratio)||!["sum","mean","last","first"].includes(aggregation)||!["denton","cholette"].includes(method)||!["additive","proportional"].includes(mode))throw Error("Configuración no admitida");
+ if(![2,3,4,6,12].includes(ratio)||!["sum","mean","last","first"].includes(aggregation)||!["denton","cholette"].includes(method)||!["additive","proportional"].includes(mode))throw Error("Configuración no admitida");
  if(!Array.isArray(benchmarks)||!benchmarks.length||!benchmarks.every(Number.isFinite))throw Error("Benchmarks completos y finitos requeridos");
  const k=benchmarks.length,n=k*ratio,N=n+k;if(n>600)throw Error("Máximo 600 períodos por cálculo");
  if(!Array.isArray(indicator)||indicator.length!==n||!indicator.every(Number.isFinite))throw Error("Indicador completo y alineado requerido");

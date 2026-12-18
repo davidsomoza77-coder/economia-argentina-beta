@@ -1,7 +1,7 @@
 /* Chow-Lin experimental: GLS, AR(1) estacionario y máxima verosimilitud perfilada por grilla. */
 (function(root){"use strict";
 function chowLin({benchmarks,indicators,ratio,aggregation="sum",rho=null,allowNegative=false}){
- if(!Array.isArray(benchmarks)||!benchmarks.every(Number.isFinite)||![3,4,12].includes(ratio)||!["sum","mean","first","last"].includes(aggregation))throw Error("Configuración inválida");
+ if(!Array.isArray(benchmarks)||!benchmarks.every(Number.isFinite)||![2,3,4,6,12].includes(ratio)||!["sum","mean","first","last"].includes(aggregation))throw Error("Configuración inválida");
  const k=benchmarks.length,n=k*ratio;
  if(!Array.isArray(indicators)||!indicators.length||indicators.length>5||indicators.some(x=>!Array.isArray(x)||x.length!==n||!x.every(Number.isFinite)))throw Error("Indicadores completos requeridos");
  const p=indicators.length+1;if(k<p+3||n>600)throw Error("Muestra insuficiente o superior a 600 períodos");

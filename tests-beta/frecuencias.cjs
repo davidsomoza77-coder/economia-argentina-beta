@@ -263,3 +263,66 @@ console.log("Adaptador de series originales: calendario, nulos, parciales y proc
  const profile=ECO_UTILIZABILIDAD.profile(c);assert.equal(profile.transformaciones.niv.constante,true);assert.equal(Object.keys(profile.metodos).length,8);assert.equal(profile.metodos.MCO_Y.estado,"sin requisitos mínimos");
  console.log("Ficha de series constantes y límites de solicitud Python OK");
 }
+
+{
+ // M, T, S y A. El oráculo recorre fechas civiles sin usar el conversor.
+ const assert=require("node:assert/strict"), N=require("../motor_nativo.js");
+ const steps={"R/P1M":1,"R/P3M":3,"R/P6M":6,"R/P1Y":12};
+ const date=i=>new Date(Date.UTC(2008,i,1)).toISOString().slice(0,10);
+ const make=(f,n,fn)=>({meta:{id:f,vintage:"sintético",frecuencia:f},observaciones:Array.from({length:n},(_,i)=>[date(i*steps[f]),fn(i)])});
+ const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8*Math.max(1,Math.abs(b)),a+" != "+b);
+ let pares=0,simples=0,avanzadas=0;
+ for(const [a,h] of Object.entries(steps))for(const [b,k] of Object.entries(steps)){
+  if(h===k)continue;
+  pares++;
+  const origen=make(a,108/h,i=>5+i%11+Math.sin(i)), copia=structuredClone(origen);
+  const rules=h<k?["suma","media","cierre","compuesta_pct"]:["reparto_uniforme","nivel_constante","tasa_equivalente_pct"];
+  assert.deepEqual(N.reglas(a,b).map(r=>r[0]),rules);
+  for(const regla of rules){
+   const z=N.convertir(origen,b,regla);
+   assert.equal(z.meta.n,108/k);
+   assert.equal(z.meta.conversion.desde,a);assert.equal(z.meta.conversion.hasta,b);
+   assert.equal(z.meta.conversion.naturaleza,h<k?"agregado":"estimado");
+   z.observaciones.forEach(([d,v],i)=>{
+    const j=Math.floor(i*k/h),n=Math.max(1,k/h);
+    const g=origen.observaciones.slice(j,j+n),val=g.map(r=>r[1]);
+    assert.equal(d,date(i*k));
+    assert.deepEqual(z.periodos_origen[i],[d,g.map(r=>r[0])]);
+    const sum=val.reduce((p,q)=>p+q,0);
+    const expected={suma:sum,media:sum/n,cierre:val.at(-1),compuesta_pct:100*(val.reduce((p,q)=>p*(1+q/100),1)-1),
+      reparto_uniforme:val[0]*k/h,nivel_constante:val[0],tasa_equivalente_pct:100*((1+val[0]/100)**(k/h)-1)};
+    near(v,expected[regla]);
+   });
+   const missing=structuredClone(origen);missing.observaciones.splice(1,1);
+   const m=N.convertir(missing,b,regla);
+   assert.equal(m.observaciones.filter(r=>r[1]===null).length,Math.max(1,h/k));
+   if(h>k)assert.throws(()=>N.muestra([{serie:z}]),/aceptá expresamente/);
+   simples++;
+  }
+  if(h>k){
+   const aux=make(b,108/k,i=>23+Math.cos(1.5*i)+0.2*i);
+   for(const method of ["denton","cholette","chow_lin"]){
+    const z=N.desagregar(origen,b,aux,{method,aggregation:"sum",mode:"additive",rho:0.3,allowNegative:true});
+    assert.equal(z.meta.conversion.indicador.id,b);
+    assert.equal(z.meta.conversion.naturaleza,"estimado");
+    assert.equal(z.observaciones.length,108/k);
+    origen.observaciones.forEach(([d,v],i)=>{
+     const g=z.observaciones.slice(i*h/k,(i+1)*h/k);
+     assert.equal(g[0][0],d);near(g.reduce((p,q)=>p+q[1],0),v);
+     g.forEach(([key],j)=>assert.equal(key,date(i*h+j*k)));
+    });
+    assert.throws(()=>N.muestra([{serie:z}]),/aceptá expresamente/);
+    const gap=structuredClone(aux);gap.observaciones.splice(2,1);
+    assert.throws(()=>N.desagregar(origen,b,gap,{method,aggregation:"sum",allowNegative:true}));
+    avanzadas++;
+   }
+   const x=make(a,6,i=>[-100,-60,-0.5,0,2,1000][i]);
+   const rates=N.convertir(x,b,"tasa_equivalente_pct");
+   x.observaciones.forEach(([,v],i)=>near(100*((1+rates.observaciones[i*h/k][1]/100)**(h/k)-1),v));
+   assert.throws(()=>N.convertir(make(a,2,()=>-101),b,"tasa_equivalente_pct"),/-100/);
+  }
+  assert.deepEqual(origen,copia);
+ }
+ assert.deepEqual([pares,simples,avanzadas],[12,42,18]);
+ console.log("FRECUENCIAS_M_T_S_A",JSON.stringify({pares,simples,avanzadas}));
+}

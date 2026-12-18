@@ -17,7 +17,7 @@ def ref(spec,rho):
     e=y-C@X@beta; er=solve_triangular(L,e,lower=True)
     score=k*np.log(er@er/k)+2*np.log(np.diag(L)).sum()
     return X@beta+R@C.T@np.linalg.solve(V,e),beta,score
-for r,agg,rho,m in itertools.product((3,4,12),("sum","mean","first","last"),(0.,.6,-.4,None),(1,2)):
+for r,agg,rho,m in itertools.product((2,3,4,6,12),("sum","mean","first","last"),(0.,.6,-.4,None),(1,2)):
     n=9*r;t=np.arange(n)
     ind=[10+.2*t+np.sin(t),3+np.cos(t/3)+.003*t*t][:m]
     spec=dict(benchmarks=(50+3*np.arange(9)+4*np.cos(np.arange(9))).tolist(),indicators=[v.tolist() for v in ind],ratio=r,aggregation=agg,rho=rho,allowNegative=True)
