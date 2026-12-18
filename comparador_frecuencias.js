@@ -77,6 +77,10 @@ function comparar(entradas,{frecuencia,tr="niv",desde,hasta}={}){
  });
  const comunes=fechas.filter((d,i)=>datos.every(c=>c.valores[i]!==null));
  if(!comunes.length)throw Error("Sin valores simultáneos. Revisá fechas, faltantes y transformación.");
+ const conjunto=new Set(comunes);
+ for(const c of datos){
+  c.periodos_origen_comunes=new Set(c.referencias.flatMap((r,i)=>conjunto.has(fechas[i])?r.periodos:[])).size;
+ }
  const advertencias=[];
  if(datos.some(c=>c.naturaleza==="estimado"))advertencias.push("Las líneas discontinuas representan estimaciones. Desagregar no crea observaciones independientes y puede inducir autocorrelación o relaciones mecánicas.");
  if(datos.some(c=>c.conversion?.cobertura_no_verificada))advertencias.push("La cobertura de días hábiles y el cierre exacto no están verificados.");
@@ -97,12 +101,13 @@ function csv(informe){
   if(/^[\s\u0000-\u001f]*[=+@-]/.test(t)||/^[\t\r\n]/.test(t))t="'"+t;
   return '"'+t.replaceAll('"','""')+'"';
  };
+ const fuentes=informe.series.map(s=>new Map(s.procedencia.map(([d,,f])=>[d,f])));
  const rows=[["fecha","serie_id","titulo","valor","unidad","frecuencia","transformacion","base_comun","frecuencia_origen","unidad_origen","naturaleza","regla","fuente","vintage","periodos_origen","periodo_referencia","origen_referencia","indicadores","advertencia_metodologica"]];
  informe.fechas.forEach((d,i)=>{
-  for(const s of informe.series){
-   const ref=s.referencias[i];
+  for(const [j,s] of informe.series.entries()){
+   const ref=s.referencias[i],origenes=[...new Set(ref.periodos.map(d=>fuentes[j].get(d)).filter(Boolean))];
    rows.push([d,s.id,s.titulo,s.valores[i],s.unidad,informe.frecuencia,informe.transformacion,informe.base_comun,s.frecuencia_origen,
-    s.unidad_origen,s.naturaleza,s.regla,s.fuente||s.armonizacion?.clave,s.vintage,ref.periodos.join("|"),ref.referencia,ref.periodos_referencia.join("|"),
+    s.unidad_origen,s.naturaleza,s.regla,origenes.join("|")||s.fuente||null,s.vintage,ref.periodos.join("|"),ref.referencia,ref.periodos_referencia.join("|"),
     s.conversion?.indicadores?.map(a=>a.id).join("|"),s.requiere_advertencia?"sí":"no"]);
   }
  });

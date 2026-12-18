@@ -95,5 +95,6 @@ if(process.argv[2]){
  }
  const test=cmp([serie(quarterly,"nivel_constante"),serie(monthly)],M);
  testMuestra(test);
+ assert.equal(test.informe.series[0].periodos_origen_comunes,new Set(test.informe.comunes.map(d=>d.slice(0,4)+"T"+Math.ceil(+d.slice(5,7)/3))).size);
  console.log("COMPARADOR_REAL",JSON.stringify({datos:w.ECO_MANIF.id,base:m.base_comun,trimestres:ref.length,mensuales_estimados_en_comun:test.informe.comunes.length}));
 }

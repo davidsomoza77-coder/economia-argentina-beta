@@ -22,6 +22,7 @@ function indice() {
     if (g.fuente) assert.equal(new URL(g.fuente[1]).hostname, "www.indec.gob.ar");
   }
   for(const [consulta,destino] of [
+    ["comparador semestral","frecuencias"], ["tasa efectiva equivalente","frecuencias"],
     ["deflactacion", "real"], ["DEFLaCTACIÓN","real"], ["PONDIH","pobreza"],
     ["Kish PONDIIO","ingresos"], ["chow-lin","series"], ["PRIMERA ETAPA","series"],
     ["Schur ARDL","series"], ["FEVD Cholesky","series"], ["HAC Bartlett","series"],
@@ -112,6 +113,13 @@ async function navegador() {
     assert.equal(await tema.inputValue(),"");
     assert.deepEqual(cargas,[],"La biblioteca no debe descargar el catálogo por sí sola.");
 
+    await q.fill("comparador semestral");
+    await q.press("Enter");
+    await box.getByRole("link",{name:"Abrir el comparador de frecuencias"}).click();
+    await page.waitForFunction(()=>location.hash==="#observatorio/cat" && document.activeElement.id==="freqBuscar" && document.getElementById("freqPanel").open);
+    assert.deepEqual(cargas,[]);
+    await page.getByRole("link",{name:"Guías de métodos"}).click();
+    await q.waitFor();
     // Debe llevar al control específico sin cambiar la configuración existente.
     const metodo=await page.locator("#masivoMetodo").inputValue();
     await q.fill("Kish PONDIIO");

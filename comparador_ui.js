@@ -24,12 +24,20 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
  const inicial="Buscá por nombre o código, filtrá por frecuencia o probá el ejemplo.";
  busqueda.textContent=inicial;
  function verPanel(){
-  if(document.getElementById("obsCat").hidden||document.getElementById("observatorio").hidden){
-   location.hash="#observatorio/cat";
-   document.querySelector('#obsSub [data-v="cat"]')?.click();
-  }
+  const enfocar=()=>requestAnimationFrame(()=>{
+   if(!panel.getClientRects().length)return;
+   A.CH.freqGrafico?.resize();
+   panel.scrollIntoView({block:"start"});
+   panel.querySelector("summary").focus({preventScroll:true});
+  });
   panel.open=true;
-  requestAnimationFrame(()=>{panel.scrollIntoView({block:"start"});panel.querySelector("summary").focus({preventScroll:true});});
+  if(location.hash!=="#observatorio/cat"){
+   root.addEventListener("hashchange",enfocar,{once:true});
+   location.hash="#observatorio/cat";
+  }else{
+   if(document.getElementById("obsCat").hidden)document.querySelector('#obsSub [data-v="cat"]')?.click();
+   enfocar();
+  }
  }
  function cerrarBusqueda(vaciar=false){
   clearTimeout(timer);ticket++;$("Menu").hidden=true;
@@ -176,6 +184,9 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
   vista=null;resultado.hidden=true;
   $("Alertas").replaceChildren();$("Leyenda").replaceChildren();tabla.replaceChildren();$("PagTabla").replaceChildren();
  }
+ function etiquetaModelo(){
+  abrirModelo.textContent=hayModelo()?"Reemplazar modelo con esta comparación":"Preparar MCO";
+ }
  function calcular(){
   borrar();
   if(!entradas.length){estado.textContent="";return;}
@@ -191,12 +202,16 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
     const estimada=s.naturaleza==="estimado",color=colores[i];
     const legend=el("div"),mark=el("i");
     mark.style.borderTop="3px "+(estimada?"dashed":"solid")+" "+color;
-    const desc=(s.naturaleza==="estimado"?"Estimada":s.naturaleza==="agregado"?"Agregada":"Nativa")+" · "+s.regla;
+    const simple=N.reglas(s.frecuencia_origen,m.frecuencia).find(([key])=>key===s.regla);
+    const desc=simple?simple[1]:estimada?"Estimada · "+s.regla:"Frecuencia de origen";
     const fuente=s.fuente||s.armonizacion?.clave||s.id;
     legend.append(mark,el("b",rol(i)+" · "+s.titulo+" · "+s.unidad),el("span"," · "+desc+" · "+s.validos+" valores"));
     const ficha=el("details");
     ficha.append(el("summary","Fuente y método de "+rol(i)),el("div",[fuente,s.id,C.nombre(s.frecuencia_origen),s.unidad_origen,s.vintage].filter(Boolean).join(" · ")));
     if(s.conversion)ficha.append(el("p",s.conversion.supuesto));
+    if(estimada)legend.append(el("div",s.periodos_origen_comunes+" períodos de origen representados en las "+m.comunes.length+" fechas comunes.","small"));
+    if(s.revision_frecuencia?.nota)ficha.append(el("p",s.revision_frecuencia.nota));
+    if(s.correccion_frecuencia?.nota)ficha.append(el("p",s.correccion_frecuencia.nota));
     if(s.derivacion?.advertencia)ficha.append(el("p",s.derivacion.advertencia));
     legend.append(ficha);$("Leyenda").append(legend);
     return A.ds(rol(i)+" · "+s.unidad,s.valores,i,{spanGaps:false,tension:0,borderColor:color,backgroundColor:color,
@@ -210,7 +225,7 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
    }});
    if(!A.CH.freqGrafico)throw Error("No se pudo abrir el gráfico.");
    vista=r;pintarTabla(0);
-   abrirModelo.textContent=hayModelo()?"Reemplazar modelo con esta comparación":"Preparar MCO";
+   etiquetaModelo();
    $("ModeloNota").textContent="La primera serie es Y. Se conservan las reglas, la escala y el intervalo. "+(m.series.some(s=>s.requiere_advertencia)?"Estimar requiere aceptación expresa. La inferencia queda desactivada por defecto.":"La estimación usa los períodos con datos completos.");
   }catch(e){borrar();estado.textContent=e.message;}
  }
@@ -240,7 +255,8 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
  };
  $("Json").onclick=()=>{if(vista)descargarJSON(vista.informe,"comparacion_frecuencias.json");};
  abrirModelo.onclick=()=>{if(vista)cargarModelo(vista);};
- panel.addEventListener("toggle",()=>{if(panel.open&&vista){A.CH.freqGrafico?.resize();abrirModelo.textContent=hayModelo()?"Reemplazar modelo con esta comparación":"Preparar MCO";}});
+ panel.addEventListener("toggle",()=>{if(panel.open&&vista){A.CH.freqGrafico?.resize();etiquetaModelo();}});
+ root.addEventListener("hashchange",()=>{if(vista)etiquetaModelo();});
  return {agregar,desdeModelo};
 }
 root.ECO_COMPARAR_UI={montar};

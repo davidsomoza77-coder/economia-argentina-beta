@@ -3,6 +3,7 @@
   "use strict";
 
   const destinos = {
+    frecuencias: ["#observatorio/cat", "freqBuscar", "Abrir el comparador de frecuencias"],
     catalogo: ["#observatorio/cat", "masivoQ", "Buscar en el catálogo ampliado"],
     series: ["#econometria/ts", "masivoMetodo", "Ir al selector de estimador"],
     ingresos: ["#econometria/ts", "masivoEphEst", "Construir un indicador de ingresos"],
@@ -42,6 +43,14 @@
     "Abrí «Armonización con catálogo original». Cuando hay un empalme habilitado, contrastá el gráfico de origen con el armonizado y descargá el CSV con la procedencia de cada observación.",
     "Antes de extender la historia, comprobá definición, cobertura, base, unidad, escala y solapamiento. Una coincidencia de valores puede corresponder a dos conceptos diferentes.",
     "tools-beta/armonizar.cjs");
+  guia("Series", "Comparar series de distintas frecuencias", "comparador mensual trimestral semestral anual superponer gráfico escala base 100 común", "frecuencias",
+    "Elegí dos a siete series y una frecuencia común. Definí la regla de cada una y elegí la escala. En base 100 se divide cada nivel por el de la primera fecha común del intervalo y se multiplica por 100. El ejemplo combina el ingreso nominal medio de los ocupados en la EPH con el promedio trimestral del IPC nacional.",
+    "Los índices comparan cambios relativos. Para medir poder adquisitivo necesitás deflactar. Una base nula o negativa impide la comparación en base 100. Los huecos quedan visibles. Preparar MCO conserva las transformaciones y usa los períodos completos.",
+    "comparador_frecuencias.js");
+  guia("Series", "Distribuir una tasa efectiva en subperíodos", "tasa equivalente capitalización mensual trimestral semestral anual", "frecuencias",
+    "Elegí una frecuencia más detallada y la regla de tasa efectiva equivalente. Con una variación efectiva r, en porcentaje, y n subperíodos se usa 100 × [(1 + r / 100)^(1/n) − 1]. Por ejemplo, una variación efectiva semestral se distribuye en seis meses o dos trimestres.",
+    "Se supone una tasa constante dentro del período. Verificá la convención de tasas nominales antes de usarlas. Las variaciones interanuales móviles se superponen. Los datos estimados requieren aceptación expresa para estimar y la inferencia queda omitida por defecto.",
+    "motor_nativo.js");
   guia("Series", "Pasar de meses a trimestres", "periodicidad agregación inflación acumulada IPC flujos stocks", "catalogo",
     "En «Cambiar periodicidad» sumá flujos, elegí el cierre para un saldo al final del período o promediá niveles mensuales. Para acumular tasas porcentuales mensuales, usá capitalización, 100 × [∏(1 + tasa / 100) − 1].",
     "La variación entre dos promedios trimestrales del IPC mide algo distinto de la inflación acumulada entre cierres. La agregación mensual estricta deja sin dato los trimestres incompletos.",

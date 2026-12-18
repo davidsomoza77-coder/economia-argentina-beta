@@ -74,7 +74,7 @@ const site=process.cwd(),origin="http://127.0.0.1:8824";
    await $("freqDesde").fill("2022-01-01");await $("freqHasta").fill("2024-12-01");
    const m=JSON.parse(await descargar("freqJson"));
    assert.equal(m.comunes.length,36);assert.equal(m.frecuencia,"R/P1M");assert.equal(m.base_comun,"2022-01-01");
-   assert.equal(m.series[0].naturaleza,"estimado");assert.equal(m.series[0].procedencia.length,12);
+   assert.equal(m.series[0].naturaleza,"estimado");assert.equal(m.series[0].procedencia.length,12);assert.equal(m.series[0].periodos_origen_comunes,12);
    assert.equal(m.series[1].naturaleza,"nativa");assert.equal(m.series[1].procedencia.length,36);
    assert.ok((await $("freqAlertas").innerText()).includes("independientes"));
    assert.deepEqual(await page.evaluate(()=>APP.CH.freqGrafico.data.datasets.map(s=>[s.borderDash,s.spanGaps])),[[[6,4],false],[[],false]]);
@@ -125,6 +125,33 @@ const site=process.cwd(),origin="http://127.0.0.1:8824";
    assert.ok(await $("freqMenu").isHidden());
    await btn("Quitar serie X1").click();
    assert.ok(await $("freqSalida").isHidden());
+   if(engine==="chromium"){
+    // Cuatro series reales. Sólo se prueba el calendario, sin interpretar la asociación.
+    await $("freqReset").click();await $("freqEjemplo").click();await show();
+    await $("freqDestino").selectOption("R/P1M");await $("freqEscala").selectOption("niv");
+    await $("freqRegla0").selectOption("nivel_constante");await show();
+    await $("freqDesde").fill("2019-01-01");await $("freqHasta").fill("2023-12-01");
+    const ids=["64.2_POBLACION_NUA_0_0_38_9","112.1_IP_2004_A_9"];
+    for(const [j,id] of ids.entries()){
+     await $("freqBuscar").fill(id);
+     await page.locator("#freqResultados button").filter({hasText:id}).first().click();
+     await $("freqRegla"+(2+j)).selectOption("nivel_constante");
+    }
+    await show();await ancho();
+    const cuatro=JSON.parse(await descargar("freqJson"));
+    assert.deepEqual(cuatro.series.map(s=>s.frecuencia_origen),["R/P3M","R/P1M","R/P6M","R/P1Y"]);
+    assert.equal(cuatro.comunes.length,60);
+    assert.deepEqual(cuatro.series.map(s=>s.periodos_origen_comunes),[20,60,10,5]);
+    for(const [j,id] of ids.entries()){
+     const raw=await page.evaluate(async id=>(await APP.masivo.api.serie(id)).observaciones,id);
+     const by=new Map(raw);
+     cuatro.fechas.forEach((d,i)=>{
+      const periodo=d.slice(0,4)+(j===0&&d.slice(5,7)>"06"?"-07-01":"-01-01");
+      assert.equal(cuatro.series[2+j].valores[i],by.get(periodo));
+     });
+    }
+    console.log("CUATRO_ORIGENES_OK",cuatro.comunes.length,cuatro.series.map(s=>s.periodos_origen_comunes));
+   }
    assert.deepEqual(errors,[]);
    console.log("FRECUENCIAS_UI_OK",JSON.stringify({engine,width,base:demo.base_comun,trimestres:demo.comunes.length,meses:m.comunes.length,origen:m.series[0].procedencia.length,inferencia:fit.riesgo_metodologico.inferencia}));
   }catch(e){
