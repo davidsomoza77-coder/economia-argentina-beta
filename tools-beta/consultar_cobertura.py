@@ -132,7 +132,9 @@ def obtain(folder, dest, pending=None, previous=None, seconds=2100):
     if pending:
         prior=json.loads(pending.read_text())["series"]
         missing = [(f, [k for k in ids if retryable(prior[k])]) for f,ids in jobs]
-        jobs = prioritize([(f,ids) for f,ids in missing if ids],prior)
+        # Reducir el tamaño para el último grupo de fallos persistentes.
+        size = 8 if sum(len(ids) for _,ids in missing) <= 100 else 32
+        jobs = prioritize([(f,ids[i:i+size]) for f,ids in missing for i in range(0,len(ids),size)],prior)
     elif previous:
         jobs = prioritize(jobs, json.loads(previous.read_text())["series"])
     deadline = time.monotonic() + seconds
