@@ -156,6 +156,27 @@ def check_catalog(site, motor, hashes, state):
             and link["pilotos"] == len(report["canonicas"])
             and link["alias"] == report["alias_registrados"] == len(load(root / "alias.json")),
             "Armonización incompatible con las versiones publicadas")
+    if "vigencia_ui.js" in hashes or "vigencia" in state:
+        integrated = report["vigencia"]
+        total = integrated["resumen"]
+        profiles = integrated["series"]
+        require(integrated["version"] == 1 and state["vigencia"] == total and
+                total["total"] == len(profiles) == sum(total["origenes"].values()) and
+                total["estados"] == Counter(p["estado"] for p in profiles.values()) and
+                total["total"] == m["series"] + report["universo_original"] - link["pilotos"] + total["origenes"]["eph"],
+                "Inventario de vigencia incompleto")
+        require(set.union(*by_block.values()) <= profiles.keys() and
+                total["observaciones_masivas"] == sum(p["n"] for p in load(root / "catalogo.json")),
+                "Faltan observaciones o series de fuente")
+        channel = motor / "beta_cobertura.json"
+        if channel.is_file():
+            evidence = load(channel)
+            require(evidence["masivo"] == identity and total["api"] == evidence["resumen"] and
+                    integrated["lotes"] == evidence["lotes"], "Corte distinto del canal directo")
+            additions = {k: x["extra"] for k,x in evidence["series"].items() if "extra" in x}
+            require(len(additions) == total["ampliables"] and sum(map(len,additions.values())) == total["nuevos"] and
+                    additions == {k: v["api"]["extra"] for k,v in profiles.items() if v.get("api",{}).get("extra")},
+                    "Ampliaciones sin respaldo en la lectura")
     return m
 
 

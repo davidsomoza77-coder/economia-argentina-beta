@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import datetime as dt
+import gzip
 import hashlib
 import json
 import math
@@ -136,7 +137,8 @@ def build(folder, incoming, previous=None):
         raise ValueError("La consulta corresponde a otra versión")
     aliases = {v["id"] for v in json.loads((folder/"alias.json").read_text()).values()}
     catalog = {m["id"]:m for m in json.loads((folder/"catalogo.json").read_text())}
-    if list(batches(folder)) != [(b["f"],b["ids"]) for b in incoming["lotes"]]:
+    expected = sorted((f,k) for f,ids in batches(folder) for k in ids)
+    if expected != sorted((b["f"],k) for b in incoming["lotes"] for k in b["ids"]):
         raise ValueError("Lotes incompletos")
     blocks,records,proofs={},{},[]
     for batch in incoming["lotes"]:
@@ -176,20 +178,44 @@ def build(folder, incoming, previous=None):
             records[key]={**rec,"lote":pos}
             if "extra" in rec:
                 records[key]["base"]=base
-    summary={"consultadas":len(records),"controles":dict(Counter(r["control"] for r in records.values())),
+    skipped = sum(len(b["ids"]) for b in incoming["lotes"] if b.get("error")=="interrumpido por disponibilidad")
+    summary={"objetivo":len(records),"consultadas":len(records)-skipped,"omitidas":skipped,"controles":dict(Counter(r["control"] for r in records.values())),
              "nuevos":sum(len(r.get("extra",[])) for r in records.values()),
              "sin_revalidar":sum(bool(r.get("sin_revalidar")) for r in records.values()),
-             "sin_respuesta":sum(len(b["ids"]) for b in incoming["lotes"] if "texto" not in b)}
+             "sin_respuesta":sum(len(b["ids"]) for b in incoming["lotes"] if "texto" not in b)-skipped}
     return {"version":1,"masivo":manifest["id"],"lotes":proofs,"series":records,"resumen":summary}
+
+
+def initial(root):
+    path=Path(__file__).with_name("cobertura_inicial.json.gz")
+    if not path.exists():
+        return None
+    report=json.loads(gzip.decompress(path.read_bytes()))
+    manifest=json.loads((root/"series-masivas/manifiesto.json").read_text())
+    if manifest["id"] != report["masivo"]:
+        return None
+    expected={k for _,keys in batches(root/"series-masivas") for k in keys}
+    if report["version"] != 1 or report["series"].keys() != expected:
+        raise ValueError("Evidencia inicial incompatible")
+    return report
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("motor",type=Path)
-    p.add_argument("entrada",type=Path)
+    p.add_argument("entrada",type=Path,nargs="?")
     args=p.parse_args()
     dest=args.motor/"beta_cobertura.json"
-    previous=json.loads(dest.read_text()) if dest.exists() else None
-    report=build(args.motor/"series-masivas",json.loads(args.entrada.read_text()),previous)
-    dest.write_text(encode(report))
+    previous=json.loads(dest.read_text()) if dest.exists() else initial(args.motor)
+    report=build(args.motor/"series-masivas",json.loads(args.entrada.read_text()),previous) if args.entrada else previous
+    if report is None:
+        raise SystemExit("Falta el corte de cobertura para esta versión del catálogo")
+    stats=report["resumen"]
+    if (report["masivo"] != json.loads((args.motor/"series-masivas/manifiesto.json").read_text())["id"]
+            or len(report["series"]) != stats["objetivo"] or stats["objetivo"] != stats["consultadas"]+stats["omitidas"]
+            or stats["controles"] != Counter(r["control"] for r in report["series"].values())
+            or stats["nuevos"] != sum(len(r.get("extra",[])) for r in report["series"].values())):
+        raise ValueError("Corte de continuidad inconsistente")
+    if args.entrada or not dest.exists():
+        dest.write_text(encode(report))
     print("RELECTURA",encode(report["resumen"]))

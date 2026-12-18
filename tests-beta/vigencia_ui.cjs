@@ -36,6 +36,13 @@ const root=process.cwd(),origin="http://127.0.0.1:8812";
    assert.ok(box[0]>240&&box[1]<=box[0]+1&&box[2]<=width+1,JSON.stringify(box));
   };
   await check();
+  if(process.env.RUNNER_TEMP){
+   const target=path.join(process.env.RUNNER_TEMP,"evidencia-beta");
+   if(fs.existsSync(target)){
+    await page.locator("#vigPanel").evaluate(p=>p.scrollIntoView({block:"start"}));
+    await page.screenshot({path:path.join(target,"vigencia-"+engine+".png")});
+   }
+  }
   await page.locator("#vigPag button").last().click();
   await page.waitForFunction(()=>document.querySelector("#vigEstado").textContent.includes("página 2 de"));
   await page.locator('#vigResumen [data-opcion="alternativa"]').click();await ready();
@@ -83,7 +90,7 @@ const root=process.cwd(),origin="http://127.0.0.1:8812";
    assert.ok(y.armonizacion.observaciones>0&&y.vintage.length===64);
    await $("masivoOrigen").selectOption("masiva");
    await $("masivoUniversalQ").fill(y.id.slice(4));
-   await page.locator('#masivoUniversalResultados [role="group"]').first().getByRole("button",{name:"Añadir como X"}).click();
+   await page.locator('#masivoUniversalResultados [role="group"]').filter({hasText:y.id.slice(4)}).filter({hasText:"masiva ·"}).first().getByRole("button",{name:"Añadir como X"}).click();
    await page.waitForFunction(()=>document.querySelector("#masivoUniversalEstado").textContent.includes("ya está seleccionada"));
   }
   assert.equal(requests.filter(u=>u.endsWith("armonizacion.json")).length,1);

@@ -98,7 +98,7 @@ function auditar({report,site,motor,readJS,verified,catalog,quality,meta,legacy}
    add(m,"masiva",fields,{via,valida:!!m.correccion_frecuencia||m.calidad.calendario_valido});
   }
  }
- check(!xtra.size&&(!canal||summary.nuevos===canal.resumen.nuevos&&Object.keys(canal.series).length===canal.resumen.consultadas),"cobertura de canal");
+ check(!xtra.size&&(!canal||summary.nuevos===canal.resumen.nuevos&&Object.keys(canal.series).length===canal.resumen.objetivo),"cobertura de canal");
  for(const [m,rows] of corrections){verificarFrecuencia(m,rows,fix.get(m.correccion_frecuencia.referencia));summary.correcciones++}
  for(const p of report.detalle){
   const k=p.clave,c=cat[k],base=N.desdeOriginal(k,legacy[k],c,meta[k],report.original);

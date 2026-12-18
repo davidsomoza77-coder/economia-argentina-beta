@@ -13,7 +13,7 @@ async function buscar(){const n=++seq;status.textContent="Consultando catálogo�
  const [r]=await Promise.all([api.buscar(q.value,{offset:page*limit,limit,...filtros}),api.armonizacion()]);if(n!==seq)return;
  status.textContent=r.total.toLocaleString("es-AR")+" resultados · datos de fuente, validación estructural";results.replaceChildren();pag.replaceChildren();
  for(const m of r.items){const box=document.createElement("div");box.style.cssText="border-bottom:1px solid var(--line);padding:6px 0";
- const b=button(m.titulo||m.id,()=>detalle(m.id));b.style.cssText="text-align:left;white-space:normal;width:100%";box.append(b);line(box,"Datos",[m.unidad,m.frecuencia,m.fin].filter(Boolean).join(" · "));if(m.calidad)line(box,"Perfil de fuente",m.n+" obs. · "+(m.calidad.vigencia==="no_evaluable"?"calendario por validar":m.calidad.vigencia+" por antigüedad")+" · "+(m.calidad.faltantes_pct==null?"faltantes no evaluables":m.calidad.faltantes_pct+"% faltantes"));const c=api.cobertura(m.id);if(!c?.fin||c.fin===m.fin)window.ECO_VIGENCIA.aviso(box,m,c);else line(box,"Serie armonizada","Disponible hasta "+c.fin);results.append(box);}
+ const b=button(m.titulo||m.id,()=>detalle(m.id));b.style.cssText="text-align:left;white-space:normal;width:100%";box.append(b);line(box,"Datos",[m.unidad,m.frecuencia,m.fin].filter(Boolean).join(" · "));if(m.calidad)line(box,"Perfil de fuente",m.n+" obs. · "+(m.calidad.vigencia==="no_evaluable"?"calendario por validar":m.calidad.vigencia+" por antigüedad")+" · "+(m.calidad.faltantes_pct==null?"faltantes no evaluables":m.calidad.faltantes_pct+"% faltantes"));const c=api.cobertura(m.id);if(!c?.fin||c.fin===m.fin)window.ECO_VIGENCIA?.aviso(box,m,c);else line(box,"Serie armonizada","Disponible hasta "+c.fin);results.append(box);}
  const prev=button("Anterior",()=>{page--;buscar()});prev.disabled=page===0;
  const next=button("Siguiente",()=>{page++;buscar()});next.disabled=(page+1)*limit>=r.total;
  const p=document.createElement("span");p.textContent=" "+(page+1)+" / "+Math.max(1,Math.ceil(r.total/limit))+" ";pag.append(prev,p,next);
@@ -46,12 +46,12 @@ async function detalle(id){const n=++selSeq;ficha.replaceChildren();line(ficha,"
  line(ficha,"ID oficial",id);if(s.meta.dataset_titulo)line(ficha,"Conjunto de datos",s.meta.dataset_titulo);if(s.meta.distribucion_titulo)line(ficha,"Distribución",s.meta.distribucion_titulo);if(s.meta.responsable)line(ficha,"Responsable",s.meta.responsable);line(ficha,"Fuente",["datos.gob.ar",s.meta.fuente,s.meta.catalogo,s.meta.dataset].filter(Boolean).join(" · "));
  const fichaCierre=api.cobertura(id);
  if(fichaCierre&&!ar?.canonicas[id]){
-  window.ECO_VIGENCIA.aviso(ficha,s.meta,fichaCierre);
+  window.ECO_VIGENCIA?.aviso(ficha,s.meta,fichaCierre);
   const opcion=(label,key)=>ficha.append(button(label,async()=>{
    try{const opcion=await api.serieUniversal(key);if(n===selSeq)comparador.agregar(opcion)}
    catch(e){if(n===selSeq)line(ficha,"No se pudo cargar",e.message)}
   }));
-  if(fichaCierre.par?.fin>s.meta.fin)opcion("Comparar la versión que llega a "+window.ECO_VIGENCIA.periodo(fichaCierre.par.fin,s.meta.frecuencia),fichaCierre.par.id);
+  if(fichaCierre.par?.fin>s.meta.fin)opcion("Comparar la versión que llega a "+window.ECO_VIGENCIA?.periodo(fichaCierre.par.fin,s.meta.frecuencia),fichaCierre.par.id);
   if(fichaCierre.api?.nuevos)opcion("Comparar con los nuevos períodos de la API","api:"+id);
  }
  const sourceLink=document.createElement("a");sourceLink.href="https://apis.datos.gob.ar/series/api/series/?ids="+encodeURIComponent(id)+"&metadata=full";sourceLink.target="_blank";sourceLink.rel="noopener noreferrer";sourceLink.textContent="Consultar serie en la API oficial";ficha.append(sourceLink);line(ficha,"Versión del catálogo",s.meta.vintage);line(ficha,"Unidad",s.meta.unidad);line(ficha,"Frecuencia",s.meta.frecuencia);line(ficha,"Cobertura",s.meta.inicio+" a "+s.meta.fin+" · "+s.meta.n+" observaciones");
@@ -348,7 +348,7 @@ function pintarModelo(){if(!variables)return;variables.replaceChildren();const i
   auxiliares({row,origin,fq,role,serie:z.s,aplicar:s=>{z.s=s;invalidar();pintarModelo();}});
   row.append(fq,rule,button("Aplicar frecuencia "+role,()=>{try{z.s=window.ECO_NATIVO.convertir(origin,fq.value,rule.value);invalidar();pintarModelo()}catch(e){msg.textContent=e.message}}));
  }
- window.ECO_VIGENCIA.aviso(row,z.origen.meta,api.cobertura(z.origen.meta.id));
+ window.ECO_VIGENCIA?.aviso(row,origin.meta,api.cobertura(origin.meta.id));
  row.append(button("Quitar "+role,()=>{if(role==="Y")model.y=null;else model.x=model.x.filter(x=>x!==z);invalidar();pintarModelo();}));variables.append(row);}
  actualizarRiesgo(true);
 }
@@ -614,7 +614,7 @@ async function pintarUniversal(reset=false){if(reset)universalPage=0;const seq=+
    state.textContent=$("masivoOrigen").value==="derivada"&&r.origenes?.derivada===0?"Todavía no guardaste series EPH en este navegador.":"Sin coincidencias. Probá otra palabra o quitá los filtros.";
    pag.append(button("Restablecer búsqueda",()=>{for(const k of ["masivoUniversalQ","masivoOrigen","masivoUniversalF"])$(k).value="";$("masivoUniversalQ").focus();pintarUniversal(true)}));return;
  }
- for(const m of r.items){const row=document.createElement("div");row.className="exbar";row.setAttribute("role","group");row.setAttribute("aria-label",m.titulo+" · "+m.id);row.style.overflowWrap="anywhere";line(row,m.titulo,[m.origen,({"R/P1D":"Diaria","R/P1M":"Mensual","R/P3M":"Trimestral","R/P6M":"Semestral","R/P1Y":"Anual"})[m.frecuencia]||m.frecuencia,m.unidad,m.fin,m.clave_original||m.id].filter(Boolean).join(" · "));window.ECO_VIGENCIA.aviso(row,m);for(const role of ["y","x"])row.append(button(role==="y"?"Usar como Y":"Añadir como X",async()=>{try{const s=await api.serieUniversal(m.id);elegirModelo(role,s,state)}catch(e){state.textContent=e.message;}}));row.append(button("Diagnóstico de serie",async()=>{try{const s=await api.serieUniversal(m.id);if(!row.isConnected)return;const prev=row.querySelector("details");if(prev)prev.remove();fichaUtilidad(s,row).open=true;}catch(e){state.textContent=e.message;}}));
+ for(const m of r.items){const row=document.createElement("div");row.className="exbar";row.setAttribute("role","group");row.setAttribute("aria-label",m.titulo+" · "+m.id);row.style.overflowWrap="anywhere";line(row,m.titulo,[m.origen,({"R/P1D":"Diaria","R/P1M":"Mensual","R/P3M":"Trimestral","R/P6M":"Semestral","R/P1Y":"Anual"})[m.frecuencia]||m.frecuencia,m.unidad,m.fin,m.clave_original||m.id].filter(Boolean).join(" · "));window.ECO_VIGENCIA?.aviso(row,m);for(const role of ["y","x"])row.append(button(role==="y"?"Usar como Y":"Añadir como X",async()=>{try{const s=await api.serieUniversal(m.id);elegirModelo(role,s,state)}catch(e){state.textContent=e.message;}}));row.append(button("Diagnóstico de serie",async()=>{try{const s=await api.serieUniversal(m.id);if(!row.isConnected)return;const prev=row.querySelector("details");if(prev)prev.remove();fichaUtilidad(s,row).open=true;}catch(e){state.textContent=e.message;}}));
  const alternativa=m.vigencia?.par?.fin>m.fin?m.vigencia.par.id:m.vigencia?.api?.nuevos&&!m.vigencia.ampliada?"api:"+m.id:null;
  if(alternativa)row.append(button(alternativa.startsWith("api:")?"Ver ampliación":"Ver la otra versión",()=>{
   $("masivoOrigen").value=alternativa.startsWith("api:")?"api":"";
@@ -661,6 +661,6 @@ if(comparador){
  });
  vista.id="masivoCompararModelo";$("masivoMcoAcciones").append(vista);
 }
-window.ECO_VIGENCIA.montar({api,button,comparador,descargarJSON});
+window.ECO_VIGENCIA?.montar({api,button,comparador,descargarJSON});
 A.masivo={buscar,detalle,api,abrir,modelo:model,originalNativo,preparar:s=>window.ECO_MASIVO_PUENTE.preparar(s,A.SR.idx)};
 })();

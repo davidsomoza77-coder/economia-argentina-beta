@@ -26,6 +26,7 @@ function texto(m,c=m.vigencia){
  const partes=[names[c.estado]];
  if(c.oficial)partes.push("INDEC · control "+c.oficial.fecha.slice(0,10));
  else if(c.api?.fecha)partes.push("API · control "+c.api.fecha.slice(0,10));
+ if(c.api?.control==="sin_respuesta")partes.push("Contraste pendiente");
  if(c.api?.sin_revalidar)partes.push("Falló la última consulta. Se conserva el corte anterior.");
  if(c.api?.nuevos&&!c.ampliada)partes.push("Ampliación opcional hasta "+periodo(c.api.hasta,f));
  if(c.par?.fin>fin)partes.push("Otra versión llega a "+periodo(c.par.fin,f)+". Revisá la definición antes de elegir.");
@@ -62,7 +63,7 @@ function montar({api,button,comparador,descargarJSON}){
   b.append(el("b",number(n)),el("span",values[k]));b.dataset.opcion=k;
   $("Resumen").append(b);
  }
- const info=s.api?(number(s.api.consultadas)+" series para contraste directo con la API. "+number(s.api.sin_respuesta)+" sin respuesta. "+
+ const info=s.api?(number(s.api.consultadas)+" series para contraste directo con la API. "+number(s.api.sin_respuesta)+" sin respuesta. "+(s.api.omitidas?number(s.api.omitidas)+" pendientes de consulta. ":"")+
   number(s.nuevos)+" observaciones adicionales disponibles en vistas opcionales. "):"Sin consulta directa adicional para este corte. ";
  $("Explica").textContent=info+"Los estados describen el corte del "+s.fecha+". Una consulta exitosa puede devolver los mismos períodos. Los pares con definiciones pendientes se muestran por separado.";
  function clear(){input.value=filter.value=freq.value=origin.value=""}

@@ -4,6 +4,7 @@ import collections
 import concurrent.futures
 import datetime as dt
 import hashlib
+import itertools
 import json
 from pathlib import Path
 import re
@@ -31,9 +32,11 @@ def batches(folder):
             continue
         groups[m["frecuencia"]].append((m["dataset"], m["distribucion_titulo"], m["id"]))
     for f, entries in groups.items():
-        ids = [row[-1] for row in sorted(entries)]
-        for i in range(0, len(ids), 28):
-            yield f, ids[i:i+28]
+        # La API puede recortar el período común si se mezclan publicaciones.
+        for _, part in itertools.groupby(sorted(entries), key=lambda x: x[:2]):
+            ids = [row[-1] for row in part]
+            for i in range(0, len(ids), 32):
+                yield f, ids[i:i+32]
 
 
 def address(ids):
@@ -46,7 +49,7 @@ def fetch(batch):
     for attempt in range(3):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Economia-Argentina-BETA/cobertura"})
-            with urllib.request.urlopen(req, timeout=25) as response:
+            with urllib.request.urlopen(req, timeout=45) as response:
                 if response.status != 200 or response.url != url:
                     raise ValueError("destino inesperado")
                 raw = response.read(4_000_001)
@@ -58,7 +61,7 @@ def fetch(batch):
                     or [m["field"]["id"] for m in meta[1:]] != ids or
                     meta[0]["frequency"] not in (f, FREQ[f]) or meta[0]["end_date"] != rows[-1][0]
                     or any(len(row) != len(ids)+1 for row in rows)):
-                raise ValueError("identidad, calendario o paginación")
+                raise ValueError("identidad, calendario o paginación "+str((len(meta)-1,len(rows),body.get("count"),meta[0].get("frequency"),meta[0].get("end_date"),rows[-1][0] if rows else None)))
             return dict(f=f, ids=ids, fecha=dt.datetime.now(dt.timezone.utc).isoformat(),
                         sha256=hashlib.sha256(raw).hexdigest(), texto=raw.decode("utf8"))
         except (OSError, KeyError, IndexError, TypeError, ValueError) as exc:
@@ -72,24 +75,26 @@ def fetch(batch):
     return dict(f=f, ids=ids, error=reason)
 
 
-def obtain(folder, dest):
+def obtain(folder, dest, pending=None):
     jobs = list(batches(folder))
-    start = time.monotonic()
-    fail, results = 0, []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-        for i in range(0, len(jobs), 6):
-            if fail >= 12 or time.monotonic()-start > 660:
+    if pending:
+        prior=json.loads(pending.read_text())["series"]
+        jobs = [(f,[k for k in ids if prior[k]["control"]=="sin_respuesta"]) for f,ids in jobs]
+        jobs = [(f,ids) for f,ids in jobs if ids]
+    failures, results = 0, []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+        for i in range(0, len(jobs), 50):
+            if failures >= 40:
                 results.extend(dict(f=f, ids=ids, error="interrumpido por disponibilidad") for f, ids in jobs[i:])
                 break
-            for item in pool.map(fetch, jobs[i:i+6]):
+            for item in pool.map(fetch, jobs[i:i+50]):
                 results.append(item)
                 if "error" in item:
                     print("PENDIENTE", item["ids"][0], item["error"], flush=True)
-                    fail += 1
+                    failures += 1
                 else:
-                    fail = 0
-            if i % 36 == 0:
-                print("CONSULTAS", len(results), "de", len(jobs), flush=True)
+                    failures = 0
+            print("CONSULTAS",len(results),"de",len(jobs),flush=True)
     manifest = json.loads((folder / "manifiesto.json").read_text())
     dest.write_text(json.dumps({"masivo":manifest["id"],"lotes":results},ensure_ascii=False,allow_nan=False))
     print("COBERTURA_API", json.dumps({"lotes": len(results), "consultadas": sum(len(r["ids"]) for r in results),
@@ -100,5 +105,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("folder",type=Path)
     parser.add_argument("dest",type=Path)
+    parser.add_argument("--pendientes",type=Path)
     a=parser.parse_args()
-    obtain(a.folder,a.dest)
+    obtain(a.folder,a.dest,a.pendientes)
