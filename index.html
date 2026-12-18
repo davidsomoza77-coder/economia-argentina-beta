@@ -36,6 +36,35 @@ button,select,input{font:inherit;font-size:16px;color:inherit}[hidden]{display:n
 .sugerencias{display:grid;gap:3px;max-height:250px;overflow:auto;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);position:relative;z-index:4;box-shadow:0 4px 14px #0f28431a}.sugerencias[hidden]{display:none!important}.sugerencias button{display:block;width:100%;text-align:left;border:0;border-radius:6px;padding:8px 10px;background:transparent;color:inherit;font:inherit;cursor:pointer}.sugerencias button:hover,.sugerencias button.on{background:var(--panel);outline:1px solid var(--line)}.sugerencias small{display:block;font-weight:400;color:var(--mute);margin-top:3px}.sugerencias p{margin:6px}.pk{min-width:0}.pk input,.pk select{min-width:0;max-width:100%}#tsAddRes.sugerencias{position:relative;top:auto!important;left:auto;right:auto;max-height:230px}#modLib{align-items:start}.ws-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ws-tools input{flex:1;min-width:130px}.ws-empty{padding:12px;background:var(--panel);border-radius:8px}.modelo-pasos{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.modelo-pasos span{flex:1;min-width:140px;border:1px solid var(--line);padding:8px;border-radius:7px}.modelo-pasos small{display:block;color:var(--mute)}#tsFqInfo{margin:6px 0}.eph-puente{margin:12px 0}.eph-puente select{max-width:100%}.eph-puente .row{align-items:end;flex-wrap:wrap}
 </style><style>@media(max-width:560px){#barra{display:flex;flex-wrap:nowrap!important;height:56px;gap:5px!important;padding:0 8px!important}#barra .gq{flex:1 1 0!important;min-width:48px;margin-left:0}#barra .top{flex:0 0 auto;margin:0;gap:0}#barra #pjOpen{display:inline-flex!important;align-items:center;font-size:0!important;padding:4px 7px!important;white-space:nowrap}#barra #pjOpen::after{font-size:12px;content:"Guardar"}#barra #asBtn{font-size:12px;padding:4px 7px;flex:none}#barra .ib{min-width:32px;flex:none}}</style>
 <style>
+#vigPanel{min-width:0;overflow-wrap:anywhere;margin:0 0 14px}
+#vigPanel summary{font-weight:700;cursor:pointer}
+#vigPanel>summary{font-size:17px}
+#vigCorte{margin-inline-start:6px}
+#vigPanel :is(p,summary,.btn){white-space:normal;line-height:1.5}
+#vigPanel p{margin:8px 0}
+#vigPanel :is(label,.btn,select,input,article,.vigTools,article>div){min-width:0;max-width:100%}
+#vigPanel :is(input,select){background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--ink);min-height:44px;font-size:14px;width:100%}
+#vigPanel :is(.btn,select,input,summary):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#vigPanel .btn{height:auto;min-height:40px;padding:7px 12px;font-size:13px}
+#vigPanel .btn:disabled{opacity:.55}
+#vigResumen,.vigBusca{display:grid;gap:10px;margin:16px 0;grid-template-columns:repeat(4,minmax(0,1fr))}
+#vigResumen button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;padding:12px;background:var(--panel);border:1px solid var(--line);font-weight:600}
+#vigResumen b{font-size:23px;font-variant-numeric:tabular-nums}
+#vigResumen [aria-pressed=true]{background:var(--info);box-shadow:inset 0 0 0 2px var(--ink)}
+.vigBusca{grid-template-columns:1.3fr 1.25fr .8fr 1fr}
+.vigBusca label{display:grid;gap:4px;font-size:13px;font-weight:650}
+.vigTools{display:flex;gap:8px;flex-wrap:wrap}
+#vigPanel .vigAyuda{margin-block:15px;font-size:14px}
+#vigEstado{font-size:14px;font-weight:750;scroll-margin-top:78px}
+#vigLista article{display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,24%);align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+#vigLista h4{margin:0 0 3px;font-size:15px}
+#vigLista details{font-size:13px;margin-top:6px}
+#vigLista .vigTools{flex-direction:column}
+.vigAviso{display:block;max-width:100%;overflow-wrap:anywhere;font-size:13px;line-height:1.5;padding:4px 8px;background:var(--panel);border-radius:5px;margin:4px 0;font-weight:600;color:var(--ink)}
+.vigAviso[data-estado=confirmada]{background:var(--info)}
+.vigAviso:is([data-estado=demorada],[data-estado=revision],[data-estado=discontinuada]){background:var(--aviso)}
+@media(max-width:850px){.vigBusca,#vigResumen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#vigPanel{padding:12px}#vigCorte{display:block;margin:4px 0 0 16px}.vigBusca,#vigLista article{grid-template-columns:1fr}#vigPanel .btn{min-height:44px;flex:1 1 auto}#vigResumen button{padding:9px}#vigPanel :is(input,select){font-size:16px}#vigLista .vigTools{flex-direction:row}}
 #freqPanel{margin:0 0 16px;scroll-margin-top:76px;overflow-wrap:anywhere;min-width:0}
 #freqPanel>summary{font-size:17px;font-weight:750;cursor:pointer}
 #freqContador{display:inline-block;color:var(--acento);margin-inline-start:8px;font-weight:600}
@@ -244,6 +273,32 @@ ul.dots{margin:8px 0 0;padding-left:20px}ul.dots li{margin:4px 0}
   </div>
   </div>
   <div id="obsCat" hidden>
+    <details id="vigPanel" class="card">
+      <summary>Vigencia de las series <span id="vigCorte" class="small mute"></span></summary>
+      <p class="note" id="vigExplica"></p>
+      <div id="vigResumen" aria-label="Filtros rápidos de cobertura"></div>
+      <div class="vigBusca">
+        <label>Indicador o fuente<input type="search" id="vigTexto" placeholder="IPC, industria, salarios…" autocomplete="off"></label>
+        <label>Estado o control<select id="vigFiltro"><option value="">Todos los estados</option></select></label>
+        <label>Periodicidad<select id="vigFrecuencia"><option value="">Todas</option></select></label>
+        <label>Catálogo<select id="vigOrigen"><option value="">Todos</option></select></label>
+      </div>
+      <div class="vigTools">
+        <button type="button" class="btn alt" id="vigReset">Quitar filtros</button>
+        <button type="button" class="btn alt" id="vigCsv" disabled>Descargar CSV</button>
+        <button type="button" class="btn alt" id="vigJson" disabled>Descargar JSON</button>
+      </div>
+      <details class="vigAyuda"><summary>Cómo interpretar la vigencia</summary>
+        <p><b>Al día con la fuente consultada.</b> El último período coincide con la referencia de INDEC o con el último cierre de la API. El contraste con la API compara dos canales de la misma fuente. Verificá la fecha de control.</p>
+        <p><b>Hay períodos posteriores.</b> La consulta detectó datos adicionales. Una ampliación solo está disponible si supera los controles de identidad, continuidad y solapamiento. Elegirla conserva la descarga original.</p>
+        <p><b>Reciente e histórica.</b> Son categorías orientativas. Usamos hasta 14 días, 4 meses, 3 trimestres, 3 semestres o 2 años de distancia según la frecuencia. No acreditan el calendario oficial.</p>
+        <p><b>En revisión.</b> Hay diferencias de valor, cobertura o metadatos, un calendario pendiente de validar o un período abierto. <b>Discontinuada</b> requiere una constancia explícita en el catálogo.</p>
+        <p>Las fechas de inicio de trimestre o semestre representan el período completo. El inventario excluye las series personales. Las descargas incluyen todas las páginas de la selección.</p>
+      </details>
+      <p id="vigEstado" role="status" tabindex="-1"></p>
+      <div id="vigLista"></div>
+      <div class="vigTools" id="vigPag"></div>
+    </details>
     <details id="freqPanel" class="card">
       <summary>Comparar series de distintas frecuencias <span id="freqContador" class="small">Mensual · Trimestral · Semestral · Anual</span></summary>
       <div class="freqCuerpo">
@@ -254,6 +309,7 @@ ul.dots{margin:8px 0 0;padding-left:20px}ul.dots li{margin:4px 0}
           <button class="btn alt" type="button" id="freqEjemplo">Probar ingresos EPH e IPC</button>
         </div>
         <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="freqHistoria" style="width:18px;height:18px;flex-shrink:0">Solo series originales con historia verificada en la API</label>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="freqApi" style="width:18px;height:18px;flex-shrink:0">Solo series con nuevos períodos de la API</label>
         <div id="freqBusquedaEstado" class="small mute" role="status"></div>
         <div id="freqMenu" hidden><div id="freqResultados" aria-label="Series encontradas"></div><div id="freqPaginador" class="freqFila"></div></div>
         <div id="freqConfig" hidden>
@@ -1548,6 +1604,7 @@ ul.dots{margin:8px 0 0;padding-left:20px}ul.dots li{margin:4px 0}
 <script src="motor_nativo.js"></script>
 <script src="utilizabilidad.js"></script>
 <script src="comparador_frecuencias.js"></script>
+<script src="vigencia_ui.js"></script>
 <script src="comparador_ui.js"></script>
 <script src="masivo_ui.js"></script>
 <script src="panel_universal.js"></script>

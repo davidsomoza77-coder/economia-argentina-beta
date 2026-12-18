@@ -25,6 +25,7 @@ if __name__ == "__main__":
     cases += [("iv_hac_ui",), ("var_irf_ui",), ("ardl_largo_ui",), ("observatorio",), ("biblioteca",), ("registro_eph_browser",)]
     if Path("series-masivas/manifiesto.json").is_file():
         cases.append(("masivo",))
+        cases += [("vigencia_ui", engine) for engine in ("chromium", "firefox", "webkit")]
         cases += [("revision_ui", engine) for engine in ("chromium", "firefox", "webkit")]
         cases += [("comparador_ui", engine) for engine in ("chromium", "firefox", "webkit")]
     failed = []

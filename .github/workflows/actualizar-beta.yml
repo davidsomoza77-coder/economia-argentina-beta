@@ -247,7 +247,9 @@ jobs:
             node web/tests-beta/historia_api.cjs sitio motor
             node web/tests-beta/buscador.cjs sitio
             cp sitio/armonizacion.json "$RUNNER_TEMP/evidencia-beta/armonizacion.json"
+            node web/tests-beta/vigencia.cjs sitio | tee "$RUNNER_TEMP/evidencia-beta/vigencia-integrada.log"
           fi
+          python web/tests-beta/continuidad.py
           python web/tests-beta/paquete.py
           python web/tools-beta/verificar_paquete.py --sitio sitio --motor motor --out "$RUNNER_TEMP/evidencia-beta/paquete.json"
           python web/tests-beta/despliegue.py

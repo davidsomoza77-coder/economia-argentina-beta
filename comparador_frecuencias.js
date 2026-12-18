@@ -31,7 +31,7 @@ function comparar(entradas,{frecuencia,tr="niv",desde,hasta}={}){
  const ids=new Set(),f=N.frec(frecuencia);
  let fase=null;
  const cols=entradas.map((e,i)=>{
-  const origen=e.origen,id=origen.meta.id;
+  const origen=e.origen,id=origen.meta.id?.replace(/^historia:/,"original:").replace(/^api:/,"");
   if(!id||ids.has(id))throw Error("Cada serie debe tener un identificador diferente.");
   ids.add(id);
   try{

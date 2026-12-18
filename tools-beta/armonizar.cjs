@@ -2320,7 +2320,7 @@ function readJS(p,name){const context={window:{}};vm.runInNewContext(fs.readFile
  if(typeof v==="number"&&!Number.isFinite(v))throw Error("Número no finito en "+name);
  return v;
 }));}
-function run(motor,site,log=console.log){
+function run(motor,site,log=console.log,auditar){
  const root=path.join(motor,"series-masivas"),manifest=read(path.join(root,"manifiesto.json"));
  const verified=f=>{const b=fs.readFileSync(path.join(root,f)),m=manifest.archivos[f];if(!m||m.bytes!==b.length||m.sha256!==sha(b))throw Error("Huella masiva inválida "+f);return JSON.parse(b)};
  const legacyManifest=readJS(path.join(motor,"manifiesto_datos.js"),"ECO_MANIF");
@@ -2419,8 +2419,12 @@ function run(motor,site,log=console.log){
  log("BALANCE_EMPALMES",JSON.stringify(resumen));
  log("REVISION_COMPLETA_ARMONIZACION",JSON.stringify(candidates.map(r=>({clave:r.clave,id:r.id,nombre:r.nombre,titulo_masivo:r.titulo_masivo,descripcion_masiva:r.descripcion_masiva,distribucion_masiva:r.distribucion_masiva,unidad_original:r.unidad_original,unidad_masiva:r.unidad_masiva,frecuencia_original:r.frecuencia_original,frecuencia_masiva:r.frecuencia_masiva,escala:r.escala,fuente:r.fuente,comunes:r.comunes,max_rel:r.max_rel,extra_anteriores:r.extra_anteriores,extra_posteriores:r.extra_posteriores,calendario_valido:r.calendario_valido,estado:r.estado}))));
  log("CANDIDATOS_ARMONIZACION",JSON.stringify(candidates.filter(r=>r.estado==="coincidencia_numerica"&&r.extra_anteriores>0).sort((a,b)=>b.extra_anteriores-a.extra_anteriores).slice(0,30)));
+ if(auditar){
+  report.vigencia=auditar({report,site,motor,readJS,verified,catalog,quality,meta,legacy});
+  log("VIGENCIA_INTEGRADA",JSON.stringify(report.vigencia.resumen));
+ }
  const bytes=Buffer.from(JSON.stringify(report));
- const sp=path.join(site,"estado_publico.js"),state=readJS(sp,"ECO_ESTADO");state.armonizacion={version:1,sha256:sha(bytes),bytes:bytes.length,original:report.original,masivo:report.masivo,alias:report.alias_registrados,conteos:counts,pilotos:Object.keys(canonical).length};
+ const sp=path.join(site,"estado_publico.js"),state=readJS(sp,"ECO_ESTADO");state.vigencia=report.vigencia?.resumen;state.armonizacion={version:1,sha256:sha(bytes),bytes:bytes.length,original:report.original,masivo:report.masivo,alias:report.alias_registrados,conteos:counts,pilotos:Object.keys(canonical).length};
  // preparar_sitio.py versionó la página antes de incorporar el nuevo informe.
  // Volver a fijar la versión evita que el navegador reutilice un estado anterior.
  const serialized="window.ECO_ESTADO = "+JSON.stringify(state)+";\n";
@@ -2433,5 +2437,5 @@ function run(motor,site,log=console.log){
  log("EXTENSIONES_ARMONIZACION",JSON.stringify(extensiones));
  log("ARMONIZACION",JSON.stringify({alias:report.alias_registrados,conteos:counts,diagnosticos,pilotos:Object.values(canonical).map(s=>({id:s.meta.id,n:s.meta.n,inicio:s.meta.inicio,fin:s.meta.fin}))}));
 }
-if(require.main===module){selfTest();console.log("Fixtures armonización OK");if(process.argv[2]!=="--test"){if(process.argv.length!==4)throw Error("Uso: node armonizar.cjs motor sitio");run(process.argv[2],process.argv[3])}}
+if(require.main===module){selfTest();console.log("Fixtures armonización OK");if(process.argv[2]!=="--test"){if(process.argv.length!==4)throw Error("Uso: node armonizar.cjs motor sitio");run(process.argv[2],process.argv[3],console.log,require("./auditar_vigencia.cjs").auditar)}}
 module.exports={legacyRows,nativeRows,contrast,mergePilot,eligible,periodoParcialNativo,tailPolicy,run};

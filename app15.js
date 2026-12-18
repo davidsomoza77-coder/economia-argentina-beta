@@ -58,10 +58,17 @@ const pintarRes = () => {
   const consulta=$("gq").value;
   if(consulta.trim().length>=3 && A.masivo){
     const gen=++consultaMasiva;
-    A.masivo.api.buscar(consulta,{limit:8}).then(r=>{
-      if(gen!==consultaMasiva||$("gq").value!==consulta||$("gqRes").hidden||!r.items.length)return;
+    Promise.all([A.masivo.api.buscar(consulta,{limit:8}),A.masivo.api.armonizacion()]).then(([r,ar])=>{
+      if(gen!==consultaMasiva||$("gq").value!==consulta||$("gqRes").hidden||!ar)return;
+      for(const [j,item] of s.entries()){
+        const k=item.key,id=ar.detalle.find(p=>p.clave===k&&p.estado==="piloto_habilitado")?.id||"original:"+k;
+        const c=A.masivo.api.cobertura(id),node=$("gqRes").querySelector('button[data-i="'+(v.length+j)+'"] small');
+        if(c&&node)node.textContent+=" · "+window.ECO_VIGENCIA.periodo(c.fin,window.ECO_CAT.series[k].f==="T"?"R/P3M":"R/P1M")+" · "+window.ECO_VIGENCIA.texto({fin:c.fin,frecuencia:window.ECO_CAT.series[k].f==="T"?"R/P3M":"R/P1M"},c);
+      }
+      if(!r.items.length)return;
+      $("gqRes").querySelector("p.mute")?.remove();
       const title=document.createElement("div");title.className="gt";title.textContent="Catálogo ampliado";$("gqRes").append(title);
-      for(const m of r.items){const i=res.length;res.push(()=>A.masivo.abrir(m.id));const b=document.createElement("button");b.setAttribute("role","option");b.dataset.i=i;b.textContent=m.titulo||m.id;const d=document.createElement("small");d.textContent=[m.unidad,m.frecuencia,m.catalogo].filter(Boolean).join(" · ");b.append(d);$("gqRes").append(b);}
+      for(const m of r.items){const i=res.length;res.push(()=>A.masivo.abrir(m.id));const b=document.createElement("button");b.setAttribute("role","option");b.dataset.i=i;b.textContent=m.titulo||m.id;const d=document.createElement("small");const c=A.masivo.api.cobertura(m.id);const status=ar.canonicas[m.id]?"Armonizada hasta "+window.ECO_VIGENCIA.periodo(c.fin,m.frecuencia):window.ECO_VIGENCIA.texto(m,c);d.textContent=[m.unidad,m.frecuencia,m.catalogo,window.ECO_VIGENCIA.periodo(m.fin,m.frecuencia),status].filter(Boolean).join(" · ");b.append(d);$("gqRes").append(b);}
       if(sel<0)sel=0;marcar();
     }).catch(()=>{});
   }
