@@ -14,7 +14,9 @@ function preparar(s){if(s?.meta?.estructura&&s.meta.estructura!=="serie_temporal
  const obs=s.observaciones.map(([d,v])=>{const x=fecha(d),m=x.getUTCMonth();if(seen.has(d)||d<=prior)throw Error("Fechas duplicadas o desordenadas");if(f!=="D"){if(x.getUTCDate()!==1||(f==="T"&&m%3!==0))throw Error("Fecha no alineada al calendario de "+f);const phase=f==="S"?m%6:f==="A"?m:0;if(fase===null)fase=phase;else if(fase!==phase)throw Error("Fase de calendario variable en "+f);}if(v!==null&&!Number.isFinite(v))throw Error("Valor inválido");seen.add(d);prior=d;return [d,v]});
  return {f,obs,fase:fase??0};
 }
-function transformar(s,tr="niv"){const {f,obs}=preparar(s),by=new Map(obs),base=obs.find(([,v])=>v!==null)?.[1];
+function transformar(s,tr="niv"){const {f,obs}=preparar(s),by=new Map(obs);
+ const base=s.meta.base_comparacion?by.get(s.meta.base_comparacion):obs.find(([,v])=>v!==null)?.[1];
+ if(tr==="b100"&&s.meta.base_comparacion&&!(base>0))throw Error("Base común ausente o no positiva en "+s.meta.base_comparacion);
  if(!["niv","vp","vi","dif","log","b100"].includes(tr))throw Error("Transformación desconocida");
  return obs.map(([d,v])=>{let z=null;if(v!==null){if(tr==="niv")z=v;else if(tr==="log")z=v>0?Math.log(v):null;else if(tr==="b100")z=base>0?v/base*100:null;else {const a=by.get(prev(d,f,tr==="vi"));if(a!=null)z=tr==="dif"?v-a:a!==0?(v/a-1)*100:null;}}return [d,Number.isFinite(z)?z:null];});
 }
@@ -153,6 +155,9 @@ function desdeOriginal(key,raw,catalogo,meta,vintage){
  return {meta:{id:"original:"+key,clave_original:key,titulo:catalogo.nombre||raw.nombre||key,unidad:catalogo.unidad,frecuencia:raw.f==="T"?"R/P3M":"R/P1M",inicio:valid[0][0],fin:valid.at(-1)[0],n:valid.length,vintage:vintage||null,fuente:raw.fuente||catalogo.fuente,identidad_fuente:raw.id||null,original:true},observaciones:observations,procedencia:observations.map(([d])=>{const period=d.slice(0,7),cmp=raw.f==="T"?period.slice(0,5)+String(Number(period.slice(5))+2).padStart(2,"0"):period;const src=(meta?.origen||[]).find(x=>cmp>=x.desde&&cmp<=x.hasta);return [d,src?.fuente||"original:"+key]})};
 }
 /* Contrato común: cada columna declara fuente, transformación, rol y rezago calendario. */
+function requiereAdvertencia(s){
+ return s.meta.conversion?.naturaleza==="estimado"||s.meta.conversion?.cobertura_no_verificada===true||!!s.meta.revision_frecuencia;
+}
 function muestra(columnas,op={}){
  if(!Array.isArray(columnas)||!columnas.length||columnas.length>40)throw Error("Especificación de columnas inválida");
  const {f,fase}=preparar(columnas[0].serie);
@@ -164,16 +169,17 @@ function muestra(columnas,op={}){
   if(roles.has(rol))throw Error("Rol duplicado");roles.add(rol);
   return {s,lag,rol,tr,by:new Map(transformar(s,tr).map(([d,v])=>[periodo(d,f),v]))};
  });
- const incierta=c=>c.s.meta.conversion?.naturaleza==="estimado"||c.s.meta.conversion?.cobertura_no_verificada===true||!!c.s.meta.revision_frecuencia;
+ const incierta=c=>requiereAdvertencia(c.s);
  const estimadas=spec.some(incierta),diarias=spec.some(c=>c.s.meta.conversion?.cobertura_no_verificada===true);
  if(estimadas&&op.exploratorio!==true)throw Error("Datos desagregados estimados, agregaciones de cobertura no verificada o frecuencia declarada discrepante: aceptá expresamente la advertencia metodológica antes de estimar.");
  const inferenciaCondicional=estimadas&&op.inferenciaConvencional===true;
- const advertencia="La desagregación no crea información independiente. Puede inducir autocorrelación, relaciones mecánicas, sesgo e inferencia inválida. HC1 y HAC no garantizan corregir estos problemas."+(diarias?" La agregación diaria de valores disponibles no certifica cobertura hábil ni cierre exacto; puede sesgar las comparaciones.":"")+(spec.some(c=>c.s.meta.revision_frecuencia)?" Frecuencia observada distinta de la declarada; definición económica pendiente de corroboración.":"");
+ const vinculos=spec.flatMap(c=>(c.s.meta.conversion?.indicadores||[]).filter(a=>spec.some(o=>o.s.meta.id===a.id)).map(a=>a.id));
+ const advertencia="La desagregación no crea información independiente. Puede inducir autocorrelación, relaciones mecánicas, sesgo e inferencia inválida. HC1 y HAC no garantizan corregir estos problemas."+(diarias?" La agregación diaria de valores disponibles no certifica cobertura hábil ni cierre exacto; puede sesgar las comparaciones.":"")+(spec.some(c=>c.s.meta.revision_frecuencia)?" Frecuencia observada distinta de la declarada; definición económica pendiente de corroboración.":"")+(vinculos.length?" La especificación también incluye un auxiliar usado en la desagregación ("+[...new Set(vinculos)].join(", ")+"). Puede haber una relación mecánica.":"");
  const candidates=spec[0].s.observaciones.map(([d])=>d).filter(d=>(!op.desde||d>=op.desde)&&(!op.hasta||d<=op.hasta));
  const dates=[],time=[],rows=[];
  for(const d of candidates){const t=periodo(d,f),row=spec.map(c=>c.by.get(t-c.lag));if(row.every(Number.isFinite)){dates.push(d);time.push(t);rows.push(row);}}
  if(op.continua===true&&time.some((t,i)=>i>0&&t!==time[i-1]+1))throw Error("La muestra contiene huecos calendario; elegir un tramo continuo.");
- const variables=spec.map(c=>({rol:c.rol,id:c.s.meta.id,vintage:c.s.meta.vintage||null,armonizacion:c.s.meta.armonizacion||null,conversion:c.s.meta.conversion||null,revision_frecuencia:c.s.meta.revision_frecuencia||null,correccion_frecuencia:c.s.meta.correccion_frecuencia||null,derivacion:c.s.meta.derivacion||null,deflactacion:c.s.meta.deflactacion||null,transformacion:c.tr,rezago:c.lag}));
+ const variables=spec.map(c=>({rol:c.rol,id:c.s.meta.id,vintage:c.s.meta.vintage||null,armonizacion:c.s.meta.armonizacion||null,conversion:c.s.meta.conversion||null,revision_frecuencia:c.s.meta.revision_frecuencia||null,correccion_frecuencia:c.s.meta.correccion_frecuencia||null,derivacion:c.s.meta.derivacion||null,deflactacion:c.s.meta.deflactacion||null,transformacion:c.tr,...(c.tr==="b100"&&c.s.meta.base_comparacion?{base_comparacion:c.s.meta.base_comparacion}:{}),rezago:c.lag}));
  const riesgo=estimadas?{version:1,aceptacion_explicita:true,inferencia:inferenciaCondicional?"convencional_condicional_no_validada":"omitida",advertencia,filas_ajuste:dates.length,variables:spec.flatMap(c=>incierta(c)?[{rol:c.rol,id:c.s.meta.id,titulo:c.s.meta.titulo||c.s.meta.id,frecuencia_origen:c.s.meta.conversion?.desde||c.s.meta.frecuencia_declarada,frecuencia_ajuste:c.s.meta.frecuencia,regla:c.s.meta.conversion?.regla||"frecuencia_declarada_discrepante",observaciones_origen_disponibles:c.s.meta.conversion?.observaciones_origen??c.s.meta.n}]:[])}:null;
  return {contrato:"ecoarg-muestra-temporal-v1",estructura:estructura.temporal(dates,f),frecuencia:f,fechas:dates,time,filas:rows,columnas:spec.map((_,i)=>rows.map(r=>r[i])),variables,diagnostico:{candidatas:candidates.length,completas:dates.length,descartadas:candidates.length-dates.length,huecos:time.slice(1).reduce((n,t,i)=>n+t-time[i]-1,0),politica:"casos completos; rezagos por calendario; sin imputación"},exploratorio:estimadas,riesgo_metodologico:riesgo};
 }
@@ -443,5 +449,5 @@ function deflactarEPH(s,ipc,base){
  const obs=s.observaciones.map(([d,v])=>[d,v!==null&&p.get(d)>0?v*b/p.get(d):null]),valid=obs.filter(r=>r[1]!==null);if(!valid.length)throw Error("No hay solapamiento con IPC completo");
  return {...s,meta:{...s.meta,id:s.meta.id+":real:"+ipc.meta.id+":"+base,titulo:s.meta.titulo+" · real ("+base+")",unidad:"ARS de "+base,inicio:valid[0][0],fin:valid.at(-1)[0],n:valid.length,deflactacion:{ipc:ipc.meta.id,vintage:ipc.meta.vintage||null,base,regla:"promedio de tres niveles mensuales completos",indice_base:b,periodos_sin_ipc:s.observaciones.filter(([d,v])=>v!==null&&!(p.get(d)>0)).map(([d])=>d)}},observaciones:obs};
 }
-const api={frec,reglas,preparar,transformar,alinear,malla,convertir,desagregar,desdeOriginal,muestra,estimar,estimarIV,estimarVAR,estimarARDL,estimarFGLS,solicitudPython,macroEPH,EPH_INDICADORES,EPH_REGIONES,serieEPH,serieEPHPersonalizada,serieEPHPersonalizadaSecuencial,deflactarEPH};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
+const api={frec,reglas,anterior:prev,requiereAdvertencia,preparar,transformar,alinear,malla,convertir,desagregar,desdeOriginal,muestra,estimar,estimarIV,estimarVAR,estimarARDL,estimarFGLS,solicitudPython,macroEPH,EPH_INDICADORES,EPH_REGIONES,serieEPH,serieEPHPersonalizada,serieEPHPersonalizadaSecuencial,deflactarEPH};if(typeof module==="object"&&module.exports)module.exports=api;else root.ECO_NATIVO=api;
 })(typeof window!=="undefined"?window:globalThis);

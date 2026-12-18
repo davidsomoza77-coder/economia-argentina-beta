@@ -11,6 +11,7 @@ from pathlib import Path
 BASE = "https://davidsomoza77-coder.github.io/economia-argentina-beta/"
 REQUIRED = ("index.html", "estado_publico.js", "manifiesto_datos.js", "data.js",
             "eph_series.js", "eph_pobreza.js", "motor_nativo.js", "masivo_ui.js",
+            "denton.js", "chow_lin.js", "comparador_frecuencias.js", "comparador_ui.js",
             "acceso_masivo.js", "observatorio_beta.js", "biblioteca_beta.js",
             "eph-historica/manifiesto.json", "series-masivas/manifiesto.json", "armonizacion.json")
 

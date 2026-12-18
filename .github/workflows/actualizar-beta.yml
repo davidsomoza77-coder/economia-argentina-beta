@@ -217,6 +217,7 @@ jobs:
           python web/tools-beta/preparar_eph_historica.py --manifest web/tools-beta/eph_historica_aprobada.json --cache "$RUNNER_TEMP/eph-cache" --dest sitio/eph-historica
           cp sitio/eph-historica/manifiesto.json "$RUNNER_TEMP/evidencia-beta/eph-historica.json"
           node web/tests-beta/frecuencias.cjs
+          node web/tests-beta/comparador.cjs sitio
           node web/denton.js
           python web/tests-beta/denton_reference.py
           python web/tests-beta/chow_lin_reference.py

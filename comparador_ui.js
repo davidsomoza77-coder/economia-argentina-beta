@@ -1,0 +1,247 @@
+/* Comparaciones locales. El catálogo sólo se consulta al buscar. */
+(function(root){
+"use strict";
+const C=root.ECO_COMPARADOR, N=root.ECO_NATIVO;
+const $=key=>document.getElementById("freq"+key);
+const num=x=>x===null?"Sin dato":x.toLocaleString("es-AR",{maximumSignificantDigits:8});
+const el=(tipo,texto,clase)=>{
+ const z=document.createElement(tipo);
+ if(texto!=null)z.textContent=texto;
+ if(clase)z.className=clase;
+ return z;
+};
+const opciones=(control,items)=>{
+ for(const [key,label] of Object.entries(items))control.add(new Option(label,key));
+};
+function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
+ const panel=$("Panel"),q=$("Buscar"),filtro=$("Origen"),busqueda=$("BusquedaEstado"),lista=$("Resultados");
+ const fq=$("Destino"),tr=$("Escala"),desde=$("Desde"),hasta=$("Hasta"),seleccion=$("Series"),estado=$("Estado");
+ const resultado=$("Salida"),tabla=$("Tabla"),abrirModelo=$("Modelo");
+ const colores=["#2479c2","#d14a58","#158878","#9e7312","#8e5abc","#c15b17","#65718c"];
+ const rol=i=>i?"X"+i:"Y";
+ let entradas=[],vista=null,ticket=0,timer,carga=0;
+ opciones(fq,C.frecuencias);opciones(filtro,C.frecuencias);opciones(tr,C.transformaciones);
+ const inicial="Buscá por nombre o código, filtrá por frecuencia o probá el ejemplo.";
+ busqueda.textContent=inicial;
+ function verPanel(){
+  if(document.getElementById("obsCat").hidden||document.getElementById("observatorio").hidden){
+   location.hash="#observatorio/cat";
+   document.querySelector('#obsSub [data-v="cat"]')?.click();
+  }
+  panel.open=true;
+  requestAnimationFrame(()=>{panel.scrollIntoView({block:"start"});panel.querySelector("summary").focus({preventScroll:true});});
+ }
+ function cerrarBusqueda(vaciar=false){
+  clearTimeout(timer);ticket++;$("Menu").hidden=true;
+  lista.replaceChildren();$("Paginador").replaceChildren();
+  if(vaciar){q.value="";filtro.value="";}
+  busqueda.textContent=inicial;
+ }
+ function pagina(host,pag,n,limite,fn){
+  const paginas=Math.ceil(n/limite);
+  host.replaceChildren();
+  if(paginas<2)return;
+  const ant=button("Anterior",()=>fn(pag-1)),sig=button("Siguiente",()=>fn(pag+1));
+  ant.disabled=pag===0;sig.disabled=pag+1>=paginas;
+  host.append(ant,el("span",(pag+1)+" de "+paginas),sig);
+ }
+ async function buscar(pag=0){
+  const seq=++ticket,limite=10;
+  if(!q.value.trim()&&!filtro.value){cerrarBusqueda();return;}
+  busqueda.textContent="Buscando…";
+  try{
+   const r=await api.buscarUniversal(q.value.trim(),{frecuencia:filtro.value,offset:pag*limite,limit:limite});
+   if(seq!==ticket)return;
+   lista.replaceChildren();$("Menu").hidden=r.total===0;
+   busqueda.textContent=r.total?r.total.toLocaleString("es-AR")+" coincidencias. Usá las flechas para recorrerlas y Enter para elegir.":"Sin coincidencias. Probá otro nombre o frecuencia.";
+   for(const m of r.items){
+    const b=button(m.titulo||m.id,async()=>{
+     if(seq!==ticket)return;
+     const turno=++carga;
+     b.disabled=true;busqueda.textContent="Leyendo "+m.id+"…";
+     try{
+      const s=await api.serieUniversal(m.id);
+      if(seq!==ticket||turno!==carga)return;
+      incluir(s,s);cerrarBusqueda(true);q.focus({preventScroll:true});
+     }catch(e){if(seq===ticket&&turno===carga)busqueda.textContent=e.message;}
+     finally{b.disabled=false;}
+    });
+    b.append(el("span",[C.nombre(m.frecuencia),m.origen,m.id,m.unidad,m.inicio,m.fin].filter(Boolean).join(" · "),"small"));
+    lista.append(b);
+   }
+   lista.scrollTop=0;pagina($("Paginador"),pag,r.total,limite,buscar);
+   if(pag)lista.firstElementChild?.focus();
+  }catch(e){if(seq===ticket){cerrarBusqueda();busqueda.textContent=e.message;}}
+ }
+ q.addEventListener("input",()=>{cerrarBusqueda();timer=setTimeout(()=>buscar(),180)});
+ filtro.onchange=()=>{cerrarBusqueda();buscar()};
+ panel.addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing||e.target!==q&&!lista.contains(e.target))return;
+  if(e.key==="Escape"){e.preventDefault();e.stopPropagation();cerrarBusqueda(true);q.focus();return;}
+  if(!["ArrowDown","ArrowUp"].includes(e.key)||!lista.childElementCount)return;
+  e.preventDefault();e.stopPropagation();
+  const i=[...lista.children].indexOf(e.target),step=e.key==="ArrowDown"?1:-1;
+  if(i===0&&step<0)q.focus();
+  else lista.children[i<0?(step>0?0:lista.children.length-1):Math.min(i+step,lista.children.length-1)].focus();
+ });
+ function armar(origen,s){
+  N.preparar(origen);
+  if(origen.meta.conversion)throw Error("Volvé a seleccionar la serie de origen.");
+  const c=s?.meta.conversion,aplica=c?.hasta===fq.value;
+  return {origen,regla:aplica&&!c.indicadores?c.regla:"",ajustada:aplica&&c.indicadores?s:null};
+ }
+ function incluir(origen,s){
+  const index=entradas.findIndex(v=>v.origen.meta.id===origen.meta.id);
+  if(index!==-1)throw Error("Esta serie ya figura como "+rol(index)+".");
+  if(entradas.length>=7)throw Error("Ya elegiste siete series. Quitá una para seguir.");
+  if(!entradas.length)fq.value=C.frecuencias[s.meta.frecuencia]?s.meta.frecuencia:"R/P1M";
+  entradas.push(armar(origen,s));pintar();
+ }
+ function agregar(origen,s=origen){
+  cerrarBusqueda(true);verPanel();
+  try{incluir(origen,s);}catch(e){busqueda.textContent=e.message;}
+ }
+ function desdeModelo(vars,d,h){
+  cerrarBusqueda(true);verPanel();
+  try{
+   fq.value=C.frecuencias[vars[0].s.meta.frecuencia]?vars[0].s.meta.frecuencia:"R/P1M";
+   const lista=vars.map(z=>armar(z.origen||z.s,z.s));
+   const uniforme=vars.every(z=>z.tr===vars[0].tr);
+   tr.value=uniforme?vars[0].tr:"niv";desde.value=d;hasta.value=h;
+   entradas=lista;pintar();
+   busqueda.textContent=uniforme?"Series del modelo. La comparación usa una escala común.":"El modelo tiene distintas transformaciones. El gráfico se abre en niveles.";
+  }catch(e){busqueda.textContent=e.message;}
+ }
+ $("Ejemplo").onclick=async()=>{
+  const boton=$("Ejemplo"),turno=++carga;
+  cerrarBusqueda(true);boton.disabled=true;busqueda.textContent="Cargando ingresos de ocupados e IPC…";
+  try{
+   const [y,x]=await Promise.all(["eph:y_oc:total","original:ipc"].map(id=>api.serieUniversal(id)));
+   if(turno!==carga||entradas.length)return;
+   fq.value="R/P3M";tr.value="b100";
+   entradas=[armar(y,y),{...armar(x,x),regla:"media"}];pintar();
+   busqueda.textContent="Ingreso medio nominal de ocupados en aglomerados EPH e IPC nacional. El IPC usa tres niveles mensuales completos por trimestre.";
+  }catch(e){if(turno===carga)busqueda.textContent=e.message;}
+  finally{boton.disabled=false;}
+ };
+ function pintar(foco){
+  seleccion.replaceChildren();
+  const n=entradas.length;
+  $("Config").hidden=!n;$("Ejemplo").hidden=!!n;
+  $("Contador").textContent=n?n+" de 7 · "+C.nombre(fq.value):"Mensual · Trimestral · Semestral · Anual";
+  entradas.forEach((e,i)=>{
+   const m=e.origen.meta,alias=rol(i),row=el("div",null,"freqSerie"),line=el("div",null,"freqFila");
+   const info=el("div",null,"freqAncho");
+   row.setAttribute("role","group");row.setAttribute("aria-label","Serie "+alias);
+   info.append(el("b",alias+" · "+(m.titulo||m.id)),el("div",[m.id,C.nombre(m.frecuencia),m.unidad,m.inicio,m.fin].filter(Boolean).join(" · "),"small mute"));
+   line.append(info);row.append(line);
+   const opcionesRegla=N.reglas(m.frecuencia,fq.value);
+   if(opcionesRegla.length){
+    const label=el("label","Regla de "+alias,"freqMetodo"),regla=el("select");
+    regla.setAttribute("aria-label","Regla de "+alias);regla.id="freqRegla"+i;
+    regla.add(new Option("Elegí una regla",""));
+    for(const [key,desc] of opcionesRegla)regla.add(new Option(desc,key));
+    if(e.ajustada)regla.add(new Option("Ajuste con indicador aplicado","aux"));
+    regla.value=e.ajustada?"aux":e.regla;
+    regla.onchange=()=>{
+     e.regla=regla.value;e.ajustada=null;
+     pintar("freqRegla"+i);
+    };
+    label.append(regla);line.append(label);
+    if(opcionesRegla.some(([k])=>k==="reparto_uniforme")&&!m.revision_frecuencia){
+     auxiliares({row,origin:e.origen,fq:{value:fq.value},role:"serie "+alias,serie:e.ajustada,
+      aplicar:s=>{e.regla="";e.ajustada=s;pintar("freqRegla"+i);}});
+    }
+    if(e.ajustada){
+     const c=e.ajustada.meta.conversion;
+     row.append(el("p",c.regla+" · "+c.indicadores.map(x=>x.id).join(", ")+" · Error de restricción "+c.error_restriccion.toExponential(2),"small"));
+    }
+   }else line.append(el("span","Sin conversión","small mute"));
+   if(i)line.append(button("Hacer Y",()=>{entradas.splice(i,1);entradas.unshift(e);pintar("freqDestino");}));
+   const quitar=button("Quitar",()=>{entradas.splice(i,1);if(!entradas.length)limpiar();else pintar("freqDestino");});
+   quitar.setAttribute("aria-label","Quitar serie "+alias);line.append(quitar);seleccion.append(row);
+  });
+  calcular();
+  if(foco)document.getElementById(foco)?.focus({preventScroll:true});
+ }
+ function limpiar(){
+  carga++;cerrarBusqueda(true);entradas=[];desde.value=hasta.value="";tr.value="niv";fq.value="R/P1M";pintar();q.focus();
+ }
+ $("Reset").onclick=limpiar;
+ fq.onchange=()=>{for(const e of entradas){e.regla="";e.ajustada=null;}pintar();};
+ tr.onchange=()=>calcular();
+ for(const fecha of [desde,hasta])fecha.oninput=()=>calcular();
+ function borrar(){
+  if(A.CH.freqGrafico){A.CH.freqGrafico.destroy();delete A.CH.freqGrafico;}
+  vista=null;resultado.hidden=true;
+  $("Alertas").replaceChildren();$("Leyenda").replaceChildren();tabla.replaceChildren();$("PagTabla").replaceChildren();
+ }
+ function calcular(){
+  borrar();
+  if(!entradas.length){estado.textContent="";return;}
+  if(entradas.length<2){estado.textContent="Agregá otra serie para comparar.";return;}
+  try{
+   if(!desde.validity.valid||!hasta.validity.valid)throw Error("Revisá las fechas del intervalo.");
+   const r=C.comparar(entradas,{frecuencia:fq.value,tr:tr.value,desde:desde.value,hasta:hasta.value});
+   const m=r.informe;
+   estado.textContent=m.comunes.length+" de "+m.fechas.length+" períodos con datos simultáneos · "+m.desde+" a "+m.hasta+(m.base_comun?" · Base 100 en "+m.base_comun:"");
+   for(const t of m.advertencias)$("Alertas").append(el("p",t));
+   resultado.hidden=false;
+   const datasets=m.series.map((s,i)=>{
+    const estimada=s.naturaleza==="estimado",color=colores[i];
+    const legend=el("div"),mark=el("i");
+    mark.style.borderTop="3px "+(estimada?"dashed":"solid")+" "+color;
+    const desc=(s.naturaleza==="estimado"?"Estimada":s.naturaleza==="agregado"?"Agregada":"Nativa")+" · "+s.regla;
+    const fuente=s.fuente||s.armonizacion?.clave||s.id;
+    legend.append(mark,el("b",rol(i)+" · "+s.titulo+" · "+s.unidad),el("span"," · "+desc+" · "+s.validos+" valores"));
+    const ficha=el("details");
+    ficha.append(el("summary","Fuente y método de "+rol(i)),el("div",[fuente,s.id,C.nombre(s.frecuencia_origen),s.unidad_origen,s.vintage].filter(Boolean).join(" · ")));
+    if(s.conversion)ficha.append(el("p",s.conversion.supuesto));
+    if(s.derivacion?.advertencia)ficha.append(el("p",s.derivacion.advertencia));
+    legend.append(ficha);$("Leyenda").append(legend);
+    return A.ds(rol(i)+" · "+s.unidad,s.valores,i,{spanGaps:false,tension:0,borderColor:color,backgroundColor:color,
+     borderDash:estimada?[6,4]:[],pointRadius:ctx=>s.valores.length<=30||
+      (s.valores[ctx.dataIndex-1]==null&&s.valores[ctx.dataIndex+1]==null)?2:0});
+   });
+   const unidades=new Set(m.series.map(s=>s.unidad));
+   A.chart("freqGrafico",{type:"line",data:{labels:m.fechas,datasets},options:{
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+" · "+num(c.parsed.y)}}},
+    scales:{x:{ticks:{maxTicksLimit:8,maxRotation:35}},y:{title:{display:unidades.size===1,text:m.series[0].unidad}}}
+   }});
+   if(!A.CH.freqGrafico)throw Error("No se pudo abrir el gráfico.");
+   vista=r;pintarTabla(0);
+   abrirModelo.textContent=hayModelo()?"Reemplazar modelo con esta comparación":"Preparar MCO";
+   $("ModeloNota").textContent="La primera serie es Y. Se conservan las reglas, la escala y el intervalo. "+(m.series.some(s=>s.requiere_advertencia)?"Estimar requiere aceptación expresa. La inferencia queda desactivada por defecto.":"La estimación usa los períodos con datos completos.");
+  }catch(e){borrar();estado.textContent=e.message;}
+ }
+ function pintarTabla(pag){
+  const m=vista.informe,limite=10;
+  tabla.replaceChildren();
+  const tit=tabla.createTHead().insertRow();
+  for(const label of ["Período",...m.series.map((s,i)=>rol(i)+" · "+s.unidad)]){
+   const th=el("th",label);th.scope="col";tit.append(th);
+  }
+  const tbody=tabla.createTBody();
+  for(let j=pag*limite;j<Math.min(m.fechas.length,(pag+1)*limite);j++){
+   const i=m.fechas.length-1-j,row=tbody.insertRow(),h=el("th",m.fechas[i]);h.scope="row";row.append(h);
+   for(const s of m.series){
+    const cell=row.insertCell(),r=s.referencias[i],g=r.periodos;
+    cell.textContent=num(s.valores[i]);
+    const txt=g.length>1?g[0]+" a "+g.at(-1):g[0]||"Sin registro";
+    cell.append(el("small",txt+(r.referencia?" · Ref. "+r.referencia:""),"mute"));
+   }
+  }
+  pagina($("PagTabla"),pag,m.fechas.length,limite,pintarTabla);
+ }
+ $("Csv").onclick=()=>{
+  if(!vista)return;
+  const url=URL.createObjectURL(new Blob(["\ufeff",C.csv(vista.informe)],{type:"text/csv;charset=utf-8"}));
+  const a=el("a");a.href=url;a.download="comparacion_frecuencias.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ };
+ $("Json").onclick=()=>{if(vista)descargarJSON(vista.informe,"comparacion_frecuencias.json");};
+ abrirModelo.onclick=()=>{if(vista)cargarModelo(vista);};
+ panel.addEventListener("toggle",()=>{if(panel.open&&vista){A.CH.freqGrafico?.resize();abrirModelo.textContent=hayModelo()?"Reemplazar modelo con esta comparación":"Preparar MCO";}});
+ return {agregar,desdeModelo};
+}
+root.ECO_COMPARAR_UI={montar};
+})(window);

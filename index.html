@@ -35,6 +35,49 @@ button,select,input{font:inherit;font-size:16px;color:inherit}[hidden]{display:n
 <style>
 .sugerencias{display:grid;gap:3px;max-height:250px;overflow:auto;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);position:relative;z-index:4;box-shadow:0 4px 14px #0f28431a}.sugerencias[hidden]{display:none!important}.sugerencias button{display:block;width:100%;text-align:left;border:0;border-radius:6px;padding:8px 10px;background:transparent;color:inherit;font:inherit;cursor:pointer}.sugerencias button:hover,.sugerencias button.on{background:var(--panel);outline:1px solid var(--line)}.sugerencias small{display:block;font-weight:400;color:var(--mute);margin-top:3px}.sugerencias p{margin:6px}.pk{min-width:0}.pk input,.pk select{min-width:0;max-width:100%}#tsAddRes.sugerencias{position:relative;top:auto!important;left:auto;right:auto;max-height:230px}#modLib{align-items:start}.ws-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ws-tools input{flex:1;min-width:130px}.ws-empty{padding:12px;background:var(--panel);border-radius:8px}.modelo-pasos{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.modelo-pasos span{flex:1;min-width:140px;border:1px solid var(--line);padding:8px;border-radius:7px}.modelo-pasos small{display:block;color:var(--mute)}#tsFqInfo{margin:6px 0}.eph-puente{margin:12px 0}.eph-puente select{max-width:100%}.eph-puente .row{align-items:end;flex-wrap:wrap}
 </style><style>@media(max-width:560px){#barra{display:flex;flex-wrap:nowrap!important;height:56px;gap:5px!important;padding:0 8px!important}#barra .gq{flex:1 1 0!important;min-width:48px;margin-left:0}#barra .top{flex:0 0 auto;margin:0;gap:0}#barra #pjOpen{display:inline-flex!important;align-items:center;font-size:0!important;padding:4px 7px!important;white-space:nowrap}#barra #pjOpen::after{font-size:12px;content:"Guardar"}#barra #asBtn{font-size:12px;padding:4px 7px;flex:none}#barra .ib{min-width:32px;flex:none}}</style>
+<style>
+#freqPanel{margin:0 0 16px;scroll-margin-top:76px;overflow-wrap:anywhere;min-width:0}
+#freqPanel>summary{font-size:17px;font-weight:750;cursor:pointer}
+#freqContador{display:inline-block;color:var(--acento);margin-inline-start:8px;font-weight:600}
+#freqPanel .freqCuerpo{margin-top:12px}
+#freqPanel :is(.freqFila,.freqCuerpo,#freqSeries,#freqLeyenda){display:flex;gap:10px;min-width:0}
+#freqPanel :is(.freqCuerpo,#freqSeries,#freqLeyenda){flex-direction:column}
+#freqPanel .freqFila{align-items:end;flex-wrap:wrap}
+#freqPanel .freqFila>*,#freqPanel *{min-width:0;max-width:100%}
+#freqPanel .freqAncho{flex:1 1 230px}
+#freqPanel label{display:grid;gap:4px;font-size:13px;font-weight:600}
+#freqPanel input:not([type=checkbox]),#freqPanel select{width:100%;min-height:44px;border-radius:8px;background:var(--bg);color:var(--ink);padding:6px 8px;border:1px solid var(--line);font-size:15px}
+#freqPanel .btn{white-space:normal;overflow-wrap:anywhere;font-size:14px}
+#freqPanel .note,#freqPanel p{margin:4px 0}
+#freqPanel :is(#freqDetalle,.freqGuia,.freqSerie details){margin:10px 0 0;font-size:14px}
+#freqPanel summary{cursor:pointer;font-weight:650}
+#freqPanel .freqSerie{border-radius:9px;background:var(--panel);padding:12px}
+#freqPanel .freqSerie b{font-size:15px}
+#freqPanel .freqSerie .freqMetodo{flex:0 1 305px}
+#freqPanel .freqSerie details[open]{display:grid;gap:7px}
+#freqPanel .freqSerie label:has(input[type=checkbox]){display:flex;align-items:center}
+#freqPanel #freqResultados{max-height:275px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+#freqResultados button{display:block;text-align:left;width:100%;background:var(--bg);color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:10px 12px;border-radius:0}
+#freqResultados button:hover,#freqResultados button:focus-visible{background:var(--info);outline-offset:-3px}
+#freqResultados button span{display:block;color:var(--mute);font-weight:500}
+#freqPanel #freqEstado:not(:empty){padding:10px 12px;font-size:14px;background:var(--info);border-radius:8px;font-weight:600}
+#freqPanel #freqAlertas:not(:empty){padding:10px 12px;background:var(--aviso);border-radius:8px;margin-bottom:12px;font-size:14px}
+#freqPanel #freqLeyenda{margin:10px 0 16px;font-size:13px;gap:5px}
+#freqLeyenda i{display:inline-block;width:26px;vertical-align:middle;margin-right:7px}
+#freqPanel #freqPaginador,#freqPanel #freqPagTabla{align-items:center;margin-top:6px;font-size:13px}
+#freqPanel #freqTabla{width:100%;font-variant-numeric:tabular-nums}
+#freqPanel #freqTabla td,#freqPanel #freqTabla th{white-space:nowrap;padding:8px;vertical-align:top;text-align:right}
+#freqPanel #freqTabla td small{display:block;white-space:normal;min-width:125px}
+#freqPanel :is(.scroll,#freqEstado,button,input,select){scroll-margin-top:76px}
+#masivoMco{scroll-margin-top:76px}
+@media(max-width:650px){
+ #freqPanel{padding:12px}
+ #freqContador{display:block;margin:5px 0 0}
+ #freqPanel .freqFila>label,#freqPanel .freqFila>.freqAncho,#freqPanel .freqSerie .freqMetodo{flex:1 1 100%}
+ #freqPanel .freqFila>button{flex:1 1 auto}
+ #freqPanel .cv{height:255px}
+}
+</style>
 </head>
 <body>
 
@@ -201,6 +244,51 @@ ul.dots{margin:8px 0 0;padding-left:20px}ul.dots li{margin:4px 0}
   </div>
   </div>
   <div id="obsCat" hidden>
+    <details id="freqPanel" class="card">
+      <summary>Comparar series de distintas frecuencias <span id="freqContador" class="small">Mensual · Trimestral · Semestral · Anual</span></summary>
+      <div class="freqCuerpo">
+        <p class="note">Elegí hasta siete series del catálogo integrado. Cada una conserva su historial y su regla de conversión.</p>
+        <div class="freqFila">
+          <label class="freqAncho">Buscar series<input id="freqBuscar" type="search" autocomplete="off" placeholder="Nombre, código o fuente" aria-controls="freqResultados" aria-describedby="freqBusquedaEstado"></label>
+          <label>Frecuencia de origen<select id="freqOrigen"><option value="">Todas</option><option value="R/P1D">Diaria</option></select></label>
+          <button class="btn alt" type="button" id="freqEjemplo">Probar ingresos EPH e IPC</button>
+        </div>
+        <div id="freqBusquedaEstado" class="small mute" role="status"></div>
+        <div id="freqMenu" hidden><div id="freqResultados" aria-label="Series encontradas"></div><div id="freqPaginador" class="freqFila"></div></div>
+        <div id="freqConfig" hidden>
+          <div class="freqFila">
+            <label>Frecuencia común<select id="freqDestino"></select></label>
+            <label class="freqAncho">Escala del gráfico<select id="freqEscala"></select></label>
+            <label>Desde<input type="date" id="freqDesde"></label>
+            <label>Hasta<input type="date" id="freqHasta"></label>
+            <button type="button" class="btn alt" id="freqReset">Limpiar comparación</button>
+          </div>
+          <p class="note">Las fechas corresponden al inicio de cada período. La variación se calcula después de convertir y antes de acotar el intervalo.</p>
+          <div id="freqSeries"></div>
+          <details class="freqGuia"><summary>¿Qué regla uso?</summary>
+            <p>Sumá flujos como exportaciones. Para un nivel medio promediá los índices. Para un saldo al final del período elegí cierre. Capitalizá tasas efectivas sucesivas, por ejemplo, las variaciones mensuales del IPC. Cada grupo necesita todos sus datos.</p>
+            <p>Al aumentar la frecuencia, el reparto uniforme conserva el total, el nivel constante repite un valor y la tasa efectiva equivalente reproduce la tasa acumulada al capitalizar. Esta última requiere porcentajes efectivos del período de origen. Una tasa nominal anual o una variación interanual móvil requieren otro tratamiento.</p>
+            <p>Denton, Denton-Cholette y Chow-Lin usan indicadores auxiliares. Revisá su relación económica con la serie y la cobertura completa del intervalo. La base 100 usa el primer período con datos simultáneos y exige niveles positivos en esa fecha.</p>
+          </details>
+        </div>
+        <div id="freqEstado" role="status" tabindex="-1"></div>
+        <div id="freqSalida" hidden>
+          <div id="freqAlertas" role="note"></div>
+          <div class="cv"><canvas id="freqGrafico" role="img" aria-label="Trayectorias comparadas" aria-describedby="freqEstado freqLeyenda"></canvas></div>
+          <div id="freqLeyenda"></div>
+          <div class="freqFila">
+            <button type="button" class="btn" id="freqModelo">Preparar MCO</button>
+            <button type="button" class="btn alt" id="freqCsv">Descargar CSV</button>
+            <button type="button" class="btn alt" id="freqJson">Descargar JSON con fuentes</button>
+          </div>
+          <p class="note" id="freqModeloNota"></p>
+          <details id="freqDetalle"><summary>Valores y procedencia por período</summary>
+            <div class="scroll" role="region" aria-label="Valores comparados" tabindex="0"><table id="freqTabla"></table></div>
+            <div id="freqPagTabla" class="freqFila"></div>
+          </details>
+        </div>
+      </div>
+    </details>
     <div class="xpw">
       <aside class="card xpl" aria-label="Buscar y elegir series">
         <details id="masivoPanel" class="meto" style="margin:0 0 12px"><summary>Catálogo ampliado · fuentes oficiales</summary><div id="masivoCont" style="margin-top:8px"><label>Buscar en la base ampliada<input type="search" id="masivoQ" placeholder="Producto, precios, empleo, fuente…"></label><details class="meto" id="masivoFiltros"><summary>Filtros de calidad e investigación</summary><div class="xpf"><label>Catálogo de origen<select id="masivoCat"><option value="">Todos</option></select></label><label>Frecuencia<select id="masivoF"><option value="">Todas</option><option value="R/P1D">Diaria</option><option value="R/P1M">Mensual</option><option value="R/P3M">Trimestral</option><option value="R/P6M">Semestral</option><option value="R/P1Y">Anual</option></select></label><label>Vigencia orientativa<select id="masivoV"><option value="">Todas</option><option value="reciente">Reciente</option><option value="historica">Histórica</option><option value="no_evaluable">No evaluable</option></select></label><label>Observaciones mínimas<input id="masivoMin" type="number" min="0" step="1" value="0"></label><label>Faltantes máximos (%)<input id="masivoMax" type="number" min="0" max="100" step="1" placeholder="Sin límite"></label><label>Señal de revisión<select id="masivoAlerta"><option value="">Todas</option><option value="coincidencia_valores">Coincidencia exacta de valores</option><option value="coincidencia_titulo">Coincidencia de título</option><option value="saltos_atipicos">Saltos atípicos</option><option value="calendario_no_validado">Calendario no validado</option><option value="faltantes_mayor_5pct">Más de 5% faltantes</option><option value="muestra_corta">Muestra corta</option><option value="fuente_primaria_no_declarada">Fuente primaria no declarada</option></select></label><label class="chkl"><input id="masivoNC" type="checkbox">Excluir constantes</label><label class="chkl"><input id="masivoCV" type="checkbox">Calendario validado</label></div><button class="btn alt" id="masivoPreset" type="button">Mensuales recientes, 120+ obs., ≤5% faltantes</button><button class="btn alt" id="masivoReset" type="button">Restablecer filtros</button><p class="small mute">Vigencia orientativa, no calendario oficial. Diarias sin calendario hábil no se incluyen al fijar máximo de faltantes. Las señales de saltos y coincidencias no implican errores.</p><p id="masivoResumen" class="small mute"></p></details><p class="note" id="masivoEstado" role="status">Abrí el catálogo para consultar.</p><div id="masivoResultados"></div><div id="masivoPag" class="xppag"></div><div id="masivoFicha"></div></div></details>
@@ -1458,6 +1546,8 @@ ul.dots{margin:8px 0 0;padding-left:20px}ul.dots li{margin:4px 0}
 <script src="chow_lin.js"></script>
 <script src="motor_nativo.js"></script>
 <script src="utilizabilidad.js"></script>
+<script src="comparador_frecuencias.js"></script>
+<script src="comparador_ui.js"></script>
 <script src="masivo_ui.js"></script>
 <script src="panel_universal.js"></script>
 <script src="panel_universal_ui.js"></script>

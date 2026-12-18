@@ -83,6 +83,7 @@ async function detalle(id){const n=++selSeq;ficha.replaceChildren();line(ficha,"
  }
  const cambios=document.createElement("div");d.append(button("Consultar revisiones de la última descarga",async()=>{cambios.replaceChildren();try{const r=await api.revisiones();if(!r){line(cambios,"Revisiones","Sin comparación entre descargas publicada.");return;}const z=r.detalle.find(x=>x.id===id);line(cambios,"Descarga anterior",r.anterior);if(r.series_nuevas.includes(id))line(cambios,"Estado","Serie nueva respecto de la descarga anterior.");else if(!z)line(cambios,"Estado","Sin cambios detectados en observaciones ni metadatos comparados.");else for(const [k,n] of Object.entries(z.cambios))line(cambios,k.replaceAll("_"," "),String(n));if(z?.metadatos?.length)line(cambios,"Campos modificados",z.metadatos.join(", "));}catch(e){line(cambios,"Error",e.message);}}),cambios);
  line(d,"Alertas",c.alertas.join(" · ")||"Sin alertas de este perfil");line(d,"Alcance","Indicadores exploratorios, no certificación económica ni prueba de duplicación semántica.");ficha.append(d);}
+ if(comparador)ficha.append(button("Comparar esta serie",()=>comparador.agregar(frequencySource,selected)));
  if(window.ECO_NATIVO?.convertir){
   const d=document.createElement("details");d.className="meto";const h=document.createElement("summary");h.textContent="Cambiar periodicidad";d.append(h);
   line(d,"Alcance","Elegí una regla acorde al concepto económico. Los períodos incompletos quedan sin dato. Desagregación estimada, no observada. Diarias: calendario civil completo o media/último dato observado con cobertura no verificada.");
@@ -95,6 +96,7 @@ async function detalle(id){const n=++selSeq;ficha.replaceChildren();line(ficha,"
   const run=fn=>{result.replaceChildren();try{const z=view();line(result,"Representación",z.meta.conversion.naturaleza+" · "+z.meta.n+" períodos con dato · "+z.meta.conversion.regla);line(result,"Origen",z.meta.conversion.observaciones_origen+" observaciones disponibles; no cambia la identidad.");if(z.meta.conversion.cobertura_no_verificada)line(result,"Advertencia",z.meta.conversion.supuesto);fn(z);}catch(e){line(result,"Error",e.message);}};
   d.append(button("Graficar periodicidad elegida",()=>run(z=>{selected=z;$("masivoNativoTitulo").textContent=z.meta.titulo+" · "+z.meta.conversion.naturaleza;dibujarNativo()})),
    button("Usar conversión como Y",()=>run(z=>elegirModelo("y",z,ficha,frequencySource))),button("Añadir conversión como X",()=>run(z=>elegirModelo("x",z,ficha,frequencySource))),
+   button("Comparar conversión",()=>run(z=>comparador.agregar(frequencySource,z))),
    button("CSV de periodicidad elegida",()=>run(z=>{const periods=new Map(z.periodos_origen),cell=x=>'"'+String(x??"").replaceAll('"','""')+'"';const rows=[["serie_id","fecha","valor","unidad","naturaleza","regla","periodos_origen","vintage"],...z.observaciones.map(([d,v])=>[z.meta.id,d,v,z.meta.unidad,z.meta.conversion.naturaleza,z.meta.conversion.regla,periods.get(d).join(";"),z.meta.vintage])];const blob=new Blob([rows.map(r=>r.map(cell).join(",")).join("\n")],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="periodicidad_"+z.meta.id.replace(/[^a-z0-9_-]/gi,"_")+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})),
    button("Restaurar frecuencia original",()=>{selected=frequencySource;$("masivoNativoTitulo").textContent=selected.meta.titulo;result.replaceChildren();dibujarNativo()}));ficha.append(d);
  }
@@ -213,28 +215,26 @@ function invalidar(){
 }
 function actualizarRiesgo(reset=true){
  const panel=$("masivoMcoRiesgo"),acepta=$("masivoMcoExploratorio"),inf=$("masivoMcoInferencia"),detail=$("masivoMcoRiesgoDetalle");if(!panel)return;
- const items=[...(model.y?[["Y",model.y]]:[]),...model.x.map((v,i)=>["X"+(i+1),v])].filter(([,z])=>z.s.meta.conversion?.naturaleza==="estimado"||z.s.meta.conversion?.cobertura_no_verificada===true||!!z.s.meta.revision_frecuencia);
+ const items=[...(model.y?[["Y",model.y]]:[]),...model.x.map((v,i)=>["X"+(i+1),v])].filter(([,z])=>window.ECO_NATIVO.requiereAdvertencia(z.s));
  panel.hidden=items.length===0;detail.replaceChildren();
  for(const [rol,z] of items){const c=z.s.meta.conversion;if(z.s.meta.revision_frecuencia&&!c){line(detail,rol,z.s.meta.titulo+" · "+z.s.meta.revision_frecuencia.nota);continue;}line(detail,rol,z.s.meta.titulo+" · "+c.desde+" → "+c.hasta+" · "+c.regla+" · "+c.observaciones_origen+" observaciones de origen disponibles"+(c.cobertura_no_verificada?" · cobertura diaria no verificada":""));}
+ const usados=[model.y,...model.x].filter(Boolean).map(z=>z.s.meta.id);
+ for(const [rol,z] of items){
+  const conjunto=z.s.meta.conversion?.indicadores?.filter(a=>usados.includes(a.id))||[];
+  if(conjunto.length)line(detail,rol,"La especificación incluye también el auxiliar "+conjunto.map(a=>a.id).join(", ")+". Puede haber una relación mecánica.");
+ }
  if(reset||!items.length){acepta.checked=false;inf.checked=false;}
  inf.disabled=!acepta.checked||$("masivoMetodo").value==="var";if(inf.disabled)inf.checked=false;
 }
 function cambiarEspecificacion(){invalidar();actualizarRiesgo(true);}
-function pintarModelo(){if(!variables)return;variables.replaceChildren();const items=[...(model.y?[["Y",model.y]]:[]),...model.x.map((v,i)=>["X"+(i+1),v])];
- if($("masivoMetodo").value==="var"&&model.y&&model.x.length)controlesVAR(items);
- if(!items.length)line(variables,"Variables","Todavía no seleccionadas.");
- for(const [role,z] of items){const row=document.createElement("div");row.className="exbar";line(row,role,z.s.meta.titulo+" · "+z.s.meta.frecuencia+(z.s.meta.conversion?" · "+z.s.meta.conversion.naturaleza+" · "+z.s.meta.conversion.regla:""));const sel=document.createElement("select");sel.setAttribute("aria-label","Transformación "+role);
- for(const [k,label] of [["niv","Nivel"],["vp","Variación % período anterior"],["vi","Variación % interanual"],["dif","Diferencia"],["log","Logaritmo"],["b100","Base 100"]])sel.add(new Option(label,k));
- sel.value=z.tr;sel.onchange=()=>{z.tr=sel.value;cambiarEspecificacion();};row.append(sel);if(role!=="Y"&&$("masivoMetodo").value==="iv"){const iv=document.createElement("select");iv.setAttribute("aria-label","Rol IV "+role);for(const [v,l] of [["ex","Exógena"],["en","Endógena"],["z","Instrumento excluido"]])iv.add(new Option(l,v));iv.value=z.iv||"ex";iv.onchange=()=>{z.iv=iv.value;cambiarEspecificacion()};row.append(iv);}
- const origin=z.origen||z.s;if(!origin.meta.conversion){
-  const fq=document.createElement("select"),rule=document.createElement("select");fq.setAttribute("aria-label","Periodicidad "+role);rule.setAttribute("aria-label","Regla temporal "+role);
-  for(const [k,label] of [["R/P1M","Mensual"],["R/P3M","Trimestral"],["R/P6M","Semestral"],["R/P1Y","Anual"]])fq.add(new Option(label,k));if(origin.meta.frecuencia==="R/P1D")fq.add(new Option("Diaria (origen)","R/P1D"));fq.value=z.s.meta.frecuencia;vincularReglas(fq,rule,origin.meta.frecuencia,z.s.meta.conversion?.regla);
+// El comparador y el editor de modelos comparten buscador y contrato de desagregación.
+function auxiliares({row,origin,fq,role,serie,aplicar}){
   const aux=document.createElement("input");aux.type="search";aux.placeholder="Nombre o ID del indicador auxiliar";aux.setAttribute("aria-label","Indicador auxiliar "+role);
   const auxResults=document.createElement("div"),auxStatus=document.createElement("p");auxResults.setAttribute("aria-label","Resultados auxiliar "+role);auxStatus.setAttribute("role","status");auxStatus.className="small";
   let auxChoice=null,auxSeq=0,auxTimer,chosen=[];
   const chosenHost=document.createElement('div');chosenHost.setAttribute('aria-label','Auxiliares Chow-Lin '+role);
   const renderChosen=()=>{chosenHost.replaceChildren();for(const m of chosen){const p=document.createElement('div');line(p,'Auxiliar',m.titulo+' · '+m.id);p.append(button('Quitar auxiliar '+m.id,()=>{chosen=chosen.filter(a=>a.id!==m.id);renderChosen()}));chosenHost.append(p);}};
-  const eligible=()=>{const step={"R/P1M":1,"R/P3M":3,"R/P6M":6,"R/P1Y":12};return !!step[origin.meta.frecuencia]&&!!step[fq.value]&&step[origin.meta.frecuencia]>step[fq.value]};
+  const eligible=()=>window.ECO_NATIVO.reglas(origin.meta.frecuencia,fq.value).some(([k])=>k==="reparto_uniforme");
   async function searchAux(){const seq=++auxSeq,query=aux.value.trim(),dest=fq.value;auxResults.replaceChildren();if(!eligible()||!query){auxStatus.textContent="Elegí una frecuencia superior en detalle y buscá un indicador.";return;}
    auxStatus.textContent="Buscando…";try{const r=await api.buscarUniversal(query,{frecuencia:dest,limit:15});if(seq!==auxSeq||!row.isConnected)return;
     auxStatus.textContent=r.total+" coincidencias · se muestran hasta 15; verificá pertinencia y cobertura.";
@@ -242,25 +242,39 @@ function pintarModelo(){if(!variables)return;variables.replaceChildren();const i
    }catch(e){if(seq===auxSeq)auxStatus.textContent=e.message;}
   }
   aux.addEventListener("input",()=>{auxChoice=null;auxSeq++;auxResults.replaceChildren();clearTimeout(auxTimer);auxTimer=setTimeout(searchAux,180);});
-  fq.addEventListener("change",()=>{chosen=[];renderChosen();auxChoice=null;aux.value="";auxSeq++;clearTimeout(auxTimer);auxResults.replaceChildren();auxStatus.textContent="Seleccioná un auxiliar de la nueva frecuencia.";});
+  fq.addEventListener?.("change",()=>{chosen=[];renderChosen();auxChoice=null;aux.value="";auxSeq++;clearTimeout(auxTimer);auxResults.replaceChildren();auxStatus.textContent="Seleccioná un auxiliar de la nueva frecuencia.";});
   aux.addEventListener("keydown",e=>{if(e.key==="ArrowDown"&&auxResults.querySelector("button")){e.preventDefault();auxResults.querySelector("button").focus();}});
   const method=document.createElement("select");method.setAttribute("aria-label","Método Denton "+role);for(const [v,l] of [["cholette","Denton-Cholette"],["denton","Denton"],["chow_lin","Chow-Lin (GLS AR1)"]])method.add(new Option(l,v));
   const mode=document.createElement("select");mode.setAttribute("aria-label","Variante Denton "+role);for(const [v,l] of [["additive","Aditivo"],["proportional","Proporcional"]])mode.add(new Option(l,v));
   const agg=document.createElement("select");agg.setAttribute("aria-label","Restricción Denton "+role);for(const [v,l] of [["","Elegí restricción"],["sum","Suma"],["mean","Media"],["first","Inicio"],["last","Cierre"]])agg.add(new Option(l,v));
-  const details=document.createElement("details"),summary=document.createElement("summary");summary.textContent="Desagregar con indicador auxiliar (estimado)";const rho=document.createElement("input");rho.type="number";rho.step="any";rho.min="-0.989";rho.max="0.989";rho.placeholder="rho automático (vacío)";rho.setAttribute("aria-label","Rho Chow-Lin "+role);
+  const details=document.createElement("details"),summary=document.createElement("summary");summary.textContent=fq.addEventListener?"Desagregar con indicador auxiliar (estimado)":"Denton o Chow-Lin con indicadores auxiliares";const rho=document.createElement("input");rho.type="number";rho.step="any";rho.min="-0.989";rho.max="0.989";rho.placeholder="rho automático (vacío)";rho.setAttribute("aria-label","Rho Chow-Lin "+role);
   const neg=document.createElement("input");neg.type="checkbox";const negLabel=document.createElement("label");negLabel.append(neg,document.createTextNode(" Permitir resultados negativos"));
-  details.append(summary,aux,auxStatus,auxResults,chosenHost,method,mode,rho,agg,negLabel);
+  const help=document.createElement("p");help.className="note";
+  help.textContent="Elegí el método y buscá indicadores que cubran todo el intervalo en la frecuencia de destino. La restricción define cómo recuperar cada dato de origen. El máximo es de 600 períodos de destino.";
+  details.append(summary,help,method,mode,rho,agg,negLabel,aux,auxStatus,auxResults,chosenHost);
   const syncMethod=()=>{const chow=method.value==="chow_lin";mode.hidden=chow;rho.hidden=!chow;chosenHost.hidden=!chow;auxChoice=null;chosen=[];renderChosen();aux.value="";auxSeq++;auxResults.replaceChildren();auxStatus.textContent=chow?"Seleccioná de uno a cinco indicadores distintos.":"Seleccioná un indicador auxiliar.";};method.addEventListener("change",syncMethod);rho.hidden=true;chosenHost.hidden=true;
   const apply=button("Aplicar Denton "+role,async()=>{apply.disabled=true;try{const chow=method.value==="chow_lin",ids=chow?chosen.map(m=>m.id):[auxChoice?.id];if(!eligible()||!ids.length||ids.some(id=>!id)||!agg.value)throw Error("Elegí frecuencia, auxiliares y restricción");
    const dest=fq.value,options={method:method.value,mode:mode.value,aggregation:agg.value,rho:chow&&rho.value!==""?Number(rho.value):null,allowNegative:neg.checked};
    if(chow&&options.rho!==null&&(!Number.isFinite(options.rho)||Math.abs(options.rho)>.989))throw Error("rho fuera del intervalo permitido");
    const indicators=await Promise.all(ids.map(id=>api.serieUniversal(id)));
-   if(![model.y,...model.x].includes(z)||!row.isConnected||fq.value!==dest||method.value!==options.method||mode.value!==options.mode||agg.value!==options.aggregation||neg.checked!==options.allowNegative||JSON.stringify(chow?chosen.map(m=>m.id):[auxChoice?.id])!==JSON.stringify(ids)||(chow&&(rho.value===""?null:Number(rho.value))!==options.rho))return;
-   z.s=window.ECO_NATIVO.desagregar(origin,dest,chow?indicators:indicators[0],options);invalidar();pintarModelo();
-  }catch(e){msg.textContent=e.message}finally{apply.disabled=false}});
+   if(!row.isConnected||fq.value!==dest||method.value!==options.method||mode.value!==options.mode||agg.value!==options.aggregation||neg.checked!==options.allowNegative||JSON.stringify(chow?chosen.map(m=>m.id):[auxChoice?.id])!==JSON.stringify(ids)||(chow&&(rho.value===""?null:Number(rho.value))!==options.rho))return;
+   aplicar(window.ECO_NATIVO.desagregar(origin,dest,chow?indicators:indicators[0],options));
+  }catch(e){if(row.isConnected)auxStatus.textContent=e.message}finally{apply.disabled=false}});
   method.addEventListener("change",()=>{apply.textContent=(method.value==="chow_lin"?"Aplicar Chow-Lin ":"Aplicar Denton ")+role;});
-  if(z.s.meta.conversion?.ajuste){const fit=z.s.meta.conversion.ajuste;line(row,"Chow-Lin","rho="+fit.rho.toFixed(5)+" · "+fit.modo_rho+(fit.limite_rho?" · cercano al límite":""));line(row,"Coeficientes GLS",fit.beta.map((v,i)=>(i?"X"+i:"Constante")+"="+v.toPrecision(6)).join(" · "));line(row,"Auxiliares",z.s.meta.conversion.indicadores.map(x=>x.id).join(" · "));}
+  if(serie?.meta.conversion?.ajuste){const fit=serie.meta.conversion.ajuste;line(row,"Chow-Lin","rho="+fit.rho.toFixed(5)+" · "+fit.modo_rho+(fit.limite_rho?" · cercano al límite":""));line(row,"Coeficientes GLS",fit.beta.map((v,i)=>(i?"X"+i:"Constante")+"="+v.toPrecision(6)).join(" · "));line(row,"Auxiliares",serie.meta.conversion.indicadores.map(x=>x.id).join(" · "));}
   details.append(apply);if(origin.meta.frecuencia!=="R/P1D"&&window.ECO_NATIVO.preparar(origin).fase===0)row.append(details);
+}
+
+function pintarModelo(){if(!variables)return;variables.replaceChildren();const items=[...(model.y?[["Y",model.y]]:[]),...model.x.map((v,i)=>["X"+(i+1),v])];
+ if($("masivoMetodo").value==="var"&&model.y&&model.x.length)controlesVAR(items);
+ if(!items.length)line(variables,"Variables","Todavía no seleccionadas.");
+ for(const [role,z] of items){const row=document.createElement("div");row.className="exbar";line(row,role,z.s.meta.titulo+" · "+z.s.meta.frecuencia+(z.s.meta.conversion?" · "+z.s.meta.conversion.naturaleza+" · "+z.s.meta.conversion.regla:""));const sel=document.createElement("select");sel.setAttribute("aria-label","Transformación "+role);
+ for(const [k,label] of [["niv","Nivel"],["vp","Variación % período anterior"],["vi","Variación % interanual"],["dif","Diferencia"],["log","Logaritmo"],["b100","Base 100"]])sel.add(new Option(label,k));
+ if(z.s.meta.base_comparacion)sel.querySelector('[value="b100"]').textContent="Base 100 · "+z.s.meta.base_comparacion;sel.value=z.tr;sel.onchange=()=>{z.tr=sel.value;cambiarEspecificacion();};row.append(sel);if(role!=="Y"&&$("masivoMetodo").value==="iv"){const iv=document.createElement("select");iv.setAttribute("aria-label","Rol IV "+role);for(const [v,l] of [["ex","Exógena"],["en","Endógena"],["z","Instrumento excluido"]])iv.add(new Option(l,v));iv.value=z.iv||"ex";iv.onchange=()=>{z.iv=iv.value;cambiarEspecificacion()};row.append(iv);}
+ const origin=z.origen||z.s;if(!origin.meta.conversion){
+  const fq=document.createElement("select"),rule=document.createElement("select");fq.setAttribute("aria-label","Periodicidad "+role);rule.setAttribute("aria-label","Regla temporal "+role);
+  for(const [k,label] of [["R/P1M","Mensual"],["R/P3M","Trimestral"],["R/P6M","Semestral"],["R/P1Y","Anual"]])fq.add(new Option(label,k));if(origin.meta.frecuencia==="R/P1D")fq.add(new Option("Diaria (origen)","R/P1D"));fq.value=z.s.meta.frecuencia;vincularReglas(fq,rule,origin.meta.frecuencia,z.s.meta.conversion?.regla);
+  auxiliares({row,origin,fq,role,serie:z.s,aplicar:s=>{z.s=s;invalidar();pintarModelo();}});
   row.append(fq,rule,button("Aplicar frecuencia "+role,()=>{try{z.s=window.ECO_NATIVO.convertir(origin,fq.value,rule.value);invalidar();pintarModelo()}catch(e){msg.textContent=e.message}}));
  }
  row.append(button("Quitar "+role,()=>{if(role==="Y")model.y=null;else model.x=model.x.filter(x=>x!==z);invalidar();pintarModelo();}));variables.append(row);}
@@ -547,5 +561,25 @@ $("masivoUniversalPicker")?.addEventListener("keydown",e=>{
 });
 $("masivoUniversalPicker")?.addEventListener("toggle",()=>{if($("masivoUniversalPicker").open)pintarUniversal(true)});
 $("masivoOriginalQ")?.addEventListener("input",pintarOriginal);$("masivoOriginalPicker")?.addEventListener("toggle",()=>{if($("masivoOriginalPicker").open)pintarOriginal()});
+const comparador=window.ECO_COMPARAR_UI?.montar({
+ A,api,button,auxiliares,descargarJSON,
+ hayModelo:()=>!!model.y||!!model.x.length,
+ cargarModelo:({informe,columnas})=>{
+  model.y={...columnas[0]};model.x=columnas.slice(1).map(c=>({...c}));
+  $("masivoMcoDesde").value=informe.desde;
+  $("masivoMcoHasta").value=informe.hasta;
+  $("masivoMetodo").value="mco";$("masivoMetodo").onchange();
+  msg.textContent="Comparación preparada · "+informe.comunes.length+" períodos en común. Revisá la especificación antes de estimar.";
+  abrirModelo();requestAnimationFrame(()=>{card.scrollIntoView({block:"start"});$("masivoMetodo").focus({preventScroll:true});});
+ }
+});
+if(comparador){
+ const vista=button("Comparar las series del modelo",()=>{
+  const vars=[model.y,...model.x].filter(Boolean);
+  if(!vars.length){msg.textContent="Elegí al menos una serie para abrir la comparación.";return;}
+  comparador.desdeModelo(vars,$("masivoMcoDesde").value,$("masivoMcoHasta").value);
+ });
+ vista.id="masivoCompararModelo";$("masivoMcoAcciones").append(vista);
+}
 A.masivo={buscar,detalle,api,abrir,modelo:model,originalNativo,preparar:s=>window.ECO_MASIVO_PUENTE.preparar(s,A.SR.idx)};
 })();

@@ -26,6 +26,7 @@ if __name__ == "__main__":
     if Path("series-masivas/manifiesto.json").is_file():
         cases.append(("masivo",))
         cases.append(("revision_ui",))
+        cases += [("comparador_ui", engine) for engine in ("chromium", "firefox", "webkit")]
     failed = []
     with ThreadPoolExecutor(max_workers=2) as pool:
         for label, log, code in pool.map(run, cases):
