@@ -338,7 +338,9 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
       // Los identificadores exactos conservan prioridad, incluso para una versión menos reciente.
       const mejor=ficha?.estado==="confirmada"||ficha?.par?.fin<x.fin;
       const anterior=ficha?.par?.fin>x.fin||ficha?.estado==="discontinuada";
-      const rank=!query?8:x._id===query||x._clave===query?0:x._titulo===query?1:
+      const inicial=auditoria&&!usaCierre&&!opt.origen&&!opt.frecuencia;
+      const prioridad=inicial&&ficha?.oficial?(x.clave_original==="ipc"?0:1):inicial&&ficha?.api?.extra?.length?2:8;
+      const rank=!query?prioridad:x._id===query||x._clave===query?0:x._titulo===query?1:
         (x._titulo.startsWith(query)?2:5)+(mejor?0:anterior?2:1);
       buckets[rank].push(x);
     }

@@ -10,7 +10,7 @@ on:
     inputs:
       alcance:
         type: choice
-        options: [completo, macro, mercado, riesgo, ipc-pib, masivo, solo-publicar, diagnostico]
+        options: [completo, macro, mercado, riesgo, ipc-pib, masivo, vigencia, solo-publicar, diagnostico]
         default: completo
   push:
     branches: [main, rev26-consolidacion, beta-certificacion-101]
@@ -55,11 +55,13 @@ jobs:
           if [[ "$RAMA" == refs/heads/beta-certificacion-* ]]; then
             a=solo-publicar
             if [[ "$MENSAJE" == *"[verificar-fuentes]"* ]]; then a=masivo; fi
+            if [[ "$MENSAJE" == *"[vigencia]"* ]]; then a=vigencia; fi
           elif [ "$RAMA" != refs/heads/main ]; then a=diagnostico
           elif [ "$EVENTO" = schedule ]; then
             case "$HORARIO" in '35 10 * * *') a=masivo;; '40 21 * * 1-5') a=mercado;; '10 22 * * 1-5'|'05 14 * * 1-5') a=riesgo;; *) a=macro;; esac
           elif [ "$EVENTO" = workflow_dispatch ]; then a="${INPUT:-completo}"
           elif [[ "$MENSAJE" == *"[solo-publicar]"* ]]; then a=solo-publicar
+          elif [[ "$MENSAJE" == *"[vigencia]"* ]]; then a=vigencia
           elif [[ "$MENSAJE" == *"[masivo]"* ]]; then a=masivo
           elif [[ "$MENSAJE" == *"[ipc-pib]"* ]]; then a=ipc-pib
           else a=riesgo; fi
@@ -78,9 +80,6 @@ jobs:
           node tests-beta/contrato.cjs
           node tests-beta/riesgo.cjs
           python actualizar_datos.py --verificar
-      - name: Recuperar consultas pendientes en la rama de certificación
-        if: startsWith(github.ref, 'refs/heads/beta-certificacion-') && contains(github.event.head_commit.message, '[recuperar-consultas]')
-        run: python web/tools-beta/consultar_cobertura.py motor/series-masivas "$RUNNER_TEMP/evidencia-beta/pendientes.json" --pendientes motor/beta_cobertura.json
       - name: Descarga de datos macro con auditoría histórica
         if: contains(fromJSON('["macro","completo","diagnostico"]'),steps.alcance.outputs.valor)
         working-directory: motor
@@ -106,7 +105,7 @@ jobs:
           python tests/verificar_candidato_ipc.py
           python tests/test_pib_oficial.py
       - name: Contrastar vigencia contra INDEC
-        if: contains(fromJSON('["macro","completo","diagnostico"]'),steps.alcance.outputs.valor)
+        if: contains(fromJSON('["macro","completo","diagnostico","vigencia"]'),steps.alcance.outputs.valor)
         env:
           ALCANCE: ${{ steps.alcance.outputs.valor }}
         run: |
@@ -174,6 +173,10 @@ jobs:
             destino="$RUNNER_TEMP/evidencia-beta/consultas.json"
             python web/tools-beta/consultar_cobertura.py motor/series-masivas "$destino"
             input=("$destino")
+          elif [[ "$ALCANCE" == vigencia ]]; then
+            destino="$RUNNER_TEMP/evidencia-beta/reintento.json"
+            python web/tools-beta/consultar_cobertura.py motor/series-masivas "$destino" --pendientes motor/beta_cobertura.json
+            input=("$destino" --pendientes)
           fi
           python web/tools-beta/continuidad.py motor "${input[@]}"
           cp motor/beta_cobertura.json "$RUNNER_TEMP/evidencia-beta/cobertura.json"
@@ -282,6 +285,19 @@ jobs:
           set -euo pipefail
           # Cada grupo abre perfiles de navegador independientes. Ningún fallo queda enmascarado.
           python ../web/tools-beta/probar_navegacion.py --logs "$RUNNER_TEMP/evidencia-beta"
+      - name: Registrar controles de vigencia sin modificar las series de origen
+        if: github.ref == 'refs/heads/main' && steps.alcance.outputs.valor == 'vigencia'
+        working-directory: motor
+        run: |
+          set -euo pipefail
+          test "$(git remote get-url origin)" = 'https://github.com/davidsomoza77-coder/economia-argentina-beta'
+          git add -- beta_cobertura.json beta_vigencia_indec.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'economia-argentina-beta'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Beta: controles de vigencia validados en corrida $GITHUB_RUN_ID"
+            git push origin HEAD:refs/heads/rev26-desarrollo
+          fi
       - name: Guardar estado válido en rama exclusiva de datos
         if: (github.ref == 'refs/heads/main' && contains(fromJSON('["macro","mercado","riesgo","completo","ipc-pib","masivo"]'),steps.alcance.outputs.valor)) || (github.ref == 'refs/heads/rev26-consolidacion' && steps.alcance.outputs.valor == 'diagnostico')
         working-directory: motor

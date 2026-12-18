@@ -42,7 +42,7 @@ function auditar({report,site,motor,readJS,verified,catalog,quality,meta,legacy}
  const xtra=new Set(Object.keys(canal?.series||{})),active=new Set(report.detalle.map(p=>p.id).filter(Boolean));
  const daily=state.actualizacion_beta?.masivo;
  const summary={fecha:actual,total:0,estados:counts,origenes:sources,pares:0,original_mas_larga:0,masiva_mas_larga:0,
-   recientes_con_alternativa:0,ampliables:0,nuevos:0,controles_indec:0,observaciones_masivas:0,correcciones:0,
+   recientes_con_alternativa:0,ampliables:0,nuevos:0,diferencias:0,pendientes:0,controles_indec:0,observaciones_masivas:0,correcciones:0,
    perfil:quality.fecha,consulta_masiva:daily?.catalogo_id===report.masivo?daily.fecha:null,
    api:canal?.resumen||null,limites};
  function add(m,source,fields,options={}){
@@ -83,6 +83,9 @@ function auditar({report,site,motor,readJS,verified,catalog,quality,meta,legacy}
     const proof=canal.lotes[via.lote];
     check(proof&&(!via.hasta||Number.isFinite(ord(via.hasta,m.frecuencia))),"prueba API "+m.id);
     fields.api={...via};delete fields.api.base;
+    // Los alias que se muestran armonizados ya se contaron por su identidad de destino.
+    if(["revision","revision_previa"].includes(via.control))summary.diferencias++;
+    if(via.control==="sin_respuesta"||via.sin_revalidar)summary.pendientes++;
     if(via.control==="ampliable"){
      const ext=via.extra,limit=ord(new Date(Date.parse(proof.fecha)-10800000).toISOString().slice(0,10),m.frecuencia);
      check(!active.has(m.id)&&!m.correccion_frecuencia&&m.calidad.calendario_valido&&/^[a-f0-9]{64}$/.test(proof.sha256)&&

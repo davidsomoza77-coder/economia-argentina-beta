@@ -7,7 +7,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
-from consultar_cobertura import address, batches, FREQ
+from consultar_cobertura import address, batches, FREQ, retryable
 
 STEP = {"R/P1M":1, "R/P3M":3, "R/P1Y":12}
 MIN = {"R/P1M":36, "R/P3M":12, "R/P1Y":5}
@@ -131,16 +131,31 @@ def carry(result, old, base, raw):
             "antes":old.get("antes") or old.get("sha256")}
 
 
-def build(folder, incoming, previous=None):
+def build(folder, incoming, previous=None, pending=False):
     manifest = json.loads((folder/"manifiesto.json").read_text())
     if incoming["masivo"] != manifest["id"]:
         raise ValueError("La consulta corresponde a otra versión")
     aliases = {v["id"] for v in json.loads((folder/"alias.json").read_text()).values()}
     catalog = {m["id"]:m for m in json.loads((folder/"catalogo.json").read_text())}
     expected = sorted((f,k) for f,ids in batches(folder) for k in ids)
+    blocks,records,proofs={},{},[]
+    if pending:
+        if (not previous or previous["masivo"] != manifest["id"] or
+                set(previous["series"]) != {k for _,k in expected}):
+            raise ValueError("El reintento requiere la misma edición y universo")
+        expected = [(f,k) for f,k in expected if retryable(previous["series"][k])]
+        # Mantener la procedencia y el momento de los controles que no se repiten.
+        index = {}
+        for key, record in previous["series"].items():
+            if retryable(record):
+                continue
+            pos = record["lote"]
+            if pos not in index:
+                index[pos] = len(proofs)
+                proofs.append(previous["lotes"][pos])
+            records[key] = {**record, "lote":index[pos]}
     if expected != sorted((b["f"],k) for b in incoming["lotes"] for k in b["ids"]):
         raise ValueError("Lotes incompletos")
-    blocks,records,proofs={},{},[]
     for batch in incoming["lotes"]:
         ids=batch["ids"]
         proof = {"fecha":batch.get("fecha"),"sha256":batch.get("sha256"),"url":address(ids)}
@@ -204,10 +219,13 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("motor",type=Path)
     p.add_argument("entrada",type=Path,nargs="?")
+    p.add_argument("--pendientes",action="store_true")
     args=p.parse_args()
+    if args.pendientes and not args.entrada:
+        p.error("Se requiere una respuesta para reintentar")
     dest=args.motor/"beta_cobertura.json"
     previous=json.loads(dest.read_text()) if dest.exists() else initial(args.motor)
-    report=build(args.motor/"series-masivas",json.loads(args.entrada.read_text()),previous) if args.entrada else previous
+    report=build(args.motor/"series-masivas",json.loads(args.entrada.read_text()),previous,pending=args.pendientes) if args.entrada else previous
     if report is None:
         raise SystemExit("Falta el corte de cobertura para esta versión del catálogo")
     stats=report["resumen"]

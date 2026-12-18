@@ -4,7 +4,8 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools-beta"))
-from continuidad import carry, check_response, contrast, sha
+from tempfile import TemporaryDirectory
+from continuidad import build, carry, check_response, contrast, sha
 
 
 class Control(unittest.TestCase):
@@ -50,6 +51,40 @@ class Control(unittest.TestCase):
         self.assertNotIn("extra",carry({"control":"sin_respuesta"},earlier,"changed",self.raw))
         self.assertEqual(carry({"control":"coincide"},earlier,"changed",self.latest),{"control":"coincide"})
         self.assertEqual(carry(self.probe(),conflict,"hash",self.raw)["extra"],earlier["extra"])
+
+    def test_reintento(self):
+        with TemporaryDirectory() as temp:
+            path=Path(temp)
+            (path/"bloques").mkdir()
+            raw=json.dumps({"uno":self.raw,"dos":self.raw})
+            m={**self.m, "calidad":{"constante":False,"ultimo":"2022-12-01","calendario_valido":True},
+               "catalogo":"sspm","dataset":"grupo","bloque":"aa"}
+            (path/"bloques/aa.json").write_text(raw)
+            (path/"manifiesto.json").write_text(json.dumps({"id":"ed1","archivos":{"bloques/aa.json":{"sha256":sha(raw)}}}))
+            (path/"catalogo.json").write_text(json.dumps([m,{**m,"id":"dos"}]))
+            (path/"calidad.json").write_text('{"fecha":"2023-03-11"}')
+            (path/"alias.json").write_text("{}")
+            def batch(key):
+                field={**self.field,"field":{**self.field["field"],"id":key}}
+                doc={"params":{"ids":key,"identifiers":[{"id":key}]},"count":len(self.latest),
+                     "meta":[{"frequency":"month","end_date":self.latest[-1][0]},field],"data":self.latest}
+                text=json.dumps(doc)
+                return {"fecha":"2023-03-11T15:30:00+00:00","f":"R/P1M","ids":[key],"texto":text,"sha256":sha(text)}
+            first=build(path,{"masivo":"ed1","lotes":[{"ids":["dos"],"f":"R/P1M","error":"timeout"},batch("uno")]})
+            self.assertEqual(first["resumen"]["sin_respuesta"],1)
+            self.assertEqual(first["resumen"]["nuevos"],2)
+            valid={"masivo":"ed1","lotes":[batch("dos")]}
+            for invalid in [[],[batch("uno")],[batch("dos")]*2]:
+                with self.assertRaises(ValueError):build(path,{"masivo":"ed1","lotes":invalid},first,pending=True)
+            with self.assertRaises(ValueError):build(path,valid,{**first,"masivo":"ed2"},pending=True)
+            updated=build(path,valid,first,pending=True)
+            self.assertEqual(updated["resumen"]["nuevos"],4)
+            self.assertEqual(updated["resumen"]["sin_respuesta"],0)
+            self.assertEqual(updated["lotes"][updated["series"]["uno"]["lote"]],first["lotes"][1])
+            self.assertEqual(updated["series"]["dos"]["extra"],self.latest[36:38])
+            stable=build(path,{"masivo":"ed1","lotes":[]},updated,pending=True)
+            self.assertEqual(stable,updated)
+            with self.assertRaises(ValueError):build(path,valid,first,pending=False)
 
     def test_identidad(self):
         j={"params":{"ids":"uno","identifiers":[{"id":"uno"}]},"count":36,

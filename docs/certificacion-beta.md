@@ -22,6 +22,8 @@ El ciclo masivo consulta series de la SSPM mensuales, trimestrales y anuales con
 
 Cada corte conserva fecha, URL y huella SHA-256 de las respuestas utilizadas en `beta_cobertura.json`. La evidencia inicial comprimida sólo se admite para su versión del archivo. Si la consulta falla, el proceso puede conservar la ampliación anterior con su fecha y una advertencia, siempre que la base siga idéntica. Una revisión de valores adicionales suspende la vista hasta su conciliación. El registro de datos se guarda en la rama de datos por el flujo de actualización. Las publicaciones de código no cambian esa rama.
 
+El alcance **vigencia** repite el control primario de IPC, EMAE e IPI y vuelve a consultar las series con consulta pendiente en grupos de hasta ocho. Mantiene las fechas de los controles anteriores. En la rama de certificación se ejecuta aislado. En la rama principal registra únicamente los dos informes de control después de las pruebas. El alcance **masivo** vuelve a consultar todo el conjunto elegible tras reconstruir el catálogo.
+
 Los controles se reproducen con `python web/tests-beta/continuidad.py`, `node web/tests-beta/vigencia.cjs sitio` y las pruebas de navegación de `tests-beta/vigencia_ui.cjs` en Chromium, Firefox y WebKit.
 
 ## Comparar series de distintas frecuencias

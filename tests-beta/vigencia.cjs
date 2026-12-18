@@ -35,6 +35,7 @@ async function run(folder){
   if(c.estado==="confirmada")assert.ok(c.oficial?.vigente||c.api?.control==="coincide");
   if(c.api?.nuevos)assert.ok(m.origen==="masiva"&&c.api.hasta>m.fin);
  }
+ if(s.controles_indec)assert.ok(all.items.slice(0,s.controles_indec).every(x=>x.vigencia.oficial));
  assert.deepEqual(counts,s.estados);
  assert.deepEqual(sources,s.origenes);
  let larger=0, recent=0;
@@ -44,7 +45,7 @@ async function run(folder){
   if(a.fin>b.fin){larger++;if(p.vigencia_masiva==="reciente")recent++}
  }
  assert.equal(larger,s.original_mas_larga);assert.equal(recent,s.recientes_con_alternativa);
- for(const [opt,count] of Object.entries({...counts,nuevos:s.ampliables,alternativa:larger+s.masiva_mas_larga})){
+ for(const [opt,count] of Object.entries({...counts,nuevos:s.ampliables,alternativa:larger+s.masiva_mas_larga,revisadas:s.diferencias,fallo:s.pendientes,indec:s.controles_indec})){
   const selection=await api.buscarUniversal("",{cierre:opt,inventario:true});
   assert.equal(selection.total,count,opt);
  }

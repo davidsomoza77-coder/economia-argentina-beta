@@ -75,12 +75,16 @@ def fetch(batch):
     return dict(f=f, ids=ids, error=reason)
 
 
+def retryable(record):
+    return record["control"] == "sin_respuesta" or bool(record.get("sin_revalidar"))
+
+
 def obtain(folder, dest, pending=None):
     jobs = list(batches(folder))
     if pending:
         prior=json.loads(pending.read_text())["series"]
-        jobs = [(f,[k for k in ids if prior[k]["control"]=="sin_respuesta"]) for f,ids in jobs]
-        jobs = [(f,ids) for f,ids in jobs if ids]
+        missing = [(f, [k for k in ids if retryable(prior[k])]) for f,ids in jobs]
+        jobs = [(f,ids[i:i+8]) for f,ids in missing for i in range(0,len(ids),8)]
     failures, results = 0, []
     with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
         for i in range(0, len(jobs), 50):

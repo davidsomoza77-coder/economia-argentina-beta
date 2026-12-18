@@ -58,14 +58,17 @@ function montar({api,button,comparador,descargarJSON}){
    for(const [k,v] of Object.entries(opts))ctrl.add(new Option(v,k));
  }
  for(const [k,n] of Object.entries({indec:s.controles_indec,alternativa:s.original_mas_larga+s.masiva_mas_larga,
-                                    nuevos:s.ampliables,revisadas:(s.api?.controles.revision||0)+(s.api?.controles.revision_previa||0)})){
+                                    nuevos:s.ampliables,revisadas:s.diferencias})){
   const b=button("",()=>{clear();filter.value=k;render(0);});
   b.append(el("b",number(n)),el("span",values[k]));b.dataset.opcion=k;
   $("Resumen").append(b);
  }
- const info=s.api?(number(s.api.consultadas)+" series para contraste directo con la API. "+number(s.api.sin_respuesta)+" sin respuesta. "+(s.api.omitidas?number(s.api.omitidas)+" pendientes de consulta. ":"")+
-  number(s.nuevos)+" observaciones adicionales disponibles en vistas opcionales. "):"Sin consulta directa adicional para este corte. ";
- $("Explica").textContent=info+"Los estados describen el corte del "+s.fecha+". Una consulta exitosa puede devolver los mismos períodos. Los pares con definiciones pendientes se muestran por separado.";
+ const info=s.api?("Se consultaron "+number(s.api.consultadas)+" series del archivo en la API. "+
+  (s.api.sin_respuesta?number(s.api.sin_respuesta)+" sin respuesta válida. ":"")+
+  (s.api.omitidas?number(s.api.omitidas)+" pendientes de consulta. ":"")+
+  "Podés incorporar "+number(s.nuevos)+" observaciones adicionales al comparar o estimar."):
+  "Sin consulta directa adicional para este corte.";
+ $("Explica").textContent=info+" Elegí un filtro para ver las series y sus fuentes.";
  function clear(){input.value=filter.value=freq.value=origin.value=""}
  let seq=0,timer;
  const filters=()=>({texto:input.value.trim(),cierre:filter.value,frecuencia:freq.value,origen:origin.value,inventario:true});

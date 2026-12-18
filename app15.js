@@ -158,7 +158,7 @@ function pintarEstado() {
   const mods = EST ? Object.entries(EST.modelos || {}).map(([k, v]) => `${k.toUpperCase()} ${esc(v.motor || "")} (${esc(v.clasificacion || "sin clasificar") + (v.misma_base===false?" · versión de datos distinta":"")})`).join(" · ") : "ARIMA y VECM precalculados con el release";
   const motor = window.ECO && window.ECO.motorLocal && window.ECO.motorLocal.conectado ? sello("Servicio local conectado", "ok") : sello("Servicio local no conectado", "supuesto");
   const inc = EST && EST.incidente, perfil=EST?.catalogo_ampliado?.calidad;
-  const corrida=EST?.publicacion?.corrida;
+  const corrida=EST?.publicacion?.corrida,control=EST?.vigencia;
   const enlace=/^[0-9]+$/.test(corrida)?`<a href="https://github.com/davidsomoza77-coder/economia-argentina-beta/actions/runs/${corrida}" target="_blank" rel="noopener noreferrer">Ver controles de la publicación</a>`:"Sin ejecución asociada";
   const num=n=>Number.isFinite(n)?n.toLocaleString("es-AR"):"–";
   $("ayEstado").innerHTML = `<p class="small">${EST ? "Estado generado al publicar el " + esc(fechaHora(EST.generado)) + " UTC. " : "Esta copia no trae el registro de publicación (solo existe en el sitio publicado): se muestra lo que la página tiene cargado. "}Las series se publican por corridas del actualizador; el dólar en vivo se consulta por separado. Una consulta exitosa no significa que haya un nuevo período publicado.</p>
@@ -167,6 +167,7 @@ function pintarEstado() {
   <div class="scroll"><table class="stack" id="ayEstTab"><thead><tr><th style="text-align:left">Componente</th><th style="text-align:left">Fuente</th><th style="text-align:left">Estado</th><th>Último válido</th><th style="text-align:left">Detalle</th></tr></thead><tbody>
     <tr><td>Macroeconomía</td><td>datos.gob.ar, BCRA, ArgentinaDatos, FRED</td><td>${sello("Series del actualizador", "supuesto")}</td><td>${esc(META.release || EST?.release || "–")}</td><td style="text-align:left">${num(EST?.macro?.series?.actualizador)} series con metadatos de actualización. Consultá el período y el origen de cada indicador.</td></tr>
     ${perfil?`<tr id="estadoCatalogoMasivo"><td>Catálogo ampliado</td><td>Datos Argentina</td><td>${num(perfil.auditadas)} series</td><td>${esc(perfil.fecha)}</td><td style="text-align:left">${num(perfil.vigencia.reciente)} recientes · ${num(perfil.vigencia.historica)} históricas · ${num(perfil.vigencia.no_evaluable)} sin clasificación. El rezago se calcula según la frecuencia. La fecha identifica el análisis de cobertura.</td></tr>`:""}
+    ${control?`<tr id="estadoVigenciaIntegrada"><td>Vigencia de las series</td><td>Catálogo integrado</td><td>${num(control.total)} series</td><td>${esc(control.fecha)}</td><td style="text-align:left">${num(control.estados.confirmada||0)} al día con la fuente consultada · ${num(control.ampliables)} con ampliación opcional · ${num(control.estados.revision||0)} en revisión. <a id="irVigencia" href="#observatorio/cat">Ver fechas y fuentes por serie</a></td></tr>`:""}
     ${parte("Mercado · tasa fija", "tasa_fija", "data912 (BYMA)")}
     ${parte("Mercado · futuros", "futuros", "A3 Mercados")}
     ${parte("Mercado · spot", "spot", "BCRA (A3500)")}
@@ -182,6 +183,17 @@ function pintarEstado() {
     <tr><td>Incidentes</td><td>registro de corridas</td><td>${inc ? sello(inc.estado, inc.estado === "fallo" ? "aviso" : "supuesto") : sello("Sin registro de incidentes disponible", "supuesto")}</td><td>${inc ? esc(fechaHora(inc.fecha)) : "–"}</td><td style="text-align:left">${inc ? esc(Object.entries(inc.causas || {}).map(([k, v]) => k + ": " + v).join("; ")) + ". Se conservó el último resultado válido." : ""}</td></tr>
   </tbody></table></div>
   <p class="small mute">${EST?.pruebas?.alcance ? "Pruebas: "+esc(EST.pruebas.alcance)+". Sin certificación integral. "+(EST.pruebas.suites_no_ejecutadas!=null?esc("Suites omitidas: "+EST.pruebas.suites_no_ejecutadas+"; interrumpidas: "+EST.pruebas.suites_interrumpidas+"; bloqueadas: "+EST.pruebas.suites_bloqueadas)+".":"") : ""}</p>`;
+  $("irVigencia")?.addEventListener("click",event=>{
+    if(event.button||event.ctrlKey||event.shiftKey||event.altKey||event.metaKey||event.defaultPrevented)return;
+    window.addEventListener("hashchange",()=>{
+      if(location.hash!=="#observatorio/cat")return;
+      const panel=$("vigPanel");
+      if(!panel)return;
+      panel.open=true;
+      $("vigTexto")?.focus({preventScroll:true});
+      panel.scrollIntoView({block:"start"});
+    },{once:true});
+  });
 }
 A.pintarEstadoPublico = pintarEstado;
 A.MODS.ayuda = () => pintarEstado();

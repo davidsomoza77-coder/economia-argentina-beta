@@ -93,6 +93,11 @@ const root=process.cwd(),origin="http://127.0.0.1:8812";
    await page.locator('#masivoUniversalResultados [role="group"]').filter({hasText:y.id.slice(4)}).filter({hasText:"masiva ·"}).first().getByRole("button",{name:"Añadir como X"}).click();
    await page.waitForFunction(()=>document.querySelector("#masivoUniversalEstado").textContent.includes("ya está seleccionada"));
   }
+  await page.evaluate(()=>location.hash="#ayuda");
+  await $("irVigencia").waitFor();
+  assert.ok((await $("estadoVigenciaIntegrada").innerText()).includes(String(s.total).replace(/\B(?=(\d{3})+(?!\d))/g,".")));
+  await $("irVigencia").click();
+  await page.waitForFunction(()=>location.hash==="#observatorio/cat" && document.activeElement.id==="vigTexto" && document.getElementById("vigPanel").open);
   assert.equal(requests.filter(u=>u.endsWith("armonizacion.json")).length,1);
   assert.deepEqual(errors,[]);
   console.log("VIGENCIA_UI",JSON.stringify({engine,width,total:s.total,pares:data.total,ampliables:s.ampliables}));
