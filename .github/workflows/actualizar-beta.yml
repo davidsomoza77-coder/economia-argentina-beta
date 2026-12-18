@@ -236,6 +236,7 @@ jobs:
           python web/tests-beta/did_escalonado_reference.py
           python web/tests-beta/python_universal.py
           node web/tools-beta/armonizar.cjs --test
+          node web/tests-beta/contrastar_historia.cjs
           if [ -f sitio/series-masivas/manifiesto.json ]; then
             node web/tools-beta/armonizar.cjs motor sitio | tee "$RUNNER_TEMP/evidencia-beta/armonizacion.log"
             node web/tests-beta/armonizacion_segura.cjs sitio
@@ -247,6 +248,9 @@ jobs:
           python web/tests-beta/despliegue.py
           python web/tools-beta/verificar_despliegue.py --local sitio --paquete "$RUNNER_TEMP/evidencia-beta/paquete.json"
           for f in sitio/*.js; do node --check "$f"; done
+      - name: Comprobar historia completa contra el canal directo en rama aislada
+        if: startsWith(github.ref, 'refs/heads/beta-certificacion-') && contains(github.event.head_commit.message, '[contrastar-historia]')
+        run: node web/tools-beta/contrastar_historia.cjs sitio "$RUNNER_TEMP/evidencia-beta/historia-api.json"
       - name: Navegacion real sobre el candidato antes de guardar o publicar
         run: |
           cd web
