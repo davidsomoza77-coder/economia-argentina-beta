@@ -84,6 +84,10 @@
     "En VAR reducido, activá impulso-respuesta y elegí el orden de Cholesky. La IRF muestra la trayectoria ante una innovación ortogonal de un desvío estándar desde el impacto. La FEVD atribuye a cada innovación una fracción de la varianza del error de pronóstico, desde el primer período.",
     "Las variables anteriores en el orden pueden afectar a las posteriores dentro del período. Invertí el orden para evaluar sensibilidad. Los gráficos presentan estimaciones puntuales y requieren estabilidad y una matriz de covarianza definida positiva. La interpretación causal exige justificar las restricciones contemporáneas.",
     "motor_nativo.js");
+  guia("Econometría", "Leer los multiplicadores de largo plazo", "ARDL estabilidad Schur equilibrio denominador", "series",
+    "Al estimar un ARDL, sumá los coeficientes contemporáneo y rezagados de cada X y dividí por uno menos la suma de los coeficientes rezagados de Y. La respuesta corresponde a un cambio permanente de una unidad de X en la escala elegida, con el resto de los regresores fijos.",
+    "El motor exige estabilidad de todos los rezagos de Y con un margen de 0,999 y omite cocientes mal condicionados. El multiplicador es puntual. Para interpretar un equilibrio en niveles con series integradas, primero se necesita evidencia de cointegración.",
+    "motor_nativo.js");
   guia("Econometría", "Preparar ARIMA y VECM para Python", "pronóstico cointegración statsmodels exportar JSON", "series",
     "Elegí ARIMA para una serie o VECM para un sistema con rango de cointegración justificado. Exportá la solicitud, ejecutá el archivo estimar_universal.py en un entorno Python e importá el JSON de resultados en el mismo modelo.",
     "El modelo personalizado se procesa fuera de la página. Requiere al menos 30 períodos completos y consecutivos. Órdenes altos pueden exigir una muestra mayor.",

@@ -18,7 +18,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ${{ startsWith(github.ref, 'refs/heads/beta-certificacion-') && github.ref || 'beta-datos-publicacion' }}
+  group: ${{ startsWith(github.ref, 'refs/heads/beta-certificacion-') && github.sha || 'beta-datos-publicacion' }}
   cancel-in-progress: false
 jobs:
   preparar:
@@ -228,6 +228,7 @@ jobs:
           python web/tests-beta/fgls_reference.py
           python web/tests-beta/var_ardl_reference.py
           python web/tests-beta/var_irf_reference.py
+          python web/tests-beta/ardl_largo_reference.py
           python web/tests-beta/panel_reference.py
           python web/tests-beta/re_did_reference.py
           python web/tests-beta/did_cortes_reference.py

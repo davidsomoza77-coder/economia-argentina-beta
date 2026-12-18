@@ -371,6 +371,24 @@ function ejecutarModelo(){invalidar();try{if(!model.y||($("masivoMetodo").value!
  model.fit=fit;const r=fit.resultado;msg.textContent=fit.fechas.length+" observaciones completas · "+fit.fechas[0]+" a "+fit.fechas.at(-1)+" · "+fit.frecuencia+" · "+fit.interpretacion;
  if(fit.riesgo_metodologico){const w=document.createElement("div");w.className="msg warn";w.setAttribute("role","note");line(w,"Advertencia metodológica",fit.riesgo_metodologico.advertencia);line(w,"Inferencia",fit.riesgo_metodologico.inferencia==="omitida"?"Omitida":"Convencional condicional; validez no establecida");line(w,"Tamaño de muestra",fit.fechas.length+" filas de ajuste; no equivale al número de observaciones independientes.");for(const z of fit.riesgo_metodologico.variables)line(w,z.rol,z.titulo+" · "+z.frecuencia_origen+" → "+z.frecuencia_ajuste+" · "+z.observaciones_origen_disponibles+" datos de origen disponibles");out.append(w);}
  if(method==="var"&&r.dinamica)resultadoVAR(r.dinamica,vars);
+ if(method==="ardl"&&r.largo_plazo){
+  const d=r.largo_plazo,box=document.createElement("section"),title=document.createElement("h4");
+  box.id="masivoArdlLargo";title.textContent="Multiplicadores condicionales de largo plazo";
+  box.append(title);out.append(box);
+  const fmt=v=>Number.isFinite(v)?v.toLocaleString("es-AR",{maximumSignificantDigits:7}):"No disponible";
+  line(box,"Denominador",fmt(d.denominador)+" · 1 menos la suma de los coeficientes de los rezagos de Y");
+  if(d.estado==="omitido")line(box,"Cálculo omitido",d.motivo);
+  else{
+   const escala=(k,s)=>({niv:s.meta.unidad||"nivel",vp:"variación porcentual",vi:"variación interanual (%)",log:"logaritmo",dif:"diferencia",b100:"índice base 100"})[k]||k;
+   line(box,"Estabilidad","Schur · todas las raíces de la matriz compañera tienen módulo menor que 0,999.");
+   line(box,"Y",vars[0].s.meta.titulo+" · "+escala(d.escala_y,vars[0].s));
+   d.multiplicadores.forEach((x,i)=>{
+    const s=vars[i+1].s;
+    line(box,x.rol+" · "+s.meta.titulo+" ("+escala(x.escala_x,s)+")",fmt(x.valor)+" · suma de coeficientes de X = "+fmt(x.numerador));
+   });
+   line(box,"Cálculo",d.formula);line(box,"Interpretación",d.alcance);
+  }
+ }
  const table=document.createElement("table");table.className="stack";const th=document.createElement("thead"),hr=document.createElement("tr");
  for(const z of (method==="var"?["Ecuación y regresor","Coeficiente"]:fit.riesgo_metodologico?.inferencia==="convencional_condicional_no_validada"?["Variable","Coeficiente","Error estándar condicional","t condicional","p condicional"]:["Variable","Coeficiente","Error estándar","t","p"])){const c=document.createElement("th");c.textContent=z;hr.append(c);}th.append(hr);table.append(th);const tb=document.createElement("tbody");
  if(method==="var"){r.B.forEach((coef,j)=>{coef.forEach((v,i)=>{const row=document.createElement("tr"),name=vars[j].s.meta.titulo+" ← "+(i===0?"Constante":vars[(i-1)%vars.length].s.meta.titulo+" L"+(1+Math.floor((i-1)/vars.length)));for(const z of [name,v.toLocaleString("es-AR",{maximumSignificantDigits:7})]){const c=document.createElement("td");c.textContent=String(z);row.append(c)}tb.append(row)})});line(out,"Estabilidad",r.estado||String(r.stable));line(out,"Radio espectral",r.rho.toLocaleString("es-AR",{maximumSignificantDigits:7}));}else r.b.forEach((v,i)=>{const row=document.createElement("tr"),name=i===0?"Constante":method==="ardl"?fit.variables[i].rol+" · "+fit.variables[i].id:vars[i].s.meta.titulo;for(const z of [name,v,r.se?.[i],r.t?.[i],r.p?.[i]]){const c=document.createElement("td");c.textContent=typeof z==="number"?(Number.isFinite(z)?z.toLocaleString("es-AR",{maximumSignificantDigits:7}):"No disponible"):String(z??"No disponible");row.append(c);}tb.append(row);});table.append(tb);out.append(table);if(!iv&&method!=="var")line(out,"R²",Number.isFinite(r.r2)?r.r2.toFixed(5):"No disponible");for(const warning of r.warn||[])line(out,"Advertencia",warning.replace("en meses, no en filas","en períodos de la frecuencia nativa, no en filas"));

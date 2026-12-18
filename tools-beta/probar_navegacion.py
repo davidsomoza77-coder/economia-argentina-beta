@@ -22,7 +22,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     args.logs.mkdir(parents=True, exist_ok=True)
     cases = [("navegacion", engine) for engine in ("chromium", "firefox", "webkit")]
-    cases += [("iv_hac_ui",), ("var_irf_ui",), ("observatorio",), ("biblioteca",), ("registro_eph_browser",)]
+    cases += [("iv_hac_ui",), ("var_irf_ui",), ("ardl_largo_ui",), ("observatorio",), ("biblioteca",), ("registro_eph_browser",)]
     if Path("series-masivas/manifiesto.json").is_file():
         cases.append(("masivo",))
     failed = []

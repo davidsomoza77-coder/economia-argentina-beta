@@ -281,6 +281,34 @@ function estimarVAR(E,series,tr=[],op={}){
  if(op.impulsos!==undefined)resultado.dinamica=impulsosVAR(E,fit,m.variables,op.impulsos);
  return {metodo:"VAR",frecuencia:m.frecuencia,fechas:m.fechas.slice(p),variables:m.variables,contrato_muestra:m.contrato,estructura:m.estructura,diagnostico_muestra:m.diagnostico,resultado,exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"VAR reducido. Comprobá estacionariedad, estabilidad y orden de rezagos. La identificación recursiva depende de los supuestos elegidos."};
 }
+// Schur para z^p − φ₁z^(p−1) − ... − φₚ. Escalar z por el radio
+// admisible exige que TODAS las raíces estén dentro del disco elegido.
+function largoPlazoARDL(fit,variables,p,q){
+ const radio=0.999,phi=fit.b.slice(1,p+1),sum=a=>a.reduce((s,x)=>s+x,0);
+ const den=1-sum(phi),tol=1e-6*(1+sum(phi.map(Math.abs)));
+ const info={criterio:"Schur",radio_limite:radio,denominador:den,tolerancia:tol,
+  escala_y:variables[0].transformacion,inferencia:"omitida"};
+ const omitir=motivo=>({...info,estado:"omitido",motivo});
+ if(!Number.isFinite(den)||!Number.isFinite(tol)||den<=tol)
+  return omitir("El denominador de largo plazo es negativo, nulo o demasiado pequeño.");
+ if(fit.cond>1e10)return omitir("La matriz de regresores está mal condicionada.");
+ let ar=phi.map((v,i)=>v/radio**(i+1));
+ while(ar.length){
+  const k=ar.pop();
+  if(!Number.isFinite(k)||Math.abs(k)>=1-1e-10)
+   return omitir("No se pudo verificar la estabilidad de todos los rezagos de Y con radio menor que 0,999.");
+  ar=ar.map((v,i)=>(v+k*ar[ar.length-1-i])/(1-k*k));
+ }
+ const multiplicadores=[];
+ for(let j=p+1;j<variables.length;j+=q+1){
+  const v=variables[j],numerador=sum(fit.b.slice(j,j+q+1)),valor=numerador/den;
+  if(!Number.isFinite(valor))return omitir("El cociente de largo plazo no es finito.");
+  multiplicadores.push({rol:v.rol.split(".")[0],id:v.id,escala_x:v.transformacion,numerador,valor});
+ }
+ return {...info,estado:"calculado",multiplicadores,
+  formula:"Suma de coeficientes contemporáneo y rezagados de cada X dividida por uno menos la suma de coeficientes autorregresivos.",
+  alcance:"Cambio puntual de equilibrio de Y ante un aumento permanente de una unidad de X, en la escala transformada y con los demás regresores fijos. Sin inferencia de largo plazo, prueba de límites ni identificación causal."};
+}
 function estimarARDL(E,series,tr=[],op={}){
  const p=Number(op.p??1),q=Number(op.q??1);
  if(series.length<2||series.length>7||!Number.isInteger(p)||p<1||p>12||!Number.isInteger(q)||q<0||q>12)throw Error("ARDL: orden inválido");
@@ -291,7 +319,9 @@ function estimarARDL(E,series,tr=[],op={}){
  const se=op.se||"hac";if(!["clasico","hc1","hac"].includes(se))throw Error("Covarianza no admitida");
  if(new Set(m.columnas[0]).size<2)throw Error("ARDL: la dependiente es constante después de alinear los rezagos.");const fit=E.ols(m.columnas[0],m.filas.map(r=>[1,...r.slice(1)]),{se,time:m.time});if(!fit||!fit.b.every(Number.isFinite)||!Number.isFinite(fit.r2))throw Error(E.olsErr||"ARDL no estimable: resultado no finito");
  const risk=m.riesgo_metodologico,conditional=risk?.inferencia==="convencional_condicional_no_validada";
- return {metodo:"ARDL",frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,estructura:m.estructura,diagnostico_muestra:m.diagnostico,resultado:risk&&!conditional?{b:fit.b,r2:fit.r2}:fit,orden:{p,q},exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"ARDL en niveles transformados; no implica cointegración. Prueba de límites y multiplicadores de largo plazo no incluidos."};
+ const resultado=risk&&!conditional?{b:fit.b,r2:fit.r2}:{...fit};
+ resultado.largo_plazo=largoPlazoARDL(fit,m.variables,p,q);
+ return {metodo:"ARDL",frecuencia:m.frecuencia,fechas:m.fechas,variables:m.variables,contrato_muestra:m.contrato,estructura:m.estructura,diagnostico_muestra:m.diagnostico,resultado,orden:{p,q},exploratorio:m.exploratorio,riesgo_metodologico:risk,interpretacion:"ARDL en la escala elegida. La estabilidad de los rezagos de Y no demuestra cointegración ni exogeneidad."};
 }
 function estimarFGLS(E,series,tr=[],op={}){
  if(series.length<2||series.length>7)throw Error("FGLS: elegir Y y 1 a 6 regresores");

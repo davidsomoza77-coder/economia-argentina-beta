@@ -12,7 +12,7 @@ function indice() {
   require("../busqueda.js");
   const E = global.window.ECO;
   delete global.window;
-  assert.ok(guias.length >= 19);
+  assert.ok(guias.length >= 20);
   assert.equal(new Set(guias.map(g=>g.nombre)).size, guias.length);
   assert.deepEqual(new Set(guias.map(g=>g.destino)),new Set(Object.keys(destinos)));
   for(const g of guias) {
@@ -24,7 +24,7 @@ function indice() {
   for(const [consulta,destino] of [
     ["deflactacion", "real"], ["DEFLaCTACIÓN","real"], ["PONDIH","pobreza"],
     ["Kish PONDIIO","ingresos"], ["chow-lin","series"], ["PRIMERA ETAPA","series"],
-    ["FEVD Cholesky","series"], ["HAC Bartlett","series"],
+    ["Schur ARDL","series"], ["FEVD Cholesky","series"], ["HAC Bartlett","series"],
     ["adopcion escalonada","eventos"], ["empalmes","catalogo"], ["logit","micro"],
     ["aglomerados FE","panel"], ["cortes DiD","cortes"], ["longitudinal 2x2","longitudinal"]
   ]) assert.equal(buscar(E,consulta,"")[0]?.destino,destino,consulta);
