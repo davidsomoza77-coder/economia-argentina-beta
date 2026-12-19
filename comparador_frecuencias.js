@@ -92,17 +92,18 @@ function comparar(entradas,{frecuencia,tr="niv",desde,hasta}={}){
   if(c.derivacion?.tipo==="dummy"){
    const v=c.valores.filter((_,i)=>conjunto.has(fechas[i]));
    c.conteo={unos:v.filter(x=>x===1).length,ceros:v.filter(x=>x===0).length,faltantes:v.filter(x=>x===null).length};
-   advertencias.push(c.derivacion.definicion+" Muestra común · "+c.conteo.unos+" unos, "+c.conteo.ceros+" ceros, "+c.conteo.faltantes+" faltantes.");
+   advertencias.push(c.derivacion.definicion+" Muestra común · "+c.conteo.unos+" con valor 1, "+c.conteo.ceros+" con valor 0 y "+c.conteo.faltantes+" faltantes.");
   }
   if(c.derivacion?.advertencia)advertencias.push(c.derivacion.advertencia);
-  const a=[...new Set(c.referencias.flatMap(r=>r.avisos||[]))];
-  if(a.length)advertencias.push(a.join(" · "));
+  const notas=c.referencias.flatMap(r=>r.avisos||[]);
+  const a=[...new Set(notas.map(t=>t.replace(/^Base [0-9]{4}T[1-4] · /,"")))];
+  if(a.length)advertencias.push(a.join(". ")+". "+(notas.some(t=>t.startsWith("Base "))?"La tabla señala cuándo esos cortes son la base del cálculo.":""));
  }
  if(datos.some(c=>c.naturaleza==="estimado"))advertencias.push("Las líneas discontinuas representan estimaciones. Desagregar no crea observaciones independientes y puede inducir autocorrelación o relaciones mecánicas.");
  if(datos.some(c=>c.conversion?.cobertura_no_verificada))advertencias.push("La cobertura de días hábiles y el cierre exacto no están verificados.");
  if(datos.some(c=>c.revision_frecuencia))advertencias.push("Hay frecuencias en revisión. Verificá la definición económica antes de interpretar los resultados.");
  if(datos.some(c=>c.conversion?.indicadores?.some(a=>ids.has(a.id))))advertencias.push("Un indicador auxiliar también está en la comparación. Parte del movimiento conjunto puede deberse al propio método.");
- if(new Set(datos.map(c=>c.unidad)).size>1)advertencias.push("Hay unidades distintas en el mismo eje. Para comparar trayectorias probá Base 100 común o variaciones.");
+ if(new Set(datos.filter(c=>c.derivacion?.tipo!=="dummy").map(c=>c.unidad)).size>1)advertencias.push("Hay unidades distintas en el mismo eje. Para comparar trayectorias probá Base 100 común o variaciones.");
  if(fase)advertencias.push("Las series conservan su calendario de referencia. Las fechas indican el mes informado por la fuente.");
  const informe={contrato:"ecoarg-comparacion-v1",frecuencia,transformacion:cols.every(c=>c.tr===cols[0].tr)?cols[0].tr:"individual",base_comun:base,fase,
   desde:fechas[0],hasta:fechas.at(-1),fechas,comunes,series:datos,advertencias,

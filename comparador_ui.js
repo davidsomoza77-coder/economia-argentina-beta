@@ -236,12 +236,14 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
    estado.textContent=m.comunes.length+" de "+m.fechas.length+" períodos con datos simultáneos · "+m.desde+" a "+m.hasta+(m.base_comun?" · Base 100 en "+m.base_comun:"");
    for(const t of m.advertencias)$("Alertas").append(el("p",t));
    resultado.hidden=false;
+   const esDummy=s=>s.derivacion?.tipo==="dummy";
+   const continuas=m.series.filter(s=>!esDummy(s)),bandas=continuas.length>0&&continuas.length<m.series.length;
    const datasets=m.series.map((s,i)=>{
     const estimada=s.naturaleza==="estimado",color=colores[i];
     const legend=el("div"),mark=el("i");
     mark.style.borderTop="3px "+(estimada?"dashed":"solid")+" "+color;
     const simple=N.reglas(s.frecuencia_origen,m.frecuencia).find(([key])=>key===s.regla);
-    const desc=simple?simple[1]:estimada?"Estimada · "+s.regla:"Frecuencia de origen";
+    const desc=bandas&&esDummy(s)?"Franja en el trimestre marcado":simple?simple[1]:estimada?"Estimada · "+s.regla:"Frecuencia de origen";
     const fuente=s.fuente||s.armonizacion?.clave||s.id;
     legend.append(mark,el("b",rol(i)+" · "+s.titulo+" · "+C.transformaciones[s.transformacion]+" · "+s.unidad),el("span"," · "+desc+" · "+s.validos+" valores"));
     const ficha=el("details");
@@ -255,14 +257,19 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
     if(s.correccion_frecuencia?.nota)ficha.append(el("p",s.correccion_frecuencia.nota));
     if(s.derivacion?.advertencia)ficha.append(el("p",s.derivacion.advertencia));
     legend.append(ficha);$("Leyenda").append(legend);
+    if(bandas&&esDummy(s))return A.ds(rol(i)+" · "+s.titulo,s.valores,i,{
+     type:"bar",yAxisID:"evento",order:5,grouped:false,barPercentage:1,categoryPercentage:1,
+     backgroundColor:color+"38",borderWidth:0,clip:0
+    });
     return A.ds(rol(i)+" · "+s.unidad,s.valores,i,{spanGaps:false,tension:0,borderColor:color,backgroundColor:color,
      borderDash:estimada?[6,4]:[],pointRadius:ctx=>s.valores.length<=30||
       (s.valores[ctx.dataIndex-1]==null&&s.valores[ctx.dataIndex+1]==null)?2:0});
    });
-   const unidades=new Set(m.series.map(s=>s.unidad));
+   const unidades=new Set((bandas?continuas:m.series).map(s=>s.unidad));
    A.chart("freqGrafico",{type:"line",data:{labels:m.fechas,datasets},options:{
     plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+" · "+num(c.parsed.y)}}},
-    scales:{x:{ticks:{maxTicksLimit:8,maxRotation:35}},y:{title:{display:unidades.size===1,text:m.series[0].unidad}}}
+    scales:{x:{offset:bandas,ticks:{maxTicksLimit:8,maxRotation:35}},y:{title:{display:unidades.size===1,text:[...unidades][0]}},
+     ...(bandas?{evento:{axis:"y",type:"linear",min:0,max:1,display:false,grid:{display:false}}}:{})}
    }});
    if(!A.CH.freqGrafico)throw Error("No se pudo abrir el gráfico.");
    vista=r;pintarTabla(0);

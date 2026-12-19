@@ -75,6 +75,8 @@ const near=(x,y)=>assert.ok(Number.isFinite(x)&&Math.abs(x-y)<=1e-9,JSON.stringi
   assert.deepEqual(data.comunes,Object.keys(ref.rows));
   assert.deepEqual(await page.evaluate(()=>APP.CH.freqGrafico.data.datasets.map(s=>s.data)),data.series.map(s=>s.valores));
   assert.ok(await $("freqPanel").evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  assert.equal(await page.evaluate(()=>APP.CH.freqGrafico.data.datasets[2].yAxisID),"evento");
+  await $("freqGrafico").evaluate(e=>e.scrollIntoView({block:"center",behavior:"instant"}));
   await $("freqGrafico").screenshot({path:path.join(folder,tag+".png")});
   await $("freqModelo").click();await btn("Estimar MCO nativo").click();
   const fit=await verificar(),csv=await descargar(btn("Exportar muestra CSV"));
