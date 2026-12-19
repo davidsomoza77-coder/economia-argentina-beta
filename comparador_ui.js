@@ -162,7 +162,7 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
    const m=e.origen.meta,alias=rol(i),row=el("div",null,"freqSerie"),line=el("div",null,"freqFila");
    const info=el("div",null,"freqAncho");
    row.setAttribute("role","group");row.setAttribute("aria-label","Serie "+alias);
-   info.append(el("b",alias+" · "+(m.titulo||m.id)),el("div",[m.id,C.nombre(m.frecuencia),m.unidad,m.inicio,m.fin].filter(Boolean).join(" · "),"small mute"));
+   info.append(el("b",alias+" · "+(m.titulo||m.id)),el("div",[m.registro?"Versión "+m.id.slice(9,17):m.id,C.nombre(m.frecuencia),m.unidad,m.inicio,m.fin].filter(Boolean).join(" · "),"small mute"));
    root.ECO_VIGENCIA.aviso(info,m,api.cobertura(m.id));
    line.append(info);row.append(line);
    const dummy=m.derivacion?.tipo==="dummy";
@@ -194,7 +194,7 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
     }
    }else line.append(el("span","Sin conversión","small mute"));
    if(i)line.append(button("Hacer Y",()=>{entradas.splice(i,1);entradas.unshift(e);pintar("freqDestino");}));
-   const quitar=button("Quitar",()=>{entradas.splice(i,1);if(!entradas.length)limpiar();else pintar("freqDestino");});
+   const quitar=button("Quitar",()=>{entradas.splice(i,1);sincronizar();if(!entradas.length)limpiar();else pintar("freqDestino");});
    quitar.setAttribute("aria-label","Quitar serie "+alias);line.append(quitar);if(!m.registro)root.ECO_VARIABLES_UI?.guardarFila(row,e,()=>fq.value,button);
    seleccion.append(row);
   });
@@ -226,6 +226,9 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
   borrar();
   if(!entradas.length){estado.textContent="";return;}
   if(entradas.length<2){estado.textContent="Agregá otra serie para comparar.";return;}
+  if(entradas.some(e=>e.origen.meta.derivacion?.tipo==="dummy"&&fq.value!==e.origen.meta.frecuencia)){
+   estado.textContent="La dummy puntual requiere el calendario trimestral. Cambiá la frecuencia común o quitá la dummy.";return;
+  }
   try{
    if(!desde.validity.valid||!hasta.validity.valid)throw Error("Revisá las fechas del intervalo.");
    const r=C.comparar(entradas,{frecuencia:fq.value,tr:tr.value==="individual"?"niv":tr.value,desde:desde.value,hasta:hasta.value});

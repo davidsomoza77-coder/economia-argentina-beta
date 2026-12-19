@@ -12,9 +12,13 @@ const proyectos="ecoarg-beta.proyectos.temporales.v1";
 let ctx,calculo=0;
 function mensaje(t){$("Estado").textContent=t;}
 function guardarFila(row,e,destino,button){
- const box=el("details"),line=el("div",null,"freqFila"),name=el("input"),info=el("span");
- box.append(el("summary","Guardar con esta regla"));
- name.setAttribute("aria-label","Nombre de la copia");name.maxLength=120;name.value=e.origen.meta.titulo.slice(0,120);
+ const box=el("div"),line=el("div",null,"freqFila"),name=el("input"),info=el("span");
+ const abrir=button("Guardar con esta regla",()=>{
+  line.hidden=!line.hidden;abrir.setAttribute("aria-expanded",String(!line.hidden));
+  if(!line.hidden)name.focus();
+ });
+ line.hidden=true;abrir.setAttribute("aria-expanded","false");box.append(abrir);
+ name.setAttribute("aria-label","Nombre de la copia");name.maxLength=120;name.value=(e.origen.meta.titulo||e.origen.meta.id).slice(0,120);
  info.setAttribute("role","status");
  line.append(name,button("Guardar en mis variables",async()=>{
   try{
@@ -117,8 +121,9 @@ async function listar(){
     button("Reabrir proyecto",()=>operar(async()=>{
      if(await digest(datos)!==huella)throw Error("Proyecto alterado. Se conservó el modelo actual.");
      const {vars,op,fit}=datos;
+     if(!Array.isArray(vars)||!vars.every(v=>typeof v?.s?.meta?.titulo==="string"))throw Error("Proyecto incompatible.");
      const replay=N.estimar(root.ECO,vars.map(v=>v.s),vars.map(v=>v.tr),op);
-     if(JSON.stringify(replay.fechas)!==JSON.stringify(fit.fechas)||replay.resultado.b.some((x,i)=>Math.abs(x-fit.resultado.b[i])>1e-9))
+     if(JSON.stringify(replay.fechas)!==JSON.stringify(fit.fechas)||replay.resultado.b.length!==fit.resultado.b.length||replay.resultado.b.some((x,i)=>Math.abs(x-fit.resultado.b[i])>1e-9))
       throw Error("Los datos o el motor cambiaron. No se reemplazó el modelo.");
      ctx.abrir(vars,op);
      mensaje("Proyecto abierto con sus datos originales.");
@@ -149,7 +154,7 @@ function montar(config){
  opciones($("Tr"),{niv:"Niveles",vi:"Variación interanual (%)",vp:"Variación por período (%)",dif:"Diferencia",log:"Logaritmo"});
  function sugerir(){
   const k=$("Tipo").value;
-  for(const c of ["Dummy","Itcrm","Laboral","Csv","Formula"])$(""+c).hidden=c.toLowerCase()!==k;
+  for(const c of ["Dummy","Itcrm","Laboral","Csv","Formula"])$(c).hidden=c.toLowerCase()!==k;
   $("TrLabel").hidden=k==="dummy";$("Tr").value=["laboral","itcrm"].includes(k)?"vi":"niv";
   const formulas=Object.entries(ctx.A.SR.S).filter(([,s])=>s.fx);
   if(k==="formula")opciones($("Expresion"),Object.fromEntries(formulas.map(([id,s])=>[id,s.n])));
@@ -173,7 +178,10 @@ function resultado({out,vars,op,fit,button,line}){
  });
  const fq=vars[0].s.meta.frecuencia;
  // El comparador no convierte series diarias a una grilla diaria.
- if(!C.frecuencias[fq]||cols.some(c=>c.origen.meta.conversion))return;
+ if(!C.frecuencias[fq]||cols.some(c=>c.origen.meta.conversion)){
+  line(out,"Proyecto","Para guardar el recorrido completo usá series mensuales, trimestrales, semestrales o anuales desde el comparador.");
+  return;
+ }
  let informe;
  try{
   informe=C.comparar(cols,{frecuencia:fq,desde:op.desde,hasta:op.hasta}).informe;
@@ -189,9 +197,18 @@ function resultado({out,vars,op,fit,button,line}){
    if(fila.some((x,j)=>x!==informe.series[j].valores[i]))throw Error("Revisá la escala y la base del gráfico.");
    filas.push(fila);
   });
+  const datosY=vars[0].s.observaciones;
+  for(const [fecha] of datosY){
+   if(op.desde&&fecha<op.desde||op.hasta&&fecha>op.hasta||fecha>=informe.desde&&fecha<=informe.hasta)continue;
+   exclusiones.push({fecha,faltantes:vars.filter((v,i)=>valores[i].get(fecha)==null).map(v=>v.s.meta.titulo)});
+  }
+  exclusiones.sort((a,b)=>a.fecha.localeCompare(b.fecha));
   fit.muestra={filas,exclusiones,detalle:informe};
   fit.opciones=op;
   for(const alerta of informe.advertencias)line(out,"Muestra",alerta);
+  for(const [j,col] of informe.series.entries()){
+   line(out,j?"X"+j:"Y",[col.titulo,C.transformaciones[col.transformacion],col.regla,col.unidad].join(" · "));
+  }
   const tabla=el("details"),scroll=el("div",null,"scroll"),t=el("table");
   tabla.append(el("summary","Ver las "+filas.length+" filas del modelo y las exclusiones"));
   const head=t.createTHead().insertRow();

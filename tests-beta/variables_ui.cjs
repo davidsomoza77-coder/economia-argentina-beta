@@ -24,6 +24,7 @@ const near=(x,y)=>assert.ok(Number.isFinite(x)&&Math.abs(x-y)<=1e-9,JSON.stringi
  });
  const $=k=>page.locator("#"+k),btn=name=>page.getByRole("button",{name,exact:true});
  async function abrir(){
+  if(page.url()!=="about:blank")await page.goto("about:blank");
   await page.goto(base+"#observatorio/cat",{waitUntil:"load"});
   await page.waitForFunction(()=>window.APP?.masivo);
   assert.equal(await page.evaluate(()=>ECO_MANIF.id),ref.datos);
@@ -92,6 +93,20 @@ const near=(x,y)=>assert.ok(Number.isFinite(x)&&Math.abs(x-y)<=1e-9,JSON.stringi
   assert.deepEqual(replay.muestra,fit.muestra);
   await $("masivoMcoDesde").fill("2021-01-01");await btn("Estimar MCO nativo").click();
   assert.match(await $("masivoMcoEstado").textContent(),/constante/);
+  if(engine==="chromium"&&!publico){
+   await abrir();
+   await $("varEjemplo").click();
+   await $("freqSalida").waitFor();
+   const demo=JSON.parse(await descargar($("freqJson")));
+   assert.deepEqual(demo.series.map(s=>s.valores),data.series.map(s=>s.valores));
+   await $("freqReset").click();
+   await $("varTipo").selectOption("csv");
+   await $("varNombre").fill("Prueba propia");
+   await $("varUnidad").fill("personas");
+   await $("varFrecuencia").selectOption("R/P3M");
+   await $("varArchivo").setInputFiles({name:"prueba.csv",mimeType:"text/csv",buffer:Buffer.from("fecha,valor\n2019-01-01,5\n2019-04-01,\n2019-07-01,8")});
+   await $("varGuardar").click();await page.locator("#varLista b").filter({hasText:"Prueba propia"}).waitFor();
+  }
   assert.deepEqual(errors,[]);
   console.log("RECORRIDO_VARIABLES_OK",tag,fit.fechas.length,fit.resultado.b,"reglas, canales, avisos, recarga, CSV, JSON y rechazo de constante");
  }catch(e){
