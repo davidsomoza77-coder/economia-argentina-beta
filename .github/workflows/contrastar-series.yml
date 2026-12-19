@@ -1,0 +1,25 @@
+name: Comprobar las fuentes del IPC-GBA y de la cuenta AIF
+on:
+  push:
+    branches: [beta-certificacion-149]
+    paths: ['.github/workflows/contrastar-series.yml', 'tools-beta/descargar_contrastes.py']
+permissions:
+  contents: read
+jobs:
+  comparar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools-beta
+      - name: Consultar distribuciones de Economía e índices de INDEC
+        run: python3 tools-beta/descargar_contrastes.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fuentes-ipc-aif
+          path: evidencia
+          if-no-files-found: error
+          retention-days: 30
