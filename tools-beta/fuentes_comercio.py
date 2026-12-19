@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import re
 import time
 import urllib.request
 
@@ -29,10 +30,22 @@ def fuentes():
         yield code+".csv", ("https://infra.datos.gob.ar/catalog/sspm/dataset/"
             + code.split(".")[0] + "/distribution/" + code + "/download/" + name + ".csv")
 
-def descargar(dest):
+def pendientes():
+    plan = json.loads(Path(__file__).with_name("distribuciones_sspm.json").read_text())
+    for clave, url in plan.items():
+        if not re.fullmatch(r"[0-9]+[.][0-9]+", clave):
+            raise ValueError("Identificador inválido")
+        root = "https://infra.datos.gob.ar/catalog/sspm/dataset/" + clave.split(".")[0]
+        root += "/distribution/" + clave + "/download/"
+        if not url.startswith(root) or not re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9._-]*[.]csv", url[len(root):]):
+            raise ValueError("Ruta inválida")
+        yield clave+".csv", url
+
+
+def descargar(dest, lista):
     dest.mkdir(exist_ok=True, parents=True)
     out = {}
-    for name, url in fuentes():
+    for name, url in lista:
         rec = out[name] = {"url": url, "consulta": dt.datetime.now(dt.timezone.utc).isoformat()}
         req = urllib.request.Request(url, headers={"User-Agent":"Economia-Argentina-BETA/conciliacion"})
         try:
@@ -53,4 +66,4 @@ def descargar(dest):
     (dest/"fuentes.json").write_text(json.dumps(out,ensure_ascii=False,indent=2))
 
 if __name__ == "__main__":
-    descargar(Path(sys.argv[1]))
+    descargar(Path(sys.argv[1]), pendientes() if "--distribuciones" in sys.argv else fuentes())

@@ -1,4 +1,4 @@
-name: Contrastar fuentes de comercio y cierre bursátil en revisión
+name: Revisar distribuciones de series con discrepancias en la BETA
 on:
   push:
     branches: [beta-certificacion-fob5]
@@ -14,36 +14,11 @@ jobs:
         with:
           path: web
           persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: rev26-desarrollo
-          path: motor
-          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - name: Contrastar las ediciones ICA y las distribuciones SSPM
-        run: python web/tools-beta/fuentes_comercio.py evidencia/comercio
-      - name: Revisar fechas de los cierres sin escribir en la rama de datos
-        working-directory: motor
-        run: |
-          python - <<'PY'
-          import json, datetime as dt
-          import actualizar_cotizaciones as c
-          from pathlib import Path
-          out = {}
-          for kind, members, url in [('acciones', c.PANEL, c.D912_ACCION), ('bonos', [x+'D' for x in c.cargar_flujos()['bonos']],c.D912_BONO)]:
-              out[kind] = {}
-              for t in members:
-                  try:
-                      h = c.historial_cierres(c.AM.json_de(url.format(ticker=t), None))
-                      out[kind][t] = max(h).isoformat()
-                  except Exception as e:
-                      out[kind][t] = str(e)[:90]
-          out['consulta'] = dt.datetime.now(dt.timezone.utc).isoformat()
-          print(json.dumps(out))
-          Path('../evidencia/fechas_cierres.json').write_text(json.dumps(out, indent=2))
-          PY
+      - name: Descargar los CSV correspondientes a las discrepancias de diciembre
+        run: python web/tools-beta/fuentes_comercio.py evidencia/distribuciones --distribuciones
       - uses: actions/upload-artifact@v4
         if: always()
         with:
