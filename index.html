@@ -72,6 +72,10 @@ button,select,input{font:inherit;font-size:16px;color:inherit}[hidden]{display:n
 .vigAviso:is([data-estado=demorada],[data-estado=revision],[data-estado=discontinuada]){background:var(--aviso)}
 @media(max-width:850px){.vigBusca,#vigResumen{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#vigPanel{padding:12px}#vigCorte{display:block;margin:4px 0 0 16px}.vigBusca,#vigLista article{grid-template-columns:1fr}#vigPanel .btn{min-height:44px;flex:1 1 auto}#vigResumen button{padding:9px}#vigPanel :is(input,select){font-size:16px}#vigLista .vigTools{flex-direction:row}}
+#varPanel{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--panel)}
+#varPanel>summary{color:var(--ink);font-size:16px}
+#varPanel #varEstado:not(:empty){background:var(--info);padding:10px;border-radius:8px}
+#varPanel :is(#varLista,#varProyectos)>.freqFila{border-top:1px solid var(--line);padding:10px 0;align-items:center}
 #freqPanel{margin:0 0 16px;scroll-margin-top:76px;overflow-wrap:anywhere;min-width:0}
 #freqPanel>summary{font-size:17px;font-weight:750;cursor:pointer}
 #freqContador{display:inline-block;color:var(--acento);margin-inline-start:8px;font-weight:600}
@@ -313,9 +317,59 @@ ul.dots{margin:8px 0 0;padding-left:20px}ul.dots li{margin:4px 0}
       <div class="vigTools" id="vigPag"></div>
     </details>
     <details id="freqPanel" class="card">
-      <summary>Comparar series de distintas frecuencias <span id="freqContador" class="small">Mensual · Trimestral · Semestral · Anual</span></summary>
+      <summary>Comparar series de distintas frecuencias · Crear variables <span id="freqContador" class="small">Mensual · Trimestral · Semestral · Anual</span></summary>
       <div class="freqCuerpo">
-        <p class="note">Elegí hasta siete series del catálogo integrado. Cada una conserva su historial y su regla de conversión.</p>
+        <details id="varPanel">
+          <summary>Mis variables y proyectos <span id="varContador" class="small"></span></summary>
+          <div class="freqCuerpo">
+            <div class="freqFila">
+              <label class="freqAncho">Origen de la variable<select id="varTipo">
+                <option value="laboral">Asalariados de la EPH</option>
+                <option value="itcrm">ITCRM armonizado del BCRA</option>
+                <option value="dummy">Crear variable dummy</option>
+                <option value="csv">Importar serie CSV</option>
+                <option value="formula">Fórmula del Explorador</option>
+              </select></label>
+              <label class="freqAncho">Nombre de la variable<input id="varNombre" maxlength="120"></label>
+            </div>
+            <div id="varLaboral">
+              <div class="freqFila">
+                <label class="freqAncho">Indicador<select id="varMedida"><option value="total">Total ponderado de asalariados</option><option value="tasa">Tasa de asalarización</option></select></label>
+                <label class="freqAncho">Cobertura<select id="varCobertura"><option value="disponible">Aglomerados disponibles</option><option value="comun">Códigos comunes a todos los trimestres</option></select></label>
+              </div>
+              <p class="note">Personas de 14 años o más, ocupadas y asalariadas. Se suma PONDERA positivo sin exigir ingresos declarados. La tasa divide el total por los ocupados ponderados del mismo universo. El primer cálculo descarga las bases de cada trimestre.</p>
+            </div>
+            <div id="varItcrm" hidden>
+              <p class="note">Índice de tipo de cambio real multilateral · 116.3_TCRMA_0_M_36. Se promedian tres niveles mensuales completos por trimestre antes de transformar. Se conservan los meses y el canal de cada dato.</p>
+            </div>
+            <div id="varDummy" hidden>
+              <div class="freqFila"><label>Trimestre inicial<input id="varInicio"></label><label>Trimestre final<input id="varFin"></label><label>Trimestre con valor 1<input id="varEvento" value="2020T2"></label></div>
+              <p class="note">El resto del calendario vale 0. Fuera del intervalo no se asigna valor.</p>
+            </div>
+            <div id="varCsv" hidden>
+              <div class="freqFila">
+                <label class="freqAncho">Archivo CSV<input id="varArchivo" type="file" accept=".csv,text/csv"></label>
+                <label>Frecuencia<select id="varFrecuencia"></select></label>
+                <label>Unidad<input id="varUnidad" maxlength="80"></label>
+                <label>Decimal<select id="varDecimal"><option value=".">Punto</option><option value=",">Coma</option></select></label>
+              </div>
+              <p class="note">Dos columnas con encabezados, fecha de inicio AAAA-MM-DD y valor. Dejá los faltantes vacíos. Al guardar, los datos quedarán en este navegador y en las copias que descargues.</p>
+            </div>
+            <div id="varFormula" hidden><label>Fórmula creada en el Explorador<select id="varExpresion"></select></label></div>
+            <div class="freqFila">
+              <label class="freqAncho" id="varTrLabel">Transformación al usarla<select id="varTr"></select></label>
+              <button type="button" class="btn" id="varGuardar">Guardar variable</button>
+            </div>
+            <div class="freqFila">
+              <button type="button" class="btn alt" id="varEjemplo">Armar ejemplo de empleo, ITCRM y dummy</button>
+              <span class="small freqAncho">Guarda tres variables en este navegador y abre su comparación. Es una prueba de MCO sin interpretación causal.</span>
+            </div>
+            <div id="varEstado" role="status"></div>
+            <div id="varLista"></div>
+            <div id="varProyectos"></div>
+          </div>
+        </details>
+        <p class="note">Buscá hasta siete series del catálogo o de tus variables. Para guardar otra serie con nombre propio, elegila y abrí «Guardar con esta regla».</p>
         <div class="freqFila">
           <label class="freqAncho">Buscar series<input id="freqBuscar" type="search" autocomplete="off" placeholder="Nombre, código o fuente" aria-controls="freqResultados" aria-describedby="freqBusquedaEstado"></label>
           <label>Frecuencia de origen<select id="freqOrigen"><option value="">Todas</option><option value="R/P1D">Diaria</option></select></label>
@@ -328,7 +382,7 @@ ul.dots{margin:8px 0 0;padding-left:20px}ul.dots li{margin:4px 0}
         <div id="freqConfig" hidden>
           <div class="freqFila">
             <label>Frecuencia común<select id="freqDestino"></select></label>
-            <label class="freqAncho">Escala del gráfico<select id="freqEscala"></select></label>
+            <label class="freqAncho">Escala para todas<select id="freqEscala"></select></label>
             <label>Desde<input type="date" id="freqDesde"></label>
             <label>Hasta<input type="date" id="freqHasta"></label>
             <button type="button" class="btn alt" id="freqReset">Limpiar comparación</button>
@@ -1616,6 +1670,9 @@ ul.dots{margin:8px 0 0;padding-left:20px}ul.dots li{margin:4px 0}
 <script src="chow_lin.js"></script>
 <script src="motor_nativo.js"></script>
 <script src="utilizabilidad.js"></script>
+<script src="clasificacion_variables.js"></script>
+<script src="variables.js"></script>
+<script src="variables_ui.js"></script>
 <script src="comparador_frecuencias.js"></script>
 <script src="vigencia_ui.js"></script>
 <script src="comparador_ui.js"></script>

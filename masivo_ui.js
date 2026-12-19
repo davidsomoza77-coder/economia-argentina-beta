@@ -341,8 +341,9 @@ function pintarModelo(){if(!variables)return;variables.replaceChildren();const i
  if(!items.length)line(variables,"Variables","Todavía no seleccionadas.");
  for(const [role,z] of items){const row=document.createElement("div");row.className="exbar";line(row,role,z.s.meta.titulo+" · "+z.s.meta.frecuencia+(z.s.meta.conversion?" · "+z.s.meta.conversion.naturaleza+" · "+z.s.meta.conversion.regla:""));const sel=document.createElement("select");sel.setAttribute("aria-label","Transformación "+role);
  for(const [k,label] of [["niv","Nivel"],["vp","Variación % período anterior"],["vi","Variación % interanual"],["dif","Diferencia"],["log","Logaritmo"],["b100","Base 100"]])sel.add(new Option(label,k));
+ if(z.s.meta.derivacion?.tipo==="dummy"){sel.replaceChildren(new Option("Nivel · dummy","niv"));sel.disabled=true;}
  if(z.s.meta.base_comparacion)sel.querySelector('[value="b100"]').textContent="Base 100 · "+z.s.meta.base_comparacion;sel.value=z.tr;sel.onchange=()=>{z.tr=sel.value;cambiarEspecificacion();};row.append(sel);if(role!=="Y"&&$("masivoMetodo").value==="iv"){const iv=document.createElement("select");iv.setAttribute("aria-label","Rol IV "+role);for(const [v,l] of [["ex","Exógena"],["en","Endógena"],["z","Instrumento excluido"]])iv.add(new Option(l,v));iv.value=z.iv||"ex";iv.onchange=()=>{z.iv=iv.value;cambiarEspecificacion()};row.append(iv);}
- const origin=z.origen||z.s;if(!origin.meta.conversion){
+ const origin=z.origen||z.s;if(!origin.meta.conversion&&origin.meta.derivacion?.tipo!=="dummy"){
   const fq=document.createElement("select"),rule=document.createElement("select");fq.setAttribute("aria-label","Periodicidad "+role);rule.setAttribute("aria-label","Regla temporal "+role);
   for(const [k,label] of [["R/P1M","Mensual"],["R/P3M","Trimestral"],["R/P6M","Semestral"],["R/P1Y","Anual"]])fq.add(new Option(label,k));if(origin.meta.frecuencia==="R/P1D")fq.add(new Option("Diaria (origen)","R/P1D"));fq.value=z.s.meta.frecuencia;vincularReglas(fq,rule,origin.meta.frecuencia,z.s.meta.conversion?.regla);
   auxiliares({row,origin,fq,role,serie:z.s,aplicar:s=>{z.s=s;invalidar();pintarModelo();}});
@@ -402,7 +403,7 @@ if(host){
   }
   for(const z of series){
    const row=document.createElement("div");row.className="exbar";
-   line(row,z.meta.titulo,z.meta.unidad+" · "+z.meta.n+" trimestres · "+z.meta.inicio+" a "+z.meta.fin);
+   line(row,z.meta.titulo,z.meta.unidad+" · "+z.meta.n+" períodos de origen · "+z.meta.inicio+" a "+z.meta.fin);
    const usar=async rol=>{
     try{elegirModelo(rol,await api.serieUniversal(z.meta.id),vista);}
     catch(e){info.textContent=e.message;}
@@ -417,6 +418,7 @@ if(host){
   }
  }
  window.addEventListener("storage",e=>{if(!e.key||e.key.endsWith(".series.derivadas.v1"))pintarGuardadas();});
+ window.addEventListener("ecoarg-registro",()=>pintarGuardadas());
  let historiaPromise=null;
  async function manifiestoHistoria(){
   if(!historiaPromise)historiaPromise=(async()=>{const r=await fetch("eph-historica/manifiesto.json",{cache:"no-cache"});if(!r.ok)throw Error("Historia individual todavía no disponible en este despliegue");const m=await r.json();if(m.version!==1||!m.archivos||!/^[a-f0-9]{64}$/.test(m.id))throw Error("Manifiesto histórico inválido");return m;})().catch(e=>{historiaPromise=null;throw e});return historiaPromise;
@@ -450,7 +452,7 @@ if(host){
  $("masivoEphCustom").addEventListener("toggle",()=>{$("masivoEphCustom").open?invalidarCustom():refreshEPH();});
  $("masivoEphPicker").addEventListener("toggle",()=>{if($("masivoEphPicker").open)refreshEPH();});
 }
-function elegirModelo(role,s,feedback=ficha,origen=s){try{window.ECO_NATIVO.preparar(s);const z={s,origen,tr:"niv"};
+function elegirModelo(role,s,feedback=ficha,origen=s){try{window.ECO_NATIVO.preparar(s);const z=s.meta.uso?window.ECO_VARIABLES.aplicar(s):{s,origen,tr:"niv"};
  const identidad=v=>v?.s.meta.id.replace(/^historia:/,"original:").replace(/^api:/,"");
  const repetida=v=>identidad(v)===identidad(z);
  if(role==="y"){if(model.x.some(repetida))throw Error("La variable ya se usa como regresor");model.y=z;}
@@ -588,6 +590,7 @@ function ejecutarModelo(){invalidar();try{if(!model.y||($("masivoMetodo").value!
   });
   line(out,"Alcance",r.nota_primera_etapa);
  }
+ if(method==="mco")window.ECO_VARIABLES_UI?.resultado({out,vars,op,fit,button,line});
  out.append(button("Exportar resultado JSON",()=>{const blob=new Blob([JSON.stringify(model.fit,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(iv?"2sls":method)+"_nativo.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}));
  }catch(e){msg.textContent=e.message;}}
 if(host){
@@ -611,7 +614,7 @@ let universalSeq=0,universalPage=0,universalTimer;
 async function pintarUniversal(reset=false){if(reset)universalPage=0;const seq=++universalSeq,host=$("masivoUniversalResultados"),state=$("masivoUniversalEstado"),pag=$("masivoUniversalPag");if(!host)return;state.textContent="Consultando universo integrado…";try{
  const r=await api.buscarUniversal($("masivoUniversalQ").value,{origen:$("masivoOrigen").value,frecuencia:$("masivoUniversalF").value,offset:universalPage*15,limit:15});if(seq!==universalSeq)return;host.replaceChildren();pag.replaceChildren();state.textContent=r.total.toLocaleString("es-AR")+" resultados de "+r.universo.toLocaleString("es-AR")+" series disponibles · "+r.armonizadas+" empalmes habilitados. Las correspondencias en revisión se mantienen separadas.";
  if(!r.total){
-   state.textContent=$("masivoOrigen").value==="derivada"&&r.origenes?.derivada===0?"Todavía no guardaste series EPH en este navegador.":"Sin coincidencias. Probá otra palabra o quitá los filtros.";
+   state.textContent=$("masivoOrigen").value==="derivada"&&r.origenes?.derivada===0?"Todavía no guardaste variables en este navegador.":"Sin coincidencias. Probá otra palabra o quitá los filtros.";
    pag.append(button("Restablecer búsqueda",()=>{for(const k of ["masivoUniversalQ","masivoOrigen","masivoUniversalF"])$(k).value="";$("masivoUniversalQ").focus();pintarUniversal(true)}));return;
  }
  for(const m of r.items){const row=document.createElement("div");row.className="exbar";row.setAttribute("role","group");row.setAttribute("aria-label",m.titulo+" · "+m.id);row.style.overflowWrap="anywhere";line(row,m.titulo,[m.origen,({"R/P1D":"Diaria","R/P1M":"Mensual","R/P3M":"Trimestral","R/P6M":"Semestral","R/P1Y":"Anual"})[m.frecuencia]||m.frecuencia,m.unidad,m.fin,m.clave_original||m.id].filter(Boolean).join(" · "));window.ECO_VIGENCIA?.aviso(row,m);for(const role of ["y","x"])row.append(button(role==="y"?"Usar como Y":"Añadir como X",async()=>{try{const s=await api.serieUniversal(m.id);elegirModelo(role,s,state)}catch(e){state.textContent=e.message;}}));row.append(button("Diagnóstico de serie",async()=>{try{const s=await api.serieUniversal(m.id);if(!row.isConnected)return;const prev=row.querySelector("details");if(prev)prev.remove();fichaUtilidad(s,row).open=true;}catch(e){state.textContent=e.message;}}));
@@ -661,6 +664,15 @@ if(comparador){
  });
  vista.id="masivoCompararModelo";$("masivoMcoAcciones").append(vista);
 }
+if(host&&comparador)window.ECO_VARIABLES_UI?.montar({
+ A,api,button,comparador,abrir(vars,op){
+  model.y=vars[0];model.x=vars.slice(1);
+  $("masivoMetodo").value="mco";$("masivoMetodo").onchange();
+  $("masivoMcoSe").value=op.se;$("masivoMcoDesde").value=op.desde||"";$("masivoMcoHasta").value=op.hasta||"";
+  $("masivoMcoExploratorio").checked=!!op.exploratorio;$("masivoMcoInferencia").checked=!!op.inferenciaConvencional;
+  abrirModelo();ejecutarModelo();
+ }
+});
 window.ECO_VIGENCIA?.montar({api,button,comparador,descargarJSON});
 A.masivo={buscar,detalle,api,abrir,modelo:model,originalNativo,preparar:s=>window.ECO_MASIVO_PUENTE.preparar(s,A.SR.idx)};
 })();

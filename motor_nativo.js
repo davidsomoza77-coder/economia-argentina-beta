@@ -14,7 +14,9 @@ function preparar(s){if(s?.meta?.estructura&&s.meta.estructura!=="serie_temporal
  const obs=s.observaciones.map(([d,v])=>{const x=fecha(d),m=x.getUTCMonth();if(seen.has(d)||d<=prior)throw Error("Fechas duplicadas o desordenadas");if(f!=="D"){if(x.getUTCDate()!==1||(f==="T"&&m%3!==0))throw Error("Fecha no alineada al calendario de "+f);const phase=f==="S"?m%6:f==="A"?m:0;if(fase===null)fase=phase;else if(fase!==phase)throw Error("Fase de calendario variable en "+f);}if(v!==null&&!Number.isFinite(v))throw Error("Valor inválido");seen.add(d);prior=d;return [d,v]});
  return {f,obs,fase:fase??0};
 }
-function transformar(s,tr="niv"){const {f,obs}=preparar(s),by=new Map(obs);
+function transformar(s,tr="niv"){
+ if(s.meta.derivacion?.tipo==="dummy"&&tr!=="niv")throw Error("La dummy puntual debe mantenerse en niveles.");
+ const {f,obs}=preparar(s),by=new Map(obs);
  const base=s.meta.base_comparacion?by.get(s.meta.base_comparacion):obs.find(([,v])=>v!==null)?.[1];
  if(tr==="b100"&&s.meta.base_comparacion&&!(base>0))throw Error("Base común ausente o no positiva en "+s.meta.base_comparacion);
  if(!["niv","vp","vi","dif","log","b100"].includes(tr))throw Error("Transformación desconocida");
@@ -73,6 +75,7 @@ function reglas(origen,dest){
  return items;
 }
 function convertir(s,dest,regla){
+ if(s.meta.derivacion?.tipo==="dummy"&&dest!==s.meta.frecuencia)throw Error("Creá la dummy en el calendario de destino. No se convierte automáticamente.");
  const {f,obs,fase}=preparar(s),target=frec(dest),steps={M:1,T:3,S:6,A:12};
  if(!target)throw Error("Frecuencia destino desconocida");
  if(f===target)return s;if(s.meta.revision_frecuencia)throw Error("Definición económica de la frecuencia en revisión: no convertir esta serie.");
@@ -125,6 +128,7 @@ function convertir(s,dest,regla){
  return {meta:{...s.meta,frecuencia:dest,inicio:valid[0]?.[0]??null,fin:valid.at(-1)?.[0]??null,n:valid.length,calidad:null,conversion},observaciones:rows,periodos_origen:origin};
 }
 function desagregar(s,dest,aux,op={}){
+ if(s.meta.derivacion?.tipo==="dummy")throw Error("Una dummy puntual no se desagrega.");
  const {f,obs,fase}=preparar(s),auxs=Array.isArray(aux)?aux:[aux],chow=op.method==="chow_lin",target=frec(dest),steps={M:1,T:3,S:6,A:12};
  if(!auxs.length||auxs.length>(chow?5:1)||new Set(auxs.map(x=>x.meta.id)).size!==auxs.length)throw Error("Cantidad de auxiliares inválida o repetidos");
  if(s.meta.revision_frecuencia||auxs.some(a=>a.meta.revision_frecuencia))throw Error("Frecuencia de origen o auxiliar en revisión.");const aa=auxs.map(preparar);if(fase!==0||aa.some(a=>a.fase!==0))throw Error("Desagregación: calendario no civil sin período económico de referencia.");
@@ -211,6 +215,11 @@ function estimar(E,series,transformaciones=[],op={}){
  estructura.validar(m.estructura,"MCO");
  const y=m.columnas[0],X=m.filas.map(r=>[1,...r.slice(1)]);
  if(y.length<series.length+5)throw Error("Muy pocas observaciones completas");
+ for(let j=1;j<m.columnas.length;j++){
+  const x=m.columnas[j];
+  if(new Set(x).size===1)throw Error("X"+j+" es constante en la muestra efectiva. Ampliá el intervalo o quitá la columna.");
+  for(let k=1;k<j;k++)if(x.every((v,i)=>v===m.columnas[k][i]))throw Error("Columna duplicada en la muestra efectiva. Quitá X"+j+" o X"+k+".");
+ }
  const se=op.se||"hac";if(!["clasico","hc1","hac"].includes(se))throw Error("Tipo de error estándar no admitido");
  const fit=E.ols(y,X,{se,time:m.time});if(!fit)throw Error(E.olsErr||"No se pudo estimar");
  const risk=m.riesgo_metodologico,conditional=risk?.inferencia==="convencional_condicional_no_validada";

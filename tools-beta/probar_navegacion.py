@@ -1,5 +1,6 @@
 """Ejecutar pruebas de UI aisladas sobre los mismos bytes del candidato."""
 import argparse
+import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import subprocess
@@ -28,6 +29,8 @@ if __name__ == "__main__":
         cases += [("vigencia_ui", engine) for engine in ("chromium", "firefox", "webkit")]
         cases += [("revision_ui", engine) for engine in ("chromium", "firefox", "webkit")]
         cases += [("comparador_ui", engine) for engine in ("chromium", "firefox", "webkit")]
+        os.environ["EVIDENCIA_VARIABLES"] = str(args.logs.resolve())
+        cases += [("variables_ui", engine) for engine in ("chromium", "firefox", "webkit")]
     failed = []
     with ThreadPoolExecutor(max_workers=2) as pool:
         for label, log, code in pool.map(run, cases):

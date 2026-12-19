@@ -1,7 +1,7 @@
 /* Comparaciones locales. El catálogo sólo se consulta al buscar. */
 (function(root){
 "use strict";
-const C=root.ECO_COMPARADOR, N=root.ECO_NATIVO;
+const C=root.ECO_COMPARADOR, N=root.ECO_NATIVO, V=root.ECO_VARIABLES;
 const $=key=>document.getElementById("freq"+key);
 const num=x=>x===null?"Sin dato":x.toLocaleString("es-AR",{maximumSignificantDigits:8});
 const el=(tipo,texto,clase)=>{
@@ -21,7 +21,7 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
  const colores=["#2479c2","#d14a58","#158878","#9e7312","#8e5abc","#c15b17","#65718c"];
  const rol=i=>i?"X"+i:"Y";
  let entradas=[],vista=null,ticket=0,timer,carga=0;
- opciones(fq,C.frecuencias);opciones(filtro,C.frecuencias);opciones(tr,C.transformaciones);
+ opciones(fq,C.frecuencias);opciones(filtro,C.frecuencias);opciones(tr,C.transformaciones);tr.add(new Option("Individual por serie","individual"));
  const inicial="Buscá por nombre o código, filtrá por frecuencia o probá el ejemplo.";
  busqueda.textContent=inicial;
  function verPanel(){
@@ -71,11 +71,16 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
      try{
       const s=await api.serieUniversal(m.id);
       if(seq!==ticket||turno!==carga)return;
-      incluir(s,s);cerrarBusqueda(true);q.focus({preventScroll:true});
+      incluir(s);cerrarBusqueda(true);q.focus({preventScroll:true});
      }catch(e){if(seq===ticket&&turno===carga)busqueda.textContent=e.message;}
      finally{b.disabled=false;}
     });
     b.append(el("span",[C.nombre(m.frecuencia),m.origen,m.id,m.unidad,m.inicio,m.fin].filter(Boolean).join(" · "),"small"));
+    if(m.perfil){
+     const p=m.perfil;
+     b.append(el("span",[p.tema,p.prioridad,p.naturaleza,p.calidad,p.grupo_candidato?"Coincidencia en revisión · "+p.grupo_candidato:""].filter(Boolean).join(" · "),"small"));
+    }
+    if(m.uso)b.append(el("span","Guardada · "+C.nombre(m.uso.destino)+" · "+C.transformaciones[m.uso.tr],"small"));
     root.ECO_VIGENCIA.aviso(b,m);
     lista.append(b);
    }
@@ -105,26 +110,35 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
   return {origen,regla:aplica&&!c.indicadores?c.regla:"",ajustada:aplica&&c.indicadores?s:null};
  }
  function incluir(origen,s){
+  const uso=origen.meta.uso;
+  if(uso)s=V.aplicar(origen).s;
+  s??=origen;
   const identidad=x=>x.meta.id.replace(/^historia:/,"original:").replace(/^api:/,"");
   const index=entradas.findIndex(v=>identidad(v.origen)===identidad(origen));
   if(index!==-1)throw Error("Esta serie ya figura como "+rol(index)+".");
   if(entradas.length>=7)throw Error("Ya elegiste siete series. Quitá una para seguir.");
   if(!entradas.length)fq.value=C.frecuencias[s.meta.frecuencia]?s.meta.frecuencia:"R/P1M";
-  entradas.push(armar(origen,s));pintar();
+  const e=armar(origen,s);
+  const previa=tr.value==="individual"?"niv":tr.value;
+  e.tr=uso?.tr||previa;
+  entradas.push(e);sincronizar();pintar();
  }
  function agregar(origen,s=origen){
   cerrarBusqueda(true);verPanel();
   try{incluir(origen,s);}catch(e){busqueda.textContent=e.message;}
  }
+ function sincronizar(){
+  tr.value=entradas.every(e=>(e.tr||"niv")===(entradas[0]?.tr||"niv"))?entradas[0]?.tr||"niv":"individual";
+ }
  function desdeModelo(vars,d,h){
   cerrarBusqueda(true);verPanel();
   try{
    fq.value=C.frecuencias[vars[0].s.meta.frecuencia]?vars[0].s.meta.frecuencia:"R/P1M";
-   const lista=vars.map(z=>armar(z.origen||z.s,z.s));
+   const lista=vars.map(z=>({...armar(z.origen||z.s,z.s),tr:z.tr||"niv"}));
    const uniforme=vars.every(z=>z.tr===vars[0].tr);
-   tr.value=uniforme?vars[0].tr:"niv";desde.value=d;hasta.value=h;
+   tr.value=uniforme?vars[0].tr:"individual";desde.value=d;hasta.value=h;
    entradas=lista;pintar();
-   busqueda.textContent=uniforme?"Series del modelo. La comparación usa una escala común.":"El modelo tiene distintas transformaciones. El gráfico se abre en niveles.";
+   busqueda.textContent=uniforme?"Series del modelo. La comparación usa una escala común.":"El gráfico conserva la transformación de cada variable del modelo.";
   }catch(e){busqueda.textContent=e.message;}
  }
  $("Ejemplo").onclick=async()=>{
@@ -134,7 +148,7 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
    const [y,x]=await Promise.all(["eph:y_oc:total","original:ipc"].map(id=>api.serieUniversal(id)));
    if(turno!==carga||entradas.length)return;
    fq.value="R/P3M";tr.value="b100";
-   entradas=[armar(y,y),{...armar(x,x),regla:"media"}];pintar();
+   entradas=[{...armar(y,y),tr:"b100"},{...armar(x,x),tr:"b100",regla:"media"}];pintar();
    busqueda.textContent="Ingreso medio nominal de ocupados en aglomerados EPH e IPC nacional. El IPC usa tres niveles mensuales completos por trimestre.";
   }catch(e){if(turno===carga)busqueda.textContent=e.message;}
   finally{boton.disabled=false;}
@@ -151,7 +165,13 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
    info.append(el("b",alias+" · "+(m.titulo||m.id)),el("div",[m.id,C.nombre(m.frecuencia),m.unidad,m.inicio,m.fin].filter(Boolean).join(" · "),"small mute"));
    root.ECO_VIGENCIA.aviso(info,m,api.cobertura(m.id));
    line.append(info);row.append(line);
-   const opcionesRegla=N.reglas(m.frecuencia,fq.value);
+   const dummy=m.derivacion?.tipo==="dummy";
+   const opcionesRegla=dummy?[]:N.reglas(m.frecuencia,fq.value);
+   const escala=el("select"),lab=el("label","Escala de "+alias);
+   opciones(escala,dummy?{niv:"Niveles · dummy"}:C.transformaciones);
+   escala.id="freqTr"+i;escala.value=e.tr||"niv";escala.disabled=dummy;
+   escala.onchange=()=>{e.tr=escala.value;sincronizar();calcular();};
+   lab.append(escala);line.append(lab);
    if(opcionesRegla.length){
     const label=el("label","Regla de "+alias,"freqMetodo"),regla=el("select");
     regla.setAttribute("aria-label","Regla de "+alias);regla.id="freqRegla"+i;
@@ -175,7 +195,8 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
    }else line.append(el("span","Sin conversión","small mute"));
    if(i)line.append(button("Hacer Y",()=>{entradas.splice(i,1);entradas.unshift(e);pintar("freqDestino");}));
    const quitar=button("Quitar",()=>{entradas.splice(i,1);if(!entradas.length)limpiar();else pintar("freqDestino");});
-   quitar.setAttribute("aria-label","Quitar serie "+alias);line.append(quitar);seleccion.append(row);
+   quitar.setAttribute("aria-label","Quitar serie "+alias);line.append(quitar);if(!m.registro)root.ECO_VARIABLES_UI?.guardarFila(row,e,()=>fq.value,button);
+   seleccion.append(row);
   });
   calcular();
   if(foco)document.getElementById(foco)?.focus({preventScroll:true});
@@ -185,7 +206,13 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
  }
  $("Reset").onclick=limpiar;
  fq.onchange=()=>{for(const e of entradas){e.regla="";e.ajustada=null;}pintar();};
- tr.onchange=()=>calcular();
+ tr.onchange=()=>{
+  if(tr.value!=="individual"){
+   for(const e of entradas)e.tr=e.origen.meta.derivacion?.tipo==="dummy"?"niv":tr.value;
+   sincronizar();
+  }
+  pintar("freqEscala");
+ };
  for(const fecha of [desde,hasta])fecha.oninput=()=>calcular();
  function borrar(){
   if(A.CH.freqGrafico){A.CH.freqGrafico.destroy();delete A.CH.freqGrafico;}
@@ -201,7 +228,7 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
   if(entradas.length<2){estado.textContent="Agregá otra serie para comparar.";return;}
   try{
    if(!desde.validity.valid||!hasta.validity.valid)throw Error("Revisá las fechas del intervalo.");
-   const r=C.comparar(entradas,{frecuencia:fq.value,tr:tr.value,desde:desde.value,hasta:hasta.value});
+   const r=C.comparar(entradas,{frecuencia:fq.value,tr:tr.value==="individual"?"niv":tr.value,desde:desde.value,hasta:hasta.value});
    const m=r.informe;
    estado.textContent=m.comunes.length+" de "+m.fechas.length+" períodos con datos simultáneos · "+m.desde+" a "+m.hasta+(m.base_comun?" · Base 100 en "+m.base_comun:"");
    for(const t of m.advertencias)$("Alertas").append(el("p",t));
@@ -213,11 +240,12 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
     const simple=N.reglas(s.frecuencia_origen,m.frecuencia).find(([key])=>key===s.regla);
     const desc=simple?simple[1]:estimada?"Estimada · "+s.regla:"Frecuencia de origen";
     const fuente=s.fuente||s.armonizacion?.clave||s.id;
-    legend.append(mark,el("b",rol(i)+" · "+s.titulo+" · "+s.unidad),el("span"," · "+desc+" · "+s.validos+" valores"));
+    legend.append(mark,el("b",rol(i)+" · "+s.titulo+" · "+C.transformaciones[s.transformacion]+" · "+s.unidad),el("span"," · "+desc+" · "+s.validos+" valores"));
     const ficha=el("details");
     ficha.append(el("summary","Fuente y método de "+rol(i)),el("div",[fuente,s.id,C.nombre(s.frecuencia_origen),s.unidad_origen,s.vintage].filter(Boolean).join(" · ")));
     const h=s.armonizacion?.historia_api;
     if(h)ficha.append(el("div","Historia directa de "+h.id+" · "+h.anteriores+" datos anteriores y "+h.nulos+" faltantes conservados. Desde "+h.inicio_comun+" se usa la serie original."));
+    if(s.derivacion?.definicion)ficha.append(el("p",s.derivacion.definicion));
     if(s.conversion)ficha.append(el("p",s.conversion.supuesto));
     if(estimada)legend.append(el("div",s.periodos_origen_comunes+" períodos de origen representados en las "+m.comunes.length+" fechas comunes.","small"));
     if(s.revision_frecuencia?.nota)ficha.append(el("p",s.revision_frecuencia.nota));
@@ -252,6 +280,7 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
    for(const s of m.series){
     const cell=row.insertCell(),r=s.referencias[i],g=r.periodos;
     cell.textContent=num(s.valores[i]);
+    if(r.avisos)cell.append(el("small",r.avisos.join(" · ")));
     const txt=g.length>1?g[0]+" a "+g.at(-1):g[0]||"Sin registro";
     cell.append(el("small",txt+(r.referencia?" · Ref. "+r.referencia:""),"mute"));
    }
@@ -267,7 +296,7 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
  abrirModelo.onclick=()=>{if(vista)cargarModelo(vista);};
  panel.addEventListener("toggle",()=>{if(panel.open&&vista){A.CH.freqGrafico?.resize();etiquetaModelo();}});
  root.addEventListener("hashchange",()=>{if(vista)etiquetaModelo();});
- return {agregar,desdeModelo};
+ return {agregar,desdeModelo,haySeries:()=>!!entradas.length};
 }
 root.ECO_COMPARAR_UI={montar};
 })(window);

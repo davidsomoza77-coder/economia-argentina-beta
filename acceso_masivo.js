@@ -153,6 +153,10 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
   async function canonica(id){const r=await armonizacion();return r?.canonicas[id]??null;}
   const formato="ecoarg.series.derivadas.v1",registroKey="ecoarg-beta.series.derivadas.v1",respaldoKey=registroKey+".respaldo";
   function validarDerivada(z){
+    if(z?.meta?.uso?.version===2){
+      if(!root.ECO_VARIABLES)throw Error("Falta el adaptador de variables");
+      root.ECO_VARIABLES.validar(z);return z;
+    }
     if(!z?.meta||!Array.isArray(z.observaciones)||z.observaciones.length>10000||z.meta.derivacion?.tipo!=="estadistico_muestral_trimestral"||z.meta.estructura!=="serie_temporal"||z.meta.frecuencia!=="R/P3M"||typeof z.meta.titulo!=="string"||typeof z.meta.unidad!=="string")throw Error("Serie derivada incompatible");
     if(z.observaciones.some(r=>!Array.isArray(r)||r.length!==2||typeof r[0]!=="string")||
        !Array.isArray(z.procedencia)||z.procedencia.length!==z.observaciones.length||
@@ -170,7 +174,8 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
   async function verificarCopia(z){
     try{validarDerivada(z);}catch{return false;}
     const {registro,...meta}=z.meta;
-    if(registro?.version!==1||typeof registro.id_origen!=="string"||!registro.id_origen.startsWith("eph:")||
+    const tipo=meta.uso?.version===2?2:1;
+    if(registro?.version!==tipo||typeof registro.id_origen!=="string"||!registro.id_origen||(tipo===1&&!registro.id_origen.startsWith("eph:"))||
        !/^derivada:[a-f0-9]{64}$/.test(meta.id)||meta.id!=="derivada:"+registro.huella_snapshot)return false;
     // V1 calculó la huella ANTES de sustituir el id y añadir meta.registro.
     meta.id=registro.id_origen;
@@ -234,9 +239,10 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
   }
   async function registrarDerivada(z){
     validarDerivada(z);
-    if(z.meta.registro||typeof z.meta.id!=="string"||!z.meta.id.startsWith("eph:"))throw Error("Se requiere una serie EPH de origen");
+    const version=z.meta.uso?.version===2?2:1;
+    if(z.meta.registro||typeof z.meta.id!=="string"||!z.meta.id||(version===1&&!z.meta.id.startsWith("eph:")))throw Error("Se requiere una serie de origen");
     const snapshot=JSON.parse(JSON.stringify(z)),hash=await huella(snapshot);
-    snapshot.meta={...snapshot.meta,id:"derivada:"+hash,registro:{version:1,id_origen:snapshot.meta.id,huella_snapshot:hash}};
+    snapshot.meta={...snapshot.meta,id:"derivada:"+hash,registro:{version,id_origen:snapshot.meta.id,huella_snapshot:hash}};
     await agregar([snapshot]);
     return snapshot;
   }
@@ -260,7 +266,7 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
     if(typeof texto!=="string"||texto.length>8*1024*1024)throw Error("La copia supera 8 MiB");
     let copia;
     try{copia=JSON.parse(texto);}catch{throw Error("El archivo no contiene JSON válido");}
-    if(copia?.formato!==formato||!Array.isArray(copia.series)||!copia.series.length)throw Error("Copia de series EPH incompatible");
+    if(copia?.formato!==formato||!Array.isArray(copia.series)||!copia.series.length)throw Error("Copia de variables incompatible");
     const {series,excluidas}=await revisarLista(copia.series);
     if(excluidas)throw Error("La copia tiene series dañadas o repetidas. No se importó ninguna.");
     return agregar(series);
@@ -280,18 +286,19 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
   function indexarCatalogo(all,report,keys){
     if(indiceUniversal?.all===all&&indiceUniversal.report===report&&indiceUniversal.keys===keys)return indiceUniversal;
     const canonical=report?.canonicas||{},byKey=new Set(Object.values(canonical).map(z=>z.meta.clave_original));
+    const porId=new Map(all.map(m=>[m.id,m]));
     const list=all.map(m=>{
       const z=canonical[m.id],meta=z?.meta||m,key=meta.clave_original;
       const texto=z?m._texto+" "+norm([meta.titulo,key,keys?.[key]?.nombre,(keys?.[key]?.etiquetas||[]).join(" ")].join(" ")):m._texto;
       return indexar({id:m.id,titulo:meta.titulo||m.id,unidad:meta.unidad,frecuencia:meta.frecuencia,n:meta.n,
         inicio:meta.inicio,fin:meta.fin,fuente:meta.fuente||m.fuente||m.responsable||m.catalogo,origen:z?"armonizada":"masiva",clave_original:key||null,_texto:texto});
     }).sort(order);
-    return indiceUniversal={all,report,keys,list,byKey,armonizadas:Object.keys(canonical).length};
+    return indiceUniversal={all,report,keys,list,porId,byKey,armonizadas:Object.keys(canonical).length};
   }
   async function buscarUniversal(q="",opt={}){
     const [all,report,guardadas]=await Promise.all([catalog(),armonizacion(),estadoDerivadas()]);
     const keys=root.ECO_CAT?.series,raw=root.ECO_DATA||{},dynamic=[];
-    const {list,byKey,armonizadas}=indexarCatalogo(all,report,keys||null);
+    const {list,porId,byKey,armonizadas}=indexarCatalogo(all,report,keys||null);
     const directas=opt.origen==="historia";
     const historiaPorClave=directas?new Map((report?.detalle||[]).filter(p=>p.dictamen?.historia_api).map(p=>[p.clave,p.dictamen.historia_api])):null;
     for(const [k,c] of Object.entries(keys||{})){
@@ -308,7 +315,7 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
     for(const z of [...eph,...guardadas.series]){
       const m=z.meta;
       dynamic.push(indexar({id:m.id,titulo:m.titulo,unidad:m.unidad,frecuencia:m.frecuencia,n:m.n,inicio:m.inicio,fin:m.fin,
-        origen:m.registro?"derivada":"eph",fuente:m.fuente,clave_original:null,_texto:norm([m.id,m.titulo,m.unidad,m.fuente,JSON.stringify(m.derivacion?.especificacion||{})].join(" "))}));
+        uso:m.uso,origen:m.registro?"derivada":"eph",fuente:m.fuente,clave_original:null,_texto:norm([m.id,m.titulo,m.unidad,m.fuente,m.registro?.id_origen,m.uso?.titulo_origen,JSON.stringify(m.derivacion?.especificacion||{})].join(" "))}));
     }
     const query=norm(q).trim(),terms=query.split(/\s+/).filter(Boolean);
     const buckets=Array.from({length:9},()=>[]);
@@ -335,7 +342,7 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
     // Fusión estable, con precedencia para identificadores y títulos exactos.
     for(let i=0,j=0;i<list.length||j<dynamic.length;){
       const x=j===dynamic.length||(i<list.length&&order(list[i],dynamic[j])<=0)?list[i++]:dynamic[j++];
-      if(opt.frecuencia&&x.frecuencia!==opt.frecuencia)continue;
+      if(opt.frecuencia&&x.frecuencia!==opt.frecuencia&&x.uso?.destino!==opt.frecuencia)continue;
       if(conAPI?!covered(x)?.api?.extra?.length:opt.origen&&x.origen!==opt.origen)continue;
       if(query&&!terms.every(t=>x._texto.includes(t)))continue;
       const ficha=covered(x);
@@ -363,6 +370,10 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
       items:show.map(({_texto,_titulo,_id,_clave,...x})=>{
         if(conAPI){const a=covered(x).api;x.origen="api";x.id="api:"+x.id;x.fin=a.hasta;x.n+=a.extra.length;}
         x.vigencia=cobertura(x.id);
+        if(root.ECO_CLASIFICAR&&!auditoria&&x.origen!=="derivada"){
+          const b=porId.get(x.id.replace(/^api:/,""));
+          x.perfil=root.ECO_CLASIFICAR.ficha(x,b,keys?.[x.clave_original],report?.canonicas?.[x.id]?.meta?.vintage||(b?report?.masivo:report?.original));
+        }
         return x;
       })};
   }

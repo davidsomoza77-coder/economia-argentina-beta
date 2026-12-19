@@ -2,6 +2,7 @@
 (function(root){
 "use strict";
 const N=typeof module==="object"&&module.exports?require("./motor_nativo.js"):root.ECO_NATIVO;
+const V=typeof module==="object"&&module.exports?require("./variables.js"):root.ECO_VARIABLES;
 const frecuencias=Object.freeze({"R/P1M":"Mensual","R/P3M":"Trimestral","R/P6M":"Semestral","R/P1Y":"Anual"});
 const transformaciones=Object.freeze({niv:"Niveles",b100:"Base 100 común",vp:"Variación por período (%)",vi:"Variación interanual (%)",dif:"Diferencia",log:"Logaritmo natural"});
 const nombre=f=>frecuencias[f]||(f==="R/P1D"?"Diaria":f);
@@ -40,7 +41,9 @@ function comparar(entradas,{frecuencia,tr="niv",desde,hasta}={}){
    if(!cal.obs.some(([,v])=>v!==null))throw Error("No quedan períodos completos con esa regla.");
    if(fase!==null&&fase!==cal.fase)throw Error("Fases de calendario incompatibles.");
    fase=cal.fase;
-   return {s,origen,tr};
+   const escala=e.tr||tr;
+   if(!Object.hasOwn(transformaciones,escala))throw Error("Transformación no válida.");
+   return {s,origen,tr:escala};
   }catch(error){throw Error("Serie "+(i+1)+" · "+error.message)}
  });
  const inicio=cols.map(c=>c.s.observaciones[0][0]).sort().at(-1);
@@ -49,26 +52,29 @@ function comparar(entradas,{frecuencia,tr="niv",desde,hasta}={}){
  const fechas=N.malla(cols[0].s).map(r=>r[0]).filter(d=>d>=inicio&&d<=fin&&(!desde||d>=desde)&&(!hasta||d<=hasta));
  if(!fechas.length)throw Error("Las historias no se superponen en el intervalo elegido.");
  let base=null;
- if(tr==="b100"){
-  const niveles=cols.map(c=>new Map(c.s.observaciones));
+ const indicesBase=cols.filter(c=>c.tr==="b100");
+ if(indicesBase.length){
+  const niveles=indicesBase.map(c=>new Map(c.s.observaciones));
   base=fechas.find(d=>niveles.every(m=>m.get(d)!=null));
   if(!base)throw Error("No hay un período común con datos para calcular la base.");
   if(!niveles.every(m=>m.get(base)>0))throw Error("La base común exige niveles positivos. Ajustá Desde o elegí otra escala.");
-  for(const c of cols)c.s={...c.s,meta:{...c.s.meta,base_comparacion:base}};
+  for(const c of indicesBase)c.s={...c.s,meta:{...c.s.meta,base_comparacion:base}};
  }
- const datos=cols.map(({s,origen})=>{
+ const datos=cols.map(({s,origen,tr})=>{
   const m=s.meta,a=origen.meta,conv=m.conversion,by=new Map(N.transformar(s,tr));
   const mapa=new Map(s.periodos_origen||[]),fuentes=new Map(origen.procedencia||[]),daily=new Map((s.cobertura_diaria||[]).map(x=>[x.periodo,x]));
   const indices=d=>conv?(mapa.get(d)||[]):[d];
   const referencias=fechas.map(d=>{
    const prev=tr==="b100"?base:["vp","vi","dif"].includes(tr)?N.anterior(d,f,tr==="vi"):null;
-   return {periodos:indices(d),referencia:prev,periodos_referencia:prev?indices(prev):[],...(daily.has(d)?{cobertura:daily.get(d)}:{})};
+   const ref={periodos:indices(d),referencia:prev,periodos_referencia:prev?indices(prev):[],...(daily.has(d)?{cobertura:daily.get(d)}:{})};
+   const avisos=V?.alertas(origen,ref);
+   return avisos?.length?{...ref,avisos}:ref;
   });
   const unit=tr==="b100"?"Índice base 100":["vp","vi"].includes(tr)?"%":tr==="log"?"Logaritmo natural":a.unidad||"Sin unidad declarada";
   const usados=new Set(referencias.flatMap(r=>[...r.periodos,...r.periodos_referencia]));
   const procedencia=origen.observaciones.filter(([d])=>usados.has(d)).map(([d,v])=>[d,v,fuentes.get(d)||a.fuente||a.catalogo||null]);
   const valores=fechas.map(d=>by.get(d)??null);
-  return {id:a.id,titulo:a.titulo||a.id,unidad:unit,unidad_origen:a.unidad||null,frecuencia_origen:a.frecuencia,
+  return {id:a.id,transformacion:tr,registro:a.registro||null,uso:a.uso||null,titulo:a.titulo||a.id,unidad:unit,unidad_origen:a.unidad||null,frecuencia_origen:a.frecuencia,
    fuente:a.fuente||a.catalogo||null,vintage:a.vintage||null,armonizacion:a.armonizacion||null,derivacion:a.derivacion||null,
    deflactacion:a.deflactacion||null,revision_frecuencia:a.revision_frecuencia||null,correccion_frecuencia:a.correccion_frecuencia||null,
    naturaleza:conv?.naturaleza||"nativa",regla:conv?.regla||"nativa",conversion:conv||null,
@@ -82,18 +88,28 @@ function comparar(entradas,{frecuencia,tr="niv",desde,hasta}={}){
   c.periodos_origen_comunes=new Set(c.referencias.flatMap((r,i)=>conjunto.has(fechas[i])?r.periodos:[])).size;
  }
  const advertencias=[];
+ for(const c of datos){
+  if(c.derivacion?.tipo==="dummy"){
+   const v=c.valores.filter((_,i)=>conjunto.has(fechas[i]));
+   c.conteo={unos:v.filter(x=>x===1).length,ceros:v.filter(x=>x===0).length,faltantes:v.filter(x=>x===null).length};
+   advertencias.push(c.derivacion.definicion+" Muestra común · "+c.conteo.unos+" unos, "+c.conteo.ceros+" ceros, "+c.conteo.faltantes+" faltantes.");
+  }
+  if(c.derivacion?.advertencia)advertencias.push(c.derivacion.advertencia);
+  const a=[...new Set(c.referencias.flatMap(r=>r.avisos||[]))];
+  if(a.length)advertencias.push(a.join(" · "));
+ }
  if(datos.some(c=>c.naturaleza==="estimado"))advertencias.push("Las líneas discontinuas representan estimaciones. Desagregar no crea observaciones independientes y puede inducir autocorrelación o relaciones mecánicas.");
  if(datos.some(c=>c.conversion?.cobertura_no_verificada))advertencias.push("La cobertura de días hábiles y el cierre exacto no están verificados.");
  if(datos.some(c=>c.revision_frecuencia))advertencias.push("Hay frecuencias en revisión. Verificá la definición económica antes de interpretar los resultados.");
  if(datos.some(c=>c.conversion?.indicadores?.some(a=>ids.has(a.id))))advertencias.push("Un indicador auxiliar también está en la comparación. Parte del movimiento conjunto puede deberse al propio método.");
  if(new Set(datos.map(c=>c.unidad)).size>1)advertencias.push("Hay unidades distintas en el mismo eje. Para comparar trayectorias probá Base 100 común o variaciones.");
  if(fase)advertencias.push("Las series conservan su calendario de referencia. Las fechas indican el mes informado por la fuente.");
- const informe={contrato:"ecoarg-comparacion-v1",frecuencia,transformacion:tr,base_comun:base,fase,
+ const informe={contrato:"ecoarg-comparacion-v1",frecuencia,transformacion:cols.every(c=>c.tr===cols[0].tr)?cols[0].tr:"individual",base_comun:base,fase,
   desde:fechas[0],hasta:fechas.at(-1),fechas,comunes,series:datos,advertencias,
   politica:"Convertir desde el origen, transformar y luego recortar. Sin relleno de faltantes. Los modelos usan casos completos."};
  return {informe,columnas:cols};
 }
-function csv(informe){
+function csv(informe,soloComunes=false){
  // Celdas numéricas sin modificar. Neutralizar fórmulas en etiquetas de fuentes externas.
  const celda=x=>{
   if(typeof x==="number")return String(x);
@@ -102,13 +118,16 @@ function csv(informe){
   return '"'+t.replaceAll('"','""')+'"';
  };
  const fuentes=informe.series.map(s=>new Map(s.procedencia.map(([d,,f])=>[d,f])));
- const rows=[["fecha","serie_id","titulo","valor","unidad","frecuencia","transformacion","base_comun","frecuencia_origen","unidad_origen","naturaleza","regla","fuente","vintage","periodos_origen","periodo_referencia","origen_referencia","indicadores","advertencia_metodologica"]];
+ const rows=[["fecha","serie_id","titulo","valor","unidad","frecuencia","transformacion","base_comun","frecuencia_origen","unidad_origen","naturaleza","regla","fuente","vintage","periodos_origen","periodo_referencia","origen_referencia","indicadores","advertencia_metodologica","fuentes_base","avisos","id_origen","definicion"]];
+ const comunes=new Set(informe.comunes);
  informe.fechas.forEach((d,i)=>{
+  if(soloComunes&&!comunes.has(d))return;
   for(const [j,s] of informe.series.entries()){
    const ref=s.referencias[i],origenes=[...new Set(ref.periodos.map(d=>fuentes[j].get(d)).filter(Boolean))];
-   rows.push([d,s.id,s.titulo,s.valores[i],s.unidad,informe.frecuencia,informe.transformacion,informe.base_comun,s.frecuencia_origen,
+   rows.push([d,s.id,s.titulo,s.valores[i],s.unidad,informe.frecuencia,s.transformacion,s.transformacion==="b100"?informe.base_comun:null,s.frecuencia_origen,
     s.unidad_origen,s.naturaleza,s.regla,origenes.join("|")||s.fuente||null,s.vintage,ref.periodos.join("|"),ref.referencia,ref.periodos_referencia.join("|"),
-    s.conversion?.indicadores?.map(a=>a.id).join("|"),s.requiere_advertencia?"sí":"no"]);
+    s.conversion?.indicadores?.map(a=>a.id).join("|"),s.requiere_advertencia?"sí":"no",ref.periodos_referencia.map(d=>fuentes[j].get(d)).filter(Boolean).join("|"),
+    ref.avisos?.join(" | "),s.registro?.id_origen||s.id,s.derivacion?.definicion||s.uso?.titulo_origen||s.titulo]);
   }
  });
  return rows.map(row=>row.map(celda).join(",")).join("\r\n");
