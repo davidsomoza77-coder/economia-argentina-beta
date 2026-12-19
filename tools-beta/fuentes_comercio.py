@@ -9,7 +9,7 @@ import time
 import urllib.request
 
 ICA = "https://www.indec.gob.ar/ftp/cuadros/economia/ica_"
-EDICIONES = ("20_10_25", "20_01_26", "20_07_26", "18_09_26", "19_10_26", "19_11_26", "18_12_26")
+EDICIONES = ("20_10_25", "19_11_25", "20_01_26", "20_07_26", "18_09_26", "19_10_26", "19_11_26", "18_12_26")
 DISTRIBUCIONES = {
     "75.1": "exportaciones-anual",
     "75.2": "exportaciones-trimestral",

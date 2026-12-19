@@ -1,4 +1,4 @@
-name: Revisar distribuciones de series con discrepancias en la BETA
+name: Contrastar la revisión de octubre y las respuestas vacías de comercio
 on:
   push:
     branches: [beta-certificacion-fob5]
@@ -17,8 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - name: Descargar los CSV correspondientes a las discrepancias de diciembre
-        run: python web/tools-beta/fuentes_comercio.py evidencia/distribuciones --distribuciones
+      - name: Comparar las dos consultas por serie y conservar la versión original de octubre
+        run: python web/tools-beta/revisar_vacias.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
