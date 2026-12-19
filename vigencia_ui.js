@@ -49,6 +49,7 @@ function el(tag,value,cls){
  return e;
 }
 function aviso(parent,m,c=m.vigencia){
+ if(m.cotejo?.nota){const a=el("span",m.cotejo.nota,"vigAviso");a.dataset.estado=m.cotejo.preferida?"confirmada":"revision";parent.append(a);}
  const msg=texto(m,c);
  if(msg){const a=el("span",msg,"vigAviso");a.dataset.estado=c.estado;parent.append(a);}
 }

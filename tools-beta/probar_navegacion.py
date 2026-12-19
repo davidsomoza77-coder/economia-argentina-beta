@@ -30,6 +30,7 @@ if __name__ == "__main__":
         cases += [("revision_ui", engine) for engine in ("chromium", "firefox", "webkit")]
         cases += [("comparador_ui", engine) for engine in ("chromium", "firefox", "webkit")]
         os.environ["EVIDENCIA_VARIABLES"] = str(args.logs.resolve())
+        cases += [("equivalencias_ui", engine) for engine in ("chromium", "firefox", "webkit")]
         cases += [("variables_ui", engine) for engine in ("chromium", "firefox", "webkit")]
     failed = []
     with ThreadPoolExecutor(max_workers=2) as pool:

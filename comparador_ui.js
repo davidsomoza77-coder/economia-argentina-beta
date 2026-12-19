@@ -78,7 +78,7 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
     b.append(el("span",[C.nombre(m.frecuencia),m.origen,m.id,m.unidad,m.inicio,m.fin].filter(Boolean).join(" · "),"small"));
     if(m.perfil){
      const p=m.perfil;
-     b.append(el("span",[p.tema,p.prioridad,p.naturaleza,p.calidad,p.grupo_candidato?"Coincidencia en revisión · "+p.grupo_candidato:""].filter(Boolean).join(" · "),"small"));
+     b.append(el("span",[p.tema,p.prioridad,p.naturaleza,p.calidad,m.cotejo?.compartida?"IPC-GBA · Ficha compartida":p.grupo_candidato?"Coincidencia en revisión · "+p.grupo_candidato:""].filter(Boolean).join(" · "),"small"));
     }
     if(m.uso)b.append(el("span","Guardada · "+C.nombre(m.uso.destino)+" · "+C.transformaciones[m.uso.tr],"small"));
     root.ECO_VIGENCIA.aviso(b,m);

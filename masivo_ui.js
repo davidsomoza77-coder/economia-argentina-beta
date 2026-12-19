@@ -13,7 +13,7 @@ async function buscar(){const n=++seq;status.textContent="Consultando catálogo�
  const [r]=await Promise.all([api.buscar(q.value,{offset:page*limit,limit,...filtros}),api.armonizacion()]);if(n!==seq)return;
  status.textContent=r.total.toLocaleString("es-AR")+" resultados · datos de fuente, validación estructural";results.replaceChildren();pag.replaceChildren();
  for(const m of r.items){const box=document.createElement("div");box.style.cssText="border-bottom:1px solid var(--line);padding:6px 0";
- const b=button(m.titulo||m.id,()=>detalle(m.id));b.style.cssText="text-align:left;white-space:normal;width:100%";box.append(b);line(box,"Datos",[m.unidad,m.frecuencia,m.fin].filter(Boolean).join(" · "));if(m.calidad)line(box,"Perfil de fuente",m.n+" obs. · "+(m.calidad.vigencia==="no_evaluable"?"calendario por validar":m.calidad.vigencia+" por antigüedad")+" · "+(m.calidad.faltantes_pct==null?"faltantes no evaluables":m.calidad.faltantes_pct+"% faltantes"));const c=api.cobertura(m.id);if(!c?.fin||c.fin===m.fin)window.ECO_VIGENCIA?.aviso(box,m,c);else line(box,"Serie armonizada","Disponible hasta "+c.fin);results.append(box);}
+ const b=button(m.titulo||m.id,()=>detalle(m.id));b.style.cssText="text-align:left;white-space:normal;width:100%";box.append(b);line(box,"Datos",[m.unidad,m.frecuencia,m.fin].filter(Boolean).join(" · "));if(m.calidad)line(box,"Perfil de fuente",m.n+" obs. · "+(m.calidad.vigencia==="no_evaluable"?"calendario por validar":m.calidad.vigencia+" por antigüedad")+" · "+(m.calidad.faltantes_pct==null?"faltantes no evaluables":m.calidad.faltantes_pct+"% faltantes"));const c=api.cobertura(m.id);m.cotejo=api.cotejo(m.id);if(!c?.fin||c.fin===m.fin)window.ECO_VIGENCIA?.aviso(box,m,c);else line(box,"Serie armonizada","Disponible hasta "+c.fin);results.append(box);}
  const prev=button("Anterior",()=>{page--;buscar()});prev.disabled=page===0;
  const next=button("Siguiente",()=>{page++;buscar()});next.disabled=(page+1)*limit>=r.total;
  const p=document.createElement("span");p.textContent=" "+(page+1)+" / "+Math.max(1,Math.ceil(r.total/limit))+" ";pag.append(prev,p,next);
@@ -112,7 +112,8 @@ async function detalle(id){const n=++selSeq;ficha.replaceChildren();line(ficha,"
    button("Restaurar frecuencia original",()=>{selected=frequencySource;$("masivoNativoTitulo").textContent=selected.meta.titulo;result.replaceChildren();dibujarNativo()}));ficha.append(d);
  }
  const csv=button("CSV histórico completo",()=>{const cell=x=>'"'+String(x??"").replaceAll('"','""')+'"';const m=s.meta;
- const body=[["serie_id","fecha","valor","unidad","frecuencia","fuente"],...s.observaciones.map(([d,v])=>[m.id,d,v,m.unidad,m.frecuencia,m.fuente||m.catalogo])].map(r=>r.map(cell).join(",")).join("\n");
+ const extra=m.cotejo?[m.cotejo.nota,m.cotejo.fecha,m.cotejo.url]:[];
+ const body=[["serie_id","fecha","valor","unidad","frecuencia","fuente",...(m.cotejo?["cotejo","fecha_cotejo","distribucion"]:[])],...s.observaciones.map(([d,v])=>[m.id,d,v,m.unidad,m.frecuencia,m.fuente||m.catalogo,...extra])].map(r=>r.map(cell).join(",")).join("\n");
  const u=URL.createObjectURL(new Blob([body],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="serie_"+m.id.replace(/[^a-z0-9_-]/gi,"_")+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});ficha.append(csv);if(window.ECO_NATIVO){ficha.append(button("Usar como Y en MCO nativo",()=>elegirModelo("y",s)),button("Añadir como X en MCO nativo",()=>elegirModelo("x",s)),button("Abrir MCO nativo",abrirModelo));}
  try{const z=window.ECO_MASIVO_PUENTE.preparar(s,A.SR.idx);line(ficha,"Ventana de análisis",z.excluidas+" observaciones fuera de la malla vigente (incluidas en CSV). Sin agregación implícita.");ficha.append(button("Agregar al análisis",()=>{try{const k=A.registrarMasiva(z);if(z.serie.f==="T")$("xpFq").value="T";if(!A.xpAgregar(k))line(ficha,"Análisis","La serie ya está seleccionada o se alcanzó el máximo de ocho.");else line(ficha,"Análisis","Serie incorporada al comparador.");}catch(e){line(ficha,"No se pudo agregar",e.message);}}));}catch(e){line(ficha,"Análisis",e.message);}
  const native=$("masivoNativo");if(native){native.hidden=false;$("masivoNativoTitulo").textContent=s.meta.titulo||id;$("masivoNativoTr").value="niv";$("masivoNativoInfo").textContent="Historia nativa completa, sin convertir frecuencia.";dibujarNativo();}
@@ -674,5 +675,6 @@ if(host&&comparador)window.ECO_VARIABLES_UI?.montar({
  }
 });
 window.ECO_VIGENCIA?.montar({api,button,comparador,descargarJSON});
+window.ECO_EQUIVALENCIAS?.montar({api,button,comparador,descargarJSON,abrir});
 A.masivo={buscar,detalle,api,abrir,modelo:model,originalNativo,preparar:s=>window.ECO_MASIVO_PUENTE.preparar(s,A.SR.idx)};
 })();

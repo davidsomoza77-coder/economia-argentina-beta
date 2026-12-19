@@ -195,7 +195,7 @@ function muestra(columnas,op={}){
  const dates=[],time=[],rows=[];
  for(const d of candidates){const t=periodo(d,f),row=spec.map(c=>c.by.get(t-c.lag));if(row.every(Number.isFinite)){dates.push(d);time.push(t);rows.push(row);}}
  if(op.continua===true&&time.some((t,i)=>i>0&&t!==time[i-1]+1))throw Error("La muestra contiene huecos calendario; elegir un tramo continuo.");
- const variables=spec.map(c=>({rol:c.rol,id:c.s.meta.id,vintage:c.s.meta.vintage||null,armonizacion:c.s.meta.armonizacion||null,conversion:c.s.meta.conversion||null,revision_frecuencia:c.s.meta.revision_frecuencia||null,correccion_frecuencia:c.s.meta.correccion_frecuencia||null,derivacion:c.s.meta.derivacion||null,deflactacion:c.s.meta.deflactacion||null,transformacion:c.tr,...(c.tr==="b100"&&c.s.meta.base_comparacion?{base_comparacion:c.s.meta.base_comparacion}:{}),rezago:c.lag}));
+ const variables=spec.map(c=>({rol:c.rol,id:c.s.meta.id,...(c.s.meta.cotejo?{cotejo:c.s.meta.cotejo}:{}),vintage:c.s.meta.vintage||null,armonizacion:c.s.meta.armonizacion||null,conversion:c.s.meta.conversion||null,revision_frecuencia:c.s.meta.revision_frecuencia||null,correccion_frecuencia:c.s.meta.correccion_frecuencia||null,derivacion:c.s.meta.derivacion||null,deflactacion:c.s.meta.deflactacion||null,transformacion:c.tr,...(c.tr==="b100"&&c.s.meta.base_comparacion?{base_comparacion:c.s.meta.base_comparacion}:{}),rezago:c.lag}));
  // Fechas de origen que corresponden a las filas completas de cada columna.
  // No se interpretan como grados de libertad ni como tamaño efectivo.
  function contarOrigen(c){

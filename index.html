@@ -76,6 +76,25 @@ button,select,input{font:inherit;font-size:16px;color:inherit}[hidden]{display:n
 #varPanel>summary{color:var(--ink);font-size:16px}
 #varPanel #varEstado:not(:empty){background:var(--info);padding:10px;border-radius:8px}
 #varPanel :is(#varLista,#varProyectos)>.freqFila{border-top:1px solid var(--line);padding:10px 0;align-items:center}
+#eqPanel{margin:0 0 16px;overflow-wrap:anywhere;min-width:0}
+#eqPanel *{min-width:0;max-width:100%;box-sizing:border-box}
+#eqPanel>summary{font-size:17px;font-weight:750;cursor:pointer}
+#eqPanel article{border-top:1px solid var(--line);padding:14px 0 4px}
+#eqPanel :is(h3,h4,p){margin:5px 0 9px}
+#eqPanel .eqFila{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:12px 0}
+#eqPanel label:not([hidden]){display:grid;gap:5px;flex:1 1 230px;font-size:13px;font-weight:600}
+#eqPanel :is(select,input){width:100%;padding:8px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;min-height:42px}
+#eqPanel :is(summary,button,a){cursor:pointer}
+#eqPanel button{white-space:normal;min-height:40px}
+#eqPanel .eqAviso{border-left:3px solid #bf8522;padding:6px 10px;background:rgba(205,151,44,.09)}
+#eqPanel .eqScroll{overflow:auto;max-height:350px}
+#eqPanel .eqScroll table{white-space:nowrap;max-width:none;width:100%;font-variant-numeric:tabular-nums}
+#eqPanel .eqScroll :is(th,td){padding:7px;text-align:right}
+#eqPanel .eqScroll th{background:var(--bg);position:sticky;left:0}
+#eqPanel .eqScroll thead th{top:0;z-index:2}
+#eqPanel .eqScroll thead th:first-child{z-index:3}
+#eqPanel .eqContraste td{background:rgba(205,151,44,.14)}
+#eqPanel :focus-visible{outline:2px solid #2786b9;outline-offset:2px}
 #freqPanel{margin:0 0 16px;scroll-margin-top:76px;overflow-wrap:anywhere;min-width:0}
 #freqPanel>summary{font-size:17px;font-weight:750;cursor:pointer}
 #freqContador{display:inline-block;color:var(--acento);margin-inline-start:8px;font-weight:600}
@@ -315,6 +334,24 @@ ul.dots{margin:8px 0 0;padding-left:20px}ul.dots li{margin:4px 0}
       <p id="vigEstado" role="status" tabindex="-1"></p>
       <div id="vigLista"></div>
       <div class="vigTools" id="vigPag"></div>
+    </details>
+    <details id="eqPanel" class="card">
+      <summary>Series equivalentes y fuentes</summary>
+      <div class="eqFila">
+        <label>Consultar<select id="eqVista">
+          <option value="ipc">IPC-GBA · Nivel general trimestral</option>
+          <option value="aifFechas">Cuenta AIF · Títulos con otras fechas</option>
+          <option value="aif">Cuenta AIF · Todos los tramos</option>
+          <option value="grupos">Todas las coincidencias numéricas</option>
+          <option value="equivalente">Ficha compartida</option>
+          <option value="separado">Series que deben mantenerse separadas</option>
+          <option value="revisar">Pendientes de revisión conceptual</option>
+        </select></label>
+        <label id="eqCampo" hidden>Buscar por nombre, período o identificador<input id="eqBuscar" type="search" placeholder="Ej. ahorro o 439.1"></label>
+        <button type="button" class="btn alt" id="eqJson" disabled>Descargar informe completo (JSON)</button>
+      </div>
+      <p id="eqEstado" role="status" tabindex="-1"></p>
+      <div id="eqContenido"></div><div class="eqFila" id="eqPag"></div>
     </details>
     <details id="freqPanel" class="card">
       <summary>Comparar series de distintas frecuencias · Crear variables <span id="freqContador" class="small">Mensual · Trimestral · Semestral · Anual</span></summary>
@@ -1675,6 +1712,7 @@ ul.dots{margin:8px 0 0;padding-left:20px}ul.dots li{margin:4px 0}
 <script src="variables_ui.js"></script>
 <script src="comparador_frecuencias.js"></script>
 <script src="vigencia_ui.js"></script>
+<script src="equivalencias_ui.js"></script>
 <script src="comparador_ui.js"></script>
 <script src="masivo_ui.js"></script>
 <script src="panel_universal.js"></script>

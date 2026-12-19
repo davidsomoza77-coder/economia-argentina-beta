@@ -2421,6 +2421,8 @@ function run(motor,site,log=console.log,auditar){
  log("CANDIDATOS_ARMONIZACION",JSON.stringify(candidates.filter(r=>r.estado==="coincidencia_numerica"&&r.extra_anteriores>0).sort((a,b)=>b.extra_anteriores-a.extra_anteriores).slice(0,30)));
  if(auditar){
   report.vigencia=auditar({report,site,motor,readJS,verified,catalog,quality,meta,legacy});
+  report.equivalencias=require("./equivalencias.cjs").verificar({catalog,verified,report});
+  log("COTEJO_CATALOGO",JSON.stringify(report.equivalencias.resumen));
   log("VIGENCIA_INTEGRADA",JSON.stringify(report.vigencia.resumen));
  }
  const bytes=Buffer.from(JSON.stringify(report));

@@ -13,7 +13,7 @@ on:
         options: [completo, macro, mercado, riesgo, ipc-pib, masivo, vigencia, solo-publicar, diagnostico]
         default: completo
   push:
-    branches: [main, rev26-consolidacion, beta-certificacion-101, beta-certificacion-144]
+    branches: [main, rev26-consolidacion, beta-certificacion-101, beta-certificacion-144, beta-certificacion-149]
     paths: ['.github/workflows/actualizar-beta.yml','tools-beta/**','tests-beta/**','*.js','index.html','vendor/**']
 permissions:
   contents: read
@@ -271,6 +271,7 @@ jobs:
             node web/tests-beta/empalmes_historicos.cjs sitio motor
             node web/tests-beta/historia_api.cjs sitio motor
             node web/tests-beta/buscador.cjs sitio
+            node web/tests-beta/equivalencias.cjs sitio | tee "$RUNNER_TEMP/evidencia-beta/equivalencias.log"
             python web/tests-beta/variables_reference.py sitio "$RUNNER_TEMP/evidencia-beta/referencia.json"
             node web/tests-beta/variables.cjs sitio "$RUNNER_TEMP/evidencia-beta/referencia.json"
             node web/tools-beta/inventario_variables.cjs sitio "$RUNNER_TEMP/evidencia-beta"
@@ -396,10 +397,13 @@ jobs:
           npm install --no-save --package-lock=false playwright@1.55.0
           npx playwright install --with-deps chromium
           EVIDENCIA_VARIABLES="$PWD/evidencia" node tests-beta/variables_ui.cjs chromium publicado
+          EVIDENCIA_VARIABLES="$PWD/evidencia" node tests-beta/equivalencias_ui.cjs chromium publicado
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ejercicio-publicado
-          path: evidencia/variables-publicado*
+          path: |
+            evidencia/variables-publicado*
+            evidencia/cotejo-publicado*
           if-no-files-found: warn
           retention-days: 30

@@ -75,7 +75,7 @@ function comparar(entradas,{frecuencia,tr="niv",desde,hasta}={}){
   const procedencia=origen.observaciones.filter(([d])=>usados.has(d)).map(([d,v])=>[d,v,fuentes.get(d)||a.fuente||a.catalogo||null]);
   const valores=fechas.map(d=>by.get(d)??null);
   return {id:a.id,transformacion:tr,registro:a.registro||null,uso:a.uso||null,titulo:a.titulo||a.id,unidad:unit,unidad_origen:a.unidad||null,frecuencia_origen:a.frecuencia,
-   fuente:a.fuente||a.catalogo||null,vintage:a.vintage||null,armonizacion:a.armonizacion||null,derivacion:a.derivacion||null,
+   fuente:a.fuente||a.catalogo||null,...(a.cotejo?{cotejo:a.cotejo}:{}),vintage:a.vintage||null,armonizacion:a.armonizacion||null,derivacion:a.derivacion||null,
    deflactacion:a.deflactacion||null,revision_frecuencia:a.revision_frecuencia||null,correccion_frecuencia:a.correccion_frecuencia||null,
    naturaleza:conv?.naturaleza||"nativa",regla:conv?.regla||"nativa",conversion:conv||null,
    requiere_advertencia:N.requiereAdvertencia(s),validos:valores.filter(Number.isFinite).length,
@@ -94,6 +94,7 @@ function comparar(entradas,{frecuencia,tr="niv",desde,hasta}={}){
    c.conteo={unos:v.filter(x=>x===1).length,ceros:v.filter(x=>x===0).length,faltantes:v.filter(x=>x===null).length};
    advertencias.push(c.derivacion.definicion+" Muestra común · "+c.conteo.unos+" con valor 1, "+c.conteo.ceros+" con valor 0 y "+c.conteo.faltantes+" faltantes.");
   }
+  if(c.cotejo?.nota)advertencias.push(c.cotejo.nota);
   if(c.derivacion?.advertencia)advertencias.push(c.derivacion.advertencia);
   const notas=c.referencias.flatMap(r=>r.avisos||[]);
   const a=[...new Set(notas.map(t=>t.replace(/^Base [0-9]{4}T[1-4] · /,"")))];
@@ -128,7 +129,7 @@ function csv(informe,soloComunes=false){
    rows.push([d,s.id,s.titulo,s.valores[i],s.unidad,informe.frecuencia,s.transformacion,s.transformacion==="b100"?informe.base_comun:null,s.frecuencia_origen,
     s.unidad_origen,s.naturaleza,s.regla,origenes.join("|")||s.fuente||null,s.vintage,ref.periodos.join("|"),ref.referencia,ref.periodos_referencia.join("|"),
     s.conversion?.indicadores?.map(a=>a.id).join("|"),s.requiere_advertencia?"sí":"no",ref.periodos_referencia.map(d=>fuentes[j].get(d)).filter(Boolean).join("|"),
-    ref.avisos?.join(" | "),s.registro?.id_origen||s.id,s.derivacion?.definicion||s.uso?.titulo_origen||s.titulo]);
+    [s.cotejo?.nota,...(ref.avisos||[])].filter(Boolean).join(" | "),s.registro?.id_origen||s.id,s.derivacion?.definicion||s.uso?.titulo_origen||s.titulo]);
   }
  });
  return rows.map(row=>row.map(celda).join(",")).join("\r\n");
