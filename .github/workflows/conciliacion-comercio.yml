@@ -2,7 +2,7 @@ name: Contrastar la revisión de octubre y las respuestas vacías de comercio
 on:
   push:
     branches: [beta-certificacion-fob5]
-    paths: ['.github/workflows/conciliacion-comercio.yml', 'tools-beta/fuentes_comercio.py']
+    paths: ['.github/workflows/conciliacion-comercio.yml', 'tools-beta/fuentes_comercio.py', 'tools-beta/revisar_vacias.py']
 permissions:
   contents: read
 jobs:

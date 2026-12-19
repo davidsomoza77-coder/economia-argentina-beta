@@ -18,7 +18,8 @@ if __name__=="__main__":
         for i,url in enumerate([address([k]), ENDPOINT+k+"&format=json&metadata=full&limit=1000"]):
             item={"id":k, "url":url, "consulta":dt.datetime.now(dt.timezone.utc).isoformat()}
             try:
-                with urllib.request.urlopen(url,timeout=16) as res:
+                req=urllib.request.Request(url,headers={"User-Agent":"Economia-Argentina-BETA/cobertura"})
+                with urllib.request.urlopen(req,timeout=16) as res:
                     if res.status!=200 or res.url!=url:
                         raise ValueError("Respuesta inesperada")
                     data=res.read(1_000_001)
