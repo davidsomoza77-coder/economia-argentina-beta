@@ -182,6 +182,11 @@ jobs:
           fi
           python web/tools-beta/continuidad.py motor "${input[@]}"
           cp motor/beta_cobertura.json "$RUNNER_TEMP/evidencia-beta/cobertura.json"
+          contrastar=()
+          if [[ "$ALCANCE" == masivo || ( "$ALCANCE" == completo && "$EVENTO" == workflow_dispatch ) ]]; then
+            contrastar=(--entrada "$destino")
+          fi
+          python web/tools-beta/contraste_csv.py motor "$RUNNER_TEMP/evidencia-beta" "${contrastar[@]}"
       - name: Regresiones y verificación
         working-directory: motor
         run: |
@@ -271,6 +276,7 @@ jobs:
           fi
           python web/tests-beta/continuidad.py
           python web/tests-beta/cierre_mercado.py
+          python web/tests-beta/contraste_csv.py
           python web/tests-beta/paquete.py
           python web/tools-beta/verificar_paquete.py --sitio sitio --motor motor --out "$RUNNER_TEMP/evidencia-beta/paquete.json"
           python web/tests-beta/despliegue.py
@@ -306,7 +312,7 @@ jobs:
         working-directory: motor
         run: |
           test "$(git remote get-url origin)" = 'https://github.com/davidsomoza77-coder/economia-argentina-beta'
-          for item in data.js datos_meta.js catalogo.js nativas mercado.js cotizaciones.js manifiesto_datos.js laboratorio_series.js cointegracion_resultados.js releases crudos cuarentena registro_actualizaciones.jsonl revisiones.jsonl alertas.json beta_estado_datos.json beta_cobertura.json beta_vigencia_indec.json beta_vigencia_embi.json motor/validos motor/estado_laboratorio.json motor/estado_cointegracion.json vintages series-masivas; do
+          for item in data.js datos_meta.js catalogo.js nativas mercado.js cotizaciones.js manifiesto_datos.js laboratorio_series.js cointegracion_resultados.js releases crudos cuarentena registro_actualizaciones.jsonl revisiones.jsonl alertas.json beta_estado_datos.json beta_cobertura.json beta_conciliacion.json beta_vigencia_indec.json beta_vigencia_embi.json motor/validos motor/estado_laboratorio.json motor/estado_cointegracion.json vintages series-masivas; do
             if [ -e "$item" ]; then git add -A -- "$item"; fi
           done
           git config user.name 'economia-argentina-beta'

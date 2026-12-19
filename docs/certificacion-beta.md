@@ -174,3 +174,25 @@ La consulta programada de mercados comienza a las 21:05 de Buenos Aires de lunes
 El control usa el calendario local y exige el último cierre esperado para los dos paneles. Conserva los mínimos de 10 acciones y 6 bonos. Contrasta cada cotización de acción y cada TIR soberana con su última observación histórica. Excluye instrumentos ausentes en esa rueda y documenta los símbolos en `cierre.json`. Cada reintento vuelve a leer la última versión válida. Si fracasan las tres lecturas se detiene la publicación. Los controles de eventos societarios, actualización de modelos y validación de los demás segmentos permanecen activos.
 
 El control posterior a la publicación coteja también las huellas de los dos archivos de mercados en el sitio.
+
+## Conciliación de versiones y distribución CSV
+
+En el Explorador de series, abrí **Vigencia de las series** y después **Conciliación de fuentes**. Podés filtrar las revisiones de exportaciones FOB, las diferencias con INDEC, las ampliaciones suspendidas y las historias verificadas por CSV. En **Fuente y controles** figuran los valores, los períodos y los enlaces. La descarga JSON conserva la evidencia por serie y las huellas de cada publicación del ICA. En la descarga CSV, la comparación por período corresponde al primer caso observado y el desglose reúne todos los casos de la serie.
+
+### Qué se contrasta
+
+Cada actualización masiva regenera las diferencias en la historia común de la API y el archivo masivo. Se comprueban la identificación del lote y su huella, la correspondencia de columnas, el calendario y la cantidad de diferencias. Se solicita cada distribución SSPM una vez, con un máximo de ocho minutos para iniciar solicitudes. Las incidencias se informan por separado. La tolerancia general es una millonésima del máximo entre uno y los dos valores absolutos. Una fecha ausente, una celda vacía y un cero tienen tratamientos distintos. Los archivos de evidencia incluyen el detalle por fecha y los CSV consultados.
+
+La coincidencia del CSV con uno de los canales describe el corte del portal. La validación contra un organismo productor requiere consultar su publicación. La API y la descarga masiva conservan sus propias versiones. En caso de respuestas vacías en los conjuntos controlados, el CSV se contrasta con todas las fechas de la historia disponible. La falta de una respuesta permanece visible y se vuelve a consultar. Los registros anteriores se descartan si cambia la edición masiva o la respuesta que fundamentó el contraste.
+
+### Exportaciones FOB del corte del 18 de diciembre de 2026
+
+Las referencias históricas se reconstruyen con el mapa de filas y las planillas del Intercambio comercial argentino de bienes. En el cuadro 12 se contrastaron los valores de septiembre de 2025 de las ediciones de octubre de 2025 y octubre de 2026. Los importes se expresan en millones de dólares con tolerancia absoluta de un dólar. El rubro conjunto de carburantes y lubricantes suma las filas 54 y 55. Algunos rótulos abreviados del portal difieren de los del INDEC. La ficha muestra el nombre de la planilla para facilitar la evaluación del alcance.
+
+En 34 series trimestrales se comprobó la suma de julio a septiembre y la diferencia entre los acumulados a septiembre y junio de 2025 de dos ediciones distintas. Es una reconstrucción. En 33 series anuales se sumaron los doce meses de cada canal. La revisión de septiembre explica la diferencia entre API y archivo. El CSV incorporó además una revisión de octubre en 31 de ellas. Se cotejaron el cuadro 12 de noviembre de 2025 y el cuadro 10 de noviembre de 2026. El resultado anual sigue sujeto a revisiones de otros meses. La ventana histórica no certifica todos los valores de una serie.
+
+El cuadro 3 del [anexo del 18 de diciembre](https://www.indec.gob.ar/ftp/cuadros/economia/ica_anexo_cuadros_18_12_26.xls) sirve como referencia fechada para el total y los cuatro grandes rubros de 2026. Se usan once meses y tres trimestres completos. El cuadro excluye los acumulados al formar los trimestres. Si hay diferencias en el intervalo cotejado, la versión opcional se conserva en la evidencia y queda fuera del comparador y de Econometría. Las series de origen conservan sus datos y la advertencia. Este control debe actualizarse al recibir una nueva edición del INDEC.
+
+### Reproducción
+
+El control inicial conserva sus resultados en `tools-beta/contraste_inicial.json.gz`. Para reconstruirlo desde los archivos de las ejecuciones de diagnóstico, usá `contraste_csv.py` con las respuestas completas de la ejecución 139 y las dos carpetas de CSV mediante `--capturas`. `verificar_vacias.py` comprueba las dos consultas por identificador. `revisiones_ica.py` coteja las planillas del INDEC con las tres frecuencias y genera `ica_20261218.json`. Las pruebas de caja negra de la publicación comparan cada ampliación habilitada o suspendida con la respuesta original del motor.

@@ -1,5 +1,6 @@
 "use strict";
 const fs=require("node:fs"), path=require("node:path"), crypto=require("node:crypto");
+const conciliacion=require("./conciliacion.cjs");
 const N=require("../motor_nativo.js");
 const {frecuenciaObservada, verificarFrecuencia}=require("../acceso_masivo.js");
 const hash=x=>crypto.createHash("sha256").update(JSON.stringify(x)).digest("hex");
@@ -35,6 +36,10 @@ function auditar({report,site,motor,readJS,verified,catalog,quality,meta,legacy}
  const read=name=>fs.existsSync(path.join(motor,name))?JSON.parse(fs.readFileSync(path.join(motor,name))):null;
  const indec=read("beta_vigencia_indec.json"),canal=read("beta_cobertura.json");
  check(!canal||canal.version===1&&canal.masivo===report.masivo,"canal de otra versión");
+ const control=read("beta_conciliacion.json");
+ check(!control||control.version===1&&control.masivo===report.masivo,"distribuciones de otra versión");
+ const stats={csv:0,periodos:0,resultados:{},observaciones_csv:0,fob:0,agregados:0,alertas:0,suspendidas:0,retenidas:0,
+   incidencias:Object.keys(control?.errores||{}).length};
  const actual=new Date(Date.parse(state.generado)-10800000).toISOString().slice(0,10);
  const limites=quality.criterios.rezago_max_periodos;
  const series=Object.create(null),counts={},sources={},byBlock=new Map(),fix=new Map();
@@ -44,7 +49,7 @@ function auditar({report,site,motor,readJS,verified,catalog,quality,meta,legacy}
  const summary={fecha:actual,total:0,estados:counts,origenes:sources,pares:0,original_mas_larga:0,masiva_mas_larga:0,
    recientes_con_alternativa:0,ampliables:0,nuevos:0,diferencias:0,pendientes:0,controles_indec:0,observaciones_masivas:0,correcciones:0,
    perfil:quality.fecha,consulta_masiva:daily?.catalogo_id===report.masivo?daily.fecha:null,
-   api:canal?.resumen||null,limites};
+   api:canal?.resumen||null,limites,conciliacion:stats};
  function add(m,source,fields,options={}){
   const {id,frecuencia:f,fin}=m;
   check(id&&fin&&m.inicio&&m.n>0&&!Object.hasOwn(series,id)&&Number.isInteger(limites[f]),"identidad o frecuencia de "+id);
@@ -79,8 +84,9 @@ function auditar({report,site,motor,readJS,verified,catalog,quality,meta,legacy}
    xtra.delete(m.id);
    if(report.canonicas[m.id])continue;
    const via=canal?.series[m.id],fields={};
+   const proof=via&&canal.lotes[via.lote];
+   const alerta=conciliacion.ajustar({m,rows,fields,via,proof,control,masivo:report.masivo,stats});
    if(via){
-    const proof=canal.lotes[via.lote];
     check(proof&&(!via.hasta||Number.isFinite(ord(via.hasta,m.frecuencia))),"prueba API "+m.id);
     fields.api={...via};delete fields.api.base;
     // Los alias que se muestran armonizados ya se contaron por su identidad de destino.
@@ -94,14 +100,19 @@ function auditar({report,site,motor,readJS,verified,catalog,quality,meta,legacy}
        ext.length*step[m.frecuencia]<=24&&ext.at(-1)[0]===via.hasta&&prev===last&&ext.every(([d,v],i)=>
         d.endsWith("-01")&&(Number(d.slice(5,7))-1)%step[m.frecuencia]===0&&Number.isFinite(v)&&
         ord(d,m.frecuencia)===ord(last,m.frecuencia)+1+i&&ord(d,m.frecuencia)<Math.min(limit,ord(actual,m.frecuencia))),"ampliación incompatible "+m.id);
-     fields.api.vintage=hash([report.masivo,m.id,proof.sha256,ext]);
-     summary.ampliables++;summary.nuevos+=ext.length;
+     if(alerta){
+      fields.api.control="conflicto_indec";fields.api.suspendida=ext;delete fields.api.extra;
+      stats.suspendidas++;stats.retenidas+=ext.length;
+     }else{
+      fields.api.vintage=hash([report.masivo,m.id,proof.sha256,ext]);
+      summary.ampliables++;summary.nuevos+=ext.length;
+     }
     }else check(!via.extra,"valores sin habilitación");
    }
-   add(m,"masiva",fields,{via,valida:!!m.correccion_frecuencia||m.calidad.calendario_valido});
+   add(m,"masiva",fields,{via,fallo:alerta,valida:!!m.correccion_frecuencia||m.calidad.calendario_valido});
   }
  }
- check(!xtra.size&&(!canal||summary.nuevos===canal.resumen.nuevos&&Object.keys(canal.series).length===canal.resumen.objetivo),"cobertura de canal");
+ check(!xtra.size&&(!canal||summary.nuevos+stats.retenidas===canal.resumen.nuevos&&Object.keys(canal.series).length===canal.resumen.objetivo),"cobertura de canal");
  for(const [m,rows] of corrections){verificarFrecuencia(m,rows,fix.get(m.correccion_frecuencia.referencia));summary.correcciones++}
  for(const p of report.detalle){
   const k=p.clave,c=cat[k],base=N.desdeOriginal(k,legacy[k],c,meta[k],report.original);
@@ -131,6 +142,6 @@ function auditar({report,site,motor,readJS,verified,catalog,quality,meta,legacy}
   add(z.meta,"eph",{fuente:z.meta.fuente});
  }
  check(summary.total===report.universo_masivo+report.universo_original-Object.keys(report.canonicas).length+sources.eph,"total integrado");
- return {version:1,resumen:summary,lotes:canal?.lotes||[],series};
+ return {version:1,resumen:summary,fuentes_ica:conciliacion.fuentes,lotes:canal?.lotes||[],series};
 }
 module.exports={auditar,estado,ord};

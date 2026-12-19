@@ -322,6 +322,11 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
       if(usaCierre==="alternativa")return ficha.par?.fin>x.fin;
       if(usaCierre==="nuevos")return !!ficha.api?.extra?.length;
       if(usaCierre==="revisadas")return ["revision","revision_previa"].includes(ficha.api?.control);
+      if(usaCierre==="csv")return !!ficha.csv;
+      if(usaCierre==="fob")return !!ficha.ica;
+      if(usaCierre==="alertas_indec")return !!ficha.contraste_indec?.diferencias?.length;
+      if(usaCierre==="suspendidas")return !!ficha.api?.suspendida;
+      if(usaCierre.startsWith("csv_"))return ficha.csv?.resultado===usaCierre.slice(4);
       if(usaCierre==="fallo")return !!ficha.api?.sin_revalidar||ficha.api?.control==="sin_respuesta";
       if(usaCierre==="indec")return !!ficha.oficial;
       return ficha.estado===usaCierre;

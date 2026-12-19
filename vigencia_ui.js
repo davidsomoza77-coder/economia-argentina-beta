@@ -11,6 +11,10 @@ const messages={metadatos:"Cambió la ficha o falta información de la fuente.",
  hueco:"La ampliación dejaría un hueco.",calendario:"Hay fechas inconsistentes.",sin_cierre:"Sin un período cerrado comparable.",
  respuesta_invalida:"La API devolvió una respuesta inválida.",revisar_tramo:"Se requiere revisar la longitud o el nivel del tramo.",
  sin_respuesta:"Falló la consulta directa. Se mantiene el archivo.",con_original:"Hay otra versión para este indicador. Se conserva por separado."};
+const csvText={api:"Coincide con la API",archivo:"Coincide con el archivo masivo",otro:"Difiere de ambos valores",
+  mixto:"El resultado varía según el período",historia:"Historia comprobada en CSV",ambos:"Compatible con ambos valores",
+  sin_valor:"Sin valor en el CSV",sin_fecha:"Fecha ausente en el CSV"};
+const cifra=x=>x==null?"sin dato":x.toLocaleString("es-AR",{maximumFractionDigits:10});
 const number=v=>v.toLocaleString("es-AR");
 function periodo(date,f){
  if(!date)return "Sin fecha";
@@ -31,7 +35,10 @@ function texto(m,c=m.vigencia){
  if(c.api?.nuevos&&!c.ampliada)partes.push("Ampliación opcional hasta "+periodo(c.api.hasta,f));
  if(c.par?.fin>fin)partes.push("Otra versión llega a "+periodo(c.par.fin,f)+". Revisá la definición antes de elegir.");
  else if(c.par?.fin<fin)partes.push("Mayor cobertura reciente del par");
- if(c.api?.control==="revision")partes.push("Diferencias en "+number(c.api.diferencias)+" períodos");
+ if(c.api?.control==="revision")partes.push(c.api.diferencias===1?"Diferencia en un período":"Diferencias en "+number(c.api.diferencias)+" períodos");
+ if(c.csv?.resultado==="historia")partes.push("Historia comprobada en CSV");
+ if(c.ica)partes.push("Revisión de exportaciones FOB");
+ if(c.contraste_indec?.diferencias.length)partes.push(c.api?.suspendida?"Ampliación suspendida por diferencias con INDEC":"Diferencias con INDEC");
  if(c.parcial_excluido)partes.push("Corte parcial excluido");
  return partes.join(" · ");
 }
@@ -45,6 +52,57 @@ function aviso(parent,m,c=m.vigencia){
  const msg=texto(m,c);
  if(msg){const a=el("span",msg,"vigAviso");a.dataset.estado=c.estado;parent.append(a);}
 }
+function link(box,text,url){
+ if(!/^https:\/\/(?:www\.indec\.gob\.ar|infra\.datos\.gob\.ar)\//.test(url))return;
+ const a=el("a",text);a.href=url;a.target="_blank";a.rel="noopener noreferrer";box.append(a);
+}
+function cruce(detail,m,refs){
+ const {csv,ica,contraste_indec:direct,api}=m.vigencia;
+ const section=t=>{const b=el("div",null,"vigPrueba");b.append(el("strong",t));detail.append(b);return b};
+ if(csv){
+  const b=section("Distribución CSV · "+csvText[csv.resultado]);
+  if(csv.resultado==="historia"){
+   b.append(el("p","Se cotejaron "+number(csv.comunes)+" observaciones hasta "+periodo(m.fin,m.frecuencia)+". La coincidencia histórica no acredita publicaciones posteriores."));
+   if(csv.vacias)b.append(el("p","Dos consultas individuales del "+new Date(csv.vacias[1].consulta).toLocaleDateString("es-AR",{timeZone:"America/Argentina/Buenos_Aires"})+" devolvieron el identificador esperado y cero filas."));
+  }else{
+   b.append(el("p",Object.entries(csv.conteos).map(([k,v])=>csvText[k]+" ("+number(v)+")").join(" · ")));
+   if(csv.ejemplo)b.append(el("p",periodo(csv.ejemplo[0],m.frecuencia)+" · CSV "+cifra(csv.ejemplo[1]),"vigCifra"));
+  }
+  b.append(el("p","Último valor en el CSV · "+periodo(csv.ultimo,m.frecuencia)+" · Consulta del "+new Date(csv.consulta).toLocaleDateString("es-AR",{timeZone:"America/Argentina/Buenos_Aires"})));
+  link(b,"Descargar CSV de origen",csv.url);
+ }
+ if(ica){
+  const b=section("Exportaciones FOB · "+ica.rubro);
+  const ref=(title,name)=>link(b,title,refs?.[name]?.url||"");
+  if(ica.metodo==="agosto"){
+   b.append(el("p","La primera publicación de agosto de 2026 coincide con el archivo. La revisión del INDEC de octubre coincide con la API."));
+   ref("Anexo de septiembre","anexo_cuadros_18_09_26.xls");ref("Anexo de octubre","anexo_cuadros_19_10_26.xls");
+  }else{
+   if(ica.metodo==="septiembre")b.append(el("p","El INDEC publicó "+cifra(ica.archivo)+" para septiembre de 2025. En el cuadro del año siguiente figura "+cifra(ica.api)+", igual que en la API.","vigCifra"));
+   if(ica.metodo==="trimestre"){
+    b.append(el("p","El acumulado hasta septiembre de 2025 menos el de junio reproduce el tercer trimestre de la API. Se usaron dos ediciones del INDEC y se comprobó la suma de los tres meses.","vigCifra"));
+    b.append(el("p",cifra(ica.septiembre)+" − "+cifra(ica.junio)+" = "+cifra(ica.api),"vigCifra"));
+    ref("Acumulado a junio","cuadros_20_07_26.xls");
+   }
+   if(ica.metodo==="anual"){
+    b.append(el("p","Cada total de 2025 se reconstruyó con los doce meses del mismo canal. La diferencia entre archivo y API se explica por septiembre."));
+    b.append(el("p",Math.abs(ica.octubre[1]-ica.octubre[0])>1e-6?
+       "El CSV incorpora además la revisión de octubre. El INDEC pasó de "+cifra(ica.octubre[0])+" a "+cifra(ica.octubre[1])+".":"Para octubre no hay una segunda diferencia.","vigCifra"));
+    ref("Octubre de 2025","cuadros_19_11_25.xls");ref("Octubre revisado","cuadros_19_11_26.xls");
+   }
+   if(ica.metodo!=="trimestre")ref("Septiembre de 2025","cuadros_20_10_25.xls");
+   ref("Septiembre revisado","cuadros_19_10_26.xls");
+   b.append(el("p","Filas del INDEC · "+ica.filas.join(" y ")+". La coincidencia numérica se limita a este corte."));
+  }
+ }
+ if(direct){
+  const b=section("INDEC · "+direct.rubro+" · edición del 18/12/2026");
+  b.append(el("p",number(direct.comparados)+" períodos de 2026 cotejados. "+(m.frecuencia==="R/P3M"?"El trimestre se calcula sumando tres meses completos.":"Se toman los valores mensuales del anexo.")));
+  for(const x of direct.diferencias)b.append(el("p",periodo(x.fecha,m.frecuencia)+" · "+(x.origen==="archivo"?"Archivo":"Ampliación")+" "+cifra(x.valor)+" · INDEC "+cifra(x.oficial),"vigCifra"));
+  if(api?.suspendida)b.append(el("p","Se suspendió la ampliación. El archivo original mantiene los valores de su publicación."));
+  link(b,"Consultar el cuadro 3 del INDEC",direct.fuente);
+ }
+}
 function montar({api,button,comparador,descargarJSON}){
  const $=suffix=>document.getElementById("vig"+suffix);
  const panel=$("Panel"),s=root.ECO_ESTADO?.vigencia;
@@ -53,6 +111,8 @@ function montar({api,button,comparador,descargarJSON}){
  const list=$("Lista"),nav=$("Pag"),result=$("Estado"),csv=$("Csv"),json=$("Json");
  $("Corte").textContent=number(s.total)+" series · "+s.fecha;
  const values={alternativa:"Otra versión llega más lejos",nuevos:"Con ampliación por API",indec:"Control directo de INDEC",
+  csv:"Contraste con CSV",fob:"Revisiones de exportaciones FOB",alertas_indec:"Diferencias con INDEC",suspendidas:"Ampliaciones suspendidas",
+  ...Object.fromEntries(Object.entries(csvText).map(([k,label])=>["csv_"+k,"CSV · "+label])),
   revisadas:"Diferencias de valores",fallo:"Consulta sin completar",...names};
  for(const [ctrl,opts] of [[filter,values],[freq,frequencies],[origin,source]]){
    for(const [k,v] of Object.entries(opts))ctrl.add(new Option(v,k));
@@ -62,6 +122,16 @@ function montar({api,button,comparador,descargarJSON}){
   const b=button("",()=>{clear();filter.value=k;render(0);});
   b.append(el("b",number(n)),el("span",values[k]));b.dataset.opcion=k;
   $("Resumen").append(b);
+ }
+ const t=s.conciliacion;
+ if(t&&$("Cruce")){
+  $("Cruce").hidden=false;
+  $("Balance").textContent="Se revisaron "+number(t.periodos)+" diferencias por fecha. En "+number(t.resultados.api||0)+" series el CSV coincide con la API en todos los períodos discutidos y en "+number(t.resultados.archivo||0)+" coincide con el archivo. "+(t.incidencias?number(t.incidencias)+" controles de CSV pendientes.":"");
+  for(const [k,n] of [["fob",t.fob],["alertas_indec",t.alertas],["suspendidas",t.suspendidas],["csv_historia",t.resultados.historia]]){
+   if(!n)continue;
+   const jump=button(values[k]+" ("+number(n)+")",()=>{clear();filter.value=k;render(0);result.focus()});
+   jump.dataset.opcion=k;$("Atajos").append(jump);
+  }
  }
  const info=s.api?("Se consultaron "+number(s.api.consultadas)+" series del archivo en la API. "+
   (s.api.sin_respuesta?number(s.api.sin_respuesta)+" sin respuesta válida. ":"")+
@@ -81,7 +151,7 @@ function montar({api,button,comparador,descargarJSON}){
  function action(label,id){
   const b=button(label,()=>add(id,b));return b;
  }
- function draw(m){
+ function draw(m,refs){
   const c=m.vigencia,f=m.frecuencia,v=c.api,card=el("article"),data=el("div"),buttons=el("div",null,"vigTools");
   const title=el("h4",m.titulo.replaceAll("_"," "));
   data.append(title,el("span",[source[m.origen],frequencies[f],m.unidad,periodo(m.inicio,f)+" a "+periodo(m.fin,f)].filter(Boolean).join(" · "),"small"));
@@ -102,6 +172,7 @@ function montar({api,button,comparador,descargarJSON}){
    if(v.ejemplo)detail.append(el("p",v.ejemplo[0]+" · archivo "+(v.ejemplo[1]??"sin dato")+" · API "+(v.ejemplo[2]??"sin dato")));
    if(v.nuevos)detail.append(el("p","Se conservan todas las observaciones del archivo. La opción ampliada añade "+v.nuevos+" períodos cerrados de la misma serie."));
   }
+  cruce(detail,m,refs);
   const url=c.oficial?.fuente||(m.origen==="masiva"&&"https://apis.datos.gob.ar/series/api/series/?ids="+encodeURIComponent(m.id)+"&metadata=full");
   if(url){const a=el("a","Consultar la fuente");a.href=url;a.target="_blank";a.rel="noopener noreferrer";detail.append(a)}
   data.append(detail);
@@ -119,10 +190,10 @@ function montar({api,button,comparador,descargarJSON}){
   result.textContent="Consultando la cobertura…";csv.disabled=json.disabled=true;
   list.replaceChildren();nav.replaceChildren();
   try{
-   const r=await api.buscarUniversal(opt.texto,{...opt,offset:page*size,limit:size});
+   const [r,report]=await Promise.all([api.buscarUniversal(opt.texto,{...opt,offset:page*size,limit:size}),api.armonizacion()]);
    if(ticket!==seq)return;
    result.textContent=r.total?number(r.total)+" series · página "+(page+1)+" de "+number(Math.ceil(r.total/size)):"Sin coincidencias. Probá quitar un filtro.";
-   list.append(...r.items.map(draw));csv.disabled=json.disabled=!r.total;
+   list.append(...r.items.map(m=>draw(m,report?.vigencia?.fuentes_ica)));csv.disabled=json.disabled=!r.total;
    if(r.total>size){
     const go=i=>{render(i);result.focus()};
     const a=button("Anteriores",()=>go(page-1)),b=button("Siguientes",()=>go(page+1));
@@ -141,14 +212,17 @@ function montar({api,button,comparador,descargarJSON}){
    if(asJSON){
     const indexes=new Set(r.items.filter(m=>m.vigencia.api).map(m=>m.vigencia.api.lote));
     const lotes=Object.fromEntries([...indexes].map(k=>[k,report.vigencia.lotes[k]]));
-    descargarJSON({...info,lotes,items:r.items},name+".json");return;
+    descargarJSON({...info,lotes,fuentes_ica:report.vigencia.fuentes_ica,items:r.items},name+".json");return;
    }
-   const rows=[["id","titulo","fuente","unidad","origen","frecuencia","inicio","ultimo_dato","observaciones","estado","otra_serie","ultimo_otra","fecha_control","ultimo_canal","contraste_api","nuevos","consulta_fallida","sha256_informe"]];
+   const rows=[["id","titulo","fuente","unidad","origen","frecuencia","inicio","ultimo_dato","observaciones","estado","otra_serie","ultimo_otra","fecha_control","ultimo_canal","contraste_api","nuevos","consulta_fallida","resultado_csv","ultimo_csv","fecha_csv","url_csv","sha256_csv","desglose_csv","periodo_fob","metodo_fob","valor_archivo","valor_api","valor_csv","diferencias_indec","ampliacion_suspendida","sha256_informe"]];
    for(const m of r.items){
     const v=m.vigencia;
     rows.push([m.id,m.titulo,m.fuente,m.unidad,m.origen,m.frecuencia,m.inicio,m.fin,m.n,v.estado,v.par?.id,v.par?.fin,
       v.oficial?.fecha||v.api?.fecha||v.consulta||(m.origen==="masiva"?s.consulta_masiva:""),v.oficial?.periodo_oficial||v.api?.hasta,
-      v.api?.control,v.api?.nuevos,v.api?.sin_revalidar||v.api?.control==="sin_respuesta",info.sha256]);
+      v.api?.control,v.api?.nuevos,v.api?.sin_revalidar||v.api?.control==="sin_respuesta",
+      v.csv?.resultado,v.csv?.ultimo,v.csv?.consulta,v.csv?.url,v.csv?.sha256,v.csv?.conteos&&JSON.stringify(v.csv.conteos),
+      v.ica?.periodo,v.ica?.metodo,v.api?.ejemplo?.[1],v.api?.ejemplo?.[2],v.csv?.ejemplo?.[1],
+      v.contraste_indec&&JSON.stringify(v.contraste_indec.diferencias),!!v.api?.suspendida,info.sha256]);
    }
    const cell=x=>{let t=String(x??"");if(typeof x==="string"&&/^\s*[=+@-]/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"'};
    const blob=new Blob(["\ufeff",rows.map(row=>row.map(cell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});

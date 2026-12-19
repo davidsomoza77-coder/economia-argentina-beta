@@ -65,6 +65,28 @@ const root=process.cwd(),origin="http://127.0.0.1:8812";
   await page.waitForFunction(()=>document.querySelector("#vigEstado").textContent.includes("Sin coincidencias"));
   assert.ok(await $("vigCsv").isDisabled());
   await $("vigReset").click();await ready();
+  const stats=s.conciliacion;
+  if(stats?.csv){
+   await $("vigCruce").locator("summary").click();await check();
+   for(const [key,n] of [["fob",stats.fob],["suspendidas",stats.suspendidas],["csv_historia",stats.resultados.historia]]){
+    if(!n)continue;
+    await page.locator('#vigAtajos [data-opcion="'+key+'"]').click();await ready();
+    await rows.first().locator("summary").click();await check();
+    const doc=JSON.parse(await save("vigJson"));
+    assert.equal(doc.total,n);
+    assert.equal(doc.items.length,n);
+    if(key==="fob"){
+     assert.ok(doc.items.every(x=>x.vigencia.ica&&x.vigencia.csv));
+     assert.ok((await save("vigCsv")).includes("metodo_fob"));
+     assert.ok((await rows.first().innerText()).includes("Exportaciones FOB"));
+    }else if(key==="suspendidas"){
+     assert.ok(doc.items.every(x=>x.vigencia.api.suspendida&&!x.vigencia.api.nuevos));
+     assert.equal(await rows.getByRole("button",{name:"Comparar con ampliación"}).count(),0);
+     assert.ok((await rows.first().innerText()).includes("Se suspendió la ampliación"));
+    }else assert.ok(doc.items.every(x=>x.vigencia.csv.comunes>0));
+   }
+   await $("vigReset").click();await ready();
+  }
   if(s.ampliables){
    await page.locator('#vigResumen [data-opcion="nuevos"]').click();await ready();
    const list=JSON.parse(await save("vigJson"));

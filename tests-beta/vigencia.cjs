@@ -49,6 +49,21 @@ async function run(folder){
   const selection=await api.buscarUniversal("",{cierre:opt,inventario:true});
   assert.equal(selection.total,count,opt);
  }
+ const t=s.conciliacion;
+ if(t){
+  for(const [cierre,count] of Object.entries({csv:t.csv,fob:t.fob,alertas_indec:t.alertas,suspendidas:t.suspendidas,
+         ...Object.fromEntries(Object.entries(t.resultados).map(([k,n])=>["csv_"+k,n]))})){
+   const match=await api.buscarUniversal("",{cierre,inventario:true,todos:true});
+   assert.equal(match.total,count,cierre);
+   if(cierre==="suspendidas")for(const item of match.items){
+    assert.equal(item.vigencia.estado,"revision");
+    assert.ok(item.vigencia.contraste_indec.diferencias.length);
+    assert.equal(item.vigencia.api.nuevos,0);
+    await assert.rejects(api.serieUniversal("api:"+item.id),/ampliación/);
+   }
+  }
+  assert.equal(s.nuevos+t.retenidas,s.api.nuevos);
+ }
  const chosen=await api.buscarUniversal("ipc");
  assert.equal(chosen.items[0].clave_original,"ipc");
  const sample=chosen.items[0];sample.vigencia.estado="alterada";

@@ -174,9 +174,51 @@ def check_catalog(site, motor, hashes, state):
             require(evidence["masivo"] == identity and total["api"] == evidence["resumen"] and
                     integrated["lotes"] == evidence["lotes"], "Corte distinto del canal directo")
             additions = {k: x["extra"] for k,x in evidence["series"].items() if "extra" in x}
-            require(len(additions) == total["ampliables"] and sum(map(len,additions.values())) == total["nuevos"] and
-                    additions == {k: v["api"]["extra"] for k,v in profiles.items() if v.get("api",{}).get("extra")},
+            shown = {k: v["api"]["extra"] for k,v in profiles.items() if v.get("api",{}).get("extra")}
+            paused = {k: v["api"]["suspendida"] for k,v in profiles.items() if v.get("api",{}).get("suspendida")}
+            require(shown.keys().isdisjoint(paused) and additions == {**shown,**paused} and
+                    len(shown) == total["ampliables"] and sum(map(len,shown.values())) == total["nuevos"],
                     "Ampliaciones sin respaldo en la lectura")
+            if "conciliacion" in total:
+                stats=total["conciliacion"]
+                decision=load(motor/"beta_conciliacion.json")
+                references=load(WEB/"tools-beta/ica_20261218.json")
+                require(decision["masivo"]==identity and integrated["fuentes_ica"]==references["fuentes"],
+                        "Edición de los controles de fuente incompatible")
+                n=0
+                for k,source in decision["series"].items():
+                    if k not in profiles:
+                        continue
+                    record=profiles[k].get("csv")
+                    expected={**source,**decision["fuentes"][source["distribucion"]]}
+                    expected.pop("respuesta",None)
+                    require(record==expected,"Divergencia en CSV "+k)
+                    n+=1
+                require(stats["csv"]==n==sum("csv" in x for x in profiles.values()) and
+                        stats["periodos"]==sum(sum(x.get("csv",{}).get("conteos",{}).values()) for x in profiles.values()),
+                        "Recuento incompleto de distribuciones")
+                require(stats["suspendidas"]==len(paused) and stats["retenidas"]==sum(map(len,paused.values())),
+                        "Divergencia de observaciones suspendidas")
+                alerts=set()
+                for k,ref in references["agregados"].items():
+                    if k not in profiles:
+                        continue
+                    ficha=profiles[k]
+                    original=load(root/("bloques/"+hashlib.sha256(k.encode()).hexdigest()[:2]+".json"))[k]
+                    current=dict(original)
+                    current.update(additions.get(k,[]))
+                    diffs=[(f,current[f],v) for f,v in ref["valores"].items()
+                           if current.get(f) is not None and abs(current[f]-v)>1e-6]
+                    recorded=ficha.get("contraste_indec",{}).get("diferencias",[])
+                    require(diffs==[(x["fecha"],x["valor"],x["oficial"]) for x in recorded],
+                            "Control de valores INDEC distinto del anexo "+k)
+                    if diffs:
+                        alerts.add(k)
+                        require(ficha["estado"]=="revision" and k not in shown,"Se habilitó una ampliación con alertas "+k)
+                require(stats["alertas"]==len(alerts) and set(paused)==alerts.intersection(additions),
+                        "Suspensión sin evidencia del INDEC")
+            else:
+                require(not paused,"Falta la evidencia de las suspensiones")
     return m
 
 

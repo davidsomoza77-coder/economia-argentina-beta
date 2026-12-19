@@ -1,0 +1,398 @@
+{
+  "gas_petroleo_otros_hidrocarburos": {
+    "ids": {
+      "75.1": "75.1_GPOH_0_A_32",
+      "75.2": "75.2_GPOH_0_T_32",
+      "75.3": "75.3_GPOH_0_M_32"
+    },
+    "rubros": {
+      "56": "Gas de petróleo, otros hidrocarburos gaseosos y energía eléctrica"
+    }
+  },
+  "ica_azucar_articulos_confiteria": {
+    "ids": {
+      "75.1": "75.1_IAAC_0_A_31",
+      "75.2": "75.2_IAAC_0_T_31",
+      "75.3": "75.3_IAAC_0_M_31"
+    },
+    "rubros": {
+      "29": "Azúcar, cacao y artículos de confitería"
+    }
+  },
+  "ica_bebidas_liquidos_alcoholicos_vinagre": {
+    "ids": {
+      "75.1": "75.1_IBLAV_0_A_40",
+      "75.2": "75.2_IBLAV_0_T_40",
+      "75.3": "75.3_IBLAV_0_M_40"
+    },
+    "rubros": {
+      "31": "Bebidas, líquidos alcohólicos y vinagre"
+    }
+  },
+  "ica_carburantes_grasas_aceites_lubricantes": {
+    "ids": {
+      "75.1": "75.1_CGAL_0_A_38",
+      "75.2": "75.2_CGAL_0_T_38",
+      "75.3": "75.3_ICGAL_0_M_42"
+    },
+    "rubros": {
+      "54": "Carburantes",
+      "55": "Grasas y aceites lubricantes"
+    }
+  },
+  "ica_carnes": {
+    "ids": {
+      "75.1": "75.1_IC_0_A_10",
+      "75.2": "75.2_IC_0_T_10",
+      "75.3": "75.3_IC_0_M_10"
+    },
+    "rubros": {
+      "21": "Carnes y sus preparados"
+    }
+  },
+  "ica_caucho_sus_manufacturas": {
+    "ids": {
+      "75.1": "75.1_CSM_0_A_23",
+      "75.2": "75.2_CSM_0_T_23",
+      "75.3": "75.3_ICSM_0_M_27"
+    },
+    "rubros": {
+      "40": "Caucho y sus manufacturas"
+    }
+  },
+  "ica_exportaciones_cereales": {
+    "ids": {
+      "75.1": "75.1_IEC_0_A_26",
+      "75.2": "75.2_IEC_0_T_26",
+      "75.3": "75.3_IEC_0_M_26"
+    },
+    "rubros": {
+      "13": "Cereales"
+    }
+  },
+  "ica_exportaciones_frutas_frescas": {
+    "ids": {
+      "75.1": "75.1_IEFF_0_A_32",
+      "75.2": "75.2_IEFF_0_T_32",
+      "75.3": "75.3_IEFF_0_M_32"
+    },
+    "rubros": {
+      "12": "Frutas frescas"
+    }
+  },
+  "ica_exportaciones_hortalizas_legumbres_sin_elaborar": {
+    "ids": {
+      "75.1": "75.1_IEHLSE_0_A_51",
+      "75.2": "75.2_IEHLSE_0_T_51",
+      "75.3": "75.3_IEHLSE_0_M_51"
+    },
+    "rubros": {
+      "11": "Hortalizas y legumbres sin elaborar"
+    }
+  },
+  "ica_exportaciones_lanas_sucias": {
+    "ids": {
+      "75.1": "75.1_IELS_0_A_30",
+      "75.2": "75.2_IELS_0_T_30",
+      "75.3": "75.3_IELS_0_M_30"
+    },
+    "rubros": {
+      "16": "Lanas sucias"
+    }
+  },
+  "ica_exportaciones_pescados_mariscos": {
+    "ids": {
+      "75.1": "75.1_IEPM_0_A_35",
+      "75.2": "75.2_IEPM_0_T_35",
+      "75.3": "75.3_IEPM_0_M_35"
+    },
+    "rubros": {
+      "9": "Pescados y mariscos sin elaborar"
+    }
+  },
+  "ica_exportaciones_resto_primarios": {
+    "ids": {
+      "75.1": "75.1_IERP_0_A_33",
+      "75.2": "75.2_IERP_0_T_33",
+      "75.3": "75.3_IERP_0_M_33"
+    },
+    "rubros": {
+      "19": "Resto de PP"
+    }
+  },
+  "ica_exportaciones_semillas_frutos_oleaginosos": {
+    "ids": {
+      "75.1": "75.1_IESFO_0_A_45",
+      "75.2": "75.2_IESFO_0_T_45",
+      "75.3": "75.3_IESFO_0_M_45"
+    },
+    "rubros": {
+      "14": "Semillas y frutos oleaginosos"
+    }
+  },
+  "ica_exportaciones_tabaco_sin_elaborar": {
+    "ids": {
+      "75.1": "75.1_IETSE_0_A_37",
+      "75.2": "75.2_IETSE_0_T_37",
+      "75.3": "75.3_IETSE_0_M_37"
+    },
+    "rubros": {
+      "15": "Tabaco sin elaborar"
+    }
+  },
+  "ica_exportaciones_total_general": {
+    "columna": 1,
+    "ids": {
+      "75.1": "75.1_IETG_0_A_31",
+      "75.2": "75.2_IETG_0_T_31",
+      "75.3": "75.3_IETG_0_M_31"
+    },
+    "rubros": {
+      "6": "Total"
+    }
+  },
+  "ica_exportaciones_total_productos_primarios": {
+    "columna": 5,
+    "ids": {
+      "75.1": "75.1_IETPP_0_A_43",
+      "75.2": "75.2_IETPP_0_T_43",
+      "75.3": "75.3_IETPP_0_M_43"
+    },
+    "rubros": {
+      "7": "Productos primarios (PP)"
+    }
+  },
+  "ica_extractos_curtientes_tintor": {
+    "ids": {
+      "75.1": "75.1_IECT_0_A_31",
+      "75.2": "75.2_IECT_0_T_31",
+      "75.3": "75.3_IECT_0_M_31"
+    },
+    "rubros": {
+      "33": "Extractos curtientes y tintóreos"
+    }
+  },
+  "ica_grasas_aceites": {
+    "ids": {
+      "75.1": "75.1_IGA_0_A_18",
+      "75.2": "75.2_IGA_0_T_18",
+      "75.3": "75.3_IGA_0_M_18"
+    },
+    "rubros": {
+      "28": "Grasas y aceites"
+    }
+  },
+  "ica_hortalizas_legumbres_frutas_preparadas": {
+    "ids": {
+      "75.1": "75.1_IHLFP_0_A_42",
+      "75.2": "75.2_IHLFP_0_T_42",
+      "75.3": "75.3_IHLFP_0_M_42"
+    },
+    "rubros": {
+      "30": "Preparados de hortalizas, legumbres y frutas"
+    }
+  },
+  "ica_manufacturas_cuero_marroquineria": {
+    "ids": {
+      "75.1": "75.1_MCM_0_A_32",
+      "75.2": "75.2_MCM_0_T_32",
+      "75.3": "75.3_IMCM_0_M_36"
+    },
+    "rubros": {
+      "41": "Manufacturas de cuero, marroquinería, etcétera"
+    }
+  },
+  "ica_manufacturas_piedra_yeso": {
+    "ids": {
+      "75.1": "75.1_MPY_0_A_24",
+      "75.2": "75.2_MPY_0_T_24",
+      "75.3": "75.3_IMPY_0_M_28"
+    },
+    "rubros": {
+      "45": "Manufacturas de piedra, yeso, vidrio, etcétera"
+    }
+  },
+  "ica_maquinas_aparatos_materiales_electricos": {
+    "ids": {
+      "75.1": "75.1_MAME_0_A_39",
+      "75.2": "75.2_MAME_0_T_39",
+      "75.3": "75.3_IMAME_0_M_43"
+    },
+    "rubros": {
+      "48": "Máquinas y aparatos; material eléctrico"
+    }
+  },
+  "ica_material_transporte_terrestre": {
+    "ids": {
+      "75.1": "75.1_MTT_0_A_29",
+      "75.2": "75.2_MTT_0_T_29",
+      "75.3": "75.3_IMTT_0_M_33"
+    },
+    "rubros": {
+      "49": "Material de transporte terrestre"
+    }
+  },
+  "ica_materias_plasticas_artificiales": {
+    "ids": {
+      "75.1": "75.1_MPA_0_A_31",
+      "75.2": "75.2_MPA_0_T_31",
+      "75.3": "75.3_IMPA_0_M_35"
+    },
+    "rubros": {
+      "39": "Materias plásticas y sus manufacturas"
+    }
+  },
+  "ica_metales_comunes_manufacturas": {
+    "ids": {
+      "75.1": "75.1_MCM_0_A_28",
+      "75.2": "75.2_MCM_0_T_28",
+      "75.3": "75.3_IMCM_0_M_32"
+    },
+    "rubros": {
+      "47": "Metales comunes y sus manufacturas"
+    }
+  },
+  "ica_otros_productos_origen_animal": {
+    "ids": {
+      "75.1": "75.1_IOOA_0_A_33",
+      "75.2": "75.2_IOOA_0_T_33",
+      "75.3": "75.3_IOOA_0_M_33"
+    },
+    "rubros": {
+      "24": "Otros productos de origen animal"
+    }
+  },
+  "ica_papel_carton_impresos_publicaciones": {
+    "ids": {
+      "75.1": "75.1_PCIP_0_A_35",
+      "75.2": "75.2_PCIP_0_T_35",
+      "75.3": "75.3_IPCIP_0_M_39"
+    },
+    "rubros": {
+      "42": "Papel, cartón, impresos y publicaciones"
+    }
+  },
+  "ica_pescados_mariscos_elaborados": {
+    "ids": {
+      "75.1": "75.1_IPME_0_A_32",
+      "75.2": "75.2_IPME_0_T_32",
+      "75.3": "75.3_IPME_0_M_32"
+    },
+    "rubros": {
+      "22": "Pescados y mariscos elaborados"
+    }
+  },
+  "ica_petroleo_crudo": {
+    "ids": {
+      "75.1": "75.1_PC_0_A_14",
+      "75.2": "75.2_PC_0_T_14",
+      "75.3": "75.3_IPC_0_M_18"
+    },
+    "rubros": {
+      "53": "Petróleo crudo"
+    }
+  },
+  "ica_productos_lacteos_huevos": {
+    "ids": {
+      "75.1": "75.1_IPLH_0_A_28",
+      "75.2": "75.2_IPLH_0_T_28",
+      "75.3": "75.3_IPLH_0_M_28"
+    },
+    "rubros": {
+      "23": "Productos lácteos"
+    }
+  },
+  "ica_productos_molineria": {
+    "ids": {
+      "75.1": "75.1_IPM_0_A_23",
+      "75.2": "75.2_IPM_0_T_23",
+      "75.3": "75.3_IPM_0_M_23"
+    },
+    "rubros": {
+      "27": "Productos de molinería y sus preparaciones"
+    }
+  },
+  "ica_productos_quimicos_conexos": {
+    "ids": {
+      "75.1": "75.1_PQC_0_A_26",
+      "75.2": "75.2_PQC_0_T_26",
+      "75.3": "75.3_IPQC_0_M_30"
+    },
+    "rubros": {
+      "38": "Productos químicos y conexos"
+    }
+  },
+  "ica_residuos_desperdicios_industria_alimenticia": {
+    "ids": {
+      "75.1": "75.1_IRDIA_0_A_47",
+      "75.2": "75.2_IRDIA_0_T_47",
+      "75.3": "75.3_IRDIA_0_M_47"
+    },
+    "rubros": {
+      "32": "Residuos y desperdicios de las industrias alimentarias"
+    }
+  },
+  "ica_resto_combustibles": {
+    "ids": {
+      "75.1": "75.1_RC_0_A_18",
+      "75.2": "75.2_RC_0_T_18",
+      "75.3": "75.3_IRC_0_M_22"
+    },
+    "rubros": {
+      "57": "Resto de CyE"
+    }
+  },
+  "ica_resto_moa": {
+    "ids": {
+      "75.1": "75.1_IRM_0_A_13",
+      "75.2": "75.2_IRM_0_T_13",
+      "75.3": "75.3_IRMOA_0_M_13"
+    },
+    "rubros": {
+      "36": "Resto de MOA"
+    }
+  },
+  "ica_resto_moi": {
+    "ids": {
+      "75.1": "75.1_RM_0_A_9",
+      "75.2": "75.2_RM_0_T_9",
+      "75.3": "75.3_IRM_0_M_13"
+    },
+    "rubros": {
+      "51": "Resto de MOI"
+    }
+  },
+  "ica_total_combustibles_energia": {
+    "columna": 17,
+    "ids": {
+      "75.1": "75.1_TCE_0_A_26",
+      "75.2": "75.2_TCE_0_T_26",
+      "75.3": "75.3_ITCE_0_M_30"
+    },
+    "rubros": {
+      "52": "Combustibles y energía (CyE)"
+    }
+  },
+  "ica_total_moa": {
+    "columna": 9,
+    "ids": {
+      "75.1": "75.1_ITMOA_0_A_13",
+      "75.2": "75.2_ITMOA_0_T_13",
+      "75.3": "75.3_ITMOA_0_M_13"
+    },
+    "rubros": {
+      "20": "Manufacturas de origen agropecuario (MOA)"
+    }
+  },
+  "ica_total_moi": {
+    "columna": 13,
+    "ids": {
+      "75.1": "75.1_ITM_0_A_13",
+      "75.2": "75.2_ITM_0_T_13",
+      "75.3": "75.3_ITM_0_M_13"
+    },
+    "rubros": {
+      "37": "Manufacturas de origen industrial (MOI)"
+    }
+  }
+}
