@@ -43,7 +43,10 @@ const {chromium}=require("playwright"),assert=require("node:assert/strict"),http
    await page.evaluate(id=>APP.masivo.abrir(id),pair[1]);await page.getByRole("button",{name:"Añadir como X en MCO nativo",exact:true}).click();
    await page.getByRole("button",{name:"Abrir MCO nativo",exact:true}).click();await page.locator("#masivoMcoSe").selectOption("hc1");await page.getByRole("button",{name:"Estimar MCO nativo",exact:true}).click();
    await page.waitForFunction(()=>APP.masivo.modelo.fit?.frecuencia==="A");
-   assert.equal(await page.locator("#masivoMcoSalida tbody tr").count(),2);console.log("MCO anual real desde catálogo a interfaz Econometría: OK");
+   assert.equal(await page.locator("#masivoMcoSalida #masivoCoeficientes tbody tr").count(),2);
+   const filasAnuales=await page.evaluate(()=>APP.masivo.modelo.fit.fechas.length);
+   assert.equal(await page.locator("#masivoMcoSalida #masivoMuestra tbody tr").count(),Math.min(500,filasAnuales));
+   console.log("MCO anual real desde catálogo a interfaz Econometría: OK");
    await page.evaluate(id=>APP.masivo.abrir(id),pair[0]);await page.getByText("Cambiar periodicidad",{exact:true}).click();await page.locator("#masivoConvertF").selectOption("R/P3M");await page.locator("#masivoConvertRegla").selectOption("reparto_uniforme");await page.getByRole("button",{name:"Usar conversión como Y",exact:true}).click();
    await page.evaluate(id=>APP.masivo.abrir(id),pair[1]);await page.getByText("Cambiar periodicidad",{exact:true}).click();await page.locator("#masivoConvertF").selectOption("R/P3M");await page.locator("#masivoConvertRegla").selectOption("reparto_uniforme");
    // El regresor anual sigue registrado: quitarlo antes de seleccionar su representación trimestral.

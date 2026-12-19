@@ -211,6 +211,7 @@ function resultado({out,vars,op,fit,button,line}){
   }
   const tabla=el("details"),scroll=el("div",null,"scroll"),t=el("table");
   tabla.append(el("summary","Ver las "+filas.length+" filas del modelo y las exclusiones"));
+  t.id="masivoMuestra";t.setAttribute("aria-label","Observaciones usadas en MCO");
   const head=t.createTHead().insertRow();
   for(const s of ["Fecha",...informe.series.map(z=>z.titulo+" · "+z.unidad)])head.append(el("th",s));
   const body=t.createTBody();
