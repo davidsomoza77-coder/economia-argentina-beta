@@ -166,3 +166,11 @@ python web/tools-beta/verificar_despliegue.py --local sitio --paquete evidencia/
 ```
 
 Los comandos parciales sirven para diagnosticar. La definición completa está en los flujos [actualizar y publicar](../.github/workflows/actualizar-beta.yml) y [vigencia EPH](../.github/workflows/vigencia-eph.yml).
+
+## Cierres bursátiles de la BETA
+
+La consulta programada de mercados comienza a las 21:05 de Buenos Aires de lunes a viernes. La expresión UTC corresponde a las 00:05 de martes a sábado. La comprobación diaria de riesgo país sigue siendo independiente. El alcance `mercado` también admite una ejecución en la rama de certificación sin guardar datos ni publicar.
+
+El control usa el calendario local y exige el último cierre esperado para los dos paneles. Conserva los mínimos de 10 acciones y 6 bonos. Contrasta cada cotización de acción y cada TIR soberana con su última observación histórica. Excluye instrumentos ausentes en esa rueda y documenta los símbolos en `cierre.json`. Cada reintento vuelve a leer la última versión válida. Si fracasan las tres lecturas se detiene la publicación. Los controles de eventos societarios, actualización de modelos y validación de los demás segmentos permanecen activos.
+
+El control posterior a la publicación coteja también las huellas de los dos archivos de mercados en el sitio.
