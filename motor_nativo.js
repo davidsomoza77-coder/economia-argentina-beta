@@ -33,6 +33,20 @@ function malla(s,tr="niv"){
  throw Error("Historia excede límite de períodos para graficar");
 }
 function periodo(d,f){const x=fecha(d),m=x.getUTCFullYear()*12+x.getUTCMonth();return f==="D"?Math.floor(+x/86400000):Math.floor(m/({M:1,T:3,S:6,A:12}[f]));}
+function capitalizarPorcentajes(valores){
+ if(valores.some(v=>v< -100))throw Error("Variación inferior a -100%");
+ if(valores.includes(-100))return -100;
+ // Los factores pueden desbordar antes de compensarse. Sumamos sus
+ // logaritmos con compensación y convertimos a porcentaje sólo al final.
+ let suma=0,correccion=0;
+ for(const v of valores){
+  const log=v<=-50?Math.log((100+v)/100):Math.log1p(v/100);
+  const ajustado=log-correccion,siguiente=suma+ajustado;
+  correccion=(siguiente-suma)-ajustado;
+  suma=siguiente;
+ }
+ return 100*Math.expm1(suma);
+}
 /* Daily aggregation: only civil complete days or explicitly observed values.
    First/last buckets are accepted only if their civil days are fully covered; otherwise
    observed-only rules require surrounding observations to bracket the entire bucket. */
@@ -53,7 +67,7 @@ function agregarDiaria(s,dest,regla,obs,target){
    if(regla==="suma")v=vals.reduce((a,b)=>a+b,0);
    else if(regla==="media"||regla==="media_observada")v=vals.reduce((a,b)=>a+b,0)/vals.length;
    else if(regla==="cierre"||regla==="cierre_observado")v=vals.at(-1);
-   else {if(vals.some(x=>x< -100))throw Error("Variación inferior a -100%");v=100*(vals.reduce((a,b)=>a*(1+b/100),1)-1);}
+   else v=capitalizarPorcentajes(vals);
    if(!Number.isFinite(v))throw Error("Agregación diaria no finita");
   }
   rows.push([d,v]);origin.push([d,g.map(x=>x[0])]);coverage.push({periodo:d,dias_civiles:days,observaciones:valid.length,calendario_civil_completo:complete,ultima_observacion:valid.at(-1)?.[0]??null,periodo_acotado:bracketed});
@@ -101,7 +115,7 @@ function convertir(s,dest,regla){
      if(regla==="suma")v=vals.reduce((a,b)=>a+b,0);
      if(regla==="media")v=vals.reduce((a,b)=>a+b,0)/vals.length;
      if(regla==="cierre")v=vals.at(-1);
-     if(regla==="compuesta_pct"){if(vals.some(x=>x< -100))throw Error("Variación inferior a -100%");v=100*(vals.reduce((a,b)=>a*(1+b/100),1)-1)}
+     if(regla==="compuesta_pct")v=capitalizarPorcentajes(vals);
     }
     if(v!==null&&!Number.isFinite(v))throw Error("Resultado no finito");
     rows.push([label(t),v]);origin.push([label(t),slots.map(label)]);

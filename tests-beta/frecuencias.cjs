@@ -16,6 +16,29 @@ function fixture(convertir,estimar){
 }
 fixture(convertir,estimar);console.log("Conversion temporal: conservación, faltantes, capitalización, trazabilidad e inferencia OK");
 
+{
+ const assert=require("node:assert/strict");
+ const periodo=(valores,diaria=false)=>({
+  meta:{frecuencia:diaria?"R/P1D":"R/P1M",unidad:"%"},
+  observaciones:Array.from({length:diaria?31:3},(_,i)=>[
+   diaria?`2024-01-${String(i+1).padStart(2,"0")}`:`2024-0${i+1}-01`,
+   i<valores.length?valores[i]:0
+  ])
+ });
+ for(const diaria of [false,true]){
+  const capitalizar=valores=>convertir(periodo(valores,diaria),diaria?"R/P1M":"R/P3M","compuesta_pct").observaciones[0][1];
+  assert.equal(capitalizar([1e158,1e158,-100]),-100);
+  assert.throws(()=>capitalizar([1e158,1e158,0]),/no finita|no finito/);
+  assert.throws(()=>capitalizar([1e158,-100,-101]),/inferior a -100%/);
+  assert.ok(Math.abs(capitalizar([1e-16])/1e-16-1)<1e-12);
+  assert.equal(capitalizar([null,-100,1e158]),null);
+  const casiPerdida=-100+2**-46;
+  const esperado=(100+casiPerdida)*1e156*1e156;
+  assert.ok(Math.abs(capitalizar([1e158,1e158,casiPerdida])/esperado-1)<1e-12);
+ }
+ console.log("Capitalización: desborde intermedio, rango final, precisión y cobertura OK");
+}
+
 const old=desdeOriginal("test",{f:"T",start:"2024-06",v:[1,null,3],pp:"2024-10"},{f:"T",nombre:"Original",unidad:"%"},{origen:[{desde:"2024-06",hasta:"2024-06",fuente:"INDEC"}]},"v1");
 require("node:assert/strict").deepEqual(old.observaciones,[["2024-04-01",1],["2024-07-01",null]]);
 require("node:assert/strict").equal(old.procedencia[0][1],"INDEC");
