@@ -1,5 +1,17 @@
 # Estado del proyecto 2.0
 
+## Orden 016 — consolidación de las órdenes 014 y 015
+
+**DATA-001.** Cierre técnico con reservas no bloqueantes, condicionado a la integración satisfactoria de las correcciones. La Orden 015 clasificó los 124 rechazos de capitalización como matemáticamente válidos: el resultado final excede el rango representable en los 124 casos, correspondientes a niveles u observaciones de interés abierto de futuros. En 555 controles con resultado finito se informó coincidencia con tolerancia relativa de `1e-12`, con escala mínima 1. Quedan 101 grupos de coincidencias pendientes de clasificación; se preservan todas las series originales. La causa histórica del HTTP 403 de FRED sigue indeterminada, aunque se observaron tanto respuestas 403 como respuestas 200 posteriores. [PR #8](https://github.com/davidsomoza77-coder/economia-argentina-beta/pull/8) · [PR #9](https://github.com/davidsomoza77-coder/economia-argentina-beta/pull/9)
+
+El PR #8 modifica la capitalización en `main` y sus regresiones. La revisión de la Orden 016 confirmó que su integración activaría el workflow de actualización y publicación de `main`, incluida la posible escritura de datos y el despliegue en Pages; queda pendiente por ese efecto externo no autorizado. Las pruebas focalizadas `frecuencias.cjs`, `comparador.cjs` y `contrato.cjs` pasaron sobre `e917879ae17d0ed49f192acbfc5a7109af0533d8`. Los tres navegadores del CI del PR también pasaron.
+
+El PR #9 valida la identidad del CSV de FRED y conserva la consulta fallida. La suite del actualizador pasó 75 controles en el candidato `45f7a0ae237d0229e7a8159f5a7043bc0165d246`; incluyen HTTP 403, CSV de otra serie y HTTP 200 vacío, preservación del histórico de FEDFUNDS y procesamiento independiente de CPIAUCSL. Se integró exclusivamente en `rev26-desarrollo` mediante `726bfcc167092e29b573e5904dd361d55e2d8637`. Sus workflows no tienen un disparador `push` para esa rama; las actualizaciones programadas existentes de `main` usan el motor de esa rama en sus corridas posteriores.
+
+**UX-001 / Orden 014.** UX-DEF-006 fue corregido y probado en el PR #7. UX-DEF-004 fue parcialmente validado para restauración de proyectos locales MCO del comparador; falta el expediente original para confirmar todo su alcance. El PR #7 permanece en borrador y no se integra en esta orden. Los otros siete defectos siguen pendientes y requieren sus descripciones y criterios originales. El PR informa además pruebas de interfaz que dependen de un manifiesto de armonización y una referencia no disponibles en su checkout. [PR #7 y pruebas](https://github.com/davidsomoza77-coder/economia-argentina-beta/pull/7)
+
+**Próximas decisiones.** DATA-002 queda habilitada para definición arquitectónica definitiva, sin iniciarse en esta orden y sin autorización de implementación. DATA-003 continúa pendiente de autorización. Los registros de la Orden 013 a continuación son históricos y deben leerse junto con esta actualización.
+
 ## Orden 013 — 20/12/2026
 
 Dirección General cerró BASE-001, cerró OPS-001 operativamente con salvedades y cerró UX-001 como evaluación funcional. DATA-001 sigue abierta con reservas. DATA-002 tiene orientación estratégica aprobada y su implementación sigue sin autorización. El piloto DATA-003 permanece sin autorización. DOC-001 está autorizada para actualizar el PR documental. [Decisiones de Dirección General](DECISIONS.md) · [PR #6](https://github.com/davidsomoza77-coder/economia-argentina-beta/pull/6)

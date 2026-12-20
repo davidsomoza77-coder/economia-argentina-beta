@@ -1,5 +1,11 @@
 # Registro de decisiones
 
+## 20/12/2026 — Orden 016 de Dirección General
+
+DATA-001 queda con cierre técnico con reservas no bloqueantes, condicionado a la integración satisfactoria de las correcciones; no declarar cierre definitivo mientras el PR #8 no pueda integrarse. Los 124 rechazos examinados son matemáticamente válidos; 101 grupos de coincidencias siguen pendientes y se conservan todas las series. La causa histórica del HTTP 403 de FRED sigue indeterminada. DATA-002 queda habilitada para definición arquitectónica definitiva en una orden posterior; DATA-003 sigue sin autorización. El PR #7 continúa en borrador y fuera de esta integración. [Estado y evidencia](STATUS.md#orden-016--consolidación-de-las-órdenes-014-y-015)
+
+Las directrices operativas y de producto figuran en [MASTER](MASTER.md#directrices-de-la-orden-016). La Orden 016 autoriza integrar los PR #8 y #6 exclusivamente en `main` y el #9 exclusivamente en `rev26-desarrollo`, solo si no se desencadena publicación u otro efecto externo no autorizado y las verificaciones son satisfactorias.
+
 ## 20/12/2026 — Orden 013 de Dirección General
 
 | Tarea | Decisión vigente |
