@@ -1,3 +1,9 @@
 # Política de datos 2.0
 Priorizar pertinencia, fuentes oficiales, profundidad histórica, actualización efectiva y uso. Preservar originales y versiones; no borrar por alertas. Clasificar vigentes, históricos empalmables, duplicados candidatos, derivados, discontinuados útiles, variantes y cuarentena. Identidad económica exige metadatos y observaciones; correlación no es equivalencia.
 Empalmes: comprobar definición, población, geografía, unidad, frecuencia, base, ajuste estacional, solapamiento y rupturas; documentar método, parámetros y procedencia por tramo. Si falta evidencia, separar. Conectores idempotentes, revisiones controladas, errores y reintentos; no reemplazar datos válidos por incompletos. Distinguir consulta exitosa, incorporación de períodos y vigencia oficial. Transformaciones y conversiones explícitas según naturaleza económica. EPH: universo, ponderador, filtros, onda, versión y comparabilidad. Exportar metodología. No fijar objetivo de cantidad.
+
+## Aplicación a DATA-001
+
+La clasificación de coincidencias distingue equivalencia para el corte analizado, variantes metodológicas, conceptos económicos diferentes y evidencia insuficiente. La equivalencia se limita al corte y conserva la procedencia de cada serie. Se preservan todos los originales, incluso en los grupos clasificados como equivalentes. [Reserva RES-03](STATUS.md#resultados-informados-por-codex-y-aceptados-por-dirección-general)
+
+Registrar la compatibilidad por transformación, especificación y consumidor. Los rechazos por resultados no finitos quedan pendientes de clasificación metodológica. Al documentar fallas de fuentes, identificar la serie y la respuesta observada por separado de la causa histórica. [Resultados de DATA-001](STATUS.md#resultados-informados-por-codex-y-aceptados-por-dirección-general)

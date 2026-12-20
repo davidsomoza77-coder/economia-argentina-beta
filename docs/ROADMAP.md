@@ -1,8 +1,11 @@
-# Plan inicial
-BASE-001: fijar código, datos y paquete público; reconciliar referencias anteriores. Cierre: SHA de ambas ramas efectivamente desplegadas y verificación pública.
-DATA-001: reutilizar inventarios y scripts; reconciliar identidades de macro, masivo y lotes; cobertura, fuentes, alertas, consumidores y actualización. Cierre: resultados reproducibles y limitaciones explícitas.
-DATA-002: propuesta incremental y aprobación de Dirección; sin migración masiva.
-DATA-003: piloto de fuente, empalme, transformación, EPH, econometría y exportación; pruebas antes de escalar.
+# Hoja de ruta 2.0
 
-DOC-001: consolidar MASTER, ARCHITECTURE, DATA_POLICY, ROADMAP, STATUS, DECISIONS y AGENTS, preservando guías existentes. Entrega PR 6.
-19/12/2026: Dirección General aprueba primera etapa BASE-001 → DATA-001 → DOC-001. BASE-001 identificación cumplida; DATA-001 entregado con reservas (ver STATUS); DOC-001 preparado, pendiente integración. No iniciar DATA-002 antes de presentar resultados a Dirección General. No se autoriza por esta entrega una migración ni eliminación de datos.
+La Orden 013 consolida la línea de base cerrada, el cierre operativo de OPS-001 con salvedades y la evaluación funcional UX-001. DOC-001 actualiza la documentación en el PR #6 para revisión de Dirección General. DATA-001 sigue abierta con reservas. [Decisiones](DECISIONS.md) · [Estado y evidencias](STATUS.md) · [PR #6](https://github.com/davidsomoza77-coder/economia-argentina-beta/pull/6)
+
+| Orden prevista | Alcance |
+| --- | --- |
+| 014 | Corregir los dos defectos UX de gravedad alta. UX-DEF-004 requiere completar la exportación después de restaurar una investigación. UX-DEF-006 requiere evitar que colapse el contenido al ocultar el menú lateral. Preservar la estructura visual y funcional existente. |
+| 015 | Resolver o delimitar definitivamente las reservas de DATA-001. Revisar la evidencia insuficiente de RES-03, delimitar la falla histórica de FRED en RES-04 y clasificar los 124 rechazos por resultados no finitos. Preservar las series originales. |
+| 016 | Definir la arquitectura de DATA-002. La orientación estratégica está aprobada y la implementación requiere autorización. |
+
+Cada orden prevista queda pendiente de su emisión por Dirección General. El piloto DATA-003 permanece sin autorización. [Arquitectura y propuesta de piloto](ARCHITECTURE.md)
