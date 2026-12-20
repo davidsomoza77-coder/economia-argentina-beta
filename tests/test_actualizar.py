@@ -383,6 +383,32 @@ r = ad.correr(simular=s, solo={"uscpi"})
 e = entrada(pub, "uscpi")
 check("con imputación pedida en el catálogo, el faltante sigue siendo null y el valor imputado va aparte con su período", pubserie(ad, pub, "uscpi")["v"][106] is None and 'ik: ["2025-10"]' in e and "iv: [324.65" in e, e[-150:])
 
+print("FRED · identidad de CSV y trazabilidad de una actualización fallida")
+d, pub, ad = entorno()
+fed, cpi = pubserie(ad, pub, "fed"), pubserie(ad, pub, "uscpi")
+series = json.load(open(ad.CATALOGO, encoding="utf-8"))["series"]
+url_fed = ad.url_de(series["fed"]["fuentes"][0], fed["start"])
+url_cpi = ad.url_de(series["uscpi"]["fuentes"][0], cpi["start"])
+csv_cpi = "DATE,CPIAUCSL\n" + "\n".join(
+    f"{f},{'.' if v is None else v}" for f, v in zip(meses(cpi["start"], len(cpi["v"])), cpi["v"])
+)
+for i, (respuesta, estado, detalle) in enumerate([
+    ("HTTP 403", 403, "403"),
+    (csv_cpi, 200, "FEDFUNDS"),
+    ("", 200, "sin contenido"),
+]):
+    os.environ["ECOARG_AHORA"] = f"2026-12-12T10:0{i}:00"
+    simulacion = sim(d, f"fred_{i}", [(url_fed, respuesta), (url_cpi, csv_cpi)])
+    resultado = ad.correr(simular=simulacion, solo={"fed", "uscpi"})
+    ultimas = {fila["serie"]: fila for fila in registro(d)[-2:]}
+    falla = ultimas["fed"]
+    check(f"FRED {estado} ({detalle}): se registra el fallo con su consulta y se conserva FEDFUNDS",
+          resultado["fallidas"] == ["fed"] and falla["resultado"].startswith("falla de la fuente")
+          and detalle in falla["detalle"] and [q["estado_http"] for q in falla["consultas"]] == [estado]
+          and pubserie(ad, pub, "fed") == fed, falla)
+    check(f"FRED {estado} ({detalle}): CPIAUCSL sigue pasando el control independiente",
+          ultimas["uscpi"]["resultado"] in ("publicada", "sin cambios") and not ad.verificar()[1], ultimas["uscpi"])
+
 print("61 · series nuevas del catálogo")
 _c = json.load(open(os.path.join(HERE, "catalogo_series.json"), encoding="utf-8"))["series"]["cer"]
 d, pub, ad = entorno(cat_extra={"cernueva": dict(_c, nombre="CER de prueba (serie nueva)")})  # una serie que todavía no está en data.js
