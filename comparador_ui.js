@@ -130,16 +130,18 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
  function sincronizar(){
   tr.value=entradas.every(e=>(e.tr||"niv")===(entradas[0]?.tr||"niv"))?entradas[0]?.tr||"niv":"individual";
  }
- function desdeModelo(vars,d,h){
-  cerrarBusqueda(true);verPanel();
+ function desdeModelo(vars,d,h,{abrir=true}={}){
+  cerrarBusqueda(true);if(abrir)verPanel();
   try{
    fq.value=C.frecuencias[vars[0].s.meta.frecuencia]?vars[0].s.meta.frecuencia:"R/P1M";
    const lista=vars.map(z=>({...armar(z.origen||z.s,z.s),tr:z.tr||"niv"}));
    const uniforme=vars.every(z=>z.tr===vars[0].tr);
    tr.value=uniforme?vars[0].tr:"individual";desde.value=d;hasta.value=h;
    entradas=lista;pintar();
+   if(!vista)throw Error(estado.textContent||"No se pudo preparar la comparación.");
    busqueda.textContent=uniforme?"Series del modelo. La comparación usa una escala común.":"El gráfico conserva la transformación de cada variable del modelo.";
-  }catch(e){busqueda.textContent=e.message;}
+   return true;
+  }catch(e){entradas=[];pintar();busqueda.textContent=e.message;return false;}
  }
  $("Ejemplo").onclick=async()=>{
   const boton=$("Ejemplo"),turno=++carga;
