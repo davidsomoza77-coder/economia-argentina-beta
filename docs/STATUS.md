@@ -1,5 +1,11 @@
 # Estado del proyecto 2.0
 
+## Orden 020 — continuidad de comparaciones y proyectos MCO
+
+El [PR #7](https://github.com/davidsomoza77-coder/economia-argentina-beta/pull/7) incorpora `main` en `fix/ux-002` y sigue en borrador. Desde Proyectos se puede volver a abrir una estimación MCO local. El recorrido conserva fechas elegidas, transformaciones, frecuencia, roles y opciones de estimación, y las exportaciones corresponden al análisis restaurado.
+
+**Validación.** Pasaron la reapertura, la comparación de valores y exportaciones y la regresión del menú en Chromium a 1440 × 900, 1280 × 800 y 390 × 844. Se comprobó también un proyecto guardado con la versión anterior, una reapertura sin la variable derivada en el registro local y el rechazo de proyectos alterados, incompatibles o imposibles de reestimar. El alcance original completo de UX-DEF-004 queda pendiente por falta del expediente de UX-001. Las siete descripciones restantes siguen sin recuperarse. [Resultados, datos de prueba y capturas](evidencia/orden-020/resultados.md)
+
 ## Orden 017 — integración y publicación de DATA-001
 
 **DATA-001 cerrada con reservas no bloqueantes.** Se integró el [PR #8](https://github.com/davidsomoza77-coder/economia-argentina-beta/pull/8) en el commit web `ea452de17ade859a00f224be5f1988ed552cf70e`. La [actualización y publicación 50641705225](https://github.com/davidsomoza77-coder/economia-argentina-beta/actions/runs/50641705225) terminó satisfactoriamente; comprobación pública independiente [50642382702](https://github.com/davidsomoza77-coder/economia-argentina-beta/actions/runs/50642382702). Se preserva el PR #7 en borrador, sin integrar.
