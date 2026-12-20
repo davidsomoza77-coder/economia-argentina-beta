@@ -27,7 +27,7 @@ Faltantes: por defecto quedan como faltantes (null). Solo se imputa si el catál
 y el valor imputado se guarda aparte (no reemplaza al faltante) para que los modelos no lo usen sin decidirlo.
 Código de salida: 0 si todo se publicó o no cambió; 2 si alguna serie falló o se rechazó (para que el programador avise).
 """
-import calendar, datetime as dt, glob, hashlib, json, math, os, re, shutil, sys, time, urllib.error, urllib.request, urllib.parse
+import calendar, csv, datetime as dt, glob, hashlib, json, math, os, re, shutil, sys, time, urllib.error, urllib.request, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -80,7 +80,9 @@ def canon(x):
 
 # ------------------------------------------------------------------ 1. descarga
 class FalloFuente(Exception):
-    pass
+    def __init__(self, mensaje, *, consultas=()):
+        super().__init__(mensaje)
+        self.consultas = consultas
 
 
 _SIM_ESTADO = {}
@@ -326,12 +328,12 @@ def leer_pagina(src, body):
                 raise FalloFuente("cambio de esquema: la respuesta de la API de FRED no trae 'observations'")
             return [(r["date"], None if r["value"] in (".", "") else float(r["value"])) for r in j["observations"]], j.get("count"), {}
         if k == "fred":
-            lines = body.decode().strip().splitlines()
-            if not lines or "," not in lines[0]:
-                raise FalloFuente("cambio de esquema: el CSV no tiene encabezado")
+            filas = csv.reader(body.decode("utf-8-sig").strip().splitlines(), strict=True)
+            cabecera = next(filas, [])
+            if len(cabecera) != 2 or cabecera[0].strip().lower() not in ("date", "observation_date") or cabecera[1].strip() != src["id"]:
+                raise FalloFuente(f"cambio de esquema: se esperaba una fecha y la columna {src['id']} en el CSV de FRED")
             pares = []
-            for ln in lines[1:]:
-                f, v = ln.split(",")[:2]
+            for f, v in filas:
                 pares.append((f, None if v.strip() in (".", "") else float(v)))
             return pares, None, {}
     except FalloFuente:
@@ -372,8 +374,14 @@ def bajar(clave, src, desde, simular, ahora):
         m = guardar_crudo(clave, src, url, est, body, ahora, pag, nint, ms)
         consultas.append({k: m[k] for k in ("fuente", "url", "consulta", "sha256", "intentos", "ms", "estado_http")})
         if est != 200 or not body:
-            raise FalloFuente(f"la fuente respondió {est or 'sin conexión o tiempo agotado'} después de {nint} intentos")
-        p, tot, meta = leer_pagina(src, body)
+            detalle = (f"la fuente respondió {est or 'sin conexión o tiempo agotado'}"
+                       if est != 200 else "la fuente respondió HTTP 200 sin contenido")
+            raise FalloFuente(f"{detalle} después de {nint} intentos", consultas=consultas)
+        try:
+            p, tot, meta = leer_pagina(src, body)
+        except FalloFuente as e:
+            e.consultas = consultas
+            raise
         repetidas += meta.pop("filas_repetidas", 0)
         metas.update({k: v for k, v in meta.items() if v})
         pares += p
@@ -383,7 +391,7 @@ def bajar(clave, src, desde, simular, ahora):
         if tot is not None and len(pares) + repetidas < tot:
             n_ini = periodos_iniciales(desde, pares[0][0], metas.get("frecuencia")) if pares else 0
             if not (src["fuente"] == "datosgob" and pares and metas.get("fin_declarado") and pares[-1][0] == metas["fin_declarado"] and tot - len(pares) <= n_ini):
-                raise FalloFuente(f"respuesta truncada: la fuente declara {tot} observaciones y llegaron {len(pares)}")
+                raise FalloFuente(f"respuesta truncada: la fuente declara {tot} observaciones y llegaron {len(pares)}", consultas=consultas)
             # La API de datos.gob.ar cuenta los períodos sin dato que quedan entre start_date y la primera observación pero no los devuelve
             # (por ejemplo, la EPH sin publicar en 2015-T4 y 2016-T1). El último período declarado llegó, así que no hay truncamiento.
             metas["omitidos_iniciales"] = tot - len(pares)
@@ -391,7 +399,7 @@ def bajar(clave, src, desde, simular, ahora):
     vistos, sin_dup = {}, []
     for f, v in pares:
         if f in vistos and vistos[f] != v:
-            raise FalloFuente(f"la fuente devolvió dos valores distintos para {f}")
+            raise FalloFuente(f"la fuente devolvió dos valores distintos para {f}", consultas=consultas)
         if f not in vistos:
             vistos[f] = v; sin_dup.append((f, v))
     return sorted(sin_dup), metas, consultas
@@ -778,6 +786,7 @@ def correr(simular=None, offline=False, solo=None):
                         per, parc, falt = agregar(pares, c, src, corte)
                         partes.append((f"{src['fuente']}:{src['id']}", per, parc, falt, pares if src["frecuencia_nativa"] == "D" else None))
                     except FalloFuente as e:
+                        consultas.extend(e.consultas)
                         if j == 0:
                             raise
                         consultas.append({"fuente": src["fuente"], "error": str(e)})
