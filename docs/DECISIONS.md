@@ -1,5 +1,9 @@
 # Registro de decisiones
 
+## 20/12/2026 — Orden 017 de Dirección General
+
+DATA-001 queda cerrada con las reservas no bloqueantes indicadas en la orden. Se integró el PR #8, se publicó y comprobó la BETA y se conservan las series originales. El PR #7 permanece en borrador. DATA-002 y DATA-003 no se iniciaron. [Referencias, pruebas y límites](STATUS.md#orden-017--integración-y-publicación-de-data-001).
+
 ## 20/12/2026 — Orden 016 de Dirección General
 
 DATA-001 queda con cierre técnico con reservas no bloqueantes, condicionado a la integración satisfactoria de las correcciones; no declarar cierre definitivo mientras el PR #8 no pueda integrarse. Los 124 rechazos examinados son matemáticamente válidos; 101 grupos de coincidencias siguen pendientes y se conservan todas las series. La causa histórica del HTTP 403 de FRED sigue indeterminada. DATA-002 queda habilitada para definición arquitectónica definitiva en una orden posterior; DATA-003 sigue sin autorización. El PR #7 continúa en borrador y fuera de esta integración. [Estado y evidencia](STATUS.md#orden-016--consolidación-de-las-órdenes-014-y-015)
