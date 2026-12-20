@@ -1,0 +1,11 @@
+# Hoja de ruta 2.0
+
+La Orden 016 consolida las órdenes 014 y 015. DATA-001 tiene cierre técnico con reservas no bloqueantes condicionado a la integración satisfactoria de sus correcciones. El PR #8 queda pendiente por el efecto de publicación automática; el PR #9 se integró en la rama del motor de datos. [Decisiones](DECISIONS.md) · [Estado y evidencias](STATUS.md) · [PR #6](https://github.com/davidsomoza77-coder/economia-argentina-beta/pull/6)
+
+| Orden | Resultado o siguiente paso |
+| --- | --- |
+| 014 | UX-DEF-006 corregido y probado en PR #7; UX-DEF-004 parcialmente validado. El PR sigue en borrador; faltan los expedientes para completar la validación y atender los otros siete defectos. |
+| 015 | Delimitadas las reservas de DATA-001; 101 grupos de coincidencias siguen pendientes y se preservan todas las series. Las correcciones técnicas están en los PR #8 y #9. |
+| 016 | Integración controlada y consolidación documental. DATA-002 queda habilitada para definición arquitectónica definitiva en una intervención posterior, sin iniciarse en esta orden. |
+
+La implementación de DATA-002 y el piloto DATA-003 permanecen sin autorización. [Arquitectura y propuesta de piloto](ARCHITECTURE.md)
