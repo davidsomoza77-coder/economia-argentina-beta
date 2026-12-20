@@ -75,6 +75,7 @@ button,select,input{font:inherit;font-size:16px;color:inherit}[hidden]{display:n
 #varPanel{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--panel)}
 #varPanel>summary{color:var(--ink);font-size:16px}
 #varPanel #varEstado:not(:empty){background:var(--info);padding:10px;border-radius:8px}
+#varPanel :is(#varEstado,#varProyectos){scroll-margin-top:76px}
 #varPanel :is(#varLista,#varProyectos)>.freqFila{border-top:1px solid var(--line);padding:10px 0;align-items:center}
 #freqPanel{margin:0 0 16px;scroll-margin-top:76px;overflow-wrap:anywhere;min-width:0}
 #freqPanel>summary{font-size:17px;font-weight:750;cursor:pointer}
@@ -364,9 +365,9 @@ ul.dots{margin:8px 0 0;padding-left:20px}ul.dots li{margin:4px 0}
               <button type="button" class="btn alt" id="varEjemplo">Armar ejemplo de empleo, ITCRM y dummy</button>
               <span class="small freqAncho">Guarda tres variables en este navegador y abre su comparación. Es una prueba de MCO sin interpretación causal.</span>
             </div>
-            <div id="varEstado" role="status"></div>
+            <div id="varEstado" role="status" tabindex="-1"></div>
             <div id="varLista"></div>
-            <div id="varProyectos"></div>
+            <div id="varProyectos" tabindex="-1" role="region" aria-label="Proyectos locales de MCO"></div>
           </div>
         </details>
         <p class="note">Buscá hasta siete series del catálogo o de tus variables. Para guardar otra serie con nombre propio, elegila y abrí «Guardar con esta regla».</p>
@@ -1580,6 +1581,11 @@ ul.dots{margin:8px 0 0;padding-left:20px}ul.dots li{margin:4px 0}
   <div class="two">
     <div class="card"><h3>1. Análisis reproducibles</h3><p class="note">Guardan la vista, sus controles y un resumen de resultados. Para guardar el análisis abierto usá «Guardar análisis» en la barra superior.</p><ul id="wsPj" class="wsl"></ul><p style="margin:8px 0 0"><button class="btn alt" id="wsPjAbrir">Importar o exportar proyectos</button></p></div>
     <div class="card"><h3>Presupuestos de Empresas</h3><p class="note">El presupuesto se guarda solo en este navegador.</p><ul id="wsEmp" class="wsl"></ul></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Proyectos locales de MCO</h3>
+    <p class="note">Reabrí una estimación con las variables, las transformaciones y el intervalo guardados en este navegador.</p>
+    <button type="button" class="btn alt" id="varProyectosAbrir">Abrir proyectos MCO locales</button>
   </div>
   <details class="card" id="rgCard" open style="margin-top:16px"><summary><b>2. Estimaciones registradas</b> <span class="small mute">(resultados numéricos con especificación e integridad)</span></summary>
       <p class="note" style="margin:2px 0 6px">Las estimaciones del motor local y los resultados importados se guardan en este navegador con su especificación, insumos y huella. El contenido no se edita (solo la etiqueta y las notas); la vigencia se verifica contra los datos publicados cada vez. Marcá los que quieras sumar al informe personalizado.</p>
