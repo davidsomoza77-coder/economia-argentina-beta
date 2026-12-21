@@ -1,6 +1,6 @@
 # Orden 020 · UX-002
 
-El PR #7 se mantiene en borrador para revisión de Dirección General. Se incorporó `main` (`7b3085565f1937930b7f3feba0d455dfa1a6f69b`, referencia inicial y final verificada) mediante el merge `6dfe3f27301a077ed1f21446c60b78aac5ac665e` en `fix/ux-002`, sin conflictos. El HEAD anterior `33622d5c2284c63192bbfd474c6105dadf5509a4` queda como ancestro y punto de recuperación. La intervención conserva la implementación de `78152e8` y el registro `c3353cc`. El cierre de las regresiones adicionales quedó en `3cfecbf0f407e489fd250534ce9bddaa3401fce6`. [Commits y HEAD del PR](https://github.com/davidsomoza77-coder/economia-argentina-beta/pull/7/commits)
+El PR #7 incorporó la referencia inicial de `main`, `7b3085565f1937930b7f3feba0d455dfa1a6f69b`, mediante `6dfe3f27301a077ed1f21446c60b78aac5ac665e` en `fix/ux-002`. El HEAD inicial `33622d5c2284c63192bbfd474c6105dadf5509a4` quedó como ancestro y punto de recuperación. GitHub registró durante el trabajo una integración externa del PR #7 en `0c969151102efaa40ef315818edac3e7b5640716`, con HEAD incorporado `c3353cc966291caad80315a2ff936a7e88e376ce`. Ambos commits tienen el mismo árbol. La rama `fix/ux-002-continuidad` parte de esa integración y contiene las regresiones adicionales en `34a417e`, listas para revisión. [PR #7 e historial de la integración externa](https://github.com/davidsomoza77-coder/economia-argentina-beta/pull/7)
 
 ## Registro de defectos y mejoras
 
@@ -36,8 +36,8 @@ En las tres resoluciones se recorrieron Observatorio y Comparador → Econometr�
 
 ## Alcance y revisión
 
-Código del PR frente a `main`: `app15.js`, `comparador_ui.js`, `index.html`, `masivo_ui.js`, `variables_ui.js` y `tests-beta/ux_002.cjs`. Los cambios de esta orden reutilizan los catálogos, los orígenes y snapshots del proyecto, y el cálculo del comparador y MCO existentes. Arquitectura de Datos mantiene los identificadores, metadatos, calendarios, manifiestos y el formato local `ecoarg-beta.proyectos.temporales.v1`. Matemática y Econometría mantiene las reglas de conversión, muestra, estimación y advertencias. El Documento Maestro y la rama `rev26-desarrollo` quedan fuera del PR.
+La continuación modifica `comparador_ui.js`, `index.html`, `masivo_ui.js`, `variables_ui.js` y `tests-beta/ux_002.cjs`. Reutiliza los catálogos, los orígenes y las copias del proyecto, y el cálculo del comparador y MCO existentes. Arquitectura de Datos mantiene los identificadores, metadatos, calendarios, manifiestos y el formato local `ecoarg-beta.proyectos.temporales.v1`. Matemática y Econometría mantiene las reglas de conversión, muestra, estimación y advertencias.
 
 **No probado.** Los pasos no recuperados del expediente original, el comportamiento de fuentes externas en vivo y la persistencia en otros dispositivos, fuera del almacenamiento de este navegador. El caso de perfil nuevo copió únicamente un registro de proyecto para verificar que contiene los datos necesarios. No incorpora una función de importación de MCO local.
 
-**Recomendación.** Mantener el borrador para revisión de Dirección General. La rama del PR contiene la integración de la base. La integración a `main` y la publicación de la BETA quedan sujetas a una autorización aparte.
+**Recomendación.** Revisar el borrador de `fix/ux-002-continuidad`. El despliegue de sus cambios queda sujeto a autorización de Dirección General.

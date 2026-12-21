@@ -2,7 +2,7 @@
 
 ## Orden 020 — continuidad de comparaciones y proyectos MCO
 
-El [PR #7](https://github.com/davidsomoza77-coder/economia-argentina-beta/pull/7) incorpora `main` en `fix/ux-002` y sigue en borrador. Desde Proyectos se puede volver a abrir una estimación MCO local. El recorrido conserva fechas elegidas, transformaciones, frecuencia, roles y opciones de estimación, y las exportaciones corresponden al análisis restaurado.
+Una integración externa durante esta intervención incorporó el HEAD `c3353cc` del PR #7 en `main` (`0c96915`). Desde Proyectos se puede volver a abrir una estimación MCO local. El recorrido conserva fechas elegidas, transformaciones, frecuencia, roles y opciones de estimación, y las exportaciones corresponden al análisis restaurado. La continuación de las correcciones está en `fix/ux-002-continuidad`, para revisión de Dirección General. [PR #7](https://github.com/davidsomoza77-coder/economia-argentina-beta/pull/7)
 
 **Validación.** Pasaron la reapertura, la comparación de valores y exportaciones y la regresión del menú en Chromium a 1440 × 900, 1280 × 800 y 390 × 844. Se comprobó el ancho al cambiar a móvil con el menú cerrado, el aviso de cambio de base 100, un proyecto guardado con la versión anterior, una reapertura sin la variable derivada en el registro local y el rechazo de proyectos alterados, incompatibles o imposibles de reestimar. El alcance original completo de UX-DEF-004 queda pendiente por falta del expediente de UX-001. Las siete descripciones restantes siguen sin recuperarse. [Resultados, datos de prueba y capturas](evidencia/orden-020/resultados.md)
 
