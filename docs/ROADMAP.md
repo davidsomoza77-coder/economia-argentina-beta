@@ -1,5 +1,7 @@
 # Hoja de ruta 2.0
 
+Desde la Orden 022, priorizar incorporaciones masivas por fuente, familia, conjunto completo o capacidad funcional. Desarrollar en paralelo datos, matemática y UX con conectores, controles y pruebas reutilizables. Reservar la revisión especializada para excepciones metodológicas, empalmes nuevos, anomalías relevantes y riesgos efectivos. [Directiva de Dirección General](DECISIONS.md#orden-021--directiva-vigente-desde-la-orden-022)
+
 ## Orden 018
 
 DATA-002 tiene un primer incremento funcional de cuentas nacionales en revisión. DATA-003 tiene un piloto principal y un control macro–EPH ejecutados en el candidato local. La decisión de integración corresponde a Dirección General. [Cobertura, aceptación y límites](STATUS.md#orden-018--primer-incremento-de-cuentas-nacionales-y-piloto-data-003)

@@ -5,6 +5,10 @@ Separar originales, normalización/catálogo, servicios analíticos y aplicacion
 
 La Orden 013 aprueba la orientación estratégica de DATA-002. La implementación y el piloto DATA-003 permanecen sin autorización. La evaluación UX-001 se cerró y la corrección de sus defectos debe preservar la estructura visual y funcional existente. [Decisiones vigentes](DECISIONS.md) · [Hoja de ruta](ROADMAP.md)
 
+## Directiva de la Orden 021
+
+Desde la Orden 022, orientar el desarrollo paralelo de datos, matemática y UX a incorporar fuentes, familias, conjuntos de datos o capacidades funcionales completas. Usar descargas y validaciones por lotes, actualización automatizada y revisión focalizada de excepciones. [Directiva de Dirección General](DECISIONS.md#orden-021--directiva-vigente-desde-la-orden-022)
+
 ## Directrices de la Orden 016
 
 Economía Argentina es una plataforma de productividad económica profesional, no un sustituto integral de Stata, EViews, R o Python. Priorizar utilidad, robustez matemática, interoperabilidad, integración EPH y macroeconomía, profundidad histórica y experiencia de usuario. Evitar sofisticación innecesaria y ampliaciones injustificadas del alcance.

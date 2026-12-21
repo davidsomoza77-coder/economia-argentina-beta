@@ -1,5 +1,11 @@
 # Registro de decisiones
 
+## Orden 021 — directiva vigente desde la Orden 022
+
+Dirección General establece como unidad preferente de trabajo la fuente, familia económica, conjunto de datos o capacidad funcional completa. Prioriza descargas masivas, descubrimiento automatizado, conectores reutilizables, procesamiento por lotes, incorporación simultánea de conjuntos completos y actualización automatizada. Los controles reproducibles de integridad, unidades, frecuencia, cobertura, duplicaciones y anomalías deben apoyarse en los contratos y motores existentes. Desarrollar datos, matemática y experiencia de usuario en paralelo.
+
+Evitar metas arbitrarias de cantidad y verificaciones individuales sustituibles por controles confiables. Concentrar la revisión especializada en excepciones metodológicas, nuevos empalmes, anomalías relevantes y riesgos efectivos. Reducir preparación, autorizaciones rutinarias, auditorías repetidas y duplicación de informes. Mantener el rigor matemático, estadístico y metodológico mediante automatización, pruebas reproducibles y trazabilidad. La Orden 021 autoriza el incremento reconciliado de las órdenes 018–020. La nueva directiva rige desde la Orden 022. [Política operativa](DATA_POLICY.md) · [Hoja de ruta](ROADMAP.md)
+
 ## Orden 018
 
 Dirección General autorizó el incremento DATA-002 y el piloto DATA-003 sobre cuentas nacionales. Se incorpora como variante el empalme que publicó el INDEC para las bases 1986 y 1993, expresado a precios de 1993. El corte empalmado termina en 2005 y la base 2004 se conserva como serie independiente. Los cuadros de ambas bases confirman que cuatro niveles trimestrales anualizados se promedian para recuperar el total anual. Para el piloto con EPH se eligió la tasa de empleo de aglomerados por el solapamiento observado de 2003T3 a 2005T4. [Estado y evidencia](STATUS.md#orden-018--primer-incremento-de-cuentas-nacionales-y-piloto-data-003)
