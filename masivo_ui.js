@@ -44,14 +44,21 @@ function vincularReglas(fq,rule,origen,actual="",meta){
 async function detalle(id){const n=++selSeq;ficha.replaceChildren();line(ficha,"Serie","Cargando…");try{const original=id.startsWith("original:");
  const [s,ar]=await Promise.all(original?[api.serieUniversal(id),null]:[api.serie(id),api.armonizacion()]);if(n!==selSeq)return;selected=s;frequencySource=s;ficha.replaceChildren();
  const h=document.createElement("h4");h.textContent=s.meta.titulo||id;ficha.append(h);
- const cuenta=s.meta.cuentas_nacionales;
+ const cuenta=s.meta.cuentas_nacionales, proc=s.meta.procedencia;
  if(cuenta){
   line(ficha,"ID oficial",s.meta.identidad_fuente);
   line(ficha,"Fuente",s.meta.fuente+" · "+cuenta.variante+" · "+cuenta.estado);
   line(ficha,"Ajuste estacional",cuenta.ajuste);
   if(cuenta.anualizado)line(ficha,"Agregación anual","Promedio de los cuatro niveles trimestrales anualizados.");
  }else{
- line(ficha,"ID oficial",id);if(s.meta.dataset_titulo)line(ficha,"Conjunto de datos",s.meta.dataset_titulo);if(s.meta.distribucion_titulo)line(ficha,"Distribución",s.meta.distribucion_titulo);if(s.meta.responsable)line(ficha,"Responsable",s.meta.responsable);line(ficha,"Fuente",["datos.gob.ar",s.meta.fuente,s.meta.catalogo,s.meta.dataset].filter(Boolean).join(" · "));
+ line(ficha,proc&&!proc.id_oficial?"ID de catálogo":"ID oficial",proc?.id_oficial||id);
+ if(s.meta.dataset_titulo)line(ficha,"Conjunto de datos",s.meta.dataset_titulo);
+ if(s.meta.distribucion_titulo)line(ficha,"Distribución",s.meta.distribucion_titulo);
+ if(s.meta.responsable&&s.meta.responsable!==s.meta.fuente)line(ficha,"Responsable",s.meta.responsable);
+ line(ficha,"Fuente",[proc?.fuente||"datos.gob.ar",s.meta.fuente].filter(Boolean).join(" · "));
+ if(proc?.familia)line(ficha,"Familia",proc.familia);
+ if(proc?.naturaleza)line(ficha,"Naturaleza",proc.naturaleza);
+ if(proc?.actualizacion)line(ficha,"Actualización",proc.actualizacion);
  const fichaCierre=api.cobertura(id);
  if(fichaCierre&&!ar?.canonicas[id]){
   window.ECO_VIGENCIA?.aviso(ficha,s.meta,fichaCierre);
@@ -67,6 +74,8 @@ async function detalle(id){const n=++selSeq;ficha.replaceChildren();line(ficha,"
  if(cuenta){
   enlace(cuenta.archivo||cuenta.fuente,"Descargar cuadro oficial del INDEC");
   if(cuenta.metodologia){ficha.append(document.createElement("br"));enlace(cuenta.metodologia,"Consultar metodología del empalme del INDEC");}
+ }else if(proc){
+  if(/^https:\/\//.test(proc.url||""))enlace(proc.url,"Consultar fuente oficial");
  }else enlace("https://apis.datos.gob.ar/series/api/series/?ids="+encodeURIComponent(id)+"&metadata=full","Consultar serie en la API oficial");
  line(ficha,"Versión del catálogo",s.meta.vintage);line(ficha,"Unidad",s.meta.unidad);line(ficha,"Frecuencia",s.meta.frecuencia);line(ficha,"Cobertura",s.meta.inicio+" a "+s.meta.fin+" · "+s.meta.n+" observaciones");
  if(s.meta.descripcion)line(ficha,"Descripción",s.meta.descripcion);if(s.meta.revision_frecuencia)line(ficha,"Frecuencia en revisión",s.meta.revision_frecuencia.nota);if(s.meta.correccion_frecuencia)line(ficha,"Frecuencia corregida",s.meta.frecuencia_declarada+" → "+s.meta.frecuencia+" · "+s.meta.correccion_frecuencia.observaciones+" valores reconciliados contra "+s.meta.correccion_frecuencia.referencia);fichaUtilidad(s,ficha);

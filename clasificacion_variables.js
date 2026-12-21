@@ -17,10 +17,10 @@ function ficha(m,b={},c={},edicion){
  const v=m.vigencia||{},q=b.calidad||{},grupo=q.coincidencia_valores?.grupo||null;
  const definicion=c.descripcion||b.descripcion||m.titulo,fuente=m.fuente||b.fuente||v.fuente||null;
  const texto=norm([definicion,b.dataset_titulo,m.titulo].join(" "));
- const tema=c.categoria|| (m.origen==="eph"?"EPH":temas.find(([,re])=>re.test(texto))?.[0]||b.dataset_titulo||null);
+ const tema=c.categoria||b.procedencia?.familia|| (m.origen==="eph"?"EPH":temas.find(([,re])=>re.test(texto))?.[0]||b.dataset_titulo||null);
  const tipoCatalogo=({"indice":"índice","stock":"saldo","tasa":"tasa o variación"})[c.tipo]||c.tipo;
  const tipoEPH=m.origen==="eph"?(/^eph:y_|^eph:ipcf/.test(m.id)?"ingreso":m.id.startsWith("eph:gini:")?"índice":"tasa o variación"):null;
- const tipo=tipoEPH||(tipoCatalogo&&tipoCatalogo!=="sin clasificar"?tipoCatalogo:tipos.find(([,re])=>re.test(norm([definicion,m.titulo,m.unidad].join(" "))))?.[0]||null);
+ const tipo=tipoEPH||b.procedencia?.naturaleza||(tipoCatalogo&&tipoCatalogo!=="sin clasificar"?tipoCatalogo:tipos.find(([,re])=>re.test(norm([definicion,m.titulo,m.unidad].join(" "))))?.[0]||null);
  const revision=[];
  if(!m.unidad)revision.push("unidad sin declarar");
  if(!tema)revision.push("tema sin determinar");
@@ -32,7 +32,7 @@ function ficha(m,b={},c={},edicion){
  if(v.csv||v.api?.suspendida)revision.push("discrepancia entre canales");
  const central=!!m.clave_original||m.origen==="eph"||!!v.oficial;
  return {id:m.id,titulo:m.titulo,origen:m.origen,clave_anterior:m.clave_original||null,alias:c.etiquetas||[],
-  definicion,tema,naturaleza:tipo,criterio_naturaleza:tipoEPH?"indicador EPH":c.tipo&&c.tipo!=="sin clasificar"?"catálogo":tipo?"estimada por texto":"pendiente",
+  definicion,tema,naturaleza:tipo,criterio_naturaleza:b.procedencia?.naturaleza?"metadatos de origen":tipoEPH?"indicador EPH":c.tipo&&c.tipo!=="sin clasificar"?"catálogo":tipo?"estimada por texto":"pendiente",
   prioridad:central?"principal":"complementaria",criterio:central?"indicador de referencia, EPH o contraste oficial":"apertura de catálogo",
   estructura:"serie_temporal",unidad:m.unidad||null,escala:c.escala??null,frecuencia:m.frecuencia,
   inicio:m.inicio,fin:m.fin,n:m.n,fuente,canal:b.catalogo||c.fuente||m.origen,edicion,consulta:v.consulta||null,

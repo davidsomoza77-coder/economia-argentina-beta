@@ -161,7 +161,18 @@ jobs:
           python tests/test_revisiones_masivas.py
           anterior=0
           if [ -f series-masivas/manifiesto.json ]; then anterior=1; fi
-          python -m motor.construir_masivo --work "$RUNNER_TEMP/bulk" --dest series-masivas | tee "$RUNNER_TEMP/evidencia-beta/masivo.log"
+          mkdir -p "$RUNNER_TEMP/expansion"
+          if [ -d crudos/orden-022 ]; then cp -a crudos/orden-022/. "$RUNNER_TEMP/expansion"; fi
+          python -m motor.construir_masivo --work "$RUNNER_TEMP/bulk" --dest series-masivas --expansion "$RUNNER_TEMP/expansion" | tee "$RUNNER_TEMP/evidencia-beta/masivo.log"
+          cp "$RUNNER_TEMP/expansion/incorporacion.json" "$RUNNER_TEMP/evidencia-beta/expansion-incorporacion.json"
+          for fuente in bcra indec abiertos; do
+            for clase in consultas originales; do
+              if [ -d "$RUNNER_TEMP/expansion/$fuente/$clase" ]; then
+                mkdir -p "crudos/orden-022/$fuente/$clase"
+                cp -a "$RUNNER_TEMP/expansion/$fuente/$clase/." "crudos/orden-022/$fuente/$clase/"
+              fi
+            done
+          done
           if [ "$anterior" = 1 ]; then test -f series-masivas/revisiones.json; fi
           cp "$RUNNER_TEMP/bulk/reporte.json" "$RUNNER_TEMP/evidencia-beta/masivo-reporte.json"
       - name: Contrastar la cobertura de la API y conservar el historial del archivo
