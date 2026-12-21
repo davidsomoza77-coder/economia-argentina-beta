@@ -143,9 +143,10 @@
       const comp = (s, q) => { const ts = months(q).filter(t => get(s, t) != null && get(s, t - 12) != null); return { ts, r: ts.length ? mAvg(s, ts) / mAvg(s, ts.map(t => t - 12)) : null }; };
       const gn = [], gr = [], est = [], info = {};
       for (let q = 0; q <= lastQ; q++) {
-        if (q < D.pibn.v.length) { gn[q] = D.pibn.v[q]; gr[q] = D.pibr.v[q]; est[q] = false; continue; }
+        const realOficial = get(D.pibr, qEnd(q) - 2);
+        if (q < D.pibn.v.length) { gn[q] = D.pibn.v[q]; gr[q] = realOficial; est[q] = false; continue; }
         const P = comp(D.ipc, q), Em = comp(D.emae, q);
-        gn[q] = P.r && Em.r && gn[q - 4] ? gn[q - 4] * P.r * Em.r : null; gr[q] = Em.r && gr[q - 4] ? gr[q - 4] * Em.r : null; est[q] = gn[q] != null;
+        gn[q] = P.r && Em.r && gn[q - 4] ? gn[q - 4] * P.r * Em.r : null; gr[q] = realOficial ?? (Em.r && gr[q - 4] ? gr[q - 4] * Em.r : null); est[q] = gn[q] != null;
         if (est[q]) {
           // Sensibilidad: completar los meses faltantes del EMAE con el último disponible (sin crecimiento mensual)
           const ms3 = months(q), lastE = Em.ts.length ? get(D.emae, Em.ts[Em.ts.length - 1]) : null;
