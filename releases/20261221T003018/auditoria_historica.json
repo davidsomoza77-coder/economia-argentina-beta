@@ -1,0 +1,74 @@
+{
+ "corrida": "20261221T003018",
+ "corte": "2026-12-21",
+ "series": 1,
+ "bloqueantes": [],
+ "detalle": {
+  "pibr": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 91,
+    "comparados": 91,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [
+    {
+     "fuente": "datosgob:4.2_OGP_2004_T_17",
+     "periodos_superpuestos": 90,
+     "max_dif_relativa": 0.00043767317689357853
+    }
+   ],
+   "excepciones": [],
+   "periodos_publicados": 91,
+   "periodos_recalculados": 91,
+   "clases": {
+    "coincide": 91
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "indec:pibr",
+    "datosgob:4.2_OGP_2004_T_17"
+   ],
+   "desde_fuente": "2004-03",
+   "hasta_fuente": "2026-09"
+  }
+ },
+ "universo": {
+  "esperadas": 1,
+  "certificadas": 1,
+  "degradadas": 0,
+  "rechazadas": 0,
+  "ausentes": 0,
+  "fuera_del_catalogo": 0,
+  "bloqueadas": 0,
+  "retiradas": [],
+  "reconcilia": true,
+  "listas": {
+   "degradadas": [],
+   "rechazadas": [],
+   "ausentes": [],
+   "fuera_del_catalogo": [],
+   "bloqueadas": []
+  },
+  "origen": "plan de la corrida"
+ },
+ "certificadas": [
+  "pibr"
+ ],
+ "degradadas": [],
+ "denominadores": {
+  "esperados": 91,
+  "comparados": 91,
+  "omitidos": 0,
+  "retenidos": 0,
+  "excluidos": 0,
+  "sin_explicar": 0
+ },
+ "periodos_comparados": 91
+}

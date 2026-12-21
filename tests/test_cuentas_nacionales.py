@@ -17,9 +17,9 @@ def probar(raiz):
     claves = [k for k, c in catalogo["series"].items() if c.get("cuentas_nacionales")]
     y = "capital_fijo_real_indec"
     inicial = (raiz / "data.js").read_bytes()
-    referencia = (raiz / "releases/ACTUAL").read_text().strip()
     crudos = raiz / "crudos"
-    ficha = next((crudos / "indec" / y).glob(f"{referencia}_*.meta.json"))
+    fichas = sorted((crudos / "indec" / y).glob("*.meta.json"), reverse=True)
+    ficha = next(f for f in fichas if json.loads(f.read_text(encoding="utf-8"))["estado_http"] == 200)
     revision = json.loads(ficha.read_text(encoding="utf-8"))
     original = cn.ruta_crudo(ficha.parent, revision["archivo"], crudos).read_bytes()
     ahora = dt.datetime.now().replace(microsecond=0)
