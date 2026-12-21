@@ -592,7 +592,8 @@ function ejecutarModelo(){invalidar();try{if(!model.y||($("masivoMetodo").value!
  }
  if(method==="mco")window.ECO_VARIABLES_UI?.resultado({out,vars,op,fit,button,line});
  out.append(button("Exportar resultado JSON",()=>{const blob=new Blob([JSON.stringify(model.fit,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(iv?"2sls":method)+"_nativo.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}));
- }catch(e){msg.textContent=e.message;}}
+ return true;
+ }catch(e){msg.textContent=e.message;return false;}}
 if(host){
  const covSelector=$("masivoMcoSe"),ivLags=$("masivoIvLags");
  let enIV=false,previo=covSelector.value,preferidaIV="hc1";
@@ -647,10 +648,10 @@ $("masivoOriginalQ")?.addEventListener("input",pintarOriginal);$("masivoOriginal
 const comparador=window.ECO_COMPARAR_UI?.montar({
  A,api,button,auxiliares,descargarJSON,
  hayModelo:()=>!!model.y||!!model.x.length,
- cargarModelo:({informe,columnas})=>{
+ cargarModelo:({informe,columnas},{desde,hasta})=>{
   model.y={...columnas[0]};model.x=columnas.slice(1).map(c=>({...c}));
-  $("masivoMcoDesde").value=informe.desde;
-  $("masivoMcoHasta").value=informe.hasta;
+  $("masivoMcoDesde").value=desde||informe.desde;
+  $("masivoMcoHasta").value=hasta||informe.hasta;
   $("masivoMetodo").value="mco";$("masivoMetodo").onchange();
   msg.textContent="Comparación preparada · "+informe.comunes.length+" períodos en común. Revisá la especificación antes de estimar.";
   abrirModelo();requestAnimationFrame(()=>{card.scrollIntoView({block:"start"});$("masivoMetodo").focus({preventScroll:true});});
@@ -670,7 +671,18 @@ if(host&&comparador)window.ECO_VARIABLES_UI?.montar({
   $("masivoMetodo").value="mco";$("masivoMetodo").onchange();
   $("masivoMcoSe").value=op.se;$("masivoMcoDesde").value=op.desde||"";$("masivoMcoHasta").value=op.hasta||"";
   $("masivoMcoExploratorio").checked=!!op.exploratorio;$("masivoMcoInferencia").checked=!!op.inferenciaConvencional;
-  abrirModelo();ejecutarModelo();
+  actualizarRiesgo(false);
+  abrirModelo();
+  if(!ejecutarModelo()) {
+   msg.textContent="No se pudo reestimar el proyecto. "+msg.textContent;
+   comparador.invalidarRestauracion(msg.textContent);
+   throw Error(msg.textContent);
+  }
+  if(!comparador.desdeModelo(vars,op.desde||"",op.hasta||"",{abrir:false})) {
+   msg.textContent="El modelo se abrió, pero no se pudo restaurar la comparación para exportarla. Revisá la selección en el comparador.";
+   throw Error(msg.textContent);
+  }
+  msg.textContent="Proyecto abierto. "+msg.textContent;
  }
 });
 window.ECO_VIGENCIA?.montar({api,button,comparador,descargarJSON});

@@ -24,12 +24,13 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
  opciones(fq,C.frecuencias);opciones(filtro,C.frecuencias);opciones(tr,C.transformaciones);tr.add(new Option("Individual por serie","individual"));
  const inicial="Buscá por nombre o código, filtrá por frecuencia o probá el ejemplo.";
  busqueda.textContent=inicial;
- function verPanel(){
+ function verPanel(objetivo=panel.querySelector("summary")){
   const enfocar=()=>requestAnimationFrame(()=>{
    if(!panel.getClientRects().length)return;
    A.CH.freqGrafico?.resize();
-   panel.scrollIntoView({block:"start"});
-   panel.querySelector("summary").focus({preventScroll:true});
+   const destino=objetivo===panel.querySelector("summary")?panel:objetivo;
+   destino.scrollIntoView({block:"start"});
+   objetivo.focus({preventScroll:true});
   });
   panel.open=true;
   if(location.hash!=="#observatorio/cat"){
@@ -130,16 +131,30 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
  function sincronizar(){
   tr.value=entradas.every(e=>(e.tr||"niv")===(entradas[0]?.tr||"niv"))?entradas[0]?.tr||"niv":"individual";
  }
- function desdeModelo(vars,d,h){
-  cerrarBusqueda(true);verPanel();
+ function invalidarRestauracion(mensaje){
+  carga++;
+  cerrarBusqueda(true);
+  entradas=[];
+  desde.value=hasta.value="";
+  sincronizar();
+  pintar();
+  busqueda.textContent=mensaje;
+ }
+ function desdeModelo(vars,d,h,{abrir=true}={}){
+  carga++;
+  cerrarBusqueda(true);if(abrir)verPanel();
   try{
-   fq.value=C.frecuencias[vars[0].s.meta.frecuencia]?vars[0].s.meta.frecuencia:"R/P1M";
+   if(vars.length<2)throw Error("Elegí al menos dos series en Econometría para compararlas.");
+   const frecuencia=vars[0].s.meta.frecuencia;
+   if(!C.frecuencias[frecuencia])throw Error("El comparador admite frecuencias mensuales, trimestrales, semestrales y anuales.");
+   if(vars.some(z=>z.s.meta.frecuencia!==frecuencia))throw Error("Elegí la misma frecuencia para todas las series en Econometría.");
+   fq.value=frecuencia;
    const lista=vars.map(z=>({...armar(z.origen||z.s,z.s),tr:z.tr||"niv"}));
-   const uniforme=vars.every(z=>z.tr===vars[0].tr);
-   tr.value=uniforme?vars[0].tr:"individual";desde.value=d;hasta.value=h;
-   entradas=lista;pintar();
-   busqueda.textContent=uniforme?"Series del modelo. La comparación usa una escala común.":"El gráfico conserva la transformación de cada variable del modelo.";
-  }catch(e){busqueda.textContent=e.message;}
+   entradas=lista;sincronizar();desde.value=d;hasta.value=h;pintar();
+   if(!vista)throw Error(estado.textContent||"No se pudo preparar la comparación.");
+   busqueda.textContent="Comparación del modelo. Se conservan las transformaciones y el intervalo.";
+   return true;
+  }catch(e){invalidarRestauracion(e.message);return false;}
  }
  $("Ejemplo").onclick=async()=>{
   const boton=$("Ejemplo"),turno=++carga;
@@ -303,10 +318,10 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
   const a=el("a");a.href=url;a.download="comparacion_frecuencias.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  };
  $("Json").onclick=()=>{if(vista)descargarJSON(vista.informe,"comparacion_frecuencias.json");};
- abrirModelo.onclick=()=>{if(vista)cargarModelo(vista);};
+ abrirModelo.onclick=()=>{if(vista)cargarModelo(vista,{desde:desde.value,hasta:hasta.value});};
  panel.addEventListener("toggle",()=>{if(panel.open&&vista){A.CH.freqGrafico?.resize();etiquetaModelo();}});
  root.addEventListener("hashchange",()=>{if(vista)etiquetaModelo();});
- return {agregar,desdeModelo,haySeries:()=>!!entradas.length};
+ return {agregar,desdeModelo,invalidarRestauracion,abrirPanel:verPanel,haySeries:()=>!!entradas.length};
 }
 root.ECO_COMPARAR_UI={montar};
 })(window);
