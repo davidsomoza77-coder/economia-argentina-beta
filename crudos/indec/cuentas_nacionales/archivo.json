@@ -1,0 +1,22 @@
+{
+  "organismo": "INDEC, Dirección Nacional de Cuentas Nacionales",
+  "identificador": "Producto Interno Bruto, serie empalmada 1980–2005, cuadro 1",
+  "pagina": "https://www.indec.gob.ar/indec/web/Institucional-Indec-InformacionDeArchivo-5",
+  "consulta": "2026-12-20",
+  "edicion": "Empalme oficial de bases 1986 y 1993. El libro XLS registra guardado del 15 de marzo de 2007. La ficha no indica fecha de publicación.",
+  "reutilizacion": "La ficha de archivo no declara una licencia específica. Atribuir al INDEC y conservar la referencia al cuadro.",
+  "archivos": {
+    "pbi_80-05_cuadro1.xls": {
+      "url": "https://www.indec.gob.ar/ftp/nuevaweb/cuadros/17/pbi_80-05_cuadro1.xls",
+      "formato": "XLS",
+      "bytes": 103936,
+      "sha256": "c06706f46c480b9f7080c91fdd6ba70995acafd3c3fbe0ccce76f6c714d9d4d8"
+    },
+    "pbi_80-05_Metodologia.doc": {
+      "url": "https://www.indec.gob.ar/ftp/nuevaweb/cuadros/17/pbi_80-05_Metodologia.doc",
+      "formato": "DOC",
+      "bytes": 37376,
+      "sha256": "bacb9850eb56c2e99cf48f5d84916ebc5077fd0a7b5b0ebe89a20bdb2bf8782b"
+    }
+  }
+}

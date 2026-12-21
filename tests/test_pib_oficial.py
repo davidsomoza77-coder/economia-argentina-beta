@@ -12,5 +12,6 @@ r,_=leer_publicado("pibr",str(ROOT/"data.js"))
 assert math.isclose(value(n,2026,3),1164386485,abs_tol=1,rel_tol=0)
 assert math.isclose(value(r,2026,3),727541.1390599515,rel_tol=1e-8)
 assert round(100*(value(r,2026,3)/value(r,2025,3)-1),1)==-1.3
-assert len(n["v"])==len(r["v"])
+assert r["start"] <= n["start"]
+assert value(r, 2026, 3) == r["v"][-1] and value(n, 2026, 3) == n["v"][-1]
 print("PIB oficial 2026T3: niveles nominal y real, revisión y tasa interanual contrastados")
