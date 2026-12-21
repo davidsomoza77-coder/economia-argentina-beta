@@ -104,10 +104,10 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
   if(i===0&&step<0)q.focus();
   else lista.children[i<0?(step>0?0:lista.children.length-1):Math.min(i+step,lista.children.length-1)].focus();
  });
- function armar(origen,s){
+ function armar(origen,s,destino=fq.value){
   N.preparar(origen);
   if(origen.meta.conversion)throw Error("Volvé a seleccionar la serie de origen.");
-  const c=s?.meta.conversion,aplica=c?.hasta===fq.value;
+  const c=s?.meta.conversion,aplica=c?.hasta===destino;
   return {origen,regla:aplica&&!c.indicadores?c.regla:"",ajustada:aplica&&c.indicadores?s:null};
  }
  function incluir(origen,s){
@@ -140,21 +140,33 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
   pintar();
   busqueda.textContent=mensaje;
  }
- function desdeModelo(vars,d,h,{abrir=true}={}){
+ function desdeModelo(vars,d,h,{abrir=true,muestra=null}={}){
   carga++;
-  cerrarBusqueda(true);if(abrir)verPanel();
+  cerrarBusqueda(true);
   try{
    if(vars.length<2)throw Error("Elegí al menos dos series en Econometría para compararlas.");
    const frecuencia=vars[0].s.meta.frecuencia;
    if(!C.frecuencias[frecuencia])throw Error("El comparador admite frecuencias mensuales, trimestrales, semestrales y anuales.");
    if(vars.some(z=>z.s.meta.frecuencia!==frecuencia))throw Error("Elegí la misma frecuencia para todas las series en Econometría.");
-   fq.value=frecuencia;
-   const lista=vars.map(z=>({...armar(z.origen||z.s,z.s),tr:z.tr||"niv"}));
-   entradas=lista;sincronizar();desde.value=d;hasta.value=h;pintar();
+   const lista=vars.map(z=>({...armar(z.origen||z.s,z.s,frecuencia),tr:z.tr||"niv"}));
+   const comparacion=C.comparar(lista,{frecuencia,desde:d,hasta:h});
+   const {base_comun,comunes}=comparacion.informe;
+   const cambioBase=vars.some(z=>z.tr==="b100"&&z.s.meta.base_comparacion&&z.s.meta.base_comparacion!==base_comun);
+   if(muestra&&(cambioBase||comunes.length!==muestra.length||comunes.some((f,i)=>f!==muestra[i])))
+    throw Error("La comparación tiene otra base 100 o muestra efectiva.");
+   fq.value=frecuencia;desde.value=d;hasta.value=h;entradas=lista;sincronizar();pintar(null,comparacion);
    if(!vista)throw Error(estado.textContent||"No se pudo preparar la comparación.");
-   busqueda.textContent="Comparación del modelo. Se conservan las transformaciones y el intervalo.";
+   if(abrir)verPanel();
+   busqueda.textContent=cambioBase
+    ?"El intervalo cambió la base 100 a "+base_comun+". Prepará MCO desde esta comparación para estimar con esa base."
+    :"Comparación del modelo. Se conservan las transformaciones y el intervalo.";
    return true;
-  }catch(e){invalidarRestauracion(e.message);return false;}
+  }catch(e){
+   if(muestra)throw Error("No se pudo restaurar la comparación del proyecto. "+e.message+" Se conservó el análisis actual.");
+   invalidarRestauracion(e.message);
+   if(abrir)verPanel();
+   return false;
+  }
  }
  $("Ejemplo").onclick=async()=>{
   const boton=$("Ejemplo"),turno=++carga;
@@ -168,7 +180,7 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
   }catch(e){if(turno===carga)busqueda.textContent=e.message;}
   finally{boton.disabled=false;}
  };
- function pintar(foco){
+ function pintar(foco,comparacion){
   seleccion.replaceChildren();
   const n=entradas.length;
   $("Config").hidden=!n;$("Ejemplo").hidden=!!n;
@@ -217,7 +229,7 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
    quitar.setAttribute("aria-label","Quitar serie "+alias);line.append(quitar);if(!m.registro)root.ECO_VARIABLES_UI?.guardarFila(row,e,()=>fq.value,button);
    seleccion.append(row);
   });
-  calcular();
+  calcular(comparacion);
   if(foco)document.getElementById(foco)?.focus({preventScroll:true});
  }
  function limpiar(){
@@ -241,7 +253,7 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
  function etiquetaModelo(){
   abrirModelo.textContent=hayModelo()?"Reemplazar modelo con esta comparación":"Preparar MCO";
  }
- function calcular(){
+ function calcular(comparacion){
   borrar();
   if(!entradas.length){estado.textContent="";return;}
   if(entradas.length<2){estado.textContent="Agregá otra serie para comparar.";return;}
@@ -250,7 +262,7 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
   }
   try{
    if(!desde.validity.valid||!hasta.validity.valid)throw Error("Revisá las fechas del intervalo.");
-   const r=C.comparar(entradas,{frecuencia:fq.value,tr:tr.value==="individual"?"niv":tr.value,desde:desde.value,hasta:hasta.value});
+   const r=comparacion||C.comparar(entradas,{frecuencia:fq.value,tr:tr.value==="individual"?"niv":tr.value,desde:desde.value,hasta:hasta.value});
    const m=r.informe;
    estado.textContent=m.comunes.length+" de "+m.fechas.length+" períodos con datos simultáneos · "+m.desde+" a "+m.hasta+(m.base_comun?" · Base 100 en "+m.base_comun:"");
    for(const t of m.advertencias)$("Alertas").append(el("p",t));

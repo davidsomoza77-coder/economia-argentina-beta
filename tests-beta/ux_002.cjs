@@ -82,6 +82,17 @@ function verificarCSV(csv,informe,fechas){
    });
    console.log('OK menú y navegación',width,height);
   }
+  // Cruzar el umbral móvil con el menú cerrado en escritorio podía conservar la grilla de dos columnas.
+  await page.setViewportSize({width:1440,height:900});
+  await ir('#observatorio/cat');
+  if(await $('menuBtn').getAttribute('aria-expanded')==='true')await $('menuBtn').press('Enter');
+  await page.setViewportSize({width:390,height:844});
+  await page.waitForFunction(()=>document.querySelector('main').getBoundingClientRect().width>=388);
+  assert.equal(await $('menuBtn').getAttribute('aria-expanded'),'false');
+  if(evidence)await page.screenshot({path:path.join(evidence,'menu-cambio-a-movil.png')});
+  await page.setViewportSize({width:1440,height:900});
+  assert.equal(await $('menuBtn').getAttribute('aria-expanded'),'false');
+
   const casos=[
    {width:1440,height:900,frecuencia:'R/P3M',desde:'2019-02-17',hasta:'2023-11-15',tr:['vi','log']},
    {width:1280,height:800,frecuencia:'R/P3M',desde:'2019-02-17',hasta:'2023-11-15',tr:['b100','b100','niv']},
@@ -165,6 +176,7 @@ function verificarCSV(csv,informe,fechas){
    const casos=[
     ['Alterado',()=>{}],
     ['Serie ausente',d=>{delete d.vars[1].s;}],
+    ['Origen sin observaciones',d=>{d.vars[1].origen.observaciones=[];}],
     ['Formato incompatible',d=>{delete d.fit;}],
     ['Muestra insuficiente',d=>{d.op.hasta='2020-03-01';}]
    ];
@@ -179,7 +191,7 @@ function verificarCSV(csv,informe,fechas){
   },projectKey);
   await page.reload();await proyectos();
   await proyecto('UX002 2').click();await $('masivoMcoEstado').filter({hasText:'Proyecto abierto'}).waitFor();
-  for(const [name,msg] of [['Alterado',/alterado/],['Serie ausente',/incompatible/],['Formato incompatible',/incompatible/],['Muestra insuficiente',/No se pudo reestimar/]]){
+  for(const [name,msg] of [['Alterado',/alterado/],['Serie ausente',/incompatible/],['Origen sin observaciones',/No se pudo restaurar la comparación/],['Formato incompatible',/incompatible/],['Muestra insuficiente',/No se pudo reestimar/]]){
    await proyectos();await proyecto(name).click();
    await $('varEstado').filter({hasText:msg}).waitFor();
    assert.match(await $('varEstado').textContent(),/Se conservó el análisis actual/);
@@ -193,7 +205,30 @@ function verificarCSV(csv,informe,fechas){
   await $('masivoCompararModelo').click();
   await $('freqBusquedaEstado').filter({hasText:'misma frecuencia'}).waitFor();
   assert.ok(await $('freqSalida').isHidden());
-  console.log('OK huella, serie ausente, reestimación fallida y comparación incompatible sin exportación anterior');
+  console.log('OK huella, serie ausente, origen inválido, reestimación fallida y comparación incompatible');
+
+  await ir('#observatorio/cat');
+  await abrir('freqPanel');await $('freqEjemplo').click();await $('freqSalida').waitFor();
+  const baseAnterior=(await json($('freqJson'))).base_comun;
+  await $('freqModelo').click();
+  assert.equal(await $('masivoMcoDesde').inputValue(),'');
+  assert.equal(await $('masivoMcoHasta').inputValue(),'');
+  await $('masivoMcoDesde').fill('2019-01-01');
+  await $('masivoCompararModelo').click();
+  await $('freqBusquedaEstado').filter({hasText:'El intervalo cambió la base 100'}).waitFor();
+  const nuevaBase=await json($('freqJson'));
+  assert.notEqual(nuevaBase.base_comun,baseAnterior);
+  assert.equal(nuevaBase.base_comun,'2019-01-01');
+  if(evidence){
+   await $('freqBusquedaEstado').scrollIntoViewIfNeeded();
+   await page.screenshot({path:path.join(evidence,'base-100.png')});
+  }
+  await $('freqModelo').click();
+  await button('Estimar MCO nativo').click();
+  const nuevoModelo=await json(button('Exportar resultado JSON'));
+  assert.equal(nuevoModelo.muestra.detalle.base_comun,nuevaBase.base_comun);
+  assert.deepEqual(nuevoModelo.muestra.detalle,nuevaBase);
+  console.log('OK intervalo abierto y base 100 anunciada; comparación y nueva estimación coinciden');
 
   if(legacy){
    const anterior=JSON.parse(fs.readFileSync(legacy,'utf8'));
