@@ -1,0 +1,235 @@
+{
+ "corrida": "20261220T184237",
+ "corte": "2026-12-20",
+ "series": 7,
+ "bloqueantes": [],
+ "detalle": {
+  "pibr_indec_1980_2005_trim": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 104,
+    "comparados": 104,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 104,
+   "periodos_recalculados": 104,
+   "clases": {
+    "coincide": 104
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "indec:pbi_80-05_cuadro1.xls:trim"
+   ],
+   "desde_fuente": "1980-03",
+   "hasta_fuente": "2005-12"
+  },
+  "pibr_indec_1980_2005_anual": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 26,
+    "comparados": 26,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 26,
+   "periodos_recalculados": 26,
+   "clases": {
+    "coincide": 26
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "indec:pbi_80-05_cuadro1.xls:anual"
+   ],
+   "desde_fuente": "1980-12",
+   "hasta_fuente": "2005-12"
+  },
+  "capital_fijo_real_indec": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 91,
+    "comparados": 91,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 91,
+   "periodos_recalculados": 91,
+   "clases": {
+    "coincide": 91
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "indec:oferta-demanda-cuadro-1:P51b"
+   ],
+   "desde_fuente": "2004-03",
+   "hasta_fuente": "2026-09"
+  },
+  "consumo_privado_real_indec": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 91,
+    "comparados": 91,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 91,
+   "periodos_recalculados": 91,
+   "clases": {
+    "coincide": 91
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "indec:oferta-demanda-cuadro-1:P3_S14_S15"
+   ],
+   "desde_fuente": "2004-03",
+   "hasta_fuente": "2026-09"
+  },
+  "consumo_publico_real_indec": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 91,
+    "comparados": 91,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 91,
+   "periodos_recalculados": 91,
+   "clases": {
+    "coincide": 91
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "indec:oferta-demanda-cuadro-1:P3_S13"
+   ],
+   "desde_fuente": "2004-03",
+   "hasta_fuente": "2026-09"
+  },
+  "exportaciones_reales_indec": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 91,
+    "comparados": 91,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 91,
+   "periodos_recalculados": 91,
+   "clases": {
+    "coincide": 91
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "indec:oferta-demanda-cuadro-1:P6"
+   ],
+   "desde_fuente": "2004-03",
+   "hasta_fuente": "2026-09"
+  },
+  "importaciones_reales_indec": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 91,
+    "comparados": 91,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 0,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 91,
+   "periodos_recalculados": 91,
+   "clases": {
+    "coincide": 91
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "indec:oferta-demanda-cuadro-1:P7"
+   ],
+   "desde_fuente": "2004-03",
+   "hasta_fuente": "2026-09"
+  }
+ },
+ "universo": {
+  "esperadas": 7,
+  "certificadas": 7,
+  "degradadas": 0,
+  "rechazadas": 0,
+  "ausentes": 0,
+  "fuera_del_catalogo": 0,
+  "bloqueadas": 0,
+  "retiradas": [],
+  "reconcilia": true,
+  "listas": {
+   "degradadas": [],
+   "rechazadas": [],
+   "ausentes": [],
+   "fuera_del_catalogo": [],
+   "bloqueadas": []
+  },
+  "origen": "plan de la corrida"
+ },
+ "certificadas": [
+  "capital_fijo_real_indec",
+  "consumo_privado_real_indec",
+  "consumo_publico_real_indec",
+  "exportaciones_reales_indec",
+  "importaciones_reales_indec",
+  "pibr_indec_1980_2005_anual",
+  "pibr_indec_1980_2005_trim"
+ ],
+ "degradadas": [],
+ "denominadores": {
+  "esperados": 585,
+  "comparados": 585,
+  "omitidos": 0,
+  "retenidos": 0,
+  "excluidos": 0,
+  "sin_explicar": 0
+ },
+ "periodos_comparados": 585
+}
