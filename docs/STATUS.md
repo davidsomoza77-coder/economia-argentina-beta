@@ -4,7 +4,7 @@
 
 El [PR #7](https://github.com/davidsomoza77-coder/economia-argentina-beta/pull/7) incorpora `main` en `fix/ux-002` y sigue en borrador. Desde Proyectos se puede volver a abrir una estimación MCO local. El recorrido conserva fechas elegidas, transformaciones, frecuencia, roles y opciones de estimación, y las exportaciones corresponden al análisis restaurado.
 
-**Validación.** Pasaron la reapertura, la comparación de valores y exportaciones y la regresión del menú en Chromium a 1440 × 900, 1280 × 800 y 390 × 844. Se comprobó también un proyecto guardado con la versión anterior, una reapertura sin la variable derivada en el registro local y el rechazo de proyectos alterados, incompatibles o imposibles de reestimar. El alcance original completo de UX-DEF-004 queda pendiente por falta del expediente de UX-001. Las siete descripciones restantes siguen sin recuperarse. [Resultados, datos de prueba y capturas](evidencia/orden-020/resultados.md)
+**Validación.** Pasaron la reapertura, la comparación de valores y exportaciones y la regresión del menú en Chromium a 1440 × 900, 1280 × 800 y 390 × 844. Se comprobó el ancho al cambiar a móvil con el menú cerrado, el aviso de cambio de base 100, un proyecto guardado con la versión anterior, una reapertura sin la variable derivada en el registro local y el rechazo de proyectos alterados, incompatibles o imposibles de reestimar. El alcance original completo de UX-DEF-004 queda pendiente por falta del expediente de UX-001. Las siete descripciones restantes siguen sin recuperarse. [Resultados, datos de prueba y capturas](evidencia/orden-020/resultados.md)
 
 ## Orden 017 — integración y publicación de DATA-001
 
