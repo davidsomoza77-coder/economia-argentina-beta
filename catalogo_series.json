@@ -1387,6 +1387,7 @@
       "fuente_texto": "INDEC",
       "descripcion": "Empalme oficial del INDEC de las bases 1986 y 1993. Serie sin ajuste estacional, a precios de mercado de 1993. Edición histórica 1980–2005.",
       "vigencia": "historica",
+      "licencia": "INDEC. El cuadro enlazado no declara licencia específica. Atribuir al organismo y al cuadro original.",
       "politica_na": "na",
       "cuentas_nacionales": {
         "base": 1993,
@@ -1428,6 +1429,7 @@
       "fuente_texto": "INDEC",
       "descripcion": "Empalme oficial del INDEC de las bases 1986 y 1993. Serie sin ajuste estacional, a precios de mercado de 1993. Edición histórica 1980–2005.",
       "vigencia": "historica",
+      "licencia": "INDEC. El cuadro enlazado no declara licencia específica. Atribuir al organismo y al cuadro original.",
       "politica_na": "na",
       "cuentas_nacionales": {
         "base": 1993,
@@ -1468,6 +1470,7 @@
       ],
       "fuente_texto": "INDEC",
       "descripcion": "Cuadro 1 del INDEC. Serie original sin ajuste estacional, a precios de 2004. El total anual equivale al promedio de los cuatro trimestres anualizados.",
+      "licencia": "INDEC. El cuadro enlazado no declara licencia específica. Atribuir al organismo y al cuadro original.",
       "politica_na": "na",
       "cuentas_nacionales": {
         "base": 2004,
@@ -1507,6 +1510,7 @@
       ],
       "fuente_texto": "INDEC",
       "descripcion": "Cuadro 1 del INDEC. Serie original sin ajuste estacional, a precios de 2004. El total anual equivale al promedio de los cuatro trimestres anualizados.",
+      "licencia": "INDEC. El cuadro enlazado no declara licencia específica. Atribuir al organismo y al cuadro original.",
       "politica_na": "na",
       "cuentas_nacionales": {
         "base": 2004,
@@ -1546,6 +1550,7 @@
       ],
       "fuente_texto": "INDEC",
       "descripcion": "Cuadro 1 del INDEC. Serie original sin ajuste estacional, a precios de 2004. El total anual equivale al promedio de los cuatro trimestres anualizados.",
+      "licencia": "INDEC. El cuadro enlazado no declara licencia específica. Atribuir al organismo y al cuadro original.",
       "politica_na": "na",
       "cuentas_nacionales": {
         "base": 2004,
@@ -1585,6 +1590,7 @@
       ],
       "fuente_texto": "INDEC",
       "descripcion": "Cuadro 1 del INDEC. Serie original sin ajuste estacional, a precios de 2004. El total anual equivale al promedio de los cuatro trimestres anualizados.",
+      "licencia": "INDEC. El cuadro enlazado no declara licencia específica. Atribuir al organismo y al cuadro original.",
       "politica_na": "na",
       "cuentas_nacionales": {
         "base": 2004,
@@ -1624,6 +1630,7 @@
       ],
       "fuente_texto": "INDEC",
       "descripcion": "Cuadro 1 del INDEC. Serie original sin ajuste estacional, a precios de 2004. El total anual equivale al promedio de los cuatro trimestres anualizados.",
+      "licencia": "INDEC. El cuadro enlazado no declara licencia específica. Atribuir al organismo y al cuadro original.",
       "politica_na": "na",
       "cuentas_nacionales": {
         "base": 2004,

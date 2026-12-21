@@ -1,0 +1,14 @@
+{
+ "serie": "pibr_indec_1980_2005_trim",
+ "fuente": "indec",
+ "id": "pbi_80-05_cuadro1.xls:trim",
+ "url": "https://www.indec.gob.ar/ftp/nuevaweb/cuadros/17/pbi_80-05_cuadro1.xls",
+ "consulta": "2026-12-21T00:29:04",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 0,
+ "ms": 1,
+ "bytes": 103936,
+ "sha256": "c06706f46c480b9f7080c91fdd6ba70995acafd3c3fbe0ccce76f6c714d9d4d8",
+ "archivo": "../cuentas_nacionales/pbi_80-05_cuadro1.xls"
+}
