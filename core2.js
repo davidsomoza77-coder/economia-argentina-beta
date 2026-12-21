@@ -459,17 +459,126 @@
   return { T, R, hist, histS, nA, sc, ref, costA, gdp, gdpEst: C.PIB_QEST(tq), popE, pop, natF, pctU, pctN: pctU != null ? pctU + ext : null, pctLo: pctU != null ? pctU + 0.8 * ext : null, pctHi: pctU != null ? pctU + 1.2 * ext : null, sim: !!(aA || aU || aJ || gI !== 1) };
 };
 
+  /* ---------- Diagnósticos de la muestra efectiva de regresión lineal ---------- */
+  C.vif = function (X, names, { w, intercept = 0 } = {}) {
+    const bad = C.checkData(X.map(r => r[0]), X, w);
+    if (bad) return { err: bad, weighted: !!w };
+    const n = X.length, k = X[0].length;
+    const first = w ? w.findIndex(x => x > 0) : 0;
+    const maxw = w ? w.reduce((a, b) => Math.max(a, b), 0) : 1;
+    const weights = w ? w.map(x => x / maxw) : Array(n).fill(1);
+    const W = wsum(weights), sw = weights.map(Math.sqrt);
+    const indices = names.map((_, j) => j).filter(j => j !== intercept);
+    const columns = indices.map(j => {
+      const fixed = X.every((r, i) => !weights[i] || r[j] === X[first][j]);
+      if (fixed) return null;
+      const scale = X.reduce((max, r, i) => weights[i] > 0 ? Math.max(max, Math.abs(r[j])) : max, 0);
+      const z = X.map((r, i) => weights[i] > 0 ? r[j] / scale : 0);
+      // Centrar con los mismos pesos incorpora la constante en cada auxiliar.
+      const center = intercept == null ? 0 : dot(z, weights) / W;
+      return z.map((v, i) => sw[i] * (v - center));
+    });
+    const rows = indices.map((j, a) => {
+      const name = names[j], y = columns[a];
+      if (!y) return { name, vif: null, tolerance: null, status: "Regresor constante" };
+      const others = columns.filter((z, t) => z && t !== a);
+      if (!others.length) return { name, vif: 1, tolerance: 1, status: "Calculado" };
+      const B = X.map((_, i) => others.map(z => z[i]));
+      const { sse, err } = C.lsq(B, y, { projection: true });
+      if (err) return { name, vif: null, tolerance: null, status: err };
+      const tolerance = Math.min(1, sse / dot(y, y));
+      if (tolerance <= (Math.max(n, k) * 2.2e-13) ** 2) {
+        return { name, vif: null, tolerance: 0, status: "Colinealidad perfecta o numérica" };
+      }
+      const vif = 1 / tolerance;
+      return { name, vif, tolerance, status: vif >= 10 ? "≥ 10" : vif >= 5 ? "≥ 5" : "Calculado" };
+    });
+    return { weighted: !!w, n, rows };
+  };
+
+  function ajustePerfecto(r) {
+    const magnitude = r.fitted.reduce((max, v) => Math.max(max, Math.abs(v)), 0);
+    const error = r.resid.reduce((max, v) => Math.max(max, Math.abs(v)), 0);
+    return error <= 16 * Number.EPSILON * magnitude;
+  }
+
+  C.influence = function (r, y, ids) {
+    if (r.w || !r.leverage) return { err: "El diagnóstico requiere un ajuste MCO con leverage disponible." };
+    const s2 = dot(r.resid, r.resid) / (r.n - r.k);
+    const err = ajustePerfecto(r) || s2 === 0 ? "Ajuste perfecto o varianza residual numéricamente nula." :
+      !Number.isFinite(s2) ? "La varianza residual no es finita." : null;
+    const limits = { leverage: 2 * r.k / r.n, studentized: 2, cook: 4 / r.n };
+    const rows = r.leverage.map((leverage, i) => {
+      const unit = C.leverageUnitario(leverage), gap = 1 - leverage;
+      const studentized = err || unit ? null : (r.resid[i] / Math.sqrt(s2)) / Math.sqrt(gap);
+      const cook = studentized == null ? null : (studentized ** 2 / r.k) * (leverage / gap);
+      const valid = studentized == null || (Number.isFinite(studentized) && Number.isFinite(cook));
+      const status = unit ? "Leverage unitario" : err ? "Varianza residual indefinida para este diagnóstico" : !valid ? "Diagnóstico no finito" : null;
+      return { id: ids[i], observed: y[i], fitted: r.fitted[i], residual: r.resid[i], leverage, studentized: valid ? studentized : null, cook: valid ? cook : null, status };
+    });
+    return { err, limits, rows };
+  };
+
+  C.bgMaxOrder = function (time, step, k) {
+    const n = time.length;
+    if (![1, 3].includes(step) || time.some((t, i) => !Number.isInteger(t) ||
+      (step === 3 && (t % 3 + 3) % 3 !== 2) || (i > 0 && t <= time[i - 1]))) return null;
+    const runs = Array(n + 1).fill(0);
+    let length = 0;
+    time.forEach((t, i) => {
+      length = i && t - time[i - 1] === step ? length + 1 : 0;
+      runs[length]++;
+    });
+    let aux = n;
+    for (let order = 1; order <= n; order++) {
+      aux -= runs[order - 1];
+      if (aux <= k + order) return order - 1;
+    }
+    return 0;
+  };
+
+  C.bgTest = function (r, X, time, step, order) {
+    const out = { n: r.n, order: Number.isFinite(order) ? order : null, step, nAux: null };
+    const fail = (err, extra = {}) => ({ ...out, ...extra, err });
+    if (r.w) return fail("Breusch–Godfrey requiere una regresión temporal MCO sin ponderadores.");
+    if (time.length !== r.n || X.length !== r.n) return fail("Cada observación debe tener un período y una fila de diseño.");
+    const maxOrder = C.bgMaxOrder(time, step, r.k);
+    if (maxOrder == null) return fail("El calendario contiene períodos inválidos, duplicados o desordenados.");
+    if (!maxOrder) return fail("La muestra no permite formar rezagos completos con grados de libertad positivos.");
+    if (!Number.isInteger(order) || order < 1 || order > maxOrder) return fail("Elegí un orden entero entre 1 y " + maxOrder + " para esta muestra y calendario.");
+    const D = [], y = [], periods = [];
+    for (let i = order; i < time.length; i++) {
+      // Con períodos únicos, ordenados y alineados, la distancia confirma que están todos los rezagos.
+      if (time[i] - time[i - order] !== order * step) continue;
+      D.push(X[i].concat(Array.from({ length: order }, (_, lag) => r.resid[i - lag - 1])));
+      y.push(r.resid[i]);
+      periods.push(time[i]);
+    }
+    out.nAux = y.length;
+    if (ajustePerfecto(r)) return fail("El ajuste es perfecto o la varianza residual es numéricamente nula.");
+    const fit = C.lsq(D, y, { projection: true });
+    if (fit.err) return fail(fit.err);
+    if (fit.rank < r.k + order) return fail("La regresión auxiliar es singular (rango " + fit.rank + " de " + (r.k + order) + ").");
+    const mean = wsum(y) / y.length;
+    const sst = y.reduce((sum, e) => sum + (e - mean) ** 2, 0);
+    if (!(sst > 0 && Number.isFinite(sst) && Number.isFinite(fit.sse))) return fail("La varianza residual en la muestra auxiliar no permite calcular la prueba.");
+    const LM = y.length * Math.max(0, 1 - fit.sse / sst);
+    return { ...out, LM, df: order, p: C.pChi2(LM, order), periods };
+  };
+
   /* ---------- Script de Python que replica una regresión lineal ---------- */
-  // spec: { titulo, y, X, names, se: "clasico"|"hc1"|"cluster"|"hac", w (pesos finales), cl, lags, time (períodos), b, seV, V, metodo, version, datos, fecha }
-  // Los coeficientes salen de statsmodels (OLS o WLS con los pesos finales). Las covarianzas clásica, HC1 y clusterizada son las de
-  // statsmodels; la HAC se calcula con el mismo algoritmo de la plataforma (rezagos medidos en períodos de calendario, Bartlett, n/(n − k)).
+  // statsmodels estima OLS/WLS; HAC conserva el calendario, Bartlett y la corrección n/(n − k).
   C.reproScript = function (spec) {
     const pyNum = v => v == null || !Number.isFinite(v) ? "nan" : String(+v.toPrecision(17));
     const pyStr = s => JSON.stringify(String(s));
     const k = spec.names.length, cols = spec.names.map((_, j) => "x" + j);
     const hdr = ["y"].concat(cols, spec.w ? ["w"] : [], spec.cl ? ["grupo"] : [], spec.time ? ["periodo"] : []);
-    const lines = spec.y.map((v, i) => [pyNum(v)].concat(spec.X[i].map(pyNum), spec.w ? [pyNum(spec.w[i])] : [], spec.cl ? [JSON.stringify(String(spec.cl[i]))] : [], spec.time ? [String(spec.time[i])] : []).join(","));
-    const fit = spec.se === "hc1" ? 'res = modelo.fit(cov_type="HC1")' : spec.se === "cluster" ? 'res = modelo.fit(cov_type="cluster", cov_kwds={"groups": pd.factorize(d["grupo"].astype(str))[0]})' : 'res = modelo.fit()';
+    const csvText = s => '"' + String(s).replaceAll('"', '""') + '"';
+    const lines = spec.y.map((v, i) => [pyNum(v)].concat(spec.X[i].map(pyNum), spec.w ? [pyNum(spec.w[i])] : [], spec.cl ? [csvText(spec.cl[i])] : [], spec.time ? [String(spec.time[i])] : []).join(","));
+    const hc = ["hc1", "hc2", "hc3"].includes(spec.se);
+    // statsmodels implementa HC2/HC3 de OLS. Para WLS se aplica la misma covarianza sobre el modelo blanqueado.
+    const fit = hc && !(spec.w && spec.se !== "hc1") ? 'res = modelo.fit(cov_type="' + spec.se.toUpperCase() + '")' :
+      spec.se === "cluster" ? 'res = modelo.fit(cov_type="cluster", cov_kwds={"groups": pd.factorize(d["grupo"])[0]})' : 'res = modelo.fit()';
     const hac = spec.se === "hac" ? `
 # Covarianza HAC por calendario: los rezagos se cuentan en períodos (meses o trimestres), no en filas, así un hueco no se comprime
 def hac_calendario(X, e, t, L):
@@ -486,24 +595,92 @@ def hac_calendario(X, e, t, L):
 
 Xw = X * np.sqrt(w)[:, None]
 ew = (d["y"].to_numpy() - X @ res.params.to_numpy()) * np.sqrt(w)
-V = hac_calendario(Xw, ew, d["periodo"].to_numpy(), ${spec.lags | 0})
+calendario = d["periodo"].to_numpy()
+V = hac_calendario(Xw, ew, ${spec.timeStep === 3 ? "(calendario + 1) // 3" : "calendario"}, ${spec.lags | 0})
+` : spec.w && hc && spec.se !== "hc1" ? `
+raiz = np.sqrt(w)
+blanco = sm.OLS(d["y"].to_numpy() * raiz, X * raiz[:, None]).fit(cov_type="${spec.se.toUpperCase()}")
+V = blanco.cov_params()
 ` : `
 V = res.cov_params().to_numpy()
 `;
-    return `# ${spec.titulo}
-# Script generado por ECONOMÍA Argentina ${spec.version || ""} el ${spec.fecha || ""}.
-# Datos: ${spec.datos || ""}.
-# Método: ${spec.metodo || ""}
-# Replica coeficientes y matriz de covarianzas de la plataforma. Requiere: pip install numpy pandas statsmodels
-import io, sys
+    const diag = spec.diagnostics;
+    const diagCode = !diag ? "" : `
+diagnosticos = {}
+residuos = res.resid.to_numpy()
+ajustados = res.fittedvalues.to_numpy()
+eps = np.finfo(float).eps
+ajuste_perfecto = np.max(np.abs(residuos)) <= 16 * eps * np.max(np.abs(ajustados))
+${diag.vif ? `
+# Con constante, centrar con los pesos de la estimación equivale a incluirla en cada auxiliar.
+Z = X[:, 1:]
+activos = w > 0
+constantes = np.all(Z[activos] == Z[activos][0], axis=0)
+Z = (Z - np.average(Z, axis=0, weights=w)) * np.sqrt(w)[:, None]
+rcond = max(X.shape) * 2.2e-13
+vif = []
+for j, nombre in enumerate(nombres[1:]):
+    if constantes[j]:
+        vif.append(dict(name=nombre, vif=None, tolerance=None))
+        continue
+    otros = Z[:, (~constantes) & (np.arange(Z.shape[1]) != j)]
+    objetivo = Z[:, j]
+    if otros.shape[1]:
+        otros = otros / np.linalg.norm(otros, axis=0)
+        error = objetivo - otros @ np.linalg.lstsq(otros, objetivo, rcond=rcond)[0]
+        tolerancia = min(1., float((error @ error) / (objetivo @ objetivo)))
+    else:
+        tolerancia = 1.
+    vif.append(dict(name=nombre, vif=None if tolerancia <= rcond**2 else 1 / tolerancia,
+                    tolerance=0. if tolerancia <= rcond**2 else tolerancia))
+diagnosticos["vif"] = vif
+` : ""}
+${diag.influence ? `
+from statsmodels.stats.outliers_influence import OLSInfluence
+h = OLSInfluence(res).hat_matrix_diag
+validos = ((1 - h) > 64 * eps) & (not ajuste_perfecto) & (res.mse_resid > 0)
+filas = ${pyStr(JSON.stringify(spec.ids))}
+diagnosticos["influence"] = []
+for i, fila in enumerate(json.loads(filas)):
+    student = float(residuos[i] / np.sqrt(res.mse_resid * (1 - h[i]))) if validos[i] else None
+    cook = float((student**2 / X.shape[1]) * h[i] / (1 - h[i])) if validos[i] else None
+    diagnosticos["influence"].append(dict(id=fila, observed=float(d["y"].iloc[i]), fitted=float(ajustados[i]),
+                                          residual=float(residuos[i]), leverage=float(h[i]), studentized=student, cook=cook))
+` : ""}
+${diag.bg && !diag.bg.err ? `
+from scipy.stats import chi2
+orden = ${diag.bg.order}
+paso = ${diag.bg.step}
+tiempo = d["periodo"].to_numpy()
+localizar = {t: i for i, t in enumerate(tiempo)}
+filas, rezagos = [], []
+for i, t in enumerate(tiempo):
+    previos = [localizar.get(t - j * paso) for j in range(1, orden + 1)]
+    if all(j is not None for j in previos):
+        filas.append(i)
+        rezagos.append(residuos[previos])
+aux = sm.OLS(residuos[filas], np.column_stack((X[filas], rezagos))).fit()
+lm = len(filas) * aux.rsquared
+diagnosticos["bg"] = dict(LM=lm, df=orden, p=chi2.sf(lm, orden), n=len(X), nAux=len(filas),
+                          periods=tiempo[filas].tolist(), order=orden, step=paso)
+` : diag.bg ? `diagnosticos["bg"] = json.loads(${pyStr(JSON.stringify(diag.bg))})` : ""}
+print("DIAGNOSTICOS=" + json.dumps(diagnosticos, ensure_ascii=False))
+`;
+    const comment = s => String(s ?? "").split(/\r\n?|\n/).map(line => "# " + line).join("\n");
+    return `${comment(spec.titulo)}
+${comment(`Script generado por ECONOMÍA Argentina ${spec.version || ""} el ${spec.fecha || ""}.`)}
+${comment(`Datos: ${spec.datos || ""}.`)}
+${comment(`Método: ${spec.metodo || ""}`)}
+# Replica coeficientes y matriz de covarianzas de la plataforma. Requiere: pip install numpy pandas scipy statsmodels
+import io, json, sys
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
+from scipy.stats import t
 
-DATOS = """${hdr.join(",")}
-${lines.join("\n")}
-"""
-d = pd.read_csv(io.StringIO(DATOS))
+DATOS = ${pyStr([hdr.join(","), ...lines].join("\n"))}
+d = pd.read_csv(io.StringIO(DATOS), float_precision="round_trip", keep_default_na=False${spec.cl ? ', dtype={"grupo": str}' : ""})
+${spec.metadata ? `print("ESPECIFICACION=" + ${pyStr(JSON.stringify(spec.metadata))})` : ""}
 nombres = [${spec.names.map(pyStr).join(", ")}]
 X = d[[${cols.map(pyStr).join(", ")}]].to_numpy(dtype=float)
 w = ${spec.w ? 'd["w"].to_numpy(dtype=float)' : "np.ones(len(d))"}
@@ -511,7 +688,10 @@ modelo = ${spec.w ? 'sm.WLS(d["y"], X, weights=w)' : 'sm.OLS(d["y"], X)'}
 ${fit}
 ${hac}
 ee = np.sqrt(np.diag(V))
-print(pd.DataFrame({"coef": res.params.to_numpy(), "ee": ee}, index=nombres))
+df = d["grupo"].nunique() - 1 if ${spec.se === "cluster" ? "True" : "False"} else len(d) - X.shape[1]
+estad_t = np.divide(res.params.to_numpy(), ee, out=np.full(X.shape[1], np.nan), where=ee > 0)
+print(pd.DataFrame({"coef": res.params.to_numpy(), "ee": ee, "t": estad_t, "p": 2 * t.sf(np.abs(estad_t), df)}, index=nombres))
+${diagCode}
 
 # Resultados de la plataforma y comparación (tolerancia relativa 1e-6, absoluta 1e-10)
 plataforma_b = np.array([${spec.b.map(pyNum).join(", ")}])
@@ -529,17 +709,32 @@ sys.exit(0 if ok_b and ok_V else 1)
   // Parser con comillas (incluidas las escapadas "" y las celdas con saltos de línea). El separador de campos,
   // el decimal y el de miles se configuran por separado; en modo automático se detectan con evidencia del archivo.
   C.csvRecords = function (txt, sep) {
-    const out = []; let row = [], cur = "", q = false, i = 0; const n = txt.length;
+    const out = [], lines = [];
+    let row = [], cur = "", q = false, i = 0, line = 1, start = 1;
+    const n = txt.length;
+    function record() {
+      row.push(cur);
+      if (!(row.length === 1 && row[0].trim() === "")) {
+        out.push(row);
+        lines.push(start);
+      }
+      row = [];
+      cur = "";
+    }
     while (i < n) {
       const ch = txt[i];
-      if (q) { if (ch === '"') { if (txt[i + 1] === '"') { cur += '"'; i += 2; continue; } q = false; i++; continue; } cur += ch; i++; continue; }
+      if (q) {
+        if (ch === '"') { if (txt[i + 1] === '"') { cur += '"'; i += 2; continue; } q = false; i++; continue; }
+        if (ch === "\r" || (ch === "\n" && txt[i - 1] !== "\r")) line++;
+        cur += ch; i++; continue;
+      }
       if (ch === '"' && cur === "") { q = true; i++; continue; }
       if (ch === sep) { row.push(cur); cur = ""; i++; continue; }
-      if (ch === "\r" || ch === "\n") { row.push(cur); cur = ""; out.push(row); row = []; if (ch === "\r" && txt[i + 1] === "\n") i++; i++; continue; }
+      if (ch === "\r" || ch === "\n") { record(); start = ++line; if (ch === "\r" && txt[i + 1] === "\n") i++; i++; continue; }
       cur += ch; i++;
     }
-    if (cur !== "" || row.length) { row.push(cur); out.push(row); }
-    return { rows: out.filter(r => !(r.length === 1 && r[0].trim() === "")), open: q };
+    if (cur !== "" || row.length) record();
+    return { rows: out, lines, open: q };
   };
   C.detectSep = function (txt) {
     const sample = txt.slice(0, 50000); let best = ",", score = -1;
@@ -584,8 +779,16 @@ sys.exit(0 if ok_b and ok_V else 1)
       else { const b = h || "columna " + (j + 1); if (h) dupCols.push(h); name = b; let c = 1; while (taken.has(name)) { c++; name = b + " (" + c + ")"; } }
       taken.add(name); head.push(name); map.push({ orig: h, id: name, col: j + 1 });
     });
-    const body = R.rows.slice(1), rows = [], badRows = [];
-    body.forEach((r, i) => { if (r.length === head.length) rows.push(r); else if (r.length < head.length && r.length > 1) rows.push(r.concat(Array(head.length - r.length).fill(""))), badRows.push({ line: i + 2, n: r.length, fix: "completada" }); else badRows.push({ line: i + 2, n: r.length, fix: "descartada" }); });
+    const body = R.rows.slice(1), rows = [], rowLines = [], badRows = [];
+    body.forEach((r, i) => {
+      const line = R.lines[i + 1];
+      if (r.length === head.length) {
+        rows.push(r); rowLines.push(line);
+      } else if (r.length < head.length && r.length > 1) {
+        rows.push(r.concat(Array(head.length - r.length).fill(""))); rowLines.push(line);
+        badRows.push({ line, n: r.length, fix: "completada" });
+      } else badRows.push({ line, n: r.length, fix: "descartada" });
+    });
     const D = !opt.dec || opt.dec === "auto" ? C.detectDec(rows.flat().slice(0, 200000), sep) : { dec: opt.dec, thou: opt.dec === "," ? "." : ",", evidence: null };
     const cols = Object.create(null), missing = Object.create(null), invalid = Object.create(null);
     head.forEach((h, j) => {
@@ -594,6 +797,6 @@ sys.exit(0 if ok_b and ok_V else 1)
       cols[h] = { num: isNum, v: isNum ? nums : v0.map(x => x == null ? "" : String(x).trim()) };
       missing[h] = rows.length - nonEmpty; invalid[h] = isNum ? nonEmpty - okN : 0;
     });
-    return { head, cols, n: rows.length, sep, dec: D.dec, thou: D.thou, evidence: D.evidence, badRows, dupCols, map, missing, invalid, openQuote: R.open, preview: rows.slice(0, 5) };
+    return { head, cols, n: rows.length, rowLines, sep, dec: D.dec, thou: D.thou, evidence: D.evidence, badRows, dupCols, map, missing, invalid, openQuote: R.open, preview: rows.slice(0, 5) };
   };
 })(window.ECO);
