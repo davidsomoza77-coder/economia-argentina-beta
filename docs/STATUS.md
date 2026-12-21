@@ -1,5 +1,11 @@
 # Estado del proyecto 2.0
 
+## Orden 021 — primer incremento funcional
+
+La BETA pública sirve la release `20261221T060105`, identidad de datos `506776352cbf1dda80f3` y commit web `171fb166a5b9970d8325aecd81c5412943b21f50`. GitHub integró los PR #10, #11, #12 y #13 en sus ramas de destino y la publicación preservó el PR #7. DATA-002 tiene su primer incremento de cuentas nacionales. DATA-003 quedó como piloto reproducible. MAT-001 y la continuación de UX-002 pasaron las pruebas públicas. [BETA](https://davidsomoza77-coder.github.io/economia-argentina-beta/) · [Publicación](https://github.com/davidsomoza77-coder/economia-argentina-beta/actions/runs/50739503954)
+
+El paquete contiene 21.755 identificadores únicos en la unión de catálogos y variantes seleccionables, 19.971 representaciones del catálogo universal y 519 originales macro. El PIB histórico trimestral cubre 1980T1–2005T4, el anual 1980–2005 y el PIB vigente y los cinco componentes del cuadro 1 cubren 2004T1–2026T3. La actualización abarcó 69 series sin cambios de observaciones, rechazos ni fallas. Quedan pendientes las descripciones históricas de UX-001 y el expediente completo de UX-DEF-004. [Informe técnico](evidencia/orden-021/resultados.md) · [Recuentos comparables](evidencia/orden-021/recuentos.json)
+
 ## Orden 020 — continuidad de comparaciones y proyectos MCO
 
 Una integración externa durante esta intervención incorporó el HEAD `c3353cc` del PR #7 en `main` (`0c96915`). Desde Proyectos se puede volver a abrir una estimación MCO local. El recorrido conserva fechas elegidas, transformaciones, frecuencia, roles y opciones de estimación, y las exportaciones corresponden al análisis restaurado. La continuación de las correcciones está en `fix/ux-002-continuidad`, para revisión de Dirección General. [PR #7](https://github.com/davidsomoza77-coder/economia-argentina-beta/pull/7)
