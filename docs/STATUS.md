@@ -2,7 +2,7 @@
 
 ## Orden 018 — primer incremento de cuentas nacionales y piloto DATA-003
 
-Candidato local reproducible con web de trabajo sobre `7b3085565f1937930b7f3feba0d455dfa1a6f69b` y motor sobre `a35166b51becbaaaebd181af363be02011acb2d1`. Corte de datos del candidato `20261220T184237`, identidad `30bfccde68a53413e3f8`. Referencia pública de la orden `20261220T150828`, identidad `9ea958cb182bfbb9582d`.
+Candidato local reproducible con web de trabajo sobre `7b3085565f1937930b7f3feba0d455dfa1a6f69b` y motor sobre `a35166b51becbaaaebd181af363be02011acb2d1`. Corte de datos del candidato `20261221T002904`, identidad `30bfccde68a53413e3f8`. Referencia pública de la orden `20261220T150828`, identidad `9ea958cb182bfbb9582d`.
 
 | Serie | Cobertura comparable anterior | Cobertura oficial incorporada | Períodos adicionales |
 | --- | --- | --- | ---: |
