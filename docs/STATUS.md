@@ -1,5 +1,27 @@
 # Estado del proyecto 2.0
 
+## Orden 018 — primer incremento de cuentas nacionales y piloto DATA-003
+
+Candidato local reproducible con web de trabajo sobre `7b3085565f1937930b7f3feba0d455dfa1a6f69b` y motor sobre `a35166b51becbaaaebd181af363be02011acb2d1`. Corte de datos del candidato `20261220T184237`, identidad `30bfccde68a53413e3f8`. Referencia pública de la orden `20261220T150828`, identidad `9ea958cb182bfbb9582d`.
+
+| Serie | Cobertura comparable anterior | Cobertura oficial incorporada | Períodos adicionales |
+| --- | --- | --- | ---: |
+| PIB real trimestral, precios de 1993 | 1993T1–2013T3, 83 observaciones en `2.2_OGP_1993_T_17` | 1980T1–2005T4, 104 observaciones | 52 |
+| PIB real anual, precios de 1993 | 1993–2012, 20 observaciones en `2.1_OGP_1993_A_17` | 1980–2005, 26 observaciones | 13 |
+| Consumo privado, consumo público, formación bruta de capital fijo, exportaciones e importaciones, precios de 2004 | 2004T1–2026T2, 90 observaciones por serie | 2004T1–2026T3, 91 por serie | 5 |
+
+Las 70 observaciones adicionales se cuentan por variable y frecuencia frente a las variantes comparables, incluidas 13 anuales que miden períodos también cubiertos por el PIB trimestral. Las cuentas de 1970 y otras series antiguas del archivo masivo tienen bases, monedas o definiciones distintas. `pibr` ya llegaba a 2026T3 en base 2004. El INDEC publicó por separado los niveles y los totales anuales del empalme 1980–2005. La comparación con los originales comprobó los 585 valores del corte. [Empalme oficial 1980–2005](https://www.indec.gob.ar/indec/web/Institucional-Indec-InformacionDeArchivo-5) · [Cuadro 1, diciembre de 2026](https://www.indec.gob.ar/ftp/cuadros/economia/sh_oferta_demanda_12_26.xls)
+
+El piloto principal usó el PIB histórico, inversión bruta interna fija de la misma base del catálogo masivo (`2.2_DGI_1993_T_19)), ITCRM armonizado y una dummy en 2002T1. Se calcularon variaciones interanuales para los tres indicadores y promedios de tres niveles mensuales completos para el ITCRM trimestral. Chromium verificó búsqueda, ficha, gráfico, CSV, registro de variables, MCO-HAC y reapertura en un documento nuevo. La muestra incluye 32 trimestres de 1998T1 a 2005T4, con tres rezagos HAC. Coeficientes, en orden, 0,614005, 0,263569, −0,004801 y −4,579603. El ejercicio comprueba el circuito y tiene alcance descriptivo.
+
+El segundo recorrido empleó la tasa de empleo de aglomerados de la EPH continua (`44.2_ECTET_0_T_30`) en su escala de origen y la variación interanual del PIB histórico. El registro de asalariados ponderados empieza en 2016T2. La estimación de control usó diez observaciones de 2003T3 a 2005T4 y dos rezagos HAC. Se preservó la cobertura de aglomerados del indicador. El gráfico anual mostró 26 niveles y 25 variaciones. Los controles rechazaron la mezcla de frecuencias, la suma de trimestres anualizados, la desagregación del total anual, intervalos sin muestra y columnas duplicadas. Los logaritmos de cero y negativos quedaron vacíos. La comprobación de continuidad detectó un hueco al exigir una muestra continua.
+
+El contraste independiente con statsmodels reprodujo las muestras, coeficientes y errores estándar con tolerancia absoluta de 10⁻⁹. Para la matriz de covarianza se agregó una tolerancia relativa de 10⁻¹¹ por su escala. El actualizador repitió las siete series sin cambios de valores, registró una revisión controlada y conservó el último dato válido ante una respuesta 404 simulada. La generación canónica conservó 160 armonizaciones previas, 114 historias del mismo canal y el catálogo masivo de 19.537 series. Las pruebas de frecuencias, comparación, armonización, historia, buscador, vigencia y variables pasaron en el candidato. El verificador del paquete aprobó 539 archivos y 41 trimestres EPH. [Prueba del piloto](../tests-beta/cuentas_nacionales_ui.cjs) · [Contraste independiente](../tests-beta/cuentas_nacionales_reference.py)
+
+Rendimiento orientativo en Chromium, cinco mediciones por versión sobre el mismo PIB `pibr` de referencia. El paquete pasa de 210.918.084 a 210.946.644 bytes (+0,014 %). Medianas de la primera búsqueda 751–879 ms (rangos 738–999 y 804–948 ms), recuperación 0,6–0,4 ms, gráfico 26,1–27,1 ms, transformación 0,127–0,125 ms y MCO-HAC 0,786–0,734 ms. La búsqueda en frío muestra variación entre sesiones y sus rangos se solapan.
+
+La interfaz de web admite instalarse antes del motor porque las fichas se muestran cuando existen los datos. Los dos PR dependen entre sí para verificar el incremento completo. Una reversión posterior debe recuperar el puntero de datos, catálogo y manifiesto del mismo corte y reconstruir la web desde su SHA previo. Los originales quedan archivados y los proyectos locales conservan sus datos. Dirigir el siguiente incremento a una variante histórica de demanda con cobertura monetaria y metodológica verificadas.
+
 ## Orden 017 — integración y publicación de DATA-001
 
 **DATA-001 cerrada con reservas no bloqueantes.** Se integró el [PR #8](https://github.com/davidsomoza77-coder/economia-argentina-beta/pull/8) en el commit web `ea452de17ade859a00f224be5f1988ed552cf70e`. La [actualización y publicación 50641705225](https://github.com/davidsomoza77-coder/economia-argentina-beta/actions/runs/50641705225) terminó satisfactoriamente; comprobación pública independiente [50642382702](https://github.com/davidsomoza77-coder/economia-argentina-beta/actions/runs/50642382702). Se preserva el PR #7 en borrador, sin integrar.
