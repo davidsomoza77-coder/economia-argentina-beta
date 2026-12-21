@@ -21,6 +21,8 @@ def exportar(dbpath,dest,fuentes=None):
             metadata=json.loads(rawmeta)
             b=hashlib.sha256(id.encode()).hexdigest()[:2];groups[b].append(id)
             catalog.append(dict(id=id,titulo=titulo,descripcion=desc,fuente=fuente,catalogo=cat,dataset=dataset,unidad=unidad,frecuencia=frec,inicio=ini,fin=fin,n=n,bloque=b,responsable=metadata.get("dataset_responsable"),dataset_titulo=metadata.get("dataset_titulo"),distribucion_titulo=metadata.get("distribucion_titulo"),inicio_declarado=metadata.get("serie_indice_inicio"),fin_declarado=metadata.get("serie_indice_final")))
+            if metadata.get("procedencia"):
+                catalog[-1]["procedencia"] = metadata["procedencia"]
         calidad,resumen=auditar(db,catalog)
         for m in catalog:m["calidad"]=calidad[m["id"]]
         manifest={"version":2,"series":len(catalog),"archivos":{},"fuentes":fuentes or {},"estado":"validacion estructural; no certificacion economica"}
