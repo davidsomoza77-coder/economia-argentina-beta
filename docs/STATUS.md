@@ -1,8 +1,14 @@
 # Estado del proyecto 2.0
 
+## Orden 020 — continuidad de comparaciones y proyectos MCO
+
+El [PR #7](https://github.com/davidsomoza77-coder/economia-argentina-beta/pull/7) incorpora `main` en `fix/ux-002` y sigue en borrador. Desde Proyectos se puede volver a abrir una estimación MCO local. El recorrido conserva fechas elegidas, transformaciones, frecuencia, roles y opciones de estimación, y las exportaciones corresponden al análisis restaurado.
+
+**Validación.** Pasaron la reapertura, la comparación de valores y exportaciones y la regresión del menú en Chromium a 1440 × 900, 1280 × 800 y 390 × 844. Se comprobó también un proyecto guardado con la versión anterior, una reapertura sin la variable derivada en el registro local y el rechazo de proyectos alterados, incompatibles o imposibles de reestimar. El alcance original completo de UX-DEF-004 queda pendiente por falta del expediente de UX-001. Las siete descripciones restantes siguen sin recuperarse. [Resultados, datos de prueba y capturas](evidencia/orden-020/resultados.md)
+
 ## Orden 018 — primer incremento de cuentas nacionales y piloto DATA-003
 
-Candidato local reproducible con web de trabajo sobre `7b3085565f1937930b7f3feba0d455dfa1a6f69b` y motor sobre `a35166b51becbaaaebd181af363be02011acb2d1`. Corte de datos del candidato `20261221T002904`, identidad `30bfccde68a53413e3f8`. Referencia pública de la orden `20261220T150828`, identidad `9ea958cb182bfbb9582d`.
+Candidato local reproducible con web de trabajo sobre `7b3085565f1937930b7f3feba0d455dfa1a6f69b` y motor sobre `a35166b51becbaaaebd181af363be02011acb2d1`. Corte de datos del candidato `20261221T002904`, identidad `30bfccde68a53413e3f8`. Referencia pública de inicio de la orden `20261220T150828`, identidad `9ea958cb182bfbb9582d`.
 
 | Serie | Cobertura comparable anterior | Cobertura oficial incorporada | Períodos adicionales |
 | --- | --- | --- | ---: |
@@ -16,7 +22,7 @@ El piloto principal usó el PIB histórico, inversión bruta interna fija de la 
 
 El segundo recorrido empleó la tasa de empleo de aglomerados de la EPH continua (`44.2_ECTET_0_T_30`) en su escala de origen y la variación interanual del PIB histórico. El registro de asalariados ponderados empieza en 2016T2. La estimación de control usó diez observaciones de 2003T3 a 2005T4 y dos rezagos HAC. Se preservó la cobertura de aglomerados del indicador. El gráfico anual mostró 26 niveles y 25 variaciones. Los controles rechazaron la mezcla de frecuencias, la suma de trimestres anualizados, la desagregación del total anual, intervalos sin muestra y columnas duplicadas. Los logaritmos de cero y negativos quedaron vacíos. La comprobación de continuidad detectó un hueco al exigir una muestra continua.
 
-El contraste independiente con statsmodels reprodujo las muestras, coeficientes y errores estándar con tolerancia absoluta de 10⁻⁹. Para la matriz de covarianza se agregó una tolerancia relativa de 10⁻¹¹ por su escala. El actualizador repitió las siete series sin cambios de valores, registró una revisión controlada y conservó el último dato válido ante una respuesta 404 simulada. La generación canónica conservó 160 armonizaciones previas, 114 historias del mismo canal y el catálogo masivo de 19.537 series. Las pruebas de frecuencias, comparación, armonización, historia, buscador, vigencia y variables pasaron en el candidato. El verificador del paquete aprobó 539 archivos y 41 trimestres EPH. [Prueba del piloto](../tests-beta/cuentas_nacionales_ui.cjs) · [Contraste independiente](../tests-beta/cuentas_nacionales_reference.py)
+El contraste independiente con statsmodels reprodujo las muestras, coeficientes y errores estándar con tolerancia absoluta de 10⁻⁹. Para la matriz de covarianza se agregó una tolerancia relativa de 10⁻¹¹ por su escala. El actualizador repitió las siete series sin cambios de valores, registró una revisión controlada y conservó el último dato válido ante una respuesta 404 simulada. La generación canónica conservó 160 armonizaciones previas, 114 historias del mismo canal y el catálogo masivo de 19.537 series. La rama web incorporó el avance de Orden 020 en `0c969151102efaa40ef315818edac3e7b5640716`. Las pruebas de frecuencias, comparación, armonización, historia, buscador, vigencia y variables pasaron en el candidato. El verificador del paquete aprobó 539 archivos y 41 trimestres EPH. [Prueba del piloto](../tests-beta/cuentas_nacionales_ui.cjs) · [Contraste independiente](../tests-beta/cuentas_nacionales_reference.py)
 
 Rendimiento orientativo en Chromium, cinco mediciones por versión sobre el mismo PIB `pibr` de referencia. El paquete pasa de 210.918.084 a 210.946.644 bytes (+0,014 %). Medianas de la primera búsqueda 751–879 ms (rangos 738–999 y 804–948 ms), recuperación 0,6–0,4 ms, gráfico 26,1–27,1 ms, transformación 0,127–0,125 ms y MCO-HAC 0,786–0,734 ms. La búsqueda en frío muestra variación entre sesiones y sus rangos se solapan.
 

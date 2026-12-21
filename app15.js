@@ -6,11 +6,13 @@ const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ
 const movil = () => matchMedia("(max-width:900px)").matches;
 
 /* ---------- menú lateral ---------- */
+const estadoMenu = () => $("menuBtn").setAttribute("aria-expanded", String(movil() ? document.body.classList.contains("menuabierto") : !document.body.classList.contains("sinmenu")));
 $("menuBtn").addEventListener("click", () => {
-  const c = movil() ? "menuabierto" : "sinmenu", on = document.body.classList.toggle(c);
-  $("menuBtn").setAttribute("aria-expanded", String(movil() ? on : !on));
+  const c = movil() ? "menuabierto" : "sinmenu"; document.body.classList.toggle(c);
+  estadoMenu();
 });
-$("nav").addEventListener("click", e => { if (e.target.closest("a") && movil()) document.body.classList.remove("menuabierto"); });
+$("nav").addEventListener("click", e => { if (e.target.closest("a") && movil()) { document.body.classList.remove("menuabierto"); estadoMenu(); } });
+matchMedia("(max-width:900px)").addEventListener("change", estadoMenu); estadoMenu();
 
 /* ---------- barra: proyectos y fecha de los datos ---------- */
 const bp = $("pjOpen"); if (bp) bp.textContent = "Guardar análisis";

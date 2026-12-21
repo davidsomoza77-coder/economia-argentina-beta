@@ -89,7 +89,7 @@ async function ejemplo(){
 }
 function leerProyectos(){
  const a=JSON.parse(localStorage.getItem(proyectos)||"[]");
- if(!Array.isArray(a)||a.some(x=>!x?.datos?.fit||typeof x.huella!=="string"))throw Error("No se pudo leer la lista de proyectos locales.");
+ if(!Array.isArray(a)||a.some(x=>!x?.datos||typeof x.huella!=="string"))throw Error("No se pudo leer la lista de proyectos locales.");
  return a;
 }
 async function listar(){
@@ -114,19 +114,28 @@ async function listar(){
  }
  try{
   const list=leerProyectos();
-  if(list.length)pr.append(el("b","Proyectos locales de MCO"));
+  pr.append(el("b","Proyectos locales de MCO"));
+  if(!list.length)pr.append(el("p","Los proyectos que guardes desde una estimación MCO aparecen aquí."));
   for(const {datos,huella} of list){
-   const row=el("div",null,"freqFila");
-   row.append(el("span",datos.nombre+" · "+datos.fit.fechas.length+" filas · "+huella.slice(0,8),"freqAncho"),
+   const row=el("div",null,"freqFila"),fechas=datos.fit?.fechas;
+   row.append(el("span",[datos.nombre||"Proyecto sin nombre",Array.isArray(fechas)?fechas.length+" filas":null,huella.slice(0,8)].filter(Boolean).join(" · "),"freqAncho"),
     button("Reabrir proyecto",()=>operar(async()=>{
-     if(await digest(datos)!==huella)throw Error("Proyecto alterado. Se conservó el modelo actual.");
-     const {vars,op,fit}=datos;
-     if(!Array.isArray(vars)||!vars.every(v=>typeof v?.s?.meta?.titulo==="string"))throw Error("Proyecto incompatible.");
-     const replay=N.estimar(root.ECO,vars.map(v=>v.s),vars.map(v=>v.tr),op);
-     if(JSON.stringify(replay.fechas)!==JSON.stringify(fit.fechas)||replay.resultado.b.length!==fit.resultado.b.length||replay.resultado.b.some((x,i)=>Math.abs(x-fit.resultado.b[i])>1e-9))
-      throw Error("Los datos o el motor cambiaron. No se reemplazó el modelo.");
+     const anterior=" Se conservó el análisis actual.";
+     if(await digest(datos)!==huella)throw Error("Proyecto alterado."+anterior);
+     const {vars,op,fit}=datos,coeficientes=fit?.resultado?.b;
+     if(!Array.isArray(vars)||vars.length<2||!vars.every(v=>typeof v?.s?.meta?.titulo==="string")||
+        !op||!Array.isArray(fit?.fechas)||!Array.isArray(coeficientes)||!coeficientes.every(Number.isFinite))
+      throw Error("Proyecto incompatible o con variables faltantes."+anterior);
+     let replay;
+     try{replay=N.estimar(root.ECO,vars.map(v=>v.s),vars.map(v=>v.tr),op);}
+     catch(e){throw Error("No se pudo reestimar el proyecto. "+e.message+anterior);}
+     if(JSON.stringify(replay.fechas)!==JSON.stringify(fit.fechas)||replay.resultado.b.length!==coeficientes.length||replay.resultado.b.some((x,i)=>Math.abs(x-coeficientes[i])>1e-9))
+      throw Error("Los datos o el motor cambiaron."+anterior);
      ctx.abrir(vars,op);
      mensaje("Proyecto abierto con sus datos originales.");
+    },error=>{
+     mensaje(error);
+     $("Estado").focus();
     })),
     button("Quitar proyecto",async()=>{
      if(!confirm("¿Eliminar el proyecto guardado de este navegador?"))return;
@@ -138,16 +147,20 @@ async function listar(){
  root.dispatchEvent(new Event("ecoarg-registro"));
 }
 let trabajando=false;
-async function operar(fn){
+async function operar(fn,mostrarError=mensaje){
  if(trabajando)return;
  trabajando=true;
  const controles=[...$("Panel").querySelectorAll("button,input,select")].filter(e=>!e.disabled);
  controles.forEach(e=>e.disabled=true);
- try{mensaje("Preparando…");await fn();}catch(e){mensaje(e.message);}
+ try{mensaje("Preparando…");await fn();}catch(e){mostrarError(e.message);}
  finally{trabajando=false;controles.forEach(e=>e.disabled=false);await listar();}
 }
 function montar(config){
  ctx=config;const C=root.ECO_COMPARADOR;
+ $("ProyectosAbrir").onclick=()=>{
+  $("Panel").open=true;
+  ctx.comparador.abrirPanel($("Proyectos"));
+ };
  const q=root.EPH_SERIES.q;
  $("Inicio").value=q[0];$("Fin").value=q.at(-1);
  opciones($("Frecuencia"),C.frecuencias);
