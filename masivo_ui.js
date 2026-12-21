@@ -650,8 +650,8 @@ const comparador=window.ECO_COMPARAR_UI?.montar({
  hayModelo:()=>!!model.y||!!model.x.length,
  cargarModelo:({informe,columnas},{desde,hasta})=>{
   model.y={...columnas[0]};model.x=columnas.slice(1).map(c=>({...c}));
-  $("masivoMcoDesde").value=desde||informe.desde;
-  $("masivoMcoHasta").value=hasta||informe.hasta;
+  $("masivoMcoDesde").value=desde;
+  $("masivoMcoHasta").value=hasta;
   $("masivoMetodo").value="mco";$("masivoMetodo").onchange();
   msg.textContent="Comparación preparada · "+informe.comunes.length+" períodos en común. Revisá la especificación antes de estimar.";
   abrirModelo();requestAnimationFrame(()=>{card.scrollIntoView({block:"start"});$("masivoMetodo").focus({preventScroll:true});});
@@ -666,7 +666,8 @@ if(comparador){
  vista.id="masivoCompararModelo";$("masivoMcoAcciones").append(vista);
 }
 if(host&&comparador)window.ECO_VARIABLES_UI?.montar({
- A,api,button,comparador,abrir(vars,op){
+ A,api,button,comparador,abrir(vars,op,muestra){
+  comparador.desdeModelo(vars,op.desde||"",op.hasta||"",{abrir:false,muestra});
   model.y=vars[0];model.x=vars.slice(1);
   $("masivoMetodo").value="mco";$("masivoMetodo").onchange();
   $("masivoMcoSe").value=op.se;$("masivoMcoDesde").value=op.desde||"";$("masivoMcoHasta").value=op.hasta||"";
@@ -676,10 +677,6 @@ if(host&&comparador)window.ECO_VARIABLES_UI?.montar({
   if(!ejecutarModelo()) {
    msg.textContent="No se pudo reestimar el proyecto. "+msg.textContent;
    comparador.invalidarRestauracion(msg.textContent);
-   throw Error(msg.textContent);
-  }
-  if(!comparador.desdeModelo(vars,op.desde||"",op.hasta||"",{abrir:false})) {
-   msg.textContent="El modelo se abrió, pero no se pudo restaurar la comparación para exportarla. Revisá la selección en el comparador.";
    throw Error(msg.textContent);
   }
   msg.textContent="Proyecto abierto. "+msg.textContent;

@@ -131,7 +131,7 @@ async function listar(){
      catch(e){throw Error("No se pudo reestimar el proyecto. "+e.message+anterior);}
      if(JSON.stringify(replay.fechas)!==JSON.stringify(fit.fechas)||replay.resultado.b.length!==coeficientes.length||replay.resultado.b.some((x,i)=>Math.abs(x-coeficientes[i])>1e-9))
       throw Error("Los datos o el motor cambiaron."+anterior);
-     ctx.abrir(vars,op);
+     ctx.abrir(vars,op,replay.fechas);
      mensaje("Proyecto abierto con sus datos originales.");
     },error=>{
      mensaje(error);
