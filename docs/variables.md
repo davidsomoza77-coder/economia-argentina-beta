@@ -29,3 +29,15 @@ node tools-beta/inventario_variables.cjs sitio evidencia --matriz
 ```
 
 La matriz opcional prueba seis transformaciones de cada historia nativa y su uso como único regresor de un MCO con constante, respuesta sintética determinista y errores HC1. Se exigen al menos siete filas y variación. Las excepciones de frecuencia se prueban como exploratorias. Este control prueba la ejecución, sin validar la interpretación económica o la inferencia. Los métodos restantes se indican como pendientes en esta matriz. La referencia de la EPH usa NumPy y contrasta cada fila del ejercicio y los coeficientes con tolerancia absoluta de 10⁻⁹.
+
+## PIB real histórico
+
+Buscá **PIB real histórico** en el buscador general para abrir el gráfico y la ficha de la variante trimestral o anual. La ficha enlaza el cuadro y la metodología del INDEC. En el gráfico podés cambiar la transformación o descargar el CSV. Desde **Comparar esta serie** podés guardar una copia, incorporar otras variables de la misma frecuencia y enviar la selección a MCO. La base 1993 usa el empalme oficial de 1980 a 2005.
+
+Para reproducir el recorrido sobre el sitio candidato ya construido:
+
+```sh
+mkdir -p evidencia
+(cd sitio && EVIDENCIA_VARIABLES=../evidencia node ../web/tests-beta/cuentas_nacionales_ui.cjs)
+python web/tests-beta/cuentas_nacionales_reference.py evidencia
+```

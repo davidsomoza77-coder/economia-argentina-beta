@@ -1,5 +1,9 @@
 # Registro de decisiones
 
+## Orden 018
+
+Dirección General autorizó el incremento DATA-002 y el piloto DATA-003 sobre cuentas nacionales. Se incorpora como variante el empalme que publicó el INDEC para las bases 1986 y 1993, expresado a precios de 1993. El corte empalmado termina en 2005 y la base 2004 se conserva como serie independiente. Los cuadros de ambas bases confirman que cuatro niveles trimestrales anualizados se promedian para recuperar el total anual. Para el piloto con EPH se eligió la tasa de empleo de aglomerados por el solapamiento observado de 2003T3 a 2005T4. [Estado y evidencia](STATUS.md#orden-018--primer-incremento-de-cuentas-nacionales-y-piloto-data-003)
+
 ## 20/12/2026 — Orden 017 de Dirección General
 
 DATA-001 queda cerrada con las reservas no bloqueantes indicadas en la orden. Se integró el PR #8, se publicó y comprobó la BETA y se conservan las series originales. El PR #7 permanece en borrador. DATA-002 y DATA-003 no se iniciaron. [Referencias, pruebas y límites](STATUS.md#orden-017--integración-y-publicación-de-data-001).

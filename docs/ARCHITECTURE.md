@@ -1,5 +1,11 @@
 # Arquitectura 2.0
 
+## Orden 018 — cuentas nacionales
+
+El actualizador incorpora variantes oficiales en el catálogo macro y usa el empaquetado habitual. El archivo original de INDEC se conserva con su metodología y huellas. El cuadro 1 vigente se descubre a partir del enlace oficial y los cinco componentes comparten un único original por edición. Cuando coincide con un libro ya archivado por el conector de PIB se reutilizan esos bytes. El control histórico reconstruye la serie por separado desde el mismo archivo.
+
+El adaptador de series originales expone las frecuencias trimestral y anual al buscador universal y al laboratorio nativo. La malla legada de Coyuntura conserva su calendario. Ficha, gráfico, registro, exportación y proyectos usan las rutas existentes. La ficha indica base, estado, cobertura y ajuste estacional. Las reglas de conversión de estas series admiten promediar los niveles anualizados hacia una frecuencia menor y preservan los totales anuales en su calendario nativo. [Estado y evidencia](STATUS.md#orden-018--primer-incremento-de-cuentas-nacionales-y-piloto-data-003)
+
 ## Línea de base y publicación
 
 BASE-001 está cerrada por decisión de Dirección General. La referencia evaluada es el commit web `bbdf08c07953b87cc4832672c1de929f91de3e9b`, la release `20261219T040102` y la versión de datos `2c629fbbcf3164f099cb`. La publicación histórica de referencia registró el motor de entrada `6f260c91dbe728ac5aca84675a9a03ff1362141d` y un candidato de 505 archivos. El corte de datos consultado después, `1bb61376e38dd59a9470b4488c772e1539d96471`, es otra referencia. Cada corrida requiere su SHA de entrada. [Publicación histórica](https://github.com/davidsomoza77-coder/economia-argentina-beta/actions/runs/50479136049) · [Verificación histórica](https://github.com/davidsomoza77-coder/economia-argentina-beta/actions/runs/50482922299)

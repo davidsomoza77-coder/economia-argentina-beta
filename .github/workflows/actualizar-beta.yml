@@ -101,7 +101,7 @@ jobs:
         working-directory: motor
         run: |
           set -euo pipefail
-          solo=$(python -c 'import json; print(",".join(k for k in json.load(open("catalogo_series.json"))["series"] if k.startswith("ipc") or k in ("pibn","pibr")))')
+          solo=$(python -c 'import json; print(",".join(k for k,c in json.load(open("catalogo_series.json"))["series"].items() if k.startswith("ipc") or k in ("pibn","pibr") or c.get("cuentas_nacionales")))')
           python actualizar_datos.py --solo "$solo" | tee "$RUNNER_TEMP/evidencia-beta/ipc-pib.log"
           python actualizar_datos.py --verificar
           python tests/verificar_candidato_ipc.py

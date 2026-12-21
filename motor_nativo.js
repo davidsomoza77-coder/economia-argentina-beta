@@ -76,9 +76,10 @@ function agregarDiaria(s,dest,regla,obs,target){
  return {meta:{...s.meta,frecuencia:dest,inicio:valid[0]?.[0]??null,fin:valid.at(-1)?.[0]??null,n:valid.length,calidad:null,conversion},observaciones:rows,periodos_origen:origin,cobertura_diaria:coverage};
 }
 // El concepto económico lo elige quien investiga. Sólo se filtra por calendario.
-function reglas(origen,dest){
+function reglas(origen,dest,meta){
  const f=frec(origen),target=frec(dest),step={D:0,M:1,T:3,S:6,A:12};
  if(!f||!target||target==="D"||f===target)return [];
+ if(meta?.cuentas_nacionales)return meta.cuentas_nacionales.anualizado&&step[target]>step[f]?[["media","Media de los niveles anualizados"]]:[];
  if(step[f]>step[target])return [
   ["reparto_uniforme","Reparto uniforme · flujo estimado"],
   ["nivel_constante","Nivel constante · estimado"],
@@ -99,7 +100,7 @@ function convertir(s,dest,regla){
  if(fase!==0)throw Error("Calendario no civil: no convertir sin conocer el período económico de referencia.");
  const from=steps[f],to=steps[target],aggregate=to>from;
  if(Math.max(from,to)%Math.min(from,to)!==0)throw Error("Calendarios no anidados");
- const allowed=reglas(s.meta.frecuencia,dest).map(([key])=>key);
+ const allowed=reglas(s.meta.frecuencia,dest,s.meta).map(([key])=>key);
  if(!allowed.includes(regla))throw Error("Seleccioná una regla económica compatible con la dirección de conversión.");
  const month=d=>{const x=fecha(d);return x.getUTCFullYear()*12+x.getUTCMonth()};
  const label=t=>String(Math.floor(t/12)).padStart(4,"0")+"-"+String(t%12+1).padStart(2,"0")+"-01";
@@ -142,6 +143,7 @@ function convertir(s,dest,regla){
  return {meta:{...s.meta,frecuencia:dest,inicio:valid[0]?.[0]??null,fin:valid.at(-1)?.[0]??null,n:valid.length,calidad:null,conversion},observaciones:rows,periodos_origen:origin};
 }
 function desagregar(s,dest,aux,op={}){
+ if(s.meta.cuentas_nacionales)throw Error("Las series de cuentas nacionales se conservan en su frecuencia oficial.");
  if(s.meta.derivacion?.tipo==="dummy")throw Error("Una dummy puntual no se desagrega.");
  const {f,obs,fase}=preparar(s),auxs=Array.isArray(aux)?aux:[aux],chow=op.method==="chow_lin",target=frec(dest),steps={M:1,T:3,S:6,A:12};
  if(!auxs.length||auxs.length>(chow?5:1)||new Set(auxs.map(x=>x.meta.id)).size!==auxs.length)throw Error("Cantidad de auxiliares inválida o repetidos");
@@ -165,9 +167,9 @@ function desagregar(s,dest,aux,op={}){
  return {meta:{...s.meta,frecuencia:dest,inicio:dates[0],fin:dates.at(-1),n:dates.length,calidad:null,conversion},observaciones:dates.map((k,i)=>[k,z.values[i]]),periodos_origen:origins};
 }
 function desdeOriginal(key,raw,catalogo,meta,vintage){
- if(!raw||!catalogo||!["M","T"].includes(raw.f)||raw.f!==catalogo.f||!Array.isArray(raw.v)||!/^\d{4}-(0[1-9]|1[0-2])$/.test(raw.start))throw Error("Serie original no disponible en calendario nativo");
+ if(!raw||!catalogo||!["M","T","A"].includes(raw.f)||raw.f!==catalogo.f||!Array.isArray(raw.v)||!/^\d{4}-(0[1-9]|1[0-2])$/.test(raw.start))throw Error("Serie original no disponible en calendario nativo");
  if(!catalogo.unidad)throw Error("Unidad original no declarada");
- const [y,m]=raw.start.split("-").map(Number),step=raw.f==="T"?3:1,t0=y*12+Math.floor((m-1)/step)*step;
+ const [y,m]=raw.start.split("-").map(Number),step=({M:1,T:3,A:12})[raw.f],t0=y*12+Math.floor((m-1)/step)*step;
  function referencia(d){
   if(!/^\d{4}-(0[1-9]|1[0-2])(?:-\d{2})?$/.test(d))throw Error("Período parcial inválido");
   return +d.slice(0,4)*12+Math.floor((+d.slice(5,7)-1)/step)*step;
@@ -182,7 +184,8 @@ function desdeOriginal(key,raw,catalogo,meta,vintage){
   if(!parciales.has(t))observations.push([d,imputados.has(t)?null:v]);
  });
  const valid=observations.filter(x=>x[1]!==null);if(!valid.length)throw Error("Serie original sin observaciones completas");
- return {meta:{id:"original:"+key,clave_original:key,titulo:catalogo.nombre||raw.nombre||key,unidad:catalogo.unidad,frecuencia:raw.f==="T"?"R/P3M":"R/P1M",inicio:valid[0][0],fin:valid.at(-1)[0],n:valid.length,vintage:vintage||null,fuente:raw.fuente||catalogo.fuente,identidad_fuente:raw.id||null,original:true},observaciones:observations,procedencia:observations.map(([d])=>{const period=d.slice(0,7),cmp=raw.f==="T"?period.slice(0,5)+String(Number(period.slice(5))+2).padStart(2,"0"):period;const src=(meta?.origen||[]).find(x=>cmp>=x.desde&&cmp<=x.hasta);return [d,src?.fuente||"original:"+key]})};
+ return {meta:{id:"original:"+key,clave_original:key,titulo:catalogo.nombre||raw.nombre||key,unidad:catalogo.unidad,frecuencia:({M:"R/P1M",T:"R/P3M",A:"R/P1Y"})[raw.f],inicio:valid[0][0],fin:valid.at(-1)[0],n:valid.length,vintage:vintage||null,fuente:raw.fuente||catalogo.fuente,identidad_fuente:raw.id||null,original:true,
+  ...(catalogo.cuentas_nacionales?{cuentas_nacionales:catalogo.cuentas_nacionales,descripcion:catalogo.descripcion}:{})},observaciones:observations,procedencia:observations.map(([d])=>{const period=d.slice(0,7),cmp=period.slice(0,5)+String(Number(period.slice(5))+step-1).padStart(2,"0");const src=(meta?.origen||[]).find(x=>cmp>=x.desde&&cmp<=x.hasta);return [d,src?.fuente||"original:"+key]})};
 }
 /* Contrato común: cada columna declara fuente, transformación, rol y rezago calendario. */
 function requiereAdvertencia(s){

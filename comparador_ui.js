@@ -178,10 +178,14 @@ function montar({A,api,button,auxiliares,descargarJSON,hayModelo,cargarModelo}){
    const info=el("div",null,"freqAncho");
    row.setAttribute("role","group");row.setAttribute("aria-label","Serie "+alias);
    info.append(el("b",alias+" · "+(m.titulo||m.id)),el("div",[m.registro?"Versión "+m.id.slice(9,17):m.id,C.nombre(m.frecuencia),m.unidad,m.inicio,m.fin].filter(Boolean).join(" · "),"small mute"));
+   if(m.cuentas_nacionales){
+    info.append(el("div",[m.fuente,m.cuentas_nacionales.variante,m.cuentas_nacionales.ajuste].join(" · "),"small"));
+    info.append(button("Ver ficha y gráfico",()=>A.masivo.abrir(m.id)));
+   }
    root.ECO_VIGENCIA.aviso(info,m,api.cobertura(m.id));
    line.append(info);row.append(line);
    const dummy=m.derivacion?.tipo==="dummy";
-   const opcionesRegla=dummy?[]:N.reglas(m.frecuencia,fq.value);
+   const opcionesRegla=dummy?[]:N.reglas(m.frecuencia,fq.value,m);
    const escala=el("select"),lab=el("label","Escala de "+alias);
    opciones(escala,dummy?{niv:"Niveles · dummy"}:C.transformaciones);
    escala.id="freqTr"+i;escala.value=e.tr||"niv";escala.disabled=dummy;
