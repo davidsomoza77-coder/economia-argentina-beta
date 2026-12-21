@@ -77,6 +77,7 @@ function comparar(entradas,{frecuencia,tr="niv",desde,hasta}={}){
   return {id:a.id,transformacion:tr,registro:a.registro||null,uso:a.uso||null,titulo:a.titulo||a.id,unidad:unit,unidad_origen:a.unidad||null,frecuencia_origen:a.frecuencia,
    fuente:a.fuente||a.catalogo||null,vintage:a.vintage||null,armonizacion:a.armonizacion||null,derivacion:a.derivacion||null,
    deflactacion:a.deflactacion||null,revision_frecuencia:a.revision_frecuencia||null,correccion_frecuencia:a.correccion_frecuencia||null,
+   ...(a.cuentas_nacionales?{cuentas_nacionales:a.cuentas_nacionales}:{}),
    naturaleza:conv?.naturaleza||"nativa",regla:conv?.regla||"nativa",conversion:conv||null,
    requiere_advertencia:N.requiereAdvertencia(s),validos:valores.filter(Number.isFinite).length,
    valores,referencias,procedencia};

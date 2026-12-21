@@ -303,12 +303,14 @@ function crear(base="series-masivas",fetcher=globalThis.fetch){
     const historiaPorClave=directas?new Map((report?.detalle||[]).filter(p=>p.dictamen?.historia_api).map(p=>[p.clave,p.dictamen.historia_api])):null;
     for(const [k,c] of Object.entries(keys||{})){
       const s=raw[k];
-      if(byKey.has(k)||!s?.v?.some(Number.isFinite)||!["M","T"].includes(c.f)||s.f!==c.f||!c.unidad)continue;
+      const frecuencia=({M:"R/P1M",T:"R/P3M",A:"R/P1Y"})[c.f];
+      if(byKey.has(k)||!s?.v?.some(Number.isFinite)||!frecuencia||s.f!==c.f||!c.unidad)continue;
       const h=historiaPorClave?.get(k),id=(h?"historia:":"original:")+k;
       const ficha=vigencia?.series["original:"+k];
       const titulo=(c.nombre||s.nombre||k)+(h?" · historia desde "+h.desde.slice(0,4):"");
-      dynamic.push(indexar({id,titulo,unidad:c.unidad,frecuencia:c.f==="T"?"R/P3M":"R/P1M",origen:h?"historia":"original",
-        clave_original:k,n:(ficha?.n??s.v.filter(Number.isFinite).length)+(h?.anteriores||0),inicio:h?.desde||ficha?.inicio,fin:ficha?.fin,fuente:s.fuente||c.fuente,
+      const cuenta=!ficha&&c.cuentas_nacionales&&root.ECO_NATIVO?.desdeOriginal(k,s,c,root.ECO_META?.series?.[k],root.ECO_MANIF?.id).meta;
+      dynamic.push(indexar({id,titulo,unidad:c.unidad,frecuencia,origen:h?"historia":"original",
+        clave_original:k,n:(ficha?.n??s.v.filter(Number.isFinite).length)+(h?.anteriores||0),inicio:h?.desde||ficha?.inicio||cuenta?.inicio,fin:ficha?.fin||cuenta?.fin,fuente:s.fuente||c.fuente,
         _texto:norm([id,titulo,s.id,h?.id,h?.fuente,c.unidad,c.categoria,(c.etiquetas||[]).join(" ")].join(" "))}));
     }
     const eph=ephCatalogo();

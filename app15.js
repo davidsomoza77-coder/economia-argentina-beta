@@ -48,11 +48,15 @@ const pintarRes = () => {
   const q = norm($("gq").value).split(/\s+/).filter(Boolean);
   if (!q.length) { $("gqRes").hidden = true; return; }
   const ok = txt => q.every(w => norm(txt).includes(w));
-  const v = E.buscar(VISTAS,$("gq").value,6), s = E.buscar(SERIES,$("gq").value,10);
-  res = v.map(x => x.ir).concat(s.map(r => () => abrirSerie(r.key))); sel = res.length ? 0 : -1;
+  const v = E.buscar(VISTAS,$("gq").value,6), s = E.buscar(SERIES.filter(r=>!window.ECO_CAT?.series?.[r.raw||r.key]?.cuentas_nacionales),$("gq").value,10);
+  const cuentas=Object.entries(window.ECO_CAT?.series||{}).filter(([k,c])=>c.cuentas_nacionales&&window.ECO_DATA?.[k]?.v?.some(Number.isFinite))
+    .map(([key,c])=>({...c,key,desde:window.ECO_DATA[key].start}));
+  const oficiales=E.buscar(cuentas,$("gq").value,7);
+  res = v.map(x => x.ir).concat(oficiales.map(r=>()=>A.masivo.abrir("original:"+r.key)),s.map(r => () => abrirSerie(r.key))); sel = res.length ? 0 : -1;
   $("gqRes").innerHTML = (v.length ? '<div class="gt">Vistas y modelos</div>' + v.map((x, i) => `<button role="option" data-i="${i}">${esc(x.t)}<small>${esc(x.d)}</small></button>`).join("") : "")
-    + (s.length ? '<div class="gt">Series</div>' + s.map((r, i) => `<button role="option" data-i="${v.length + i}">${esc(r.nombre)}<small>${esc(r.unidad || "")} · ${esc(r.categoria)}</small></button>`).join("") : "")
-    + (!v.length && !s.length ? '<p class="small mute" style="margin:8px 10px">Sin resultados.</p>' : "");
+    + (oficiales.length ? '<div class="gt">Cuentas nacionales · INDEC</div>' + oficiales.map((r,i)=>`<button role="option" data-i="${v.length+i}">${esc(r.nombre)}<small>${esc(r.desde)} a ${esc(r.ultimo_periodo||"")} · ${esc(r.unidad)}</small></button>`).join("") : "")
+    + (s.length ? '<div class="gt">Series</div>'  + s.map((r, i) => `<button role="option" data-i="${v.length + oficiales.length + i}">${esc(r.nombre)}<small>${esc(r.unidad || "")} · ${esc(r.categoria)}</small></button>`).join("") : "")
+    + (!v.length && !s.length && !oficiales.length ? '<p class="small mute" style="margin:8px 10px">Sin resultados.</p>' : "");
   $("gqRes").hidden = false; marcar();
   // El índice remoto se consulta sólo cuando el usuario busca; las respuestas viejas no pisan la búsqueda nueva.
   const consulta=$("gq").value;
@@ -62,7 +66,7 @@ const pintarRes = () => {
       if(gen!==consultaMasiva||$("gq").value!==consulta||$("gqRes").hidden||!ar)return;
       for(const [j,item] of s.entries()){
         const k=item.key,id=ar.detalle.find(p=>p.clave===k&&p.estado==="piloto_habilitado")?.id||"original:"+k;
-        const c=A.masivo.api.cobertura(id),node=$("gqRes").querySelector('button[data-i="'+(v.length+j)+'"] small');
+        const c=A.masivo.api.cobertura(id),node=$("gqRes").querySelector('button[data-i="'+(v.length+oficiales.length+j)+'"] small');
         if(c&&node)node.textContent+=" · "+window.ECO_VIGENCIA.periodo(c.fin,window.ECO_CAT.series[k].f==="T"?"R/P3M":"R/P1M")+" · "+window.ECO_VIGENCIA.texto({fin:c.fin,frecuencia:window.ECO_CAT.series[k].f==="T"?"R/P3M":"R/P1M"},c);
       }
       if(!r.items.length)return;
