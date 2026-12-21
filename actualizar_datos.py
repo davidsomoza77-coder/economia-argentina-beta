@@ -73,6 +73,13 @@ def sha(b):
     return hashlib.sha256(b).hexdigest()
 
 
+PASO = {"M": 1, "T": 3, "A": 12}
+
+
+def cierre(f):
+    return PASO[f] - 1
+
+
 def canon(x):
     """Precisión canónica de publicación: la misma que se escribe en data.js, para no registrar cambios falsos."""
     return None if x is None else float(f"{x:.10g}")
@@ -123,16 +130,21 @@ def descargar(url, simular=None, timeout=60, intentos=4):
     return est, body, intentos
 
 
-def guardar_crudo(clave, src, url, estado, body, ahora, pagina, intentos, ms=None):
+def guardar_crudo(clave, src, url, estado, body, ahora, pagina, intentos, ms=None, compartido=None):
     d = os.path.join(CRUDOS, src["fuente"], clave)
     os.makedirs(d, exist_ok=True)
     ext = ("csv" if src["id"] == "ipc" else "xls") if src["fuente"] == "indec" else "xlsx" if src["fuente"] == "bcraxlsx" else "csv" if src["fuente"] == "fred" and not (body or b"").lstrip().startswith(b"{") else "json"
     url = ocultar(url)
     base = os.path.join(d, f"{ahora.strftime('%Y%m%dT%H%M%S')}_{src['fuente']}_{str(src['id']).replace('/', '-').replace(':', '-')}_p{pagina}")
+    archivo = None
     if estado == 200 and body:
-        open(base + "." + ext, "wb").write(body)
+        if compartido is None:
+            archivo = os.path.basename(base + "." + ext)
+            open(os.path.join(d, archivo), "wb").write(body)
+        else:
+            archivo = os.path.relpath(compartido, d)
     meta = {"serie": clave, "fuente": src["fuente"], "id": src["id"], "url": url, "consulta": ahora.isoformat(timespec="seconds"), "pagina": pagina,
-            "estado_http": estado, "intentos": intentos, "ms": ms, "bytes": len(body), "sha256": sha(body) if body else None, "archivo": os.path.basename(base + "." + ext) if body else None}
+            "estado_http": estado, "intentos": intentos, "ms": ms, "bytes": len(body), "sha256": sha(body) if body else None, "archivo": archivo}
     json.dump(meta, open(base + ".meta.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return meta
 
@@ -140,6 +152,11 @@ def guardar_crudo(clave, src, url, estado, body, ahora, pagina, intentos, ms=Non
 def url_de(src, desde, off=0):
     k = src["fuente"]
     if k == "indec":
+        if src.get("formato_cuentas"):
+            import cuentas_nacionales
+            if src["formato_cuentas"] == "empalme_indec_1980_2005":
+                return cuentas_nacionales.archivo_historico(CRUDOS)[1]["url"]
+            return cuentas_nacionales.PAGINA_VIGENTE
         if src["id"] in ("pibn", "pibr"):
             return "https://www.indec.gob.ar/ftp/cuadros/economia/" + src["archivo"]
         archivos = {"ipc": "serie_ipc_divisiones.csv", "emae": "sh_emae_mensual_base2004.xls",
@@ -178,6 +195,10 @@ def leer_pagina(src, body):
     k = src["fuente"]
     try:
         if k == "indec":
+            if src.get("formato_cuentas"):
+                import cuentas_nacionales
+                pares, frecuencia = cuentas_nacionales.leer(src, body)
+                return pares, None, {"frecuencia": frecuencia}
             import io
             import pandas as pd
             id_ = src["id"]
@@ -355,6 +376,47 @@ def periodos_iniciales(desde, primera, frecuencia):
 
 
 _CACHE_IPC_CORRIDA = {}
+_CACHE_CUENTAS_CORRIDA = {}
+
+
+def bajar_cuadro_cuentas(src, url, simular):
+    import cuentas_nacionales as cn
+
+    es_archivo = src["formato_cuentas"] == "empalme_indec_1980_2005"
+    base_url = url
+    if base_url not in _CACHE_CUENTAS_CORRIDA:
+        if es_archivo and not simular:
+            crudo, ficha = cn.archivo_historico(CRUDOS)
+            body = crudo.read_bytes()
+            if len(body) != ficha["bytes"] or sha(body) != ficha["sha256"]:
+                raise FalloFuente("La copia del archivo histórico no coincide con su huella oficial verificada")
+            resultado = (url, 200, body, 0, crudo)
+        else:
+            respuesta = None
+            if not es_archivo:
+                estado, pagina, intentos = descargar(url, simular)
+                if estado != 200:
+                    respuesta = (url, estado, b"", intentos)
+                else:
+                    try:
+                        url = cn.url_vigente(pagina)
+                    except ValueError as e:
+                        raise FalloFuente(str(e), consultas=[{"url": url, "estado_http": estado, "sha256": sha(pagina)}]) from e
+            if respuesta is None:
+                respuesta = (url, *descargar(url, simular))
+            url, estado, body, intentos = respuesta
+            crudo = None
+            if estado == 200 and body:
+                huella = sha(body)
+                crudo = cn.libro_consultado(CRUDOS, huella)
+                crudo.parent.mkdir(parents=True, exist_ok=True)
+                if not crudo.is_file():
+                    escribir_atomico(str(crudo), body)
+                elif sha(crudo.read_bytes()) != huella:
+                    raise FalloFuente("El crudo compartido del cuadro del INDEC fue modificado")
+            resultado = (url, estado, body, intentos, crudo)
+        _CACHE_CUENTAS_CORRIDA[base_url] = resultado
+    return _CACHE_CUENTAS_CORRIDA[base_url]
 
 
 def bajar(clave, src, desde, simular, ahora):
@@ -363,15 +425,18 @@ def bajar(clave, src, desde, simular, ahora):
     while True:
         url = url_de(src, desde, off)
         t0 = time.time()
+        crudo_compartido = None
         compartido = src["fuente"] == "indec" and src["id"] == "ipc" and not simular
-        if compartido and url in _CACHE_IPC_CORRIDA:
+        if src.get("formato_cuentas"):
+            url, est, body, nint, crudo_compartido = bajar_cuadro_cuentas(src, url, simular)
+        elif compartido and url in _CACHE_IPC_CORRIDA:
             est, body, nint = _CACHE_IPC_CORRIDA[url]
         else:
             est, body, nint = descargar(url, simular)
             if compartido and est == 200 and body:
                 _CACHE_IPC_CORRIDA[url] = (est, body, nint)
         ms = round((time.time() - t0) * 1000)
-        m = guardar_crudo(clave, src, url, est, body, ahora, pag, nint, ms)
+        m = guardar_crudo(clave, src, url, est, body, ahora, pag, nint, ms, crudo_compartido)
         consultas.append({k: m[k] for k in ("fuente", "url", "consulta", "sha256", "intentos", "ms", "estado_http")})
         if est != 200 or not body:
             detalle = (f"la fuente respondió {est or 'sin conexión o tiempo agotado'}"
@@ -419,7 +484,11 @@ def bajar_offline(clave, src):
         m = json.load(open(mfile, encoding="utf-8"))
         if m.get("estado_http") != 200 or not m.get("archivo"):
             raise FalloFuente("la última corrida guardada de esta serie falló")
-        b = open(os.path.join(d, m["archivo"]), "rb").read()
+        if src.get("formato_cuentas"):
+            import cuentas_nacionales
+            b = cuentas_nacionales.ruta_crudo(d, m["archivo"], CRUDOS).read_bytes()
+        else:
+            b = open(os.path.join(d, m["archivo"]), "rb").read()
         if sha(b) != m["sha256"]:
             raise FalloFuente(f"el crudo {m['archivo']} no coincide con su huella: fue modificado")
         p, _, _ = leer_pagina(src, b); pares += p
@@ -447,8 +516,7 @@ def agregar(pares, cat, src, corte):
         if v is None:
             continue
         t = mi(fecha[:7])
-        if f == "T":
-            t = t - t % 3 + 2
+        t = t - t % PASO[f] + cierre(f)
         grupos.setdefault(t, []).append((fecha, float(v) * escala))
     out, parc, falt = {}, {}, {}
     minc = cat.get("cobertura_minima", 0.75)
@@ -483,12 +551,12 @@ def agregar(pares, cat, src, corte):
 def a_serie(per, freq, falt=None):
     """{período: valor} → serie continua con null en los faltantes (no se imputa nada por defecto). Los períodos cerrados que
     quedaron como faltantes por cobertura también entran, como null, para que la serie llegue hasta el último período cerrado."""
-    paso = 3 if freq == "T" else 1
+    paso = PASO[freq]
     ts = sorted(set(per) | set(falt or {}))
     if not ts:
         return None
     v = [per.get(t) for t in range(ts[0], ts[-1] + 1, paso)]
-    return {"start": lab(ts[0] - (2 if freq == "T" else 0)), "v": v}
+    return {"start": lab(ts[0] - cierre(freq)), "v": v}
 
 
 def imputar(serie, cat):
@@ -498,10 +566,11 @@ def imputar(serie, cat):
         return [], []
     if pol != "geometrica_aislada":
         raise ValueError(f"política de faltantes desconocida: {pol}")
-    v, paso, ik, iv = serie["v"], 3 if cat.get("f") == "T" else 1, [], []
+    paso = PASO[cat.get("f", "M")]
+    v, ik, iv = serie["v"], [], []
     for i in range(1, len(v) - 1):
         if v[i] is None and v[i - 1] is not None and v[i + 1] is not None and v[i - 1] > 0 and v[i + 1] > 0:
-            ik.append(lab(mi(serie["start"]) + (2 if cat.get("f") == "T" else 0) + paso * i)); iv.append(math.sqrt(v[i - 1] * v[i + 1]))
+            ik.append(lab(mi(serie["start"]) + paso - 1 + paso * i)); iv.append(math.sqrt(v[i - 1] * v[i + 1]))
     return ik, iv
 
 
@@ -556,7 +625,7 @@ def leer_publicado(clave, data):
 def validar(cat, pub, nueva):
     """Devuelve (ok, motivo, cambios, alertas). Todos los cambios de valores ya publicados se registran; las alertas son los que
     superan la tolerancia. Un cambio masivo se rechaza."""
-    paso = 3 if cat.get("f") == "T" else 1
+    paso = PASO[cat.get("f", "M")]
     if any(x is not None and not (isinstance(x, (int, float)) and math.isfinite(x)) for x in nueva["v"]):
         return False, "valores no numéricos", [], []
     lo, hi = cat.get("rango", [-math.inf, math.inf])
@@ -590,10 +659,10 @@ def recortar_futuro(cat, nueva, ahora):
     """Solo publica períodos cerrados: nada del mes en curso ni posterior (por ejemplo, aumentos del salario mínimo ya
     decretados para meses futuros). El mes en curso de una serie diaria va aparte como dato parcial. Así la malla de la
     plataforma termina en el último mes cerrado. Devuelve la serie y los períodos omitidos."""
-    paso = 3 if cat.get("f") == "T" else 1
+    paso = PASO[cat.get("f", "M")]
     t0 = mi(nueva["start"]); tope = ahora.year * 12 + ahora.month - 2
     v = list(nueva["v"]); omit = []
-    while v and t0 + paso * (len(v) - 1) + (2 if paso == 3 else 0) > tope:
+    while v and t0 + paso * (len(v) - 1) + paso - 1 > tope:
         omit.append(lab(t0 + paso * (len(v) - 1))); v.pop()
     return {"start": nueva["start"], "v": v}, omit[::-1] or None
 
@@ -605,7 +674,7 @@ def conservar_tramo_manual(cat, pub, nueva):
     md = cat.get("manual_desde")
     if not md or pub is None:
         return nueva, None
-    paso = 3 if cat.get("f") == "T" else 1
+    paso = PASO[cat.get("f", "M")]
     t0n, t0p = mi(nueva["start"]), mi(pub["start"])
     finn, finp = t0n + paso * (len(nueva["v"]) - 1), t0p + paso * (len(pub["v"]) - 1)
     if finn >= finp or finn + paso < mi(md):
@@ -620,7 +689,7 @@ def proteger_historia(cat, pub, nueva):
     Devuelve la serie a publicar y las decisiones tomadas, una por período."""
     if pub is None:
         return nueva, []
-    paso = 3 if cat.get("f") == "T" else 1
+    paso = PASO[cat.get("f", "M")]
     t0p, t0n = mi(pub["start"]), mi(nueva["start"])
     retiros = cat.get("retiros", {})
     v = list(nueva["v"]); dec = []
@@ -730,6 +799,12 @@ def catalogo_js(cat, estado, rid):
                   "ultimo_periodo": e.get("ultimo_periodo"), "incorporado": e.get("incorporado"), "ultima_consulta": (e.get("consultas") or [{}])[-1].get("consulta"),
                   "origen": e.get("origen"), "parcial": e.get("parcial"), "error": e.get("ultimo_error"),
                   "vigencia": c.get("vigencia"), "rezago_esperado": c.get("rezago_esperado_meses"), "manual_desde": c.get("manual_desde"), "notas_auditoria": c.get("notas_auditoria")}
+        if c.get("cuentas_nacionales"):
+            detalle = dict(c["cuentas_nacionales"])
+            consulta = next((q for q in reversed(e.get("consultas") or []) if q.get("sha256")), {})
+            if consulta:
+                detalle.update(archivo=consulta["url"], sha256=consulta["sha256"])
+            pub[k]["cuentas_nacionales"] = detalle
     for k, txt in cat.get("manuales", {}).items():
         pub[k] = {"id": "manual:" + k, "fuente": "manual", "manual": True, "descripcion": txt}
     return ("// Generado por actualizar_datos.py: catálogo de series publicado (metadatos, procedencia y estado).\nwindow.ECO_CAT = "
@@ -738,6 +813,7 @@ def catalogo_js(cat, estado, rid):
 
 def correr(simular=None, offline=False, solo=None):
     _CACHE_IPC_CORRIDA.clear()
+    _CACHE_CUENTAS_CORRIDA.clear()
     cat = json.load(open(CATALOGO, encoding="utf-8"))
     ahora = dt.datetime.now().replace(microsecond=0)
     if os.environ.get("ECOARG_AHORA"):
@@ -774,10 +850,10 @@ def correr(simular=None, offline=False, solo=None):
                         else:
                             pares, meta, cons = bajar(clave, src, desde, simular, ahora)
                         consultas += cons
-                        MAPF = {"day": "D", "month": "M", "quarter": "T"}
+                        MAPF = {"day": "D", "month": "M", "quarter": "T", "year": "A"}
                         if src["frecuencia_nativa"] == "auto":  # la toma de la metadata de la fuente; sin metadata, la de publicación
                             src["frecuencia_nativa"] = MAPF.get(meta.get("frecuencia"), c.get("f", "M"))
-                            if "DMT".index(src["frecuencia_nativa"]) > "DMT".index(c.get("f", "M")):
+                            if "DMTA".index(src["frecuencia_nativa"]) > "DMTA".index(c.get("f", "M")):
                                 raise FalloFuente(f"la fuente informa frecuencia '{meta.get('frecuencia')}', más baja que la de publicación ({c.get('f', 'M')})")
                         elif meta.get("frecuencia") and MAPF.get(meta["frecuencia"]) != src["frecuencia_nativa"]:
                             raise FalloFuente(f"la fuente informa frecuencia '{meta['frecuencia']}' y el catálogo dice {src['frecuencia_nativa']}")
@@ -802,7 +878,7 @@ def correr(simular=None, offline=False, solo=None):
                     raise ValueError("la fuente no trajo ningún período cerrado")
                 ini = pub["start"] if pub else c.get("desde")
                 if ini and mi(nueva["start"]) < mi(ini):
-                    k0 = (mi(ini) - mi(nueva["start"])) // (3 if c.get("f") == "T" else 1)
+                    k0 = (mi(ini) - mi(nueva["start"])) // PASO[c.get("f", "M")]
                     nueva = {"start": ini, "v": nueva["v"][k0:]}
                 nueva, futuros = recortar_futuro(c, nueva, ahora)
                 nueva, tramo_manual = conservar_tramo_manual(c, pub, nueva)
@@ -832,9 +908,9 @@ def correr(simular=None, offline=False, solo=None):
                     alertas.append({"serie": clave, "detalle": f"{x['periodo']}: la fuente lo dejó sin valor; se conserva el publicado ({x['antes']}) hasta que haya un retiro oficial declarado"})
             cambios = [x for x in cambios if not any(z["periodo"] == x["periodo"] and z["decision"] == "retenido" for z in decisiones)]
             ik, iv = imputar(nueva, c)
-            paso = 3 if c.get("f") == "T" else 1
-            fin_nuevo = lab(mi(nueva["start"]) + (2 if c.get("f") == "T" else 0) + paso * (len(nueva["v"]) - 1))
-            fin_pub = lab(mi(pub["start"]) + (2 if c.get("f") == "T" else 0) + paso * (len(pub["v"]) - 1)) if pub else None
+            paso = PASO[c.get("f", "M")]
+            fin_nuevo = lab(mi(nueva["start"]) + (paso - 1) + paso * (len(nueva["v"]) - 1))
+            fin_pub = lab(mi(pub["start"]) + (paso - 1) + paso * (len(pub["v"]) - 1)) if pub else None
             extra = {"pp": lab(parcial["t"]) if parcial else None, "pv": parcial.get("valor") if parcial else None, "pc": parcial.get("corte") if parcial else None,
                      "ik": ik or None, "iv": iv or None}
             body = publicar_entrada(clave, c, nueva, body_pub, extra)
@@ -843,7 +919,7 @@ def correr(simular=None, offline=False, solo=None):
                 datajs.upsert(f"{clave}: {body}", data)
             (res["publicadas"] if cambio else res["sin_cambios"]).append(clave)
             for x in cambios:
-                revs.append({"release": rid, "serie": clave, **x, "fuente": origen.get(mi(x["periodo"]) + (2 if c.get("f") == "T" else 0)), "consultas": [q.get("url") for q in consultas]})
+                revs.append({"release": rid, "serie": clave, **x, "fuente": origen.get(mi(x["periodo"]) + (paso - 1)), "consultas": [q.get("url") for q in consultas]})
             e = estado["series"].setdefault(clave, {})
             if fin_pub != fin_nuevo:
                 e["incorporado"] = {"periodo": fin_nuevo, "fecha": rid}
@@ -897,7 +973,7 @@ def correr(simular=None, offline=False, solo=None):
                 if "nativas/" + n not in arch:
                     os.makedirs(os.path.join(stg, "nativas"), exist_ok=True); shutil.copy(ruta(os.path.join("releases", prev, "nativas", n)), os.path.join(stg, "nativas", n))
                     arch["nativas/" + n] = sha(open(os.path.join(stg, "nativas", n), "rb").read())
-        codigo = {n: sha(open(os.path.join(HERE, n), "rb").read()) for n in ("actualizar_datos.py", "datajs.py") if os.path.exists(os.path.join(HERE, n))}
+        codigo = {n: sha(open(os.path.join(HERE, n), "rb").read()) for n in ("actualizar_datos.py", "datajs.py", "cuentas_nacionales.py") if os.path.exists(os.path.join(HERE, n))}
         codigo["catalogo_series.json"] = sha(open(CATALOGO, "rb").read())
         json.dump({"release": rid, "fecha": ahora.isoformat(timespec="seconds"), "previa": prev, "archivos": arch, "codigo": codigo, "resultado": {k: v for k, v in res.items() if k != "release"}},
                   open(os.path.join(stg, "release.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

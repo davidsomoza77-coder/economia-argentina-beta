@@ -1,5 +1,5 @@
 {
-  "descripcion": "Catálogo de series que actualiza actualizar_datos.py. La primera fuente es la principal; las siguientes solo extienden los meses que la principal todavía no publicó, con control de empalme. Las series sin fuente automática (población, deuda puntual) se mantienen a mano y figuran en manuales. Campos: tipo (stock, flujo, tasa, índice o precio) define la agregación a la frecuencia de publicación; frecuencia_nativa D, M, T o auto (la informa la fuente); politica_na 'na' deja los faltantes como faltantes y solo 'geometrica_aislada' imputa, con motivo y aparte de los datos.",
+  "descripcion": "Catálogo de series que actualiza actualizar_datos.py. La primera fuente es la principal; las siguientes solo extienden los meses que la principal todavía no publicó, con control de empalme. Las series sin fuente automática (población, deuda puntual) se mantienen a mano y figuran en manuales. Campos: tipo (stock, flujo, tasa, índice o precio) define la agregación a la frecuencia de publicación; frecuencia_nativa D, M, T, A o auto (la informa la fuente); politica_na 'na' deja los faltantes como faltantes y solo 'geometrica_aislada' imputa, con motivo y aparte de los datos.",
   "manuales": {
     "pob": "Proyecciones de población del INDEC (cuadro 1): se publican por única vez con cada censo.",
     "deudaac": "Dato puntual del boletín mensual de la Secretaría de Finanzas (PDF, sin API)."
@@ -1356,6 +1356,283 @@
       },
       "politica_na": "na",
       "unidad_fuente": "Millones de pesos"
+    },
+    "pibr_indec_1980_2005_trim": {
+      "nombre": "PIB real histórico de Argentina, base 1993 (trimestral anualizado)",
+      "f": "T",
+      "frecuencia_nativa": "T",
+      "desde": "1980-01",
+      "fuentes": [
+        {
+          "fuente": "indec",
+          "id": "pbi_80-05_cuadro1.xls:trim",
+          "formato_cuentas": "empalme_indec_1980_2005"
+        }
+      ],
+      "rango": [
+        0,
+        10000000.0
+      ],
+      "tipo": "flujo",
+      "agregacion": "prom",
+      "unidad": "Millones de pesos a precios de 1993",
+      "categoria": "Actividad",
+      "etiquetas": [
+        "PIB",
+        "real",
+        "histórico",
+        "Producto Interno Bruto",
+        "cuentas nacionales"
+      ],
+      "fuente_texto": "INDEC",
+      "descripcion": "Empalme oficial del INDEC de las bases 1986 y 1993. Serie sin ajuste estacional, a precios de mercado de 1993. Edición histórica 1980–2005.",
+      "vigencia": "historica",
+      "politica_na": "na",
+      "cuentas_nacionales": {
+        "base": 1993,
+        "variante": "Empalme oficial INDEC, bases 1986 y 1993",
+        "ajuste": "Sin ajuste estacional",
+        "anualizado": true,
+        "estado": "Archivo histórico cerrado",
+        "fuente": "https://www.indec.gob.ar/ftp/nuevaweb/cuadros/17/pbi_80-05_cuadro1.xls",
+        "metodologia": "https://www.indec.gob.ar/ftp/nuevaweb/cuadros/17/pbi_80-05_Metodologia.doc"
+      }
+    },
+    "pibr_indec_1980_2005_anual": {
+      "nombre": "PIB real histórico de Argentina, base 1993 (anual)",
+      "f": "A",
+      "frecuencia_nativa": "A",
+      "desde": "1980-01",
+      "fuentes": [
+        {
+          "fuente": "indec",
+          "id": "pbi_80-05_cuadro1.xls:anual",
+          "formato_cuentas": "empalme_indec_1980_2005"
+        }
+      ],
+      "rango": [
+        0,
+        10000000.0
+      ],
+      "tipo": "flujo",
+      "agregacion": "prom",
+      "unidad": "Millones de pesos a precios de 1993",
+      "categoria": "Actividad",
+      "etiquetas": [
+        "PIB",
+        "real",
+        "histórico",
+        "Producto Interno Bruto",
+        "cuentas nacionales"
+      ],
+      "fuente_texto": "INDEC",
+      "descripcion": "Empalme oficial del INDEC de las bases 1986 y 1993. Serie sin ajuste estacional, a precios de mercado de 1993. Edición histórica 1980–2005.",
+      "vigencia": "historica",
+      "politica_na": "na",
+      "cuentas_nacionales": {
+        "base": 1993,
+        "variante": "Empalme oficial INDEC, bases 1986 y 1993",
+        "ajuste": "Sin ajuste estacional",
+        "anualizado": false,
+        "estado": "Archivo histórico cerrado",
+        "fuente": "https://www.indec.gob.ar/ftp/nuevaweb/cuadros/17/pbi_80-05_cuadro1.xls",
+        "metodologia": "https://www.indec.gob.ar/ftp/nuevaweb/cuadros/17/pbi_80-05_Metodologia.doc"
+      }
+    },
+    "capital_fijo_real_indec": {
+      "nombre": "Formación bruta de capital fijo real, base 2004 (trimestral anualizado)",
+      "f": "T",
+      "frecuencia_nativa": "T",
+      "desde": "2004-01",
+      "fuentes": [
+        {
+          "fuente": "indec",
+          "id": "oferta-demanda-cuadro-1:P51b",
+          "formato_cuentas": "oferta_demanda_2004",
+          "codigo": "P51b",
+          "etiqueta": "Formación bruta de capital fijo"
+        }
+      ],
+      "rango": [
+        0,
+        100000000.0
+      ],
+      "tipo": "flujo",
+      "agregacion": "prom",
+      "unidad": "Millones de pesos a precios de 2004",
+      "categoria": "Actividad",
+      "etiquetas": [
+        "real",
+        "cuentas nacionales",
+        "oferta y demanda globales"
+      ],
+      "fuente_texto": "INDEC",
+      "descripcion": "Cuadro 1 del INDEC. Serie original sin ajuste estacional, a precios de 2004. El total anual equivale al promedio de los cuatro trimestres anualizados.",
+      "politica_na": "na",
+      "cuentas_nacionales": {
+        "base": 2004,
+        "variante": "Publicación oficial INDEC, cuadro 1",
+        "ajuste": "Sin ajuste estacional",
+        "anualizado": true,
+        "estado": "Serie vigente",
+        "fuente": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-9-47"
+      }
+    },
+    "consumo_privado_real_indec": {
+      "nombre": "Consumo privado real, base 2004 (trimestral anualizado)",
+      "f": "T",
+      "frecuencia_nativa": "T",
+      "desde": "2004-01",
+      "fuentes": [
+        {
+          "fuente": "indec",
+          "id": "oferta-demanda-cuadro-1:P3_S14_S15",
+          "formato_cuentas": "oferta_demanda_2004",
+          "codigo": "P3_S14_S15",
+          "etiqueta": "Consumo privado"
+        }
+      ],
+      "rango": [
+        0,
+        100000000.0
+      ],
+      "tipo": "flujo",
+      "agregacion": "prom",
+      "unidad": "Millones de pesos a precios de 2004",
+      "categoria": "Actividad",
+      "etiquetas": [
+        "real",
+        "cuentas nacionales",
+        "oferta y demanda globales"
+      ],
+      "fuente_texto": "INDEC",
+      "descripcion": "Cuadro 1 del INDEC. Serie original sin ajuste estacional, a precios de 2004. El total anual equivale al promedio de los cuatro trimestres anualizados.",
+      "politica_na": "na",
+      "cuentas_nacionales": {
+        "base": 2004,
+        "variante": "Publicación oficial INDEC, cuadro 1",
+        "ajuste": "Sin ajuste estacional",
+        "anualizado": true,
+        "estado": "Serie vigente",
+        "fuente": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-9-47"
+      }
+    },
+    "consumo_publico_real_indec": {
+      "nombre": "Consumo público real, base 2004 (trimestral anualizado)",
+      "f": "T",
+      "frecuencia_nativa": "T",
+      "desde": "2004-01",
+      "fuentes": [
+        {
+          "fuente": "indec",
+          "id": "oferta-demanda-cuadro-1:P3_S13",
+          "formato_cuentas": "oferta_demanda_2004",
+          "codigo": "P3_S13",
+          "etiqueta": "Consumo público"
+        }
+      ],
+      "rango": [
+        0,
+        100000000.0
+      ],
+      "tipo": "flujo",
+      "agregacion": "prom",
+      "unidad": "Millones de pesos a precios de 2004",
+      "categoria": "Actividad",
+      "etiquetas": [
+        "real",
+        "cuentas nacionales",
+        "oferta y demanda globales"
+      ],
+      "fuente_texto": "INDEC",
+      "descripcion": "Cuadro 1 del INDEC. Serie original sin ajuste estacional, a precios de 2004. El total anual equivale al promedio de los cuatro trimestres anualizados.",
+      "politica_na": "na",
+      "cuentas_nacionales": {
+        "base": 2004,
+        "variante": "Publicación oficial INDEC, cuadro 1",
+        "ajuste": "Sin ajuste estacional",
+        "anualizado": true,
+        "estado": "Serie vigente",
+        "fuente": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-9-47"
+      }
+    },
+    "exportaciones_reales_indec": {
+      "nombre": "Exportaciones reales de bienes y servicios, base 2004 (trimestral anualizado)",
+      "f": "T",
+      "frecuencia_nativa": "T",
+      "desde": "2004-01",
+      "fuentes": [
+        {
+          "fuente": "indec",
+          "id": "oferta-demanda-cuadro-1:P6",
+          "formato_cuentas": "oferta_demanda_2004",
+          "codigo": "P6",
+          "etiqueta": "Exportaciones FOB"
+        }
+      ],
+      "rango": [
+        0,
+        100000000.0
+      ],
+      "tipo": "flujo",
+      "agregacion": "prom",
+      "unidad": "Millones de pesos a precios de 2004",
+      "categoria": "Actividad",
+      "etiquetas": [
+        "real",
+        "cuentas nacionales",
+        "oferta y demanda globales"
+      ],
+      "fuente_texto": "INDEC",
+      "descripcion": "Cuadro 1 del INDEC. Serie original sin ajuste estacional, a precios de 2004. El total anual equivale al promedio de los cuatro trimestres anualizados.",
+      "politica_na": "na",
+      "cuentas_nacionales": {
+        "base": 2004,
+        "variante": "Publicación oficial INDEC, cuadro 1",
+        "ajuste": "Sin ajuste estacional",
+        "anualizado": true,
+        "estado": "Serie vigente",
+        "fuente": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-9-47"
+      }
+    },
+    "importaciones_reales_indec": {
+      "nombre": "Importaciones reales de bienes y servicios, base 2004 (trimestral anualizado)",
+      "f": "T",
+      "frecuencia_nativa": "T",
+      "desde": "2004-01",
+      "fuentes": [
+        {
+          "fuente": "indec",
+          "id": "oferta-demanda-cuadro-1:P7",
+          "formato_cuentas": "oferta_demanda_2004",
+          "codigo": "P7",
+          "etiqueta": "Importaciones FOB"
+        }
+      ],
+      "rango": [
+        0,
+        100000000.0
+      ],
+      "tipo": "flujo",
+      "agregacion": "prom",
+      "unidad": "Millones de pesos a precios de 2004",
+      "categoria": "Actividad",
+      "etiquetas": [
+        "real",
+        "cuentas nacionales",
+        "oferta y demanda globales"
+      ],
+      "fuente_texto": "INDEC",
+      "descripcion": "Cuadro 1 del INDEC. Serie original sin ajuste estacional, a precios de 2004. El total anual equivale al promedio de los cuatro trimestres anualizados.",
+      "politica_na": "na",
+      "cuentas_nacionales": {
+        "base": 2004,
+        "variante": "Publicación oficial INDEC, cuadro 1",
+        "ajuste": "Sin ajuste estacional",
+        "anualizado": true,
+        "estado": "Serie vigente",
+        "fuente": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-9-47"
+      }
     },
     "pibn": {
       "nombre": "PIB a precios corrientes (millones de pesos, trimestral anualizado)",

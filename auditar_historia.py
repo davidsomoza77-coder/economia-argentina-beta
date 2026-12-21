@@ -51,6 +51,8 @@ def obs_de_crudos(crudos, rid, clave, src):
             return pd.Series(dtype="float64")
         rid = os.path.basename(metas[-1]).split("_")[0]
     pat = os.path.join(crudos, src["fuente"], clave, f"{rid}_{src['fuente']}_*")
+    if src.get("formato_cuentas"):
+        return obs_cuentas_indec(crudos, pat, src)
     obs = []
     for f in sorted(x for x in glob.glob(pat) if not x.endswith(".meta.json")):
         mf = f.rsplit(".", 1)[0] + ".meta.json"
@@ -138,20 +140,55 @@ def obs_de_crudos(crudos, rid, clave, src):
     return s
 
 
+def obs_cuentas_indec(crudos, pat, src):
+    """Reconstrucción independiente de los niveles publicados desde el cuadro oficial."""
+    import hashlib
+    from cuentas_nacionales import ruta_crudo
+
+    archivos = sorted(glob.glob(pat + ".meta.json"))
+    if len(archivos) != 1:
+        return pd.Series(dtype="float64")
+    with open(archivos[0], encoding="utf-8") as f:
+        meta = json.load(f)
+    if meta["estado_http"] != 200 or not meta["archivo"]:
+        return pd.Series(dtype="float64")
+    path = ruta_crudo(os.path.dirname(archivos[0]), meta["archivo"], crudos)
+    if hashlib.sha256(path.read_bytes()).hexdigest() != meta["sha256"]:
+        raise ValueError(f"Huella divergente en {path.name}")
+    anual = src.get("frecuencia_nativa") == "A"
+    if src["formato_cuentas"] == "empalme_indec_1980_2005":
+        hoja = pd.read_excel(path, sheet_name=0, header=None, engine="xlrd")
+        periodos = hoja.iloc[:, 0]
+        anios = pd.to_numeric(periodos, errors="coerce").ffill()
+        meses = periodos.map({"I": 1, "II": 4, "III": 7, "IV": 10})
+        if anual:
+            meses = pd.to_numeric(periodos, errors="coerce").where(lambda a: a.isna(), 1)
+        niveles = hoja.iloc[:, 26]
+    else:
+        hoja = pd.read_excel(path, sheet_name="cuadro 1", header=None, engine="xlrd")
+        anios = pd.to_numeric(hoja.iloc[3].astype(str).str.extract(r"^(20\d{2})", expand=False), errors="coerce").ffill()
+        meses = pd.to_numeric(hoja.iloc[4].astype(str).str.extract(r"^([1-4]).*trimestre", expand=False), errors="coerce") * 3 - 2
+        niveles = hoja.loc[hoja.iloc[:, 0].astype(str).str.strip().eq(src["codigo"])].iloc[0]
+    validas = anios.notna() & meses.notna() & niveles.notna()
+    fechas = pd.to_datetime({"year": anios[validas].astype(int), "month": meses[validas].astype(int), "day": 1})
+    return pd.Series(niveles[validas].astype(float).to_numpy(), index=fechas, dtype="float64").sort_index()
+
+
 def recalcular(cat, s, src, corte):
     """Serie nativa → {período (mes de cierre): valor} con la regla documentada. corte: fecha de la consulta."""
     f = cat.get("f", "M")
     agg = src.get("agregacion") or cat.get("agregacion") or {"stock": "fin", "flujo": "suma"}.get(cat.get("tipo"), "prom")
     agg = {"end_of_period": "fin", "avg": "prom", "sum": "suma"}.get(agg, agg)
     nat = src.get("frecuencia_nativa", cat.get("frecuencia_nativa", "auto"))
-    if nat not in ("D", "M", "T") and len(s) > 1:  # "auto": se deduce del espaciado de las fechas
+    if nat not in ("D", "M", "T", "A") and len(s) > 1:  # "auto": se deduce del espaciado de las fechas
         gap = pd.Series(s.index).diff().dt.days.median()
         nat = "D" if gap <= 7 else "M" if gap <= 45 else "T"
     minc = cat.get("cobertura_minima", 0.75)
     tope = corte.year * 12 + corte.month - 2  # último mes cerrado
     if s.empty:
         return {}
-    k = s.index.map(lambda d: per_m(d) - (per_m(d) % 3) + 2 if f == "T" else per_m(d))
+    paso = {"M": 1, "T": 3, "A": 12}[f]
+    k = s.index.map(lambda d: per_m(d) // paso * paso + paso - 1)
     out = {}
     for t, g in s.groupby(k):
         if t > tope:
@@ -211,8 +248,8 @@ def auditar(crudos, data_js, rid, series=None, revs=None, ahora=None, catalogo=N
         a_verificar.append(clave)
     for clave in a_verificar:
         c, p = cat[clave], D[clave]
-        f = c.get("f", "M"); paso = 3 if f == "T" else 1
-        t0 = int(p["start"][:4]) * 12 + int(p["start"][5:7]) - 1 + (2 if f == "T" else 0)
+        f = c.get("f", "M"); paso = {"M": 1, "T": 3, "A": 12}[f]
+        t0 = int(p["start"][:4]) * 12 + int(p["start"][5:7]) - 1 + (paso - 1)
         pub = {t0 + paso * j: v for j, v in enumerate(p["v"])}
         partes = []
         for src in c["fuentes"]:
