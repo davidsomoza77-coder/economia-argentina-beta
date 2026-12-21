@@ -838,7 +838,7 @@ def correr(simular=None, offline=False, solo=None):
             if solo and clave not in solo:
                 continue
             pub, body_pub = leer_publicado(clave, data)
-            desde = c.get("desde", pub["start"] if pub else "2016-01")
+            desde = c.get("inicio_historico_verificado") or c.get("desde", pub["start"] if pub else "2016-01")
             linea = {"corrida": rid, "serie": clave}
             partes, consultas, corte, metas = [], [], ahora.date(), {}
             try:
@@ -876,7 +876,7 @@ def correr(simular=None, offline=False, solo=None):
                 nueva = a_serie(per, c.get("f", "M"), {t: 1 for _, _, _, falt, _ in partes for t in falt if t not in per and t > max(per)} if per else None)
                 if nueva is None:
                     raise ValueError("la fuente no trajo ningún período cerrado")
-                ini = pub["start"] if pub else c.get("desde")
+                ini = c.get("inicio_historico_verificado") or (pub["start"] if pub else c.get("desde"))
                 if ini and mi(nueva["start"]) < mi(ini):
                     k0 = (mi(ini) - mi(nueva["start"])) // PASO[c.get("f", "M")]
                     nueva = {"start": ini, "v": nueva["v"][k0:]}
@@ -921,8 +921,11 @@ def correr(simular=None, offline=False, solo=None):
             for x in cambios:
                 revs.append({"release": rid, "serie": clave, **x, "fuente": origen.get(mi(x["periodo"]) + (paso - 1)), "consultas": [q.get("url") for q in consultas]})
             e = estado["series"].setdefault(clave, {})
-            if fin_pub != fin_nuevo:
+            inicio_ampliado = pub and nueva["start"] < pub["start"]
+            if fin_pub != fin_nuevo or inicio_ampliado:
                 e["incorporado"] = {"periodo": fin_nuevo, "fecha": rid}
+                if inicio_ampliado:
+                    e["incorporado"]["inicio_nuevo"] = nueva["start"]
             e.update({"ultimo_periodo": fin_nuevo, "consultas": consultas, "origen": segmentos_origen(origen), "parcial": {"periodo": lab(parcial["t"]), "n": parcial["n"], "corte": parcial["corte"]} if parcial else None,
                       "faltantes": faltantes or None, "imputados": dict(zip(ik, iv)) or None, "huella_valores": sha(json.dumps(nueva).encode())[:16]})
             e.pop("ultimo_error", None)

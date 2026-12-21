@@ -1683,12 +1683,16 @@
     "pibr": {
       "nombre": "PIB a precios de 2004 (millones de pesos de 2004, trimestral anualizado)",
       "f": "T",
+      "inicio_historico_verificado": "2004-01",
+      "agregacion": "prom",
       "fuentes": [
         {
           "fuente": "indec",
           "id": "pibr",
           "frecuencia_nativa": "T",
-          "archivo": "sh_oferta_demanda_12_26.xls"
+          "formato_cuentas": "oferta_demanda_2004",
+          "codigo": "B1b",
+          "etiqueta": "Producto interno bruto"
         },
         {
           "fuente": "datosgob",
@@ -1712,6 +1716,15 @@
         "tolerancia": 0.01
       },
       "politica_na": "na",
+      "descripcion": "Cuadro 1 del INDEC. Serie original sin ajuste estacional, a precios de 2004. El año equivale al promedio de los cuatro trimestres anualizados.",
+      "cuentas_nacionales": {
+        "base": 2004,
+        "variante": "Publicación oficial INDEC, cuadro 1",
+        "ajuste": "Sin ajuste estacional",
+        "anualizado": true,
+        "estado": "Serie vigente",
+        "fuente": "https://www.indec.gob.ar/Nivel4/Tema/3/9/47"
+      },
       "unidad_fuente": "Millones de pesos a precios de 2004",
       "fuente_texto": "INDEC",
       "notas_auditoria": [
