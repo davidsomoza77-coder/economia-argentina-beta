@@ -2,7 +2,7 @@
 
 import argparse
 from collections import defaultdict
-from datetime import date
+from datetime import date, datetime, timezone
 import json
 import math
 from pathlib import Path
@@ -112,7 +112,17 @@ def adquirir(work, catalogo, horas, workers, frecuencia=None):
                                 universe[id_]["categoria"] == "Tasas de interés de préstamos", id_))
     escribir_json(work / "inventario.json", {"variables": universe, "originales": proof,
                                              "cola": queue, "excepciones": exceptions})
-    pending = [id_ for id_ in queue if not (snapshots / f"{id_}.json").is_file()]
+    def vigente(id_):
+        sample = snapshots / f"{id_}.json"
+        if not sample.is_file():
+            return False
+        stored = json.loads(sample.read_text())
+        if stored["metadata"]["ultFechaInformada"] != universe[id_]["ultFechaInformada"]:
+            return False
+        return all((datetime.now(timezone.utc) - datetime.fromisoformat(p["consulta"])).total_seconds()
+                   < horas * 3600 for p in stored["originales"])
+
+    pending = [id_ for id_ in queue if not vigente(id_)]
     for id_, sample, error in procesar_lote(pending, lambda id_: descargar_serie(cache, universe[id_]), workers):
         if error:
             exceptions[id_] = {"estado": "descarga o esquema", "error": error}

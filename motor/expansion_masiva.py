@@ -54,7 +54,9 @@ def muestras(work, consultar_fallidas):
         kind, category = m["tipoSerie"], m["categoria"]
         family = ("Sector externo" if kind == "Tipo de cambio" or "reservas" in norm(m["descripcion"])
                   else "Moneda y finanzas")
-        proc = {"id_oficial": str(m["idVariable"]), "recurso": category, "url": bcra.URL,
+        link = bcra.BCRA.format(id=m["idVariable"], desde=m["primerFechaInformada"],
+                                hasta=m["ultFechaInformada"], lim=3000, off=0)
+        proc = {"id_oficial": str(m["idVariable"]), "recurso": category, "url": link,
                 "fuente": bcra.CATALOGO, "familia": family, "naturaleza": kind,
                 "unidad_original": m["unidadExpresion"], "moneda_declarada": m["moneda"],
                 "cobertura_original": [m.get("primerFechaObservada", z["observaciones"][0][0]),
@@ -80,9 +82,6 @@ def muestras(work, consultar_fallidas):
         cat = m["catalogo_id"]
         if not m["dataset_fuente"] and cat != "salud":
             consultar_fallidas[id_] = "Productor primario sin declarar"
-            continue
-        if cat == "sspre" and norm(m["serie_titulo"]).startswith("producto interno bruto"):
-            consultar_fallidas[id_] = "Referencia de PIB con escala en revisión"
             continue
         producer = m["dataset_fuente"] or "Ministerio de Salud · catálogo oficial"
         originals = (data.get(cat, {}).get("originales") or {}).values()

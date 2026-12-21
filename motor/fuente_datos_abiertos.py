@@ -12,8 +12,7 @@ import json
 
 META = "series-tiempo-metadatos.csv"
 VALORES = "series-tiempo-valores-csv.zip"
-# Las tasas de natalidad y mortalidad requieren confirmar la escala declarada;
-# el histórico de defunciones identifica cantidades y jurisdicción.
+# Los catálogos de presupuesto y salud requieren confirmar la escala declarada.
 DATASETS = {
     "obras": {
         "2": "Población", "3": "Infraestructura", "4": "Infraestructura",
@@ -26,7 +25,6 @@ DATASETS = {
     },
     "cultura": {"7cede781-9d4d-42d7-9329-b6c487dc405a": "Actividad"},
     "salud": {"76ce7d19-921d-4d17-bb20-73c1fe55f07e": "Población"},
-    "sspre": {"Clasificadores presupuestarios": "Sector público"},
 }
 
 
@@ -94,7 +92,4 @@ def muestras(work):
                     yield id_, None, "Calendario distinto del declarado"
                     continue
                 unit, desc = m["serie_unidades"], m["serie_descripcion"]
-                if cat == "sspre" and "expresado en pesos argentinos" in desc.lower():
-                    yield id_, None, "Unidad declarada en millones y descripción en pesos"
-                    continue
                 yield id_, (m, obs, families[dataset]), None
