@@ -208,7 +208,14 @@ function ivRun() { E.invalidarComun?.("ecoIv");
 // --- Tus datos (CSV)
 let CSV = null;
 let CSVTXT = null, CSVNAME = "", csvTicket=0;
-function csvLimpiarResultado(){E.invalidarComun?.('ecoCsv');E.invalidarNativo?.('ecoCsv');$("cvTab").tBodies[0].replaceChildren();$("cvTiles").replaceChildren();$("cvTabRepro")?.closest('p')?.remove();}
+function csvLimpiarResultado() {
+  E.invalidarComun?.("ecoCsv");
+  E.invalidarNativo?.("ecoCsv");
+  E.limpiarDiagnosticosLineales("cvLineal");
+  $("cvTab").tBodies[0].replaceChildren();
+  $("cvTiles").replaceChildren();
+  $("cvTabRepro")?.closest("p")?.remove();
+}
 function csvLimpiarArchivo(){CSV=null;CSVTXT=null;CSVNAME='';csvLimpiarResultado();$("cvDiag").replaceChildren();for(const id of ['cvY','cvE','cvG','cvX','cvZ'])$(id).replaceChildren();}
 // Huella del archivo (FNV-1a de 32 bits) para reconocer si el usuario vuelve a cargar el mismo CSV
 const fnv = t => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, "0") + "-" + t.length; };
@@ -235,7 +242,7 @@ function csvSetup() {
   $("cvTiles").innerHTML = tile("Archivo cargado", nf(CSV.n, 0) + " filas", CSV.head.length + " columnas, " + nums.length + " numéricas", true);
 }
 function csvRun() { csvLimpiarResultado();
-  const m = $("cvM").value; $("cvEL").hidden = $("cvZL").hidden = m !== "iv"; $("cvGL").hidden = !(m === "cl" || m === "fe");
+  const m = $("cvM").value; $("cvSeLabel").hidden = m !== "ols"; $("cvEL").hidden = $("cvZL").hidden = m !== "iv"; $("cvGL").hidden = !(m === "cl" || m === "fe");
   if (!CSV) return;
   const yk = $("cvY").value, xs = [...$("cvX").querySelectorAll("input:checked")].map(i => i.value).filter(k => k !== yk), ek = $("cvE").value, zs = [...$("cvZ").querySelectorAll("input:checked")].map(i => i.value), gk = $("cvG").value;
   if (!xs.length && m !== "iv") { $("cvMsg").innerHTML = '<p class="msg">Elegí la variable dependiente y al menos un regresor.</p>'; $("cvTab").tBodies[0].innerHTML = ""; return; }
@@ -244,20 +251,36 @@ function csvRun() { csvLimpiarResultado();
   if (ok.length < xs.length + 5) { $("cvMsg").innerHTML = '<p class="msg warn">Muy pocas filas completas.</p>'; return; }
   const y = ok.map(i => col(yk)[i]), X = ok.map(i => [1].concat(xs.map(k => col(k)[i])));
   let names = ["Constante"].concat(xs), r = null, extra = [];
-  if (m === "ols") r = E.ols(y, X, { se: "hc1" });
-  else if (m === "cl") r = E.ols(y, X, { se: "cluster", cl: ok.map(i => String(col(gk)[i])) });
+  const se = m === "cl" ? "cluster" : $("cvSe").value, cl = m === "cl" ? ok.map(i => String(col(gk)[i])) : null;
+  if (m === "ols" || m === "cl") r = E.ols(y, X, { se, cl, influence: true });
   else if (m === "logit" || m === "probit") { if (!y.every(v => v === 0 || v === 1)) { $("cvMsg").innerHTML = '<p class="msg warn">Para logit o probit la dependiente tiene que valer 0 o 1.</p>'; return; } r = E.binary(y, X, null, m); if (r) extra.push(tile("Pseudo R² de McFadden", nf(r.r2, 3), "")); }
   else if (m === "iv") { if (!zs.length) { $("cvMsg").innerHTML = '<p class="msg">Elegí la variable endógena y al menos un instrumento.</p>'; return; } const Xi = ok.map((i, j) => X[j].concat([col(ek)[i]])), Z = ok.map((i, j) => X[j].concat(zs.map(k => col(k)[i]))); r = E.tsls(y, Xi, Z); names = names.concat([ek + " (endógena)"]); if (r) { const fsr = r.fs, q = zs.length, Fz = fsr ? (() => { const idx = zs.map((_, j) => X[0].length + j); const W = E.wald(E.ols(ok.map(i => col(ek)[i]), Z, { se: "hc1" }), idx); return W ? W.W / q : null; })() : null; extra.push(tile("F de primera etapa", nf(Fz, 1), Fz != null && Fz < 10 ? "Instrumentos débiles" : "")); } }
   else if (m === "fe") { const g = ok.map(i => String(col(gk)[i])), ids = [...new Set(g)]; const P = E.panel(ok.map((i, j) => ({ u: ids.indexOf(g[j]), s: 0, y: y[j], x: xs.map(k => col(k)[i]) })), xs); r = P.fe; names = xs; extra.push(tile("Unidades", nf(ids.length, 0), "Efectos fijos por " + esc(gk))); }
   else if (m === "qr") { const b = E.qreg(y, X, 0.5); r = b ? { b, se: b.map(() => NaN), p: b.map(() => NaN), n: y.length, warn: b.conv ? [] : ["La regresión mediana no convergió en 200 iteraciones: los coeficientes son aproximados."] } : null; }
+  const lineal = m === "ols" || m === "cl", ids = ok.map(i => CSV.rowLines[i]);
+  const diag = lineal ? { vif: E.vif(X, names) } : null;
+  if (lineal && r) diag.influence = E.influence(r, y, ids);
+  if (diag) E.mostrarDiagnosticosLineales("cvLineal", diag, { idLabel: "Línea del CSV" });
   if (!r) { $("cvMsg").innerHTML = '<p class="msg warn">No se pudo estimar: ' + esc(E.olsErr || "variables colineales o sin variación") + '</p>'; return; }
-  E.capturarComun?.('ecoCsv',{metodo:'CSV · '+m,nombre:'Estimación de datos propios',especificacion:{y:yk,x:xs,metodo:m,endogena:m==='iv'?ek:null,instrumentos:m==='iv'?zs:[],grupo:['cl','fe'].includes(m)?gk:null,cuantil:m==='qr'?0.5:null},muestra:{n:r.n||y.length,desde:null,hasta:null,frecuencia:null},bloques:[E.bloqueComun(m,r,names,r.n||y.length)],insumos:[CSVTXT,ok,yk,xs,m,ek,zs,gk],privado:true,naturaleza:'privado',avisos:['Datos propios. No se incluyen filas originales. No hay cobertura temporal acreditada.']});
+  const especificacion = { y: yk, x: xs, metodo: m, endogena: m === "iv" ? ek : null, instrumentos: m === "iv" ? zs : [],
+    grupo: ["cl", "fe"].includes(m) ? gk : null, cuantil: m === "qr" ? 0.5 : null,
+    ...(lineal ? { covarianza: se, ...E.identidadLineal() } : {}) };
+  const muestra = { n: r.n || y.length, desde: null, hasta: null, frecuencia: null };
+  const avisos = ["Datos propios sin cobertura temporal acreditada. La captura común contiene resultados agregados.",
+    ...(lineal ? [E.avisosLineales.inferencia, E.avisosLineales.vif, E.avisosLineales.influencia] : [])];
+  E.capturarComun?.("ecoCsv", { metodo: "CSV · " + m, nombre: "Estimación de datos propios", especificacion, muestra,
+    bloques: [E.bloqueComun(m, r, names, r.n || y.length)], insumos: [CSVTXT, ok, yk, xs, m, ek, zs, gk],
+    privado: true, naturaleza: "privado", avisos, diagnosticos: diag ? { vif: diag.vif, covarianza: r.V, gl: r.df,
+      influence: { err: diag.influence.err, limits: diag.influence.limits } } : null });
   $("cvTab").tBodies[0].innerHTML = names.map((n, i) => `<tr><td>${esc(n)}</td><td>${nf(r.b[i], 4)}${isFinite(r.p[i]) ? stars(r.p[i]) : ""}</td><td>${isFinite(r.se[i]) ? nf(r.se[i], 4) : "–"}</td><td>${isFinite(r.p[i]) ? nf(r.p[i], 3) : "–"}</td></tr>`).join("");
   $("cvTiles").innerHTML = [tile("Observaciones usadas", nf(ok.length, 0), "De " + nf(CSV.n, 0) + " filas", true)].concat(r.r2 != null && m !== "logit" && m !== "probit" ? [tile("R²", nf(r.r2, 3), "")] : [], extra).join("");
-  if (window.APP.reproBtn && (m === "ols" || m === "cl")) window.APP.reproBtn("cvTab", "regresion_mis_datos.py", () => ({ titulo: "Regresión con datos propios: " + yk, y, X, names, se: m === "cl" ? "cluster" : "hc1", cl: m === "cl" ? ok.map(i => String(col(gk)[i])) : null, b: r.b, seV: r.se, V: r.V, metodo: m === "cl" ? "MCO con errores clusterizados" : "MCO con errores HC1" }));
+  if (window.APP.reproBtn && lineal) window.APP.reproBtn("cvTab", "regresion_mis_datos.py", () => ({
+    titulo: "Regresión con datos propios: " + yk, y, X, names, se, cl, b: r.b, V: r.V, metodo: "MCO · " + r.tipo,
+    ids, diagnostics: diag, metadata: { ...especificacion, muestra, avisos: [...avisos, ...r.warn] }
+  }));
   $("cvMsg").innerHTML = (m === "qr" ? '<p class="msg">La regresión mediana se muestra sin errores estándar en esta versión.</p>' : "") + (r.warn && r.warn.length ? '<p class="msg warn">' + r.warn.map(esc).join(" ") + '</p>' : "");
 }
-["cvM", "cvY", "cvE", "cvG"].forEach(id => $(id).addEventListener("change", csvRun)); ["cvX", "cvZ"].forEach(id => $(id).addEventListener("change", csvRun));
+["cvM", "cvSe", "cvY", "cvE", "cvG"].forEach(id => $(id).addEventListener("change", csvRun)); ["cvX", "cvZ"].forEach(id => $(id).addEventListener("change", csvRun));
 
 // --- Ejercicios guiados
 const goTo = (hash, navId, v, after) => { location.hash = hash; setTimeout(() => { const b = document.querySelector(`#${navId} button[data-v="${v}"]`); if (b) b.click(); if (after) setTimeout(after, 50); window.scrollTo({ top: 0 }); }, 30); };

@@ -1,0 +1,50 @@
+{
+  "report": {
+    "mensual": {
+      "n": 114,
+      "nAux": 113,
+      "se": [
+        "hc1",
+        "hc3"
+      ],
+      "release": "20261220T150828",
+      "datos": "9ea958cb182bfbb9582d"
+    },
+    "trimestral": {
+      "id": "eph_ag_des",
+      "fuente": "INDEC · EPH, cálculo de la plataforma",
+      "unidad": "%",
+      "f": "T",
+      "n": 38,
+      "nAux": 34,
+      "orden": 4,
+      "regresores": [
+        {
+          "id": "infm",
+          "tr": "niv",
+          "L": 0
+        }
+      ]
+    },
+    "csv": {
+      "sintético": true,
+      "n": 26,
+      "primeraLinea": 2,
+      "ultimaLinea": 31
+    },
+    "mincer": {
+      "trimestre": "2026T2",
+      "ponderador": "PONDERA",
+      "n": 15690,
+      "gl": 31
+    }
+  },
+  "errors": [],
+  "consoleErrors": [
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "blockedOrigins": [
+    "https://dolarapi.com"
+  ],
+  "responseErrors": []
+}

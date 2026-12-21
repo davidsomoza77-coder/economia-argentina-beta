@@ -554,7 +554,9 @@ ul.dots{margin:8px 0 0;padding-left:20px}ul.dots li{margin:4px 0}
       <label>Frecuencia de estimación<select id="tsFq"><option value="auto">Nativa (misma frecuencia)</option><option value="T">Trimestral · agregar mensuales</option></select></label><p class="note" id="tsFqInfo">Para combinar EPH e inflación, elegí trimestral. Los rezagos se cuentan en trimestres.</p><label>Transformación por defecto de los regresores<select id="tsXt"><option value="niv">Nivel</option><option value="log">Logaritmo</option><option value="dm">Variación % contra el período anterior</option><option value="da">Variación % interanual</option><option value="dif">Diferencia contra el período anterior</option><option value="sm12">Suma móvil de 12 meses</option><option value="pm3">Promedio móvil de 3 meses</option><option value="pm12">Promedio móvil de 12 meses</option></select></label>
       <label>Rezagos por defecto de los regresores <output id="tsLo">3</output><input type="range" id="tsL" aria-label="Rezagos de regresores" min="0" max="6" value="3"></label>
       <div class="chk"><label><input type="checkbox" id="tsYlag" checked>Incluir la dependiente rezagada</label></div>
-      <label>Errores estándar<select id="tsSe"><option value="hac">HAC (Newey-West)</option><option value="hc1">Robustos (HC1)</option><option value="clasico">Clásicos</option><option value="mcpf">Mínimos cuadrados ponderados factibles</option></select></label>
+      <label>Errores estándar<select id="tsSe"><option value="hac">HAC (Newey-West)</option><option value="hc1">Robustos (HC1)</option><option value="hc2">Robustos (HC2)</option><option value="hc3">Robustos (HC3)</option><option value="clasico">Clásicos</option><option value="mcpf">Mínimos cuadrados ponderados factibles</option></select></label>
+      <label id="tsBgLabel">Orden de Breusch–Godfrey<input id="tsBgOrder" type="number" min="1" step="1" value="1" list="tsBgSuggested" aria-describedby="tsBgRange"><datalist id="tsBgSuggested"></datalist></label>
+      <p class="note" id="tsBgRange" role="status"></p>
       <div class="two"><label>Desde<select id="tsFrom"></select></label><label>Hasta<select id="tsTo"></select></label></div>
     </div>
     <div>
@@ -562,6 +564,7 @@ ul.dots{margin:8px 0 0;padding-left:20px}ul.dots li{margin:4px 0}
       <div class="two"><div class="card"><h3>Observado y ajustado</h3><div class="cv sm"><canvas id="tsChart"></canvas></div></div><div class="card"><h3 id="tsScT">Dispersión con el primer regresor</h3><div class="cv sm"><canvas id="tsSc"></canvas></div></div></div>
       <div class="scroll" style="margin-top:14px"><table class="stack" id="tsTab"><thead><tr><th>Variable</th><th>Coef.</th><th>E.E.</th><th>t</th><th>Valor p</th></tr></thead><tbody></tbody></table></div>
       <div id="tsMsg"></div>
+      <div id="tsLineal" hidden></div>
     </div>
   </div>
 
@@ -691,14 +694,15 @@ ul.dots{margin:8px 0 0;padding-left:20px}ul.dots li{margin:4px 0}
       <p class="note" style="margin:0">Procesamiento local en el navegador: el archivo no se envía.</p>
       <label>Separador de campos<select id="cvSep"><option value="auto">Detectar</option><option value=",">Coma</option><option value=";">Punto y coma</option><option value="tab">Tabulación</option><option value="|">Barra vertical</option></select></label>
       <label>Separador decimal<select id="cvDec"><option value="auto">Detectar</option><option value=",">Coma (1.234,5)</option><option value=".">Punto (1,234.5)</option></select></label>
-      <label>Estimador<select id="cvM"><option value="ols">Mínimos cuadrados (robustos)</option><option value="cl">Mínimos cuadrados (clusterizados)</option><option value="logit">Logit</option><option value="probit">Probit</option><option value="iv">Variables instrumentales (2SLS)</option><option value="fe">Panel con efectos fijos</option><option value="qr">Regresión mediana</option></select></label>
+      <label>Estimador<select id="cvM"><option value="ols">Mínimos cuadrados</option><option value="cl">Mínimos cuadrados (clusterizados)</option><option value="logit">Logit</option><option value="probit">Probit</option><option value="iv">Variables instrumentales (2SLS)</option><option value="fe">Panel con efectos fijos</option><option value="qr">Regresión mediana</option></select></label>
+      <label id="cvSeLabel">Errores estándar<select id="cvSe"><option value="hc1">Robustos (HC1)</option><option value="hc2">Robustos (HC2)</option><option value="hc3">Robustos (HC3)</option></select></label>
       <label>Variable dependiente<select id="cvY"></select></label>
       <div><b class="small">Regresores</b><div class="chk" id="cvX" style="margin-top:6px;max-height:200px;overflow:auto"></div></div>
       <label id="cvEL">Variable endógena<select id="cvE"></select></label>
       <div id="cvZL"><b class="small">Instrumentos</b><div class="chk" id="cvZ" style="margin-top:6px;max-height:160px;overflow:auto"></div></div>
       <label id="cvGL">Identificador de grupo o unidad<select id="cvG"></select></label>
     </div>
-    <div><div class="tiles" id="cvTiles"></div><div class="scroll"><table class="stack" id="cvTab"><thead><tr><th>Variable</th><th>Coef.</th><th>E.E.</th><th>Valor p</th></tr></thead><tbody></tbody></table></div><div id="cvMsg"><p class="msg">Subí un archivo para empezar.</p></div><div id="cvDiag" data-privado></div></div>
+    <div><div class="tiles" id="cvTiles"></div><div class="scroll"><table class="stack" id="cvTab"><thead><tr><th>Variable</th><th>Coef.</th><th>E.E.</th><th>Valor p</th></tr></thead><tbody></tbody></table></div><div id="cvMsg"><p class="msg">Subí un archivo para empezar.</p></div><div id="cvLineal" data-privado hidden></div><div id="cvDiag" data-privado></div></div>
   </div>
   <div id="ecoAri" class="grid" hidden>
     <div class="ctl">
@@ -870,6 +874,8 @@ ul.dots{margin:8px 0 0;padding-left:20px}ul.dots li{margin:4px 0}
       <h3 style="margin:22px 0 6px">Ecuación de Mincer</h3>
       <p class="note" style="margin:0 0 8px">Logaritmo del ingreso de la ocupación principal, mínimos cuadrados ponderados con errores robustos.</p>
       <div class="scroll"><table class="stack" id="mdMin"><thead><tr><th>Variable</th><th>Coef.</th><th>E.E.</th><th>Efecto aprox.</th><th>Valor p</th></tr></thead><tbody></tbody></table></div>
+      <p id="mdMinMsg" class="note" role="status"></p>
+      <div id="mdMinLineal" hidden></div>
       <div class="two" style="margin-top:18px">
         <div class="card"><h3>Regresión por cuantiles</h3><p class="note" style="margin:2px 0 6px">Coeficientes de la ecuación de Mincer en distintos puntos de la distribución del ingreso (efecto aproximado en %).</p><div class="cv sm"><canvas id="mdQr"></canvas></div></div>
         <div class="card"><h3>Brecha de ingresos por género</h3><p class="note" style="margin:2px 0 6px">Descomposición de Oaxaca-Blinder del logaritmo del ingreso horario, con los coeficientes de los varones como referencia.</p><div id="mdOax"></div></div>
@@ -1638,6 +1644,7 @@ ul.dots{margin:8px 0 0;padding-left:20px}ul.dots li{margin:4px 0}
 <script src="servicio.js"></script>
 <script src="informes.js"></script>
 <script src="resultados_comunes.js"></script>
+<script src="lineal_ui.js"></script>
 <script src="registro.js"></script>
 <script src="nativas/embi.js"></script>
 <script src="riesgo_diario.js"></script>

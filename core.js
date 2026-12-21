@@ -291,10 +291,10 @@
 
   // Mínimos cuadrados por descomposición QR de Householder con columnas escaladas y pivoteo por norma.
   // Devuelve los coeficientes, (X'X)^-1, el rango efectivo, un indicador de condición y un solver para otros lados derechos.
-  C.lsq = function (X, Y) {
+  C.lsq = function (X, Y, { projection = false } = {}) {
     const n = X.length, k = n ? X[0].length : 0;
     if (!n || !k) return { err: "No hay datos para estimar." };
-    if (n <= k) return { err: "Hay " + n + " observaciones y " + k + " coeficientes: se necesitan más observaciones que coeficientes." };
+    if (n < k || (n === k && !projection)) return { err: "Hay " + n + " observaciones y " + k + " coeficientes: se necesitan más observaciones que coeficientes." };
     const sc = Array.from({ length: k }, (_, j) => { let s = 0; for (let i = 0; i < n; i++) s += X[i][j] * X[i][j]; return Math.sqrt(s) || 1; });
     const A = X.map(r => r.map((v, j) => v / sc[j])), perm = Array.from({ length: k }, (_, j) => j), V = [], beta = [];
     const cn = j0 => { let s = 0; for (let i = j0.r; i < n; i++) s += A[i][j0.c] * A[i][j0.c]; return s; };
@@ -308,12 +308,26 @@
     }
     const d = Array.from({ length: k }, (_, j) => Math.abs(A[j][j])), dmax = Math.max(...d), tol = Math.max(n, k) * 2.2e-16 * dmax * 1e3;
     const rank = d.filter(v => v > tol).length, cond = dmax / Math.max(Math.min(...d), 1e-300);
+    function reflect(q, j) {
+      const v = V[j];
+      let s = 0;
+      for (let i = j; i < n; i++) s += v[i - j] * q[i];
+      s *= beta[j];
+      for (let i = j; i < n; i++) q[i] -= s * v[i - j];
+    }
+    // La proyección usa las columnas independientes incluso cuando el auxiliar es redundante.
+    if (projection) {
+      const q = Y.slice();
+      for (let j = 0; j < rank; j++) reflect(q, j);
+      return { rank, sse: q.slice(rank).reduce((sum, v) => sum + v * v, 0) };
+    }
     if (rank < k) return { err: "Los regresores son colineales (rango " + rank + " de " + k + "): hay variables que se pueden escribir como combinación de otras.", rank, cond };
     const R = Array.from({ length: k }, (_, a) => Array.from({ length: k }, (_, b) => b >= a ? A[a][b] : 0));
     const Ri = Array.from({ length: k }, () => Array(k).fill(0));
     for (let c = k - 1; c >= 0; c--) { Ri[c][c] = 1 / R[c][c]; for (let r = c - 1; r >= 0; r--) { let s = 0; for (let m = r + 1; m <= c; m++) s += R[r][m] * Ri[m][c]; Ri[r][c] = -s / R[r][r]; } }
     const solve = y => {
-      const q = y.slice(); for (let j = 0; j < k; j++) { const v = V[j]; let s = 0; for (let i = j; i < n; i++) s += v[i - j] * q[i]; s *= beta[j]; for (let i = j; i < n; i++) q[i] -= s * v[i - j]; }
+      const q = y.slice();
+      for (let j = 0; j < k; j++) reflect(q, j);
       const z = Array(k).fill(0); for (let r = k - 1; r >= 0; r--) { let s = q[r]; for (let m = r + 1; m < k; m++) s -= R[r][m] * z[m]; z[r] = s / R[r][r]; }
       const b = Array(k); for (let j = 0; j < k; j++) b[perm[j]] = z[j] / sc[perm[j]]; return b;
     };
@@ -321,7 +335,27 @@
     const G = Array.from({ length: k }, (_, a) => Array.from({ length: k }, (_, b) => { let s = 0; for (let m = Math.max(a, b); m < k; m++) s += Ri[a][m] * Ri[b][m]; return s; }));
     const B = Array.from({ length: k }, () => Array(k).fill(0));
     for (let a = 0; a < k; a++) for (let b = 0; b < k; b++) B[perm[a]][perm[b]] = G[a][b] / (sc[perm[a]] * sc[perm[b]]);
-    return { b: Y ? solve(Y) : null, B, rank, cond, solve };
+    // Columnas delgadas de Q. Aplicar los reflectores en orden inverso a los primeros k vectores canónicos.
+    const orthogonal = () => Array.from({ length: k }, (_, j) => {
+      const q = Array(n).fill(0);
+      q[j] = 1;
+      for (let m = j; m >= 0; m--) reflect(q, m);
+      return q;
+    });
+    const robustCov = (basis, scale) => {
+      const scores = basis.map((_, j) => scale.map((v, i) => {
+        let z = 0;
+        for (let m = j; m < k; m++) z += Ri[j][m] * basis[m][i];
+        return (z / sc[perm[j]]) * v;
+      }));
+      const cov = Array.from({ length: k }, () => Array(k).fill(0));
+      for (let a = 0; a < k; a++) for (let c = 0; c <= a; c++) {
+        const value = scores[a].reduce((sum, v, i) => sum + v * scores[c][i], 0);
+        cov[perm[a]][perm[c]] = cov[perm[c]][perm[a]] = value;
+      }
+      return cov;
+    };
+    return { b: Y ? solve(Y) : null, B, rank, cond, solve, orthogonal, robustCov };
   };
 
   // Radio espectral por potencias sucesivas de la matriz (14 elevaciones al cuadrado, con normalización logarítmica)
@@ -351,8 +385,26 @@
   function betacf(a, b, x) { let qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap; if (Math.abs(d) < 1e-30) d = 1e-30; d = 1 / d; let h = d; for (let m = 1; m <= 200; m++) { const m2 = 2 * m; let aa = m * (b - m) * x / ((qam + m2) * (a + m2)); d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d; h *= d * c; aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2)); d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30; c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 3e-12) break; } return h; }
   function ibeta(a, b, x) { if (x <= 0) return 0; if (x >= 1) return 1; const bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x)); return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b; }
   C.pT = (t, df) => ibeta(df / 2, 0.5, df / (df + t * t)); // bilateral
-  function gammp(a, x) { if (x <= 0) return 0; if (x < a + 1) { let ap = a, s = 1 / a, d = s; for (let n = 0; n < 300; n++) { d *= x / ++ap; s += d; if (Math.abs(d) < Math.abs(s) * 1e-12) break; } return s * Math.exp(-x + a * Math.log(x) - lgamma(a)); } let b = x + 1 - a, c = 1e30, d = 1 / b, h = d; for (let i = 1; i < 300; i++) { const an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < 1e-30) d = 1e-30; c = b + an / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-12) break; } return 1 - Math.exp(-x + a * Math.log(x) - lgamma(a)) * h; }
-  C.pChi2 = (x, k) => 1 - gammp(k / 2, x / 2);
+  function gammaUpper(a, x) {
+    if (x <= 0) return 1;
+    if (x === Infinity) return 0;
+    const factor = Math.exp(-x + a * Math.log(x) - lgamma(a));
+    if (x < a + 1) {
+      let ap = a, s = 1 / a, d = s;
+      for (let n = 0; n < 300; n++) { d *= x / ++ap; s += d; if (Math.abs(d) < Math.abs(s) * 1e-12) break; }
+      return 1 - s * factor;
+    }
+    let b = x + 1 - a, c = 1e30, d = 1 / b, h = d;
+    for (let i = 1; i < 300; i++) {
+      const an = -i * (i - a);
+      b += 2; d = an * d + b; if (Math.abs(d) < 1e-30) d = 1e-30;
+      c = b + an / c; if (Math.abs(c) < 1e-30) c = 1e-30;
+      d = 1 / d; const del = d * c; h *= del;
+      if (Math.abs(del - 1) < 1e-12) break;
+    }
+    return factor * h;
+  }
+  C.pChi2 = (x, k) => gammaUpper(k / 2, x / 2);
 
   /* ---------- MCO con errores estándar clásicos, robustos, HAC o clusterizados ---------- */
   // Validación numérica común: solo números finitos (null, cadenas, booleanos, NaN o infinitos no se convierten en cero)
@@ -366,6 +418,7 @@
     return null;
   };
   C.olsErr = null;
+  C.leverageUnitario = h => 1 - h <= 64 * Number.EPSILON;
   C.ols = function (y, X, o = {}) {
     C.olsErr = null;
     const fail = m => { C.olsErr = m; return null; };
@@ -380,9 +433,18 @@
     const W = w ? w.reduce((s, v) => s + v, 0) : n, ybar = (w ? y.reduce((s, v, i) => s + v * w[i], 0) : y.reduce((s, v) => s + v, 0)) / W;
     const sse = e.reduce((s, v) => s + v * v, 0), sst = y.reduce((s, v, i) => s + (w ? w[i] : 1) * (v - ybar) ** 2, 0);
     let V, df = n - k, tipo = o.se || "clasico"; const warn = [];
+    const hc = tipo === "hc2" || tipo === "hc3";
+    const basis = hc || (o.influence && !w) ? Q.orthogonal() : null;
+    const leverage = basis?.[0].map((_, i) => basis.reduce((sum, q) => sum + q[i] ** 2, 0));
     const meat = S => mm(mm(B, S), B);
     if (tipo === "clasico") { const s2 = sse / (n - k); V = B.map(r => r.map(v => v * s2)); }
     else if (tipo === "hc1") { const S = Array.from({ length: k }, (_, a) => Array.from({ length: k }, (_, c) => { let s = 0; for (let i = 0; i < n; i++) s += e[i] * e[i] * Xw[i][a] * Xw[i][c]; return s; })); V = meat(S).map(r => r.map(v => v * n / (n - k))); tipo = "robustos (HC1)"; }
+    else if (hc) {
+      const i = leverage.findIndex(C.leverageUnitario);
+      if (i >= 0) return fail(tipo.toUpperCase() + " no calculable: la observación " + (i + 1) + " de la muestra efectiva tiene leverage unitario.");
+      V = Q.robustCov(basis, e.map((v, j) => v / (tipo === "hc2" ? Math.sqrt(1 - leverage[j]) : 1 - leverage[j])));
+      tipo = "robustos (" + tipo.toUpperCase() + ")";
+    }
     else if (tipo === "hac") {
       // Rezagos medidos en tiempo de calendario cuando se informa la fecha de cada observación (o.time): un hueco no se comprime
       const tt = o.time || null, L = o.lags ?? Math.floor(4 * Math.pow(n / 100, 2 / 9));
@@ -406,13 +468,14 @@
       const adj = Gn / (Gn - 1) * (n - 1) / (n - k);
       V = meat(S).map(r => r.map(v => v * adj)); df = Gn - 1; tipo = "clusterizados (" + Gn + " grupos)";
     }
+    if (!V) return fail("Covarianza no reconocida.");
     const se = V.map((r, i) => Math.sqrt(Math.max(r[i], 0)));
     if (se.some(v => !isFinite(v))) return fail("Los errores estándar no son finitos: revisá la especificación.");
     if (Q.cond > 1e10) warn.push("La matriz de regresores está mal condicionada (condición ≈ " + Q.cond.toExponential(1) + "): los coeficientes pueden ser inestables.");
     const t = b.map((v, i) => se[i] > 0 ? v / se[i] : NaN), p = t.map(v => isFinite(v) ? C.pT(Math.abs(v), df) : NaN);
     // fitted = Xβ y resid = y − Xβ en la escala original; e = √w·(y − Xβ) es el residuo ponderado que usan las covarianzas
     const fitted = X.map(r => r.reduce((s2, x, j) => s2 + x * b[j], 0)), resid = y.map((v, i) => v - fitted[i]);
-    return { b, se, t, p, V, n, k, df, r2: 1 - sse / sst, tipo, e, fitted, resid, w: w || null, cond: Q.cond, warn };
+    return { b, se, t, p, V, n, k, df, r2: 1 - sse / sst, tipo, e, fitted, resid, w: w || null, cond: Q.cond, warn, ...(leverage ? { leverage } : {}) };
   };
   C.wald = function (r, idx) { // H0: b[idx]=0
     const b = idx.map(i => r.b[i]), V = idx.map(i => idx.map(j => r.V[i][j])), Vi = inv(V); if (!Vi) return null;
@@ -443,11 +506,12 @@
     if (rows.length < names.length + 5) return { err: "Muy pocas observaciones para esa especificación." };
     // Para el HAC, el tiempo se mide en períodos de la frecuencia nativa
     const per = lab.map(t => Math.round(t / st));
-    const res = o.se === "mcpf" && C.fgls ? C.fgls(rows.map(z => z.y), rows.map(z => z.r)) : C.ols(rows.map(z => z.y), rows.map(z => z.r), { se: o.se, time: per });
+    const X = rows.map(z => z.r), yv = rows.map(z => z.y);
+    const res = o.se === "mcpf" && C.fgls ? C.fgls(yv, X) : C.ols(yv, X, { se: o.se, time: per, influence: o.influence });
     if (res && o.se === "mcpf") res.tipo = "robustos tras ponderar por la varianza estimada";
-    if (!res) return { err: C.olsErr || "La matriz de regresores es singular (variables colineales)." };
+    if (!res) return { err: C.olsErr || "La matriz de regresores es singular (variables colineales).", names, X };
     if (st === 3) res.warn = (res.warn || []).concat(["Series trimestrales: cada trimestre es una observación y los rezagos se cuentan en trimestres."]);
-    res.names = names; res.lab = lab; res.per = per; res.step = st; res.yv = rows.map(z => z.y); res.X = rows.map(z => z.r);
+    res.names = names; res.lab = lab; res.per = per; res.step = st; res.yv = yv; res.X = X;
     res.fit = res.fitted;
     return res;
   };
