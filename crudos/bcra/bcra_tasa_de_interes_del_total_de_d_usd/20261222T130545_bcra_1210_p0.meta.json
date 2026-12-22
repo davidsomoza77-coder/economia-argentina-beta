@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_interes_del_total_de_d_usd",
+ "fuente": "bcra",
+ "id": "1210",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1210?desde=2016-01-01&hasta=2026-12-22&limit=3000&offset=0",
+ "consulta": "2026-12-22T13:05:45",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 508,
+ "bytes": 120047,
+ "sha256": "50c9a74e7a37d5b48d280bc8058755de11564f56301960335d04b874b5eea769",
+ "archivo": "20261222T130545_bcra_1210_p0.json"
+}

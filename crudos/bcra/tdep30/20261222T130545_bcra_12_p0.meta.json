@@ -1,0 +1,14 @@
+{
+ "serie": "tdep30",
+ "fuente": "bcra",
+ "id": "12",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/12?desde=2016-01-01&hasta=2026-12-22&limit=3000&offset=0",
+ "consulta": "2026-12-22T13:05:45",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 344,
+ "bytes": 122849,
+ "sha256": "4d2c82927ee0060e0677c995b0c6b7eaee3c985baa8c8060c7ed46a192e41b30",
+ "archivo": "20261222T130545_bcra_12_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_efecto_monetario_del_resto_de",
+ "fuente": "bcra",
+ "id": "51",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/51?desde=2016-01-01&hasta=2026-12-22&limit=3000&offset=0",
+ "consulta": "2026-12-22T13:05:45",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 510,
+ "bytes": 128072,
+ "sha256": "f03aa7ab7a3444149f205434d817e9d0a3d412d176a08fb1a5ae1d242fc26375",
+ "archivo": "20261222T130545_bcra_51_p0.json"
+}

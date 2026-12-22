@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_otros_adelantos_otorgados_al_s",
+ "fuente": "bcra",
+ "id": "1344",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1344?desde=2016-01-01&hasta=2026-12-22&limit=3000&offset=0",
+ "consulta": "2026-12-22T13:05:45",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 370,
+ "bytes": 131686,
+ "sha256": "d57908d7977d6063381b5f1051f73e553609b7ae78e68028148b1cc47b1c69c2",
+ "archivo": "20261222T130545_bcra_1344_p0.json"
+}

@@ -1,9 +1,9 @@
 {
   "macro": {
-    "fecha": "2026-12-21T06:02:29.681719+00:00",
-    "release": "20261221T060105",
-    "estado": "IPC y PIB verificados; alcance parcial",
-    "run": "50739503954"
+    "fecha": "2026-12-22T13:11:28.698981+00:00",
+    "release": "20261222T130545",
+    "estado": "corrida validada; no implica nuevos períodos",
+    "run": "51064730294"
   },
   "riesgo": {
     "fecha": "2026-12-21T22:45:30.980947+00:00",

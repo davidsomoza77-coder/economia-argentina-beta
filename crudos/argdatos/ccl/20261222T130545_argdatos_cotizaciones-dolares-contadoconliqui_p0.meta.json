@@ -1,0 +1,14 @@
+{
+ "serie": "ccl",
+ "fuente": "argdatos",
+ "id": "cotizaciones/dolares/contadoconliqui",
+ "url": "https://api.argentinadatos.com/v1/cotizaciones/dolares/contadoconliqui",
+ "consulta": "2026-12-22T13:05:45",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 160,
+ "bytes": 548255,
+ "sha256": "104ed58dbe9a785792e4ad61617511ce93b2d0df234bc3ad13d719e58fd77176",
+ "archivo": "20261222T130545_argdatos_cotizaciones-dolares-contadoconliqui_p0.json"
+}

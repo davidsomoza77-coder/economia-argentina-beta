@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_prestamos_prendarios_otorgados",
+ "fuente": "bcra",
+ "id": "1349",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1349?desde=2016-01-01&hasta=2026-12-22&limit=3000&offset=0",
+ "consulta": "2026-12-22T13:05:45",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 491,
+ "bytes": 132880,
+ "sha256": "866758379f7370abd4fadb7cd7e42232f6751bdacc3de74e800e39aac7882a54",
+ "archivo": "20261222T130545_bcra_1349_p0.json"
+}

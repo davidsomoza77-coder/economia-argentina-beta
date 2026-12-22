@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_liquidez_en_pesos_de_las_entidades_finan",
+ "fuente": "bcra",
+ "id": "1221",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1221?desde=2017-07-01&hasta=2026-12-22&limit=3000&offset=0",
+ "consulta": "2026-12-22T13:05:45",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 503,
+ "bytes": 105646,
+ "sha256": "c8175bb1775e07b84400f93104c343dc7a980d933c7c017863e47c2b06e91c35",
+ "archivo": "20261222T130545_bcra_1221_p0.json"
+}

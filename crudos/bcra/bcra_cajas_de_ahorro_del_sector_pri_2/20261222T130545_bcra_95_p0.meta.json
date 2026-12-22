@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_cajas_de_ahorro_del_sector_pri_2",
+ "fuente": "bcra",
+ "id": "95",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/95?desde=2016-01-01&hasta=2026-12-22&limit=3000&offset=0",
+ "consulta": "2026-12-22T13:05:45",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 528,
+ "bytes": 135617,
+ "sha256": "992c264a7c4347e133ac818f02d43590c1231c7a975c3557ce85bb34fcb10c8f",
+ "archivo": "20261222T130545_bcra_95_p0.json"
+}

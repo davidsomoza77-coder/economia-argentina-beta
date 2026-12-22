@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_financiaciones_mediante_tarjet_usd",
+ "fuente": "bcra",
+ "id": "1365",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1365?desde=2016-01-01&hasta=2026-12-22&limit=3000&offset=0",
+ "consulta": "2026-12-22T13:05:45",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 549,
+ "bytes": 125077,
+ "sha256": "d7291bcca85fbbe388bafd42a8932df248bec0645ffa77cc667c1182e6d70261",
+ "archivo": "20261222T130545_bcra_1365_p0.json"
+}
