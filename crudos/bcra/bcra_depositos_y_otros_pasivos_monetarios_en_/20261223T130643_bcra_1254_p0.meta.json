@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_depositos_y_otros_pasivos_monetarios_en_",
+ "fuente": "bcra",
+ "id": "1254",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1254?desde=2016-01-01&hasta=2026-12-23&limit=3000&offset=0",
+ "consulta": "2026-12-23T13:06:43",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 423,
+ "bytes": 135322,
+ "sha256": "479f410682662f2d5422b38634ca33c20ac8f5ba777ac7796eb397ed2d733976",
+ "archivo": "20261223T130643_bcra_1254_p0.json"
+}

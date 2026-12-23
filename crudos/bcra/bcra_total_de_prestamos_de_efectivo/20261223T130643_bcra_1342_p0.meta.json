@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_total_de_prestamos_de_efectivo",
+ "fuente": "bcra",
+ "id": "1342",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1342?desde=2016-01-01&hasta=2026-12-23&limit=3000&offset=0",
+ "consulta": "2026-12-23T13:06:43",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 886,
+ "bytes": 136657,
+ "sha256": "4d85b125083b23347af1eadfe9b0407c93d5054cc1c5bd73951d3f93ffa19885",
+ "archivo": "20261223T130643_bcra_1342_p0.json"
+}

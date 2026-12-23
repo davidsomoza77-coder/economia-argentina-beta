@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_adelantos_transitorios_del_bcra_al_gobie",
+ "fuente": "bcra",
+ "id": "1225",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1225?desde=2016-01-01&hasta=2026-12-23&limit=3000&offset=0",
+ "consulta": "2026-12-23T13:06:43",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 419,
+ "bytes": 135019,
+ "sha256": "64b83e036e5a0b04dd3576a3f97d6531a7fa3060d37f327b2eefaffa97e6e211",
+ "archivo": "20261223T130643_bcra_1225_p0.json"
+}

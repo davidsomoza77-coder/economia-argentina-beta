@@ -1,0 +1,14 @@
+{
+ "serie": "usd_por_aud",
+ "fuente": "bcracamb",
+ "id": "AUD#pase",
+ "url": "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/AUD?fechadesde=2016-01-01&fechahasta=2026-12-23&limit=1000&offset=0",
+ "consulta": "2026-12-23T13:06:43",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 5332,
+ "bytes": 142255,
+ "sha256": "891fb68eb4b0cac2265f1c7343a4d40e0717112a0defbb4b0a39dd37b8bf56bd",
+ "archivo": "20261223T130643_bcracamb_AUD#pase_p0.json"
+}

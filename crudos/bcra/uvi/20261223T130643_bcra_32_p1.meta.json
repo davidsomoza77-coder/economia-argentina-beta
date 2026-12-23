@@ -1,0 +1,14 @@
+{
+ "serie": "uvi",
+ "fuente": "bcra",
+ "id": "32",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/32?desde=2016-01-01&hasta=2026-12-23&limit=3000&offset=3000",
+ "consulta": "2026-12-23T13:06:43",
+ "pagina": 1,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 470,
+ "bytes": 42443,
+ "sha256": "7c5b4ce391c54135943cdf29288bcc2f4d8450ba10d6be42eb9267c0634927c6",
+ "archivo": "20261223T130643_bcra_32_p1.json"
+}

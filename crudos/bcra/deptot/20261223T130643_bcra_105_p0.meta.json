@@ -1,0 +1,14 @@
+{
+ "serie": "deptot",
+ "fuente": "bcra",
+ "id": "105",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/105?desde=2016-01-01&hasta=2026-12-23&limit=3000&offset=0",
+ "consulta": "2026-12-23T13:06:43",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 572,
+ "bytes": 137829,
+ "sha256": "5b16bd1fdcb27827a17b1e192fffa476a249c18990c8abd0d2520889a7c8539c",
+ "archivo": "20261223T130643_bcra_105_p0.json"
+}

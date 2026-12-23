@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_interes_tamar_de_bancos_privados",
+ "fuente": "bcra",
+ "id": "45",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/45?desde=2024-10-01&hasta=2026-12-23&limit=3000&offset=0",
+ "consulta": "2026-12-23T13:06:43",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 298,
+ "bytes": 24637,
+ "sha256": "9cbf67b16603940c4fcaf2b833a14a91309e3469f3bbffaf54f37d933abdb2a8",
+ "archivo": "20261223T130643_bcra_45_p0.json"
+}

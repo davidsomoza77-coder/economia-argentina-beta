@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_cuenta_corriente_en_moneda_extranjera_en",
+ "fuente": "bcra",
+ "id": "1256",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1256?desde=2016-01-01&hasta=2026-12-23&limit=3000&offset=0",
+ "consulta": "2026-12-23T13:06:43",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 1312,
+ "bytes": 135319,
+ "sha256": "61a44c8be82f6d25e44b65a7b164223532f28a3a8cbd1a436f2c72e2659fed76",
+ "archivo": "20261223T130643_bcra_1256_p0.json"
+}
