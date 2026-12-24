@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_indice_para_contratos_de_locacion_base_3",
+ "fuente": "bcra",
+ "id": "40",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/40?desde=2020-07-01&hasta=2026-12-24&limit=3000&offset=0",
+ "consulta": "2026-12-24T13:05:41",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 411,
+ "bytes": 107692,
+ "sha256": "d1e1284b6d1fc3a7c1e9c20b788d6637368742894a34a3af41d74991010cea2b",
+ "archivo": "20261224T130541_bcra_40_p0.json"
+}

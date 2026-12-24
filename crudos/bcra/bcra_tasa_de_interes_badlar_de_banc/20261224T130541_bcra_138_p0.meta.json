@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_interes_badlar_de_banc",
+ "fuente": "bcra",
+ "id": "138",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/138?desde=2016-01-01&hasta=2026-12-24&limit=3000&offset=0",
+ "consulta": "2026-12-24T13:05:41",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 727,
+ "bytes": 122943,
+ "sha256": "fd1835e7dbea3df02aac95c14c7d7898ba205ea123e3142b567a6ad7cffcbf25",
+ "archivo": "20261224T130541_bcra_138_p0.json"
+}

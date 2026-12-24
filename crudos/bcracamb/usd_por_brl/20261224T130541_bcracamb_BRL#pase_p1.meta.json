@@ -1,0 +1,14 @@
+{
+ "serie": "usd_por_brl",
+ "fuente": "bcracamb",
+ "id": "BRL#pase",
+ "url": "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/BRL?fechadesde=2016-01-01&fechahasta=2026-12-24&limit=1000&offset=1000",
+ "consulta": "2026-12-24T13:05:41",
+ "pagina": 1,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 2583,
+ "bytes": 130024,
+ "sha256": "a81bcd514236bc35684ba59e49925a0e9ce6d843759a42f9bdfa814ac8b5f7c0",
+ "archivo": "20261224T130541_bcracamb_BRL#pase_p1.json"
+}

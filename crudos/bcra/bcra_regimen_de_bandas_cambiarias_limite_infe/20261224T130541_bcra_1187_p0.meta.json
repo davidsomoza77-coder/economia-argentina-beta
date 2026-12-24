@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_regimen_de_bandas_cambiarias_limite_infe",
+ "fuente": "bcra",
+ "id": "1187",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1187?desde=2025-05-01&hasta=2026-12-24&limit=3000&offset=0",
+ "consulta": "2026-12-24T13:05:41",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 306,
+ "bytes": 18780,
+ "sha256": "b62dd3dc2ffa9f7914ce94f7f01b0d57940f906418f8342b9d680a3987273891",
+ "archivo": "20261224T130541_bcra_1187_p0.json"
+}

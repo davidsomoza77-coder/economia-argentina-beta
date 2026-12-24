@@ -1,0 +1,14 @@
+{
+ "serie": "usd_por_cop",
+ "fuente": "bcracamb",
+ "id": "COP#pase",
+ "url": "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/COP?fechadesde=2016-01-01&fechahasta=2026-12-24&limit=1000&offset=2000",
+ "consulta": "2026-12-24T13:05:41",
+ "pagina": 2,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 1228,
+ "bytes": 92565,
+ "sha256": "92d46516d106db13588bbea066502e95626280133fb8a306356ddf00c6d3d240",
+ "archivo": "20261224T130541_bcracamb_COP#pase_p2.json"
+}

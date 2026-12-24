@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_total_de_factores_de_explicaci",
+ "fuente": "bcra",
+ "id": "46",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/46?desde=2016-01-01&hasta=2026-12-24&limit=3000&offset=0",
+ "consulta": "2026-12-24T13:05:41",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 1001,
+ "bytes": 132088,
+ "sha256": "96dab82d5a45a1e7ff415cec5189f1c7020a16e2d9186eaa67e9341b1b43cbbe",
+ "archivo": "20261224T130541_bcra_46_p0.json"
+}
