@@ -1,0 +1,14 @@
+{
+ "serie": "embi",
+ "fuente": "argdatos",
+ "id": "finanzas/indices/riesgo-pais",
+ "url": "https://api.argentinadatos.com/v1/finanzas/indices/riesgo-pais",
+ "consulta": "2026-12-24T14:52:03",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 525,
+ "bytes": 415470,
+ "sha256": "80c6b85b4250c2b51f77c906fa02eaefc68eb3254df6108f67d8e7251b382aa5",
+ "archivo": "20261224T145203_argdatos_finanzas-indices-riesgo-pais_p0.json"
+}
