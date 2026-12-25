@@ -1,0 +1,68 @@
+{
+ "corrida": "20261225T144701",
+ "corte": "2026-12-25",
+ "series": 1,
+ "bloqueantes": [],
+ "detalle": {
+  "embi": {
+   "estado": "certificada",
+   "certificada": true,
+   "denominadores": {
+    "esperados": 120,
+    "comparados": 120,
+    "omitidos": 0,
+    "retenidos": 0,
+    "excluidos": 214,
+    "sin_explicar": 0
+   },
+   "empalmes": [],
+   "excepciones": [],
+   "periodos_publicados": 120,
+   "periodos_recalculados": 334,
+   "clases": {
+    "anterior al inicio publicado": 214,
+    "coincide": 120
+   },
+   "max_dif_relativa": 0.0,
+   "diferencias": [],
+   "sin_explicar": [],
+   "fuentes": [
+    "argdatos:finanzas/indices/riesgo-pais"
+   ],
+   "desde_fuente": "1999-02",
+   "hasta_fuente": "2026-11"
+  }
+ },
+ "universo": {
+  "esperadas": 1,
+  "certificadas": 1,
+  "degradadas": 0,
+  "rechazadas": 0,
+  "ausentes": 0,
+  "fuera_del_catalogo": 0,
+  "bloqueadas": 0,
+  "retiradas": [],
+  "reconcilia": true,
+  "listas": {
+   "degradadas": [],
+   "rechazadas": [],
+   "ausentes": [],
+   "fuera_del_catalogo": [],
+   "bloqueadas": []
+  },
+  "origen": "plan de la corrida"
+ },
+ "certificadas": [
+  "embi"
+ ],
+ "degradadas": [],
+ "denominadores": {
+  "esperados": 120,
+  "comparados": 120,
+  "omitidos": 0,
+  "retenidos": 0,
+  "excluidos": 214,
+  "sin_explicar": 0
+ },
+ "periodos_comparados": 120
+}
