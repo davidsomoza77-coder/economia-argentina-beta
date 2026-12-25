@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_interes_comunicado_p_14_290_uso_",
+ "fuente": "bcra",
+ "id": "43",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/43?desde=2016-01-01&hasta=2026-12-25&limit=3000&offset=0",
+ "consulta": "2026-12-25T12:58:52",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 390,
+ "bytes": 145274,
+ "sha256": "b7013b9513377d0d74d20a03f7d5a3c75beb3c716d904a98bbef21cf2f99b9bc",
+ "archivo": "20261225T125852_bcra_43_p0.json"
+}

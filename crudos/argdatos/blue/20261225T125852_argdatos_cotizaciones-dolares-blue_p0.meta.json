@@ -1,0 +1,14 @@
+{
+ "serie": "blue",
+ "fuente": "argdatos",
+ "id": "cotizaciones/dolares/blue",
+ "url": "https://api.argentinadatos.com/v1/cotizaciones/dolares/blue",
+ "consulta": "2026-12-25T12:58:52",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 430,
+ "bytes": 530213,
+ "sha256": "2578ed391be5a8126184683243f25b122487596e0c44e0996eee017bce9b73dc",
+ "archivo": "20261225T125852_argdatos_cotizaciones-dolares-blue_p0.json"
+}
