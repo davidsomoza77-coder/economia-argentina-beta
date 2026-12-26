@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_prestamos_hipotecarios_otorgad",
+ "fuente": "bcra",
+ "id": "1348",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1348?desde=2016-01-01&hasta=2026-12-26&limit=3000&offset=0",
+ "consulta": "2026-12-26T12:55:59",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 389,
+ "bytes": 133579,
+ "sha256": "f7558f3048a89e3f2b2c57a454b6dae0842e56f0723c3bdcd6a19f7c879ab8cc",
+ "archivo": "20261226T125559_bcra_1348_p0.json"
+}

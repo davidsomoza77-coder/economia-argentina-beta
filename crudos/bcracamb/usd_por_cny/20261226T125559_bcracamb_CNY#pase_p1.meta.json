@@ -1,0 +1,14 @@
+{
+ "serie": "usd_por_cny",
+ "fuente": "bcracamb",
+ "id": "CNY#pase",
+ "url": "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/CNY?fechadesde=2016-01-01&fechahasta=2026-12-26&limit=1000&offset=1000",
+ "consulta": "2026-12-26T12:55:59",
+ "pagina": 1,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 4365,
+ "bytes": 142666,
+ "sha256": "4e337a6ec9f763469a4e13336ae048e5914df8f26c0b38b2387d1701a0b30f21",
+ "archivo": "20261226T125559_bcracamb_CNY#pase_p1.json"
+}
