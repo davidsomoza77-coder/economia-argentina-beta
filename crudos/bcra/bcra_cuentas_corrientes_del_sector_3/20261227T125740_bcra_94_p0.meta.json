@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_cuentas_corrientes_del_sector_3",
+ "fuente": "bcra",
+ "id": "94",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/94?desde=2016-01-01&hasta=2026-12-27&limit=3000&offset=0",
+ "consulta": "2026-12-27T12:57:40",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 545,
+ "bytes": 135696,
+ "sha256": "5afa5a861472d8c3b6ee71919b6a9255098282973c976bd639834b7c4984b092",
+ "archivo": "20261227T125740_bcra_94_p0.json"
+}

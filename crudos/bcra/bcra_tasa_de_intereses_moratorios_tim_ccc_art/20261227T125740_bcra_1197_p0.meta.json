@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_intereses_moratorios_tim_ccc_art",
+ "fuente": "bcra",
+ "id": "1197",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1197?desde=2016-01-01&hasta=2026-12-27&limit=3000&offset=0",
+ "consulta": "2026-12-27T12:57:40",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 595,
+ "bytes": 146458,
+ "sha256": "0555e9d5d06f8a345dd04dfa81ca77a0722e420772bbd5c66826a64211ec942c",
+ "archivo": "20261227T125740_bcra_1197_p0.json"
+}
