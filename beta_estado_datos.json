@@ -34,9 +34,9 @@
     "estado": "fuentes descargadas y catálogo reconstruido; no implica nuevos períodos ni vigencia oficial de cada serie"
   },
   "mercado": {
-    "fecha": "2026-12-24T01:01:57.024275+00:00",
-    "release": "20261224T010028",
+    "fecha": "2026-12-29T01:51:46.663400+00:00",
+    "release": "20261229T014959",
     "estado": "corrida validada; no implica nuevos períodos",
-    "run": "51478191203"
+    "run": "52428146046"
   }
 }
