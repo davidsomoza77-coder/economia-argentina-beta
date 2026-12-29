@@ -1,0 +1,14 @@
+{
+ "serie": "usd_por_gbp",
+ "fuente": "bcracamb",
+ "id": "GBP#pase",
+ "url": "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/GBP?fechadesde=2016-01-01&fechahasta=2026-12-29&limit=1000&offset=1000",
+ "consulta": "2026-12-29T13:05:19",
+ "pagina": 1,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 4135,
+ "bytes": 141600,
+ "sha256": "604e1d0685f3ece481b008753018a4ad661be57e61776866fb69e694cdd68d36",
+ "archivo": "20261229T130519_bcracamb_GBP#pase_p1.json"
+}

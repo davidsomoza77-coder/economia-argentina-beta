@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_depositos_del_sector_privado_n_me",
+ "fuente": "bcra",
+ "id": "104",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/104?desde=2016-01-01&hasta=2026-12-29&limit=3000&offset=0",
+ "consulta": "2026-12-29T13:05:19",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 671,
+ "bytes": 136188,
+ "sha256": "35343bded265c0a2379dfcc1ee5e4996b3787c43a9b0ec1550b75df034a2b59f",
+ "archivo": "20261229T130519_bcra_104_p0.json"
+}

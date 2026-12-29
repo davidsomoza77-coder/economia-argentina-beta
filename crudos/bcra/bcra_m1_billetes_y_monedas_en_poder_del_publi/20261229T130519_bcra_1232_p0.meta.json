@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_m1_billetes_y_monedas_en_poder_del_publi",
+ "fuente": "bcra",
+ "id": "1232",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1232?desde=2016-01-01&hasta=2026-12-29&limit=3000&offset=0",
+ "consulta": "2026-12-29T13:05:19",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 945,
+ "bytes": 136603,
+ "sha256": "01733603e8e2103abb9f2f0b36a7d936f80d973a8840fe5e8d0bea2305b14ba5",
+ "archivo": "20261229T130519_bcra_1232_p0.json"
+}

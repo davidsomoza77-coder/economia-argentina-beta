@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_interes_de_prestamos_entre_entid",
+ "fuente": "bcra",
+ "id": "11",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/11?desde=2016-01-01&hasta=2026-12-29&limit=3000&offset=0",
+ "consulta": "2026-12-29T13:05:19",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 371,
+ "bytes": 122953,
+ "sha256": "8d3e1bb62dd3f65b84e9363bc8160e226366dd2f3b63aa07f9b3a2a89358ae60",
+ "archivo": "20261229T130519_bcra_11_p0.json"
+}

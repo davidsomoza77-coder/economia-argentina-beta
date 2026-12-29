@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_interes_por_adelantos_en_cuenta_",
+ "fuente": "bcra",
+ "id": "13",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/13?desde=2016-01-01&hasta=2026-12-29&limit=3000&offset=0",
+ "consulta": "2026-12-29T13:05:19",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 605,
+ "bytes": 123037,
+ "sha256": "d090fcdc0b3f9e8de33a29de13f40e447367cbf8bd5bdeb423f040f6fc8d54eb",
+ "archivo": "20261229T130519_bcra_13_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "usd_por_cad",
+ "fuente": "bcracamb",
+ "id": "CAD#pase",
+ "url": "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/CAD?fechadesde=2016-01-01&fechahasta=2026-12-29&limit=1000&offset=1000",
+ "consulta": "2026-12-29T13:05:19",
+ "pagina": 1,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 4072,
+ "bytes": 141171,
+ "sha256": "e53a4a5146ae14fdeb92ec137920829e13a58478e45a30b40ae7e90418f7c14f",
+ "archivo": "20261229T130519_bcracamb_CAD#pase_p1.json"
+}
