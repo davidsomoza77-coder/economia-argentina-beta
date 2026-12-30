@@ -1,0 +1,14 @@
+{
+ "serie": "mep",
+ "fuente": "argdatos",
+ "id": "cotizaciones/dolares/bolsa",
+ "url": "https://api.argentinadatos.com/v1/cotizaciones/dolares/bolsa",
+ "consulta": "2026-12-30T13:03:28",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 151,
+ "bytes": 293505,
+ "sha256": "3174a56ee38167f5eb1550da33180904c270824b6fd1509cc7001122d0e2a890",
+ "archivo": "20261230T130328_argdatos_cotizaciones-dolares-bolsa_p0.json"
+}

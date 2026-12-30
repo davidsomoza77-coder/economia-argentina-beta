@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_interes_de_depositos_a_plazo_fij_14",
+ "fuente": "bcra",
+ "id": "1227",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1227?desde=2016-07-01&hasta=2026-12-30&limit=3000&offset=0",
+ "consulta": "2026-12-30T13:03:28",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 906,
+ "bytes": 114741,
+ "sha256": "556b4106bd806c05483b8c59ac5e66d751d9b0cc1a8c30840b5bdf4a6da23387",
+ "archivo": "20261230T130328_bcra_1227_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_total_de_prestamos_otorgados_a_usd",
+ "fuente": "bcra",
+ "id": "1355",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1355?desde=2016-01-01&hasta=2026-12-30&limit=3000&offset=0",
+ "consulta": "2026-12-30T13:03:28",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 394,
+ "bytes": 129412,
+ "sha256": "518e25e5fab69806327b430ddda6cb35bb503b1897dd5252136d238a1a0e2d08",
+ "archivo": "20261230T130328_bcra_1355_p0.json"
+}

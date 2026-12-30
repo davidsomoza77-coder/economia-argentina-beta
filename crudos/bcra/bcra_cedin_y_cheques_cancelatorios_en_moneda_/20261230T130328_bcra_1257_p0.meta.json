@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_cedin_y_cheques_cancelatorios_en_moneda_",
+ "fuente": "bcra",
+ "id": "1257",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1257?desde=2016-01-01&hasta=2026-12-30&limit=3000&offset=0",
+ "consulta": "2026-12-30T13:03:28",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 497,
+ "bytes": 128966,
+ "sha256": "91ddc8a4f278d8fcdd786823242df10da3c3ed937facad9c1499a56f687fcff4",
+ "archivo": "20261230T130328_bcra_1257_p0.json"
+}

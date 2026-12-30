@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_leliq_y_notaliq",
+ "fuente": "bcra",
+ "id": "1260",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1260?desde=2018-01-01&hasta=2026-12-30&limit=3000&offset=0",
+ "consulta": "2026-12-30T13:03:28",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 359,
+ "bytes": 106537,
+ "sha256": "e033e277fda1f386d5d82a99f6990b3ec6a19f320644c3fe95e6908c1642542f",
+ "archivo": "20261230T130328_bcra_1260_p0.json"
+}

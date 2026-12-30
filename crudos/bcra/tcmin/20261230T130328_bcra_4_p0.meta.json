@@ -1,0 +1,14 @@
+{
+ "serie": "tcmin",
+ "fuente": "bcra",
+ "id": "4",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/4?desde=2016-01-01&hasta=2026-12-30&limit=3000&offset=0",
+ "consulta": "2026-12-30T13:03:28",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 413,
+ "bytes": 124887,
+ "sha256": "92ab7a2f2b968e5b3a821121c6cbb41f6c3f19f6aec431c77ec7df8fec04f461",
+ "archivo": "20261230T130328_bcra_4_p0.json"
+}
