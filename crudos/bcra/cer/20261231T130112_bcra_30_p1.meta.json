@@ -1,0 +1,14 @@
+{
+ "serie": "cer",
+ "fuente": "bcra",
+ "id": "30",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/30?desde=2016-01-01&hasta=2026-12-31&limit=3000&offset=3000",
+ "consulta": "2026-12-31T13:01:12",
+ "pagina": 1,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 384,
+ "bytes": 46002,
+ "sha256": "c72cb020a1f455f9b60fbaa551bf08adade5d9712efd715e19a0ef314b52c00d",
+ "archivo": "20261231T130112_bcra_30_p1.json"
+}

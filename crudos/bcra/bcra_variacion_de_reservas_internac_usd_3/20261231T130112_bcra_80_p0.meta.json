@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_variacion_de_reservas_internac_usd_3",
+ "fuente": "bcra",
+ "id": "80",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/80?desde=2016-01-01&hasta=2026-12-31&limit=3000&offset=0",
+ "consulta": "2026-12-31T13:01:12",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 463,
+ "bytes": 123600,
+ "sha256": "bfb4bca6a455e71ae2875a60f1c7863c0af406fd873a29d9250c880c0318adfb",
+ "archivo": "20261231T130112_bcra_80_p0.json"
+}

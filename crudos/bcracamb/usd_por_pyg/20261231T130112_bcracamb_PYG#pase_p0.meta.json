@@ -1,0 +1,14 @@
+{
+ "serie": "usd_por_pyg",
+ "fuente": "bcracamb",
+ "id": "PYG#pase",
+ "url": "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/PYG?fechadesde=2016-01-01&fechahasta=2026-12-31&limit=1000&offset=0",
+ "consulta": "2026-12-31T13:01:12",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 3093,
+ "bytes": 134090,
+ "sha256": "6bfcce6ed52f414543c2ff806bbd4db4c5d54e8333d113f8dbec9d670d40bbae",
+ "archivo": "20261231T130112_bcracamb_PYG#pase_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_cheques_cancelatorios_en_moneda_extranje",
+ "fuente": "bcra",
+ "id": "1222",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1222?desde=2018-01-01&hasta=2026-12-31&limit=3000&offset=0",
+ "consulta": "2026-12-31T13:01:12",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 441,
+ "bytes": 100264,
+ "sha256": "a34775f39387b5547a83e6e820608d3b01be9bc63a2660e03bc88ef8a56ca609",
+ "archivo": "20261231T130112_bcra_1222_p0.json"
+}

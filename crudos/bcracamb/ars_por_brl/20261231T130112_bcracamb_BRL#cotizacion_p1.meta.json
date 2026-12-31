@@ -1,0 +1,14 @@
+{
+ "serie": "ars_por_brl",
+ "fuente": "bcracamb",
+ "id": "BRL#cotizacion",
+ "url": "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/BRL?fechadesde=2016-01-01&fechahasta=2026-12-31&limit=1000&offset=1000",
+ "consulta": "2026-12-31T13:01:12",
+ "pagina": 1,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 3089,
+ "bytes": 130027,
+ "sha256": "d46e5101db1cebd4f7b26f5fdfdf053314c0d3c1a7776cb06d3a1edd473ca247",
+ "archivo": "20261231T130112_bcracamb_BRL#cotizacion_p1.json"
+}

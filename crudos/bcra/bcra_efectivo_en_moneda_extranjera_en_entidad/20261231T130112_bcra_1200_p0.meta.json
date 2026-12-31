@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_efectivo_en_moneda_extranjera_en_entidad",
+ "fuente": "bcra",
+ "id": "1200",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1200?desde=2016-01-01&hasta=2026-12-31&limit=3000&offset=0",
+ "consulta": "2026-12-31T13:01:12",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 470,
+ "bytes": 128222,
+ "sha256": "62cd204da4bea494c67d473ca1e29a9dd32b6cba0c9c318f74ed68e75f3adf70",
+ "archivo": "20261231T130112_bcra_1200_p0.json"
+}

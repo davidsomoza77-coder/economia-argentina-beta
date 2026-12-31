@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_otros_depositos_del_sector_pri",
+ "fuente": "bcra",
+ "id": "98",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/98?desde=2016-01-01&hasta=2026-12-31&limit=3000&offset=0",
+ "consulta": "2026-12-31T13:01:12",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 689,
+ "bytes": 132942,
+ "sha256": "3c88b86ba829a251b43b40c711c93d766026d636d884d7943548b7f3e57840e8",
+ "archivo": "20261231T130112_bcra_98_p0.json"
+}

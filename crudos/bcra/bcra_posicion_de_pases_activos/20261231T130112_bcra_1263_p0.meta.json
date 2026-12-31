@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_posicion_de_pases_activos",
+ "fuente": "bcra",
+ "id": "1263",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1263?desde=2016-01-01&hasta=2026-12-31&limit=3000&offset=0",
+ "consulta": "2026-12-31T13:01:12",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 419,
+ "bytes": 121377,
+ "sha256": "9e5c0fe7df1b27d09d2f7a5e8d060767fcba4f5ed3693e5c8134d2aab476b8a3",
+ "archivo": "20261231T130112_bcra_1263_p0.json"
+}

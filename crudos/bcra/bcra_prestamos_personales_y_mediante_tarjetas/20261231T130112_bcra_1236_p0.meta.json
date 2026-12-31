@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_prestamos_personales_y_mediante_tarjetas",
+ "fuente": "bcra",
+ "id": "1236",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1236?desde=2016-01-01&hasta=2026-12-31&limit=3000&offset=0",
+ "consulta": "2026-12-31T13:01:12",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 428,
+ "bytes": 135859,
+ "sha256": "f2bcd93e3f02fed65e8dd0d84ebb26b697874ba43259ea490066627a73bc6610",
+ "archivo": "20261231T130112_bcra_1236_p0.json"
+}

@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_interes_de_depositos_a_usd",
+ "fuente": "bcra",
+ "id": "1213",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1213?desde=2016-01-01&hasta=2026-12-31&limit=3000&offset=0",
+ "consulta": "2026-12-31T13:01:12",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 422,
+ "bytes": 120317,
+ "sha256": "c34ae07d1a5fd0265e8c8c73392dc395e9556aa9762fdc8341928e02dc07f9f9",
+ "archivo": "20261231T130112_bcra_1213_p0.json"
+}

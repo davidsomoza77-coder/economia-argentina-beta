@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_tasa_de_interes_tm20_de_bancos_privados",
+ "fuente": "bcra",
+ "id": "8",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/8?desde=2017-01-01&hasta=2026-12-31&limit=3000&offset=0",
+ "consulta": "2026-12-31T13:01:12",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 1169,
+ "bytes": 111763,
+ "sha256": "20046694c02f593cb1fe27bd8ad1c2c6177b1bc07ef74b9cec4182366173e846",
+ "archivo": "20261231T130112_bcra_8_p0.json"
+}

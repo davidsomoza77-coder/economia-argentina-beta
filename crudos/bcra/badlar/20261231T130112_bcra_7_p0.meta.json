@@ -1,0 +1,14 @@
+{
+ "serie": "badlar",
+ "fuente": "bcra",
+ "id": "7",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/7?desde=2017-01-01&hasta=2026-12-31&limit=3000&offset=0",
+ "consulta": "2026-12-31T13:01:12",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 623,
+ "bytes": 111763,
+ "sha256": "718cd5516eb6b822e7dde1e2410ac96a3686f48c34005f2e01b78d884ff360ef",
+ "archivo": "20261231T130112_bcra_7_p0.json"
+}

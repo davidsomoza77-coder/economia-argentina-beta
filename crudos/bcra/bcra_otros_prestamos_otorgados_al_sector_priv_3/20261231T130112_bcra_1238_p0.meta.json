@@ -1,0 +1,14 @@
+{
+ "serie": "bcra_otros_prestamos_otorgados_al_sector_priv_3",
+ "fuente": "bcra",
+ "id": "1238",
+ "url": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/1238?desde=2016-01-01&hasta=2026-12-31&limit=3000&offset=0",
+ "consulta": "2026-12-31T13:01:12",
+ "pagina": 0,
+ "estado_http": 200,
+ "intentos": 1,
+ "ms": 641,
+ "bytes": 133959,
+ "sha256": "1b4d8ff1c4e80ce78d94eba87147572ee21cf7626803a85c8ff6bf2ed51f491e",
+ "archivo": "20261231T130112_bcra_1238_p0.json"
+}
