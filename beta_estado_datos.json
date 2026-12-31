@@ -12,9 +12,9 @@
     "run": "52855384562"
   },
   "masivo": {
-    "fecha": "2026-12-30T11:49:13.286007+00:00",
-    "run": "52738304388",
-    "catalogo_id": "02b136f32485983bffadb63c5bfe16ecde5948d587e4e06151e0dc848d978f69",
+    "fecha": "2026-12-31T11:55:24.307970+00:00",
+    "run": "52954734462",
+    "catalogo_id": "f3fe1df937a5c2f0783593bacf57dd889ab6cc7a66197994d799e7dca58acd60",
     "series": 19537,
     "catalogos_consultados": [
       "agroindustria",
@@ -30,7 +30,7 @@
       "reciente": 6454,
       "no_evaluable": 345
     },
-    "fecha_perfil": "2026-12-30",
+    "fecha_perfil": "2026-12-31",
     "estado": "fuentes descargadas y catálogo reconstruido; no implica nuevos períodos ni vigencia oficial de cada serie"
   },
   "mercado": {
