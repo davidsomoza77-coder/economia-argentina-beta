@@ -12,10 +12,10 @@
     "run": "53050005622"
   },
   "masivo": {
-    "fecha": "2026-12-31T11:55:24.307970+00:00",
-    "run": "52954734462",
-    "catalogo_id": "f3fe1df937a5c2f0783593bacf57dd889ab6cc7a66197994d799e7dca58acd60",
-    "series": 19537,
+    "fecha": "2027-01-01T11:50:45.865528+00:00",
+    "run": "53130817867",
+    "catalogo_id": "5b4d3c76ad3c6a56cf1148d9199176e7edda7ceb69970e2c470da89ade11dffe",
+    "series": 19570,
     "catalogos_consultados": [
       "agroindustria",
       "bcra",
@@ -26,11 +26,11 @@
       "turismo"
     ],
     "vigencia_orientativa": {
-      "historica": 12738,
-      "reciente": 6454,
+      "historica": 15500,
+      "reciente": 3725,
       "no_evaluable": 345
     },
-    "fecha_perfil": "2026-12-31",
+    "fecha_perfil": "2027-01-01",
     "estado": "fuentes descargadas y catálogo reconstruido; no implica nuevos períodos ni vigencia oficial de cada serie"
   },
   "mercado": {
